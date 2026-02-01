@@ -71,7 +71,6 @@ class RTControl:
         # joint_parameter
         self.joint_rate = 0.8
         self.smoothnum = 10
-        
 
         # load stats
         stats_path = os.path.join(os.path.split(ckpt_path)[0], 'dataset_stats.npz')
@@ -86,7 +85,7 @@ class RTControl:
             self.query_frequency = 1    
         
         save_time = time.strftime("%Y%m%d_%H%M")
-        self.save_dir = os.path.join(".","act","output","online", save_time)
+        self.save_dir = os.path.join("output","online", save_time)
         if not os.path.exists(self.save_dir):
             os.makedirs(self.save_dir)
         self.right_img_save_dir = os.path.join(self.save_dir, "right_image")
@@ -177,42 +176,6 @@ class RTControl:
 
         # Publish the message.
         publisher.publish(trajectory)          
-        
-    # def prediction(self, infer_id):
-    #     if infer_id % self.query_frequency == 0:
-    #         img_right_t = np.transpose(cv_image_right,(2, 0, 1))
-    #         img_left_t = np.transpose(cv_image_left,(2, 0, 1))
-    #         _img_t = np.stack([img_right_t,img_left_t], axis=0)
-    #         img_t = torch.from_numpy(_img_t / 255.0).float().unsqueeze(0).to(self.device) # (batch(=1), camera_num(=1), channel, height, width)
-            
-    #         _joint_t = np.concatenate([angle, torque, tactile], axis=0)
-    #         # _joint_t = np.concatenate([angle], axis=0)
-    #         joint_t = self.pre_process(_joint_t)
-    #         joint_t = torch.Tensor(np.expand_dims(joint_t, axis=0)).to(self.device)
-            
-    #         # prediction
-    #         self.all_actions = self.policy(joint_t, img_t)  # [1, query_num, state_dim]
-            
-    #     if self.config['temporal_agg']:
-    #         self.all_time_actions[[infer_id], infer_id: infer_id + self.config['num_queries']] = self.all_actions
-    #         actions_for_curr_step = self.all_time_actions[:, infer_id] # [inferloop, statedim]
-            
-    #         actions_populated = torch.all(actions_for_curr_step != 0, axis=1)
-    #         actions_for_curr_step = actions_for_curr_step[actions_populated]
-    #         k = 0.01
-    #         exp_weights = np.exp(-k * np.arange(len(actions_for_curr_step)))
-    #         exp_weights = exp_weights / exp_weights.sum()
-    #         exp_weights = torch.from_numpy(exp_weights).to(self.device).unsqueeze(dim=1)
-    #         raw_action = (actions_for_curr_step * exp_weights).sum(dim=0, keepdim=True) # [1, statedim]
-    #     else:
-    #         raw_action = self.all_actions[:, infer_id % self.query_frequency]
-
-    #     # denormalization
-    #     raw_action = raw_action.squeeze(0).cpu().detach().numpy()
-    #     action = self.post_process(raw_action)
-    #     pred_pose = action
-
-    #     return pred_pose
     
     def tensor2numpy(self,x):
         """
@@ -257,10 +220,8 @@ class RTControl:
                 img_t = torch.from_numpy(_img_t / 255.0).float().unsqueeze(0).to(self.device) # (batch(=1), camera_num(=1), channel, height, width)
                 
                 _joint_t = np.concatenate([angle, torque, tactile], axis=0)
-                # _joint_t = np.concatenate([angle], axis=0)
                 joint_t = self.pre_process(_joint_t)
                 joint_t = torch.Tensor(np.expand_dims(joint_t, axis=0)).to(self.device)
-                # import ipdb; ipdb.set_trace()
                 # prediction
                 self.all_actions = self.policy(joint_t, img_t)  # [1, query_num, state_dim]
                 loop_ct = min(loop_ct + 1, self.all_time_actions.shape[0] - 1)  # 449以下に制限
@@ -300,8 +261,7 @@ class RTControl:
                     else:   
                         writer.writerow(pred_pose)
                 decrease_rate = self.joint_rate/(self.smoothnum-1)
-                # import ipdb; ipdb.set_trace()
-                # joint_t = self.tensor2numpy(joint_t)
+
                 if loop_ct < self.smoothnum:
                     current_rate = self.joint_rate-decrease_rate*(loop_ct-1)
                     predict_rate = 1-self.joint_rate+decrease_rate*(loop_ct-1)
@@ -344,7 +304,6 @@ class RTControl:
                 ax.cla()
 
             # **カメラ画像をプロット**
-            # images.shape = (2,215,240,320,3)
             for camera_id in range(camera_num):
                 axes[0, camera_id].imshow(img[camera_id, i, :, :, ::-1])
                 axes[0, camera_id].axis("off")
