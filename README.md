@@ -56,6 +56,23 @@ python3 src/imitate_episodes.py \
 - `temporal_agg`: temporal ensemblingを有効化（推奨）
 - `device`: GPU番号（CPUの場合は -1）
 
+### W&Bで学習履歴を記録する
+
+学習環境で初回に `python -m pip install wandb` と `wandb login` を実行し、学習コマンドに `--wandb` を追加します。次の例は予測長50の学習を `sock-regrasping` プロジェクトに記録します。
+
+```bash
+WANDB_PROJECT=sock-regrasping WANDB_NAME=act-chunk50-seed0 \
+python3 src/imitate_episodes.py \
+  --dataset_dir ./dataset/prepro_data/sock_regrasping_dataset_v1 \
+  --ckpt_dir ./log/sock_regrasping --episode_len 190 --state_dim 216 \
+  --chunk_size 50 --batch_size 8 --lr 3e-5 --num_epochs 1000 --seed 0 \
+  --device 0 --wandb
+```
+
+各エポックの学習・検証指標（ACTでは `loss`、`l1`、`kl`）と学習設定を記録します。`best_epoch` と `best_val_loss` は `policy_best.ckpt` の選択に使った値です。`WANDB_PROJECT` を省略するとプロジェクト名は `act`、`WANDB_NAME` を省略すると実行名はチェックポイントの日時フォルダ名になります。
+
+オフラインで記録する場合は、ログインを省略し、上のコマンドに環境変数 `WANDB_MODE=offline` を追加します。ログはチェックポイントと同じ日時フォルダの `wandb/offline-run-*` に保存されます。後から同期するには `wandb login` の後で `wandb sync <offline-runのパス>` を実行します。
+
 ### Test (Offline Evaluation)
 ```bash
 cd ActionChunkingwithTransformer

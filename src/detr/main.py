@@ -62,9 +62,11 @@ def get_args_parser():
     parser.add_argument('--task_name', action='store', type=str, help='task_name', required=False)
     parser.add_argument('--seed', action='store', type=int, help='seed', required=False)
     parser.add_argument('--num_epochs', action='store', type=int, help='num_epochs', required=False)
+    parser.add_argument('--wandb', action='store_true') # used by imitate_episodes.py
     parser.add_argument('--kl_weight', action='store', type=int, help='KL Weight', required=False)
     parser.add_argument('--chunk_size', action='store', type=int, help='chunk_size', required=False)
     parser.add_argument('--temporal_agg', action='store_true')
+    parser.add_argument('--adoption_length', type=int) # used by test.py
     parser.add_argument('--ckpt_path', action='store', type=str, help='ckpt_path', required=False) # required for test.py
     parser.add_argument("--mode", type=str, default="test") # required for test.py
     parser.add_argument("--idx", type=int, default=1) # required for test.py

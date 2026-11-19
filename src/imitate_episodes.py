@@ -5,6 +5,7 @@ import pickle
 import argparse
 import matplotlib.pyplot as plt
 import torch
+from contextlib import nullcontext
 from copy import deepcopy
 from tqdm import tqdm
 from einops import rearrange
@@ -132,13 +133,30 @@ def main(args):
     with open(stats_path, 'r') as f:
         np.savez(stats_path.replace('.pkl', '.npz'), **stats)
 
-    best_ckpt_info = train_bc(train_dataloader, val_dataloader, config)
-    best_epoch, min_val_loss, best_state_dict = best_ckpt_info
+    tracking = nullcontext()
+    if args.get('wandb'):
+        try:
+            import wandb
+        except ModuleNotFoundError as exc:
+            if exc.name != 'wandb':
+                raise
+            raise SystemExit('--wandb requires the wandb package: python -m pip install wandb') from exc
+        tracking = wandb.init(
+            project=os.environ.get('WANDB_PROJECT', 'act'),
+            name=os.environ.get('WANDB_NAME', os.path.basename(ckpt_dir)),
+            config={**args, **config},
+            dir=os.path.abspath(ckpt_dir),
+        )
 
-    # save best checkpoint
-    ckpt_path = os.path.join(ckpt_dir, f'policy_best.ckpt')
-    torch.save(best_state_dict, ckpt_path)
-    print(f'Best ckpt, val loss {min_val_loss:.6f} @ epoch{best_epoch}')
+    with tracking as run:
+        if run is not None:
+            run.define_metric('epoch')
+            run.define_metric('train/*', step_metric='epoch')
+            run.define_metric('val/*', step_metric='epoch')
+        best_epoch, min_val_loss, best_state_dict = train_bc(train_dataloader, val_dataloader, config, run)
+        ckpt_path = os.path.join(ckpt_dir, 'policy_best.ckpt')
+        torch.save(best_state_dict, ckpt_path)
+        print(f'Best ckpt, val loss {min_val_loss:.6f} @ epoch{best_epoch}')
 
 
 def make_policy(policy_class, config):
@@ -342,7 +360,7 @@ def forward_pass(data, policy, device='cpu'):
     return policy(qpos_data, image_data, action_data, is_pad) # TODO remove None
 
 
-def train_bc(train_dataloader, val_dataloader, config):
+def train_bc(train_dataloader, val_dataloader, config, run=None):
     num_epochs = config['num_epochs']
     ckpt_dir = config['ckpt_dir']
     seed = config['seed']
@@ -376,6 +394,8 @@ def train_bc(train_dataloader, val_dataloader, config):
             if epoch_val_loss < min_val_loss:
                 min_val_loss = epoch_val_loss
                 best_ckpt_info = (epoch, min_val_loss, deepcopy(policy.state_dict()))
+                if run is not None:
+                    run.summary.update({'best_epoch': epoch, 'best_val_loss': min_val_loss.item()})
         print(f'Val loss:   {epoch_val_loss:.5f}')
         summary_string = ''
         for k, v in epoch_summary.items():
@@ -395,6 +415,12 @@ def train_bc(train_dataloader, val_dataloader, config):
             train_history.append(detach_dict(forward_dict))
         epoch_summary = compute_dict_mean(train_history[(batch_idx+1)*epoch:(batch_idx+1)*(epoch+1)])
         epoch_train_loss = epoch_summary['loss']
+        if run is not None:
+            run.log({
+                'epoch': epoch,
+                **{f'train/{key}': value.item() for key, value in epoch_summary.items()},
+                **{f'val/{key}': value.item() for key, value in validation_history[-1].items()},
+            }, step=epoch)
         print(f'Train loss: {epoch_train_loss:.5f}')
         summary_string = ''
         for k, v in epoch_summary.items():
@@ -450,6 +476,7 @@ if __name__ == '__main__':
     parser.add_argument('--batch_size', action='store', type=int, help='batch_size', default=10)
     parser.add_argument('--seed', action='store', type=int, help='seed', default=0)
     parser.add_argument('--num_epochs', action='store', type=int, help='num_epochs', default=5000)
+    parser.add_argument('--wandb', action='store_true', help='Log training history to Weights & Biases')
     parser.add_argument('--lr', action='store', type=float, help='lr', default=1e-5)
 
     # for ACT
