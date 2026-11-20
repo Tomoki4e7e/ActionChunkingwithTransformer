@@ -7,9 +7,9 @@ import IPython
 e = IPython.embed
 
 class ACTPolicy(nn.Module):
-    def __init__(self, args_override):
+    def __init__(self, args_override, *, model_argv=None):
         super().__init__()
-        model, optimizer = build_ACT_model_and_optimizer(args_override)
+        model, optimizer = build_ACT_model_and_optimizer(args_override, model_argv)
         self.model = model # CVAE decoder
         self.optimizer = optimizer
         self.kl_weight = args_override['kl_weight']

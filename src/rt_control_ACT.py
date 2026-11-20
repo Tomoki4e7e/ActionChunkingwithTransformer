@@ -1,6 +1,13 @@
 #!/usr/bin/env python3
-import os
 import sys
+
+# Select the sock checkpoint's ROS inputs before importing the legacy GPIO controller.
+if __name__ == "__main__" and "--xela" in sys.argv[1:]:
+    from rt_control_ACT_xela import parse_args, run
+    run(parse_args([arg for arg in sys.argv[1:] if arg != "--xela"]))
+    sys.exit(0)
+
+import os
 import numpy as np
 import matplotlib.pyplot as plt
 import matplotlib.animation as anim
@@ -347,10 +354,11 @@ class RTControl:
         
         print("Finished !!!")
         
-if __name__ == "__main__":    
+if __name__ == "__main__":
     rospy.init_node('rt_control', anonymous=True, disable_signals=True)
     
-    parser = argparse.ArgumentParser(description='Real-time control')
+    parser = argparse.ArgumentParser(description='Real-time control',
+                                     epilog='Use --xela --help for the 216-channel XELA controller.')
     parser.add_argument('--ckpt_path', type=str, help='path to the checkpoint')
     parser.add_argument('--control_freq', type=int, default=4, help='control frequency') # default 100
     parser.add_argument('--inference_freq', type=int, default=10, help='inference frequency')

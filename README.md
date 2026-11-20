@@ -112,6 +112,21 @@ python3 src/rt_control_ACT.py \
 
 結果は `./output/online/<timestamp>/` に保存されます。
 
+### XELAを使う靴下再把持モデルの実機推論（216次元）
+
+ROS1の `rospy`、`cv_bridge`、`torobo_sensor_msgs` とACTのPyTorch環境を同じPythonから使える状態で起動します。ShareSetのXELAサーバーを起動した後、リポジトリ直下で次を実行します。直接接続には `websocket-client` を使います。
+
+```bash
+python3 src/rt_control_ACT.py --xela \
+  --ckpt_path log/sock_regrasping/20261119_1931_35/policy_best.ckpt \
+  --adoption_length 1 --control_freq 10 --device 0
+```
+
+- 既定では `ws://127.0.0.1:5000` と `:5001` の sensor 1 から各90値を読みます。接続先は `--xela-can0`、`--xela-can1` で指定できます。ShareSetの配信ノードを使う場合は、両CANの起動ログで sensor 1 を確認し、上のコマンドに `--tactile-topic /xela/tactile` を追加します。このトピックの鮮度はメッセージ受信時刻で判定され、各CANの更新時刻は取得できません。
+- 入力は右カメラのRGB（320×240）、関節位置18、外部トルク18、触覚180（can0、can1の順、各30 taxelのxyz順）です。生の触覚を使ったACTの学習に合わせ、外部トルクと触覚を平滑化してからチェックポイント付属の `dataset_stats.npz` で標準化します。オンラインでは未来の値を使えないため、Savitzky–Golayの過去30点（トルク）・15点（触覚）の端点値を使います。
+- 既定は10 Hz、先頭1行動を採用して再推論、190ステップです。`--adoption_length 2` なら1回の予測から先頭2行動を順に使います。時間アンサンブルは使用しません。初回と入力途絶後は30観測を蓄積してから推論します。
+- 既定は推論とCSV記録です。`--execute` を追加すると、ShareSetと同じ腕・手首・左右グリッパーのコントローラに関節目標を送ります。mimic関節はURDFから計算し、関節範囲と実測からの変位を確認します。`output/online/act_xela_<日時>/inference.csv` に観測、予測、チャンク内の採用位置、送信した目標を保存します。
+
 
 ### Simulated experiments
 

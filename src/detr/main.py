@@ -79,9 +79,9 @@ def get_args_parser():
     return parser   
         
 
-def build_ACT_model_and_optimizer(args_override):
+def build_ACT_model_and_optimizer(args_override, model_argv=None):
     parser = argparse.ArgumentParser('DETR training and evaluation script', parents=[get_args_parser()])
-    args = parser.parse_args()
+    args = parser.parse_args(model_argv)
 
     for k, v in args_override.items():
         try: setattr(args, k, v)
