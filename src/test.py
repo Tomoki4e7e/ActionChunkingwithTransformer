@@ -17,7 +17,7 @@ import csv
 
 
 from imitate_episodes import make_policy
-from utils import set_seed # helper functions
+from utils import episode_lengths, set_seed
 
 import IPython
 e = IPython.embed
@@ -57,13 +57,13 @@ mode = args.mode
 idx = args.idx
 
 # load dataset
-images = []
-for cam_name in config['camera_names']:
-    images.append(np.load('{}/{}/{}.npy'.format(config['dataset_dir'], mode, cam_name))[idx])
-images = np.array(images)
+split_dir = os.path.join(config['dataset_dir'], mode)
+all_states = np.load(os.path.join(split_dir, 'robot_states.npy'), mmap_mode='r')
+episode_len = episode_lengths(split_dir, all_states)[idx]
+robot_states = all_states[idx, :episode_len]
+images = np.stack([np.load(os.path.join(split_dir, f'{cam}.npy'), mmap_mode='r')[idx, :episode_len]
+                   for cam in config['camera_names']])
 print(images.shape) # (2, 215, 240, 320, 3)
-episode_len = images.shape[1]
-robot_states = np.load('{}/{}/robot_states.npy'.format(config['dataset_dir'], mode))[idx] # TODO
 robot_state_dim = robot_states.shape[-1] # 4
 
 # define model

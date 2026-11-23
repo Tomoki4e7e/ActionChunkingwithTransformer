@@ -1,3 +1,4 @@
+import csv
 import os
 import yaml
 import numpy as np
@@ -10,7 +11,7 @@ from copy import deepcopy
 from tqdm import tqdm
 from einops import rearrange
 import datetime
-from utils import load_data # data functions
+from utils import EpisodicDataset, load_data
 from utils import compute_dict_mean, set_seed, detach_dict # helper functions
 from policy import ACTPolicy, CNNMLPPolicy
 from visualize_episodes import save_videos
@@ -63,6 +64,9 @@ def main(args):
     
     # fixed parameters
     state_dim = args['state_dim']
+    start_metric_splits = args.get('start_metric_splits') or []
+    if start_metric_splits and (state_dim != 216 or policy_class != 'ACT'):
+        raise ValueError('Start metrics require the 216-channel sock ACT joint layout')
     lr_backbone = 1e-5
     backbone = 'resnet18'
     if policy_class == 'ACT':
@@ -87,9 +91,16 @@ def main(args):
     else:
         raise NotImplementedError
 
+    train_dataloader, val_dataloader, stats, _ = load_data(
+        dataset_dir, camera_names, batch_size_train, batch_size_val,
+        action_horizon=policy_config.get('num_queries', 1))
+    if episode_len is None:
+        episode_len = int(train_dataloader.dataset.lengths.max())
+
     _config = {
         'num_epochs': num_epochs,
         'ckpt_dir': ckpt_dir,
+        'start_metric_splits': start_metric_splits,
         'dataset_dir': dataset_dir,
         'episode_len': episode_len,
         'state_dim': state_dim,
@@ -124,8 +135,6 @@ def main(args):
         exit()
     '''
 
-    train_dataloader, val_dataloader, stats, _ = load_data(dataset_dir, camera_names, batch_size_train, batch_size_val)
-
     # save dataset stats
     stats_path = os.path.join(ckpt_dir, f'dataset_stats.pkl')
     with open(stats_path, 'wb') as f:
@@ -153,6 +162,8 @@ def main(args):
             run.define_metric('epoch')
             run.define_metric('train/*', step_metric='epoch')
             run.define_metric('val/*', step_metric='epoch')
+            if start_metric_splits:
+                run.define_metric('start_metrics/*', step_metric='epoch')
         best_epoch, min_val_loss, best_state_dict = train_bc(train_dataloader, val_dataloader, config, run)
         ckpt_path = os.path.join(ckpt_dir, 'policy_best.ckpt')
         torch.save(best_state_dict, ckpt_path)
@@ -360,6 +371,35 @@ def forward_pass(data, policy, device='cpu'):
     return policy(qpos_data, image_data, action_data, is_pad) # TODO remove None
 
 
+@torch.inference_mode()
+def start_metrics(policy, dataset, device, batch_size):
+    """Evaluate an independent first action at each of the first five observations."""
+    stats = dataset.norm_stats
+    counts = np.minimum(dataset.lengths - 1, 5)
+    episodes, steps = np.nonzero(np.arange(5) < counts[:, None])
+    predictions = []
+    for start in range(0, len(steps), batch_size):
+        batch = slice(start, start + batch_size)
+        idx, t = episodes[batch], steps[batch]
+        qpos = (dataset.joints[idx, t] - stats['qpos_mean']) / stats['qpos_std']
+        pixels = np.stack([images[idx, t] for images in dataset.images.values()], axis=1)
+        images = torch.as_tensor(pixels, device=device).permute(0, 1, 4, 2, 3).float() / 255
+        states = torch.as_tensor(qpos, dtype=torch.float32, device=device)
+        predictions.append(policy(states, images)[:, 0, :18].cpu().numpy())
+    predicted = np.concatenate(predictions) * stats['action_std'][:18] + stats['action_mean'][:18]
+
+    next_j4 = dataset.joints[episodes, steps + 1, 3]
+    j4_errors = np.rad2deg(np.abs(predicted[:, 3] - next_j4))
+    episode_mae = np.bincount(episodes, weights=j4_errors) / counts
+    # Left J1-J7, left fingers, right J1-J7, right fingers.
+    arms = [*range(7), *range(9, 16)]
+    initial_delta = predicted[steps == 0][:, arms] - dataset.joints[:, 0, :][:, arms]
+    passed = (np.abs(initial_delta) <= np.deg2rad(5)).all(axis=1)
+    return {'first5_left_j4_mae_deg': float(episode_mae.mean()),
+            'initial_arm14_pass_pct': float(100 * passed.mean()),
+            'passed_episodes': int(passed.sum()), 'episodes': len(counts)}
+
+
 def train_bc(train_dataloader, val_dataloader, config, run=None):
     num_epochs = config['num_epochs']
     ckpt_dir = config['ckpt_dir']
@@ -373,6 +413,16 @@ def train_bc(train_dataloader, val_dataloader, config, run=None):
     policy = make_policy(policy_class, config)
     policy.to(device)
     optimizer = make_optimizer(policy_class, policy)
+
+    metric_datasets = {}
+    for split in config.get('start_metric_splits', []):
+        if split == 'train':
+            metric_datasets[split] = train_dataloader.dataset
+        elif split == 'test':
+            metric_datasets[split] = val_dataloader.dataset
+        else:
+            metric_datasets[split] = EpisodicDataset(config['dataset_dir'], config['camera_names'],
+                                                      train_dataloader.dataset.norm_stats, split)
 
     train_history = []
     validation_history = []
@@ -415,9 +465,26 @@ def train_bc(train_dataloader, val_dataloader, config, run=None):
             train_history.append(detach_dict(forward_dict))
         epoch_summary = compute_dict_mean(train_history[(batch_idx+1)*epoch:(batch_idx+1)*(epoch+1)])
         epoch_train_loss = epoch_summary['loss']
+        tracked = {}
+        if metric_datasets:
+            policy.eval()
+            path = os.path.join(ckpt_dir, 'start_metrics.csv')
+            with open(path, 'a', newline='') as file:
+                for split, dataset in metric_datasets.items():
+                    metrics = start_metrics(policy, dataset, device, train_dataloader.batch_size)
+                    row = {'epoch': epoch, 'split': split, **metrics}
+                    writer = csv.DictWriter(file, fieldnames=row.keys())
+                    if file.tell() == 0:
+                        writer.writeheader()
+                    writer.writerow(row)
+                    print(f"{split}: first5 J4 MAE {metrics['first5_left_j4_mae_deg']:.3f} deg, "
+                          f"arm14 pass {metrics['passed_episodes']}/{metrics['episodes']} "
+                          f"({metrics['initial_arm14_pass_pct']:.2f}%)")
+                    tracked.update({f'start_metrics/{split}_{key}': value for key, value in metrics.items()})
         if run is not None:
             run.log({
                 'epoch': epoch,
+                **tracked,
                 **{f'train/{key}': value.item() for key, value in epoch_summary.items()},
                 **{f'val/{key}': value.item() for key, value in validation_history[-1].items()},
             }, step=epoch)
@@ -469,7 +536,8 @@ if __name__ == '__main__':
     parser.add_argument('--onscreen_render', action='store_true')
     parser.add_argument('--ckpt_dir', action='store', type=str, help='ckpt_dir', default='./log')
     parser.add_argument('--dataset_dir', action='store', type=str, help='dataset_dir', default=None)
-    parser.add_argument('--episode_len', action='store', type=int, default=None)
+    parser.add_argument('--episode_len', type=int, default=None,
+                        help='Rollout length in the saved config (default: longest training episode)')
     parser.add_argument('--state_dim', action='store', type=int, default=None)
     parser.add_argument('--policy_class', action='store', type=str, help='policy_class, capitalize', default='ACT')
     parser.add_argument('--task_name', action='store', type=str, help='task_name', default=None)
@@ -477,6 +545,8 @@ if __name__ == '__main__':
     parser.add_argument('--seed', action='store', type=int, help='seed', default=0)
     parser.add_argument('--num_epochs', action='store', type=int, help='num_epochs', default=5000)
     parser.add_argument('--wandb', action='store_true', help='Log training history to Weights & Biases')
+    parser.add_argument('--start_metric_splits', nargs='+', choices=['train', 'test', 'eval'],
+                        help='Record first-five J4 MAE and initial 14-arm-joint pass rate after each epoch')
     parser.add_argument('--lr', action='store', type=float, help='lr', default=1e-5)
 
     # for ACT

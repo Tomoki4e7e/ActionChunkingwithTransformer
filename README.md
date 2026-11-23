@@ -73,6 +73,13 @@ python3 src/imitate_episodes.py \
 
 オフラインで記録する場合は、ログインを省略し、上のコマンドに環境変数 `WANDB_MODE=offline` を追加します。ログはチェックポイントと同じ日時フォルダの `wandb/offline-run-*` に保存されます。後から同期するには `wandb login` の後で `wandb sync <offline-runのパス>` を実行します。
 
+### 靴下ACTの開始姿勢に関する評価
+
+216次元の靴下ACTの学習に `--start_metric_splits train eval` を追加すると、各エポックの重み更新後に指定splitの全試行を評価し、チェックポイントのディレクトリに `start_metrics.csv` を保存します。`--wandb` 使用時は同じ値を `start_metrics/` にも記録します。
+
+- `first5_left_j4_mae_deg` は各試行の先頭5観測から毎回新しく予測した最初の左J4目標と、次の教示フレームとの差の絶対値を度で集計します。次フレームが存在する観測だけを使い、試行ごとの平均を均等に平均します。
+- `initial_arm14_pass_pct` は初回目標と初回実測の差が腕14関節すべてで5°以内だった試行の割合（%）です。`passed_episodes` と `episodes` が分子・分母です。
+
 ### Test (Offline Evaluation)
 ```bash
 cd ActionChunkingwithTransformer

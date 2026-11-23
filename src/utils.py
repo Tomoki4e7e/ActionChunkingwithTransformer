@@ -1,123 +1,89 @@
 import numpy as np
 import torch
 import os
-from torch.utils.data import TensorDataset, DataLoader
+from torch.utils.data import DataLoader
 
 import IPython
 e = IPython.embed
 
-'''
-Load data from npy file
-'''
+def episode_lengths(split_dir, states):
+    """episode_end.npy stores cumulative counts of real frames, excluding padding."""
+    if states.ndim != 3 or not states.shape[0]:
+        raise ValueError(f'{split_dir}: expected state data shaped (episodes, steps, channels)')
+    count, width = states.shape[:2]
+    path = os.path.join(split_dir, 'episode_end.npy')
+    if os.path.isfile(path):
+        ends = np.load(path)
+        if ends.shape != (count,) or not np.issubdtype(ends.dtype, np.integer):
+            raise ValueError(f'{path}: expected one integer endpoint per episode')
+        lengths = np.diff(ends.astype(np.int64), prepend=0)
+    else:
+        # Older, fixed-length splits may not include episode_end.npy.
+        lengths = np.full(count, width, dtype=np.int64)
+    if np.any(lengths < 2) or np.any(lengths > width):
+        raise ValueError(f'{split_dir}: episode lengths must be between 2 and {width}')
+    return lengths
+
 
 class EpisodicDataset(torch.utils.data.Dataset):
-    def __init__(self, dataset_dir, camera_names, norm_stats, mode):
-        super(EpisodicDataset).__init__()
-        self.camera_names = camera_names
+    def __init__(self, dataset_dir, camera_names, norm_stats, mode, action_horizon=None):
         self.norm_stats = norm_stats
         self.mode = mode
         self.is_sim = False
-        
-        dataset_path = os.path.join(dataset_dir, self.mode)
-        self.images = dict()
-        for cam_name in self.camera_names:
-            self.images[cam_name] = np.load(os.path.join(dataset_path, f'{cam_name}.npy'))
-        self.joints = np.load(os.path.join(dataset_path, 'robot_states.npy')) # TODO
-        self.len = self.joints.shape[0]
-        
-        self.__getitem__(0) # initialize self.is_sim
+        split_dir = os.path.join(dataset_dir, mode)
+        self.joints = np.load(os.path.join(split_dir, 'robot_states.npy'), mmap_mode='r')
+        self.lengths = episode_lengths(split_dir, self.joints)
+        self.action_horizon = self.joints.shape[1] if action_horizon is None else action_horizon
+        if self.action_horizon < 1:
+            raise ValueError('action_horizon must be positive')
+        self.images = {}
+        for cam in camera_names:
+            images = np.load(os.path.join(split_dir, f'{cam}.npy'), mmap_mode='r')
+            if images.shape[:2] != self.joints.shape[:2]:
+                raise ValueError(f'{split_dir}: {cam} and robot_states must share episode and time axes')
+            self.images[cam] = images
 
     def __len__(self):
-        return self.len
+        return len(self.lengths)
 
     def __getitem__(self, index):
-        sample_full_episode = False # hardcode
+        length = self.lengths[index]
+        start = np.random.randint(length - 1)  # Every observation has a real next action.
+        joints = self.joints[index, :length]
+        qpos = (joints[start] - self.norm_stats['qpos_mean']) / self.norm_stats['qpos_std']
+        actions = joints[start + 1:start + 1 + self.action_horizon]
+        padded = np.zeros((self.action_horizon, joints.shape[1]), dtype=np.float32)
+        padded[:len(actions)] = (actions - self.norm_stats['action_mean']) / self.norm_stats['action_std']
+        is_pad = np.arange(self.action_horizon) >= len(actions)
 
-        joints = self.joints[index]
-        original_action_shape = joints.shape
-        episode_len = original_action_shape[0]
-
-        if sample_full_episode:
-            start_ts = 0
-        else:
-            start_ts = np.random.choice(episode_len)
-        # get observation at start_ts only
-        qpos = joints[start_ts]
-        image_dict = dict()
-        for cam_name in self.camera_names:
-                image_dict[cam_name] = self.images[cam_name][index][start_ts]
-        # get all actions after and including start_ts
-        if self.is_sim:
-            # action = joints[start_ts:]
-            action = joints[start_ts + 1:]
-            action_len = episode_len - start_ts
-        else:
-            action = joints[start_ts + 1:]
-            action_len = episode_len - (start_ts + 1)
-
-        padded_action = np.zeros(original_action_shape, dtype=np.float32)
-        padded_action[:action_len] = action
-        is_pad = np.zeros(episode_len)
-        is_pad[action_len:] = 1
-
-        # new axis for different cameras
-        all_cam_images = []
-        for cam_name in self.camera_names:
-            all_cam_images.append(image_dict[cam_name])
-        all_cam_images = np.stack(all_cam_images, axis=0)
-
-        # construct observations
-        image_data = torch.from_numpy(all_cam_images)
-        qpos_data = torch.from_numpy(qpos).float()
-        action_data = torch.from_numpy(padded_action).float()
-        is_pad = torch.from_numpy(is_pad).bool()
-
-        # channel last
-        image_data = torch.einsum('k h w c -> k c h w', image_data)
-
-        # normalize image and change dtype to float
-        image_data = image_data / 255.0
-        action_data = (action_data - self.norm_stats["action_mean"]) / self.norm_stats["action_std"]
-        qpos_data = (qpos_data - self.norm_stats["qpos_mean"]) / self.norm_stats["qpos_std"]
-
-        return image_data, qpos_data, action_data, is_pad
+        images = np.stack([frames[index, start] for frames in self.images.values()])
+        image_data = torch.from_numpy(images).permute(0, 3, 1, 2).float() / 255
+        return image_data, torch.from_numpy(qpos).float(), torch.from_numpy(padded), torch.from_numpy(is_pad)
 
 
 def get_norm_stats(dataset_dir):
-    all_qpos_data = []
-    # all_action_data = []
-    for mode in ['train', 'test']:
-        qpos = np.load(os.path.join(dataset_dir, mode, 'robot_states.npy')) # TODO
-        all_qpos_data.append(torch.from_numpy(qpos))
-    all_qpos_data = torch.cat((all_qpos_data), dim=0)
-
-    # normalize qpos data
-    qpos_mean = all_qpos_data.mean(dim=[0, 1], keepdim=True)
-    qpos_std = all_qpos_data.std(dim=[0, 1], keepdim=True)
-    qpos_std = torch.clip(qpos_std, 1e-2, np.inf) # clipping
-
-    # action data is just the same as qpos data
-    action_mean, action_std = qpos_mean, qpos_std
-
-    stats = {"action_mean": action_mean.numpy().squeeze(), "action_std": action_std.numpy().squeeze(),
-             "qpos_mean": qpos_mean.numpy().squeeze(), "qpos_std": qpos_std.numpy().squeeze(),
-             "example_qpos": qpos}
-
-    return stats
+    real_frames = []
+    for mode in ('train', 'test'):
+        split_dir = os.path.join(dataset_dir, mode)
+        states = np.load(os.path.join(split_dir, 'robot_states.npy'))
+        lengths = episode_lengths(split_dir, states)
+        real_frames.extend(torch.from_numpy(episode[:length]) for episode, length in zip(states, lengths))
+    frames = torch.cat(real_frames)
+    mean = frames.mean(dim=0).numpy()
+    std = frames.std(dim=0).clamp_min(1e-2).numpy()
+    return {'action_mean': mean, 'action_std': std, 'qpos_mean': mean, 'qpos_std': std,
+            'example_qpos': states}
 
 
-def load_data(dataset_dir, camera_names, batch_size_train, batch_size_val):
+def load_data(dataset_dir, camera_names, batch_size_train, batch_size_val, action_horizon=None):
     print(f'\nData from: {dataset_dir}\n')
-    
     norm_stats = get_norm_stats(dataset_dir)
-
-    # construct dataset and dataloader
-    train_dataset = EpisodicDataset(dataset_dir, camera_names, norm_stats, mode='train')
-    val_dataset = EpisodicDataset(dataset_dir, camera_names, norm_stats, mode='test')
+    train_dataset = EpisodicDataset(dataset_dir, camera_names, norm_stats, 'train', action_horizon)
+    val_dataset = EpisodicDataset(dataset_dir, camera_names, norm_stats, 'test', action_horizon)
     train_dataloader = DataLoader(train_dataset, batch_size=batch_size_train, shuffle=True, pin_memory=True, num_workers=1, prefetch_factor=1)
     val_dataloader = DataLoader(val_dataset, batch_size=batch_size_val, shuffle=True, pin_memory=True, num_workers=1, prefetch_factor=1)
-
     return train_dataloader, val_dataloader, norm_stats, train_dataset.is_sim
+
 
 ### env utils
 

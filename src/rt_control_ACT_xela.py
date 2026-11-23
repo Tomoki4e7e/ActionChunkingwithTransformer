@@ -19,16 +19,35 @@ from scipy.signal import savgol_coeffs
 from policy import ACTPolicy
 
 
-JOINT_NAMES = tuple(
-    name for side in ('left', 'right')
-    for name in ([f'{side}_arm/joint_{i}' for i in range(1, 8)] +
-                 [f'{side}_gripper/finger_joint', f'{side}_gripper/mimic_joint'])
+JOINT_NAMES = (
+    'left_arm/joint_1', 'left_arm/joint_2', 'left_arm/joint_3', 'left_arm/joint_4',
+    'left_arm/joint_5', 'left_arm/joint_6', 'left_arm/joint_7',
+    'left_gripper/finger_joint', 'left_gripper/mimic_joint',
+    'right_arm/joint_1', 'right_arm/joint_2', 'right_arm/joint_3', 'right_arm/joint_4',
+    'right_arm/joint_5', 'right_arm/joint_6', 'right_arm/joint_7',
+    'right_gripper/finger_joint', 'right_gripper/mimic_joint',
 )
+# Upper-arm command order matches rt_control_ACT.py: left 1-6, then right 1-6.
+ARM_JOINT_NAMES = (
+    'left_arm/joint_1', 'left_arm/joint_2', 'left_arm/joint_3', 'left_arm/joint_4',
+    'left_arm/joint_5', 'left_arm/joint_6',
+    'right_arm/joint_1', 'right_arm/joint_2', 'right_arm/joint_3', 'right_arm/joint_4',
+    'right_arm/joint_5', 'right_arm/joint_6',
+)
+WRIST_JOINT_NAMES = ('left_arm/joint_7', 'right_arm/joint_7')
+
+
+def _joint_indices(names):
+    return tuple(JOINT_NAMES.index(name) for name in names)
+
+
 COMMAND_GROUPS = {
-    '/torobo/online_joint_upperarm_trajectory_controller/command': (*range(6), *range(9, 15)),
-    '/torobo/online_joint_lowerarm_impedance_controller/command': (6, 15),
-    '/torobo/left_gripper_controller/command': (7, 8),
-    '/torobo/right_gripper_controller/command': (16, 17),
+    '/torobo/both_arms_online_joint_trajectory_controller/command': _joint_indices(ARM_JOINT_NAMES),
+    '/torobo/both_wrists_online_joint_impedance_controller/command': _joint_indices(WRIST_JOINT_NAMES),
+    '/torobo/left_gripper_controller/command': _joint_indices(
+        ('left_gripper/finger_joint', 'left_gripper/mimic_joint')),
+    '/torobo/right_gripper_controller/command': _joint_indices(
+        ('right_gripper/finger_joint', 'right_gripper/mimic_joint')),
 }
 CAMERA_TOPIC = '/torobo/head/see3cam_right/camera/color/image_raw'
 ROBOT_TOPIC = '/torobo/torobo_states'
@@ -39,6 +58,31 @@ def vector(values, width, label):
     if values.shape != (width,) or not np.isfinite(values).all():
         raise ValueError(f'Expected {width} finite values for {label}, got {values.shape}')
     return values
+
+
+def camera_rgb(msg):
+    """Decode packed 8-bit camera rows, respecting sensor_msgs/Image.step padding."""
+    encoding = msg.encoding.lower()
+    channels = {'rgb8': 3, 'bgr8': 3, 'rgba8': 4, 'bgra8': 4, 'mono8': 1}.get(encoding)
+    if channels is None:
+        # Keep cv_bridge conversions available for other ROS camera formats.
+        try:
+            from cv_bridge import CvBridge
+            return CvBridge().imgmsg_to_cv2(msg, 'rgb8')
+        except ImportError as error:
+            raise ValueError(f'Camera encoding {encoding} requires cv_bridge: {error}') from error
+
+    row_bytes = msg.width * channels
+    if msg.height <= 0 or msg.width <= 0 or msg.step < row_bytes:
+        raise ValueError(f'Invalid {encoding} image dimensions or step')
+    rows = np.frombuffer(msg.data, dtype=np.uint8).reshape(msg.height, msg.step)
+    pixels = rows[:, :row_bytes].reshape(msg.height, msg.width, channels)
+    if encoding == 'mono8':
+        return np.repeat(pixels, 3, axis=2)
+    rgb = pixels[:, :, :3]
+    if encoding in ('bgr8', 'bgra8'):
+        rgb = rgb[:, :, ::-1]
+    return np.ascontiguousarray(rgb)
 
 
 class Observations:
@@ -71,15 +115,23 @@ class Observations:
 
     def snapshot(self, now, max_age, last_image):
         with self.lock:
-            if not all(key in self.latest for key in ('image', 'robot', 'can0', 'can1')):
-                return None
+            waiting = []
+            for key in ('image', 'robot', 'can0', 'can1'):
+                if key not in self.latest:
+                    waiting.append(f'{key} missing')
+                else:
+                    age = now - self.latest[key][0]
+                    if age > max_age:
+                        waiting.append(f'{key} stale ({age:.2f}s)')
+            if waiting:
+                return None, ', '.join(waiting)
             oldest = min(stamp for stamp, _ in self.latest.values())
             image_time, rgb = self.latest['image']
-            if now - oldest > max_age or image_time == last_image:
-                return None
+            if image_time == last_image:
+                return None, 'no new right camera frame'
             angles, torque = self.latest['robot'][1]
             touch = np.concatenate((self.latest['can0'][1], self.latest['can1'][1]))
-        return image_time, oldest, rgb, angles, torque, touch
+        return (image_time, oldest, rgb, angles, torque, touch), None
 
 
 class StateFilter:
@@ -100,16 +152,27 @@ class StateFilter:
 
 
 class ChunkPolicy:
-    def __init__(self, checkpoint, device, adoption_length):
+    def __init__(self, checkpoint, device, adoption_length, temporal_agg, agg_weight, agg_steps):
         with checkpoint.with_name('config.yaml').open() as file:
             config = yaml.safe_load(file)
         if (config['state_dim'] != 216 or config['camera_names'] != ['camera_right']
                 or config['policy_class'] != 'ACT'):
             raise ValueError('Expected a 216-channel ACT checkpoint with camera_right')
-        if not 1 <= adoption_length <= config['num_queries']:
-            raise ValueError(f"adoption_length must be in [1, {config['num_queries']}]")
-        self.length = adoption_length
+        self.num_queries = int(config['num_queries'])
+        self.temporal_agg = temporal_agg
+        self.agg_weight = agg_weight
+        self.agg_steps = agg_steps
+        if temporal_agg:
+            if not 1 <= agg_steps <= self.num_queries:
+                raise ValueError(f"temporal_agg_steps must be in [1, {self.num_queries}]")
+            self.length = self.num_queries
+        else:
+            if not 1 <= adoption_length <= self.num_queries:
+                raise ValueError(f"adoption_length must be in [1, {self.num_queries}]")
+            self.length = adoption_length
         self.pending = deque()
+        self.chunks = deque()
+        self.time = 0
         self.device = device
         self.model = ACTPolicy(dict(config, device=device, pretrained_backbone=False), model_argv=[])
         self.model.load_state_dict(torch.load(checkpoint, map_location='cpu', weights_only=True))
@@ -122,20 +185,55 @@ class ChunkPolicy:
         if (self.qstd <= 0).any() or (self.astd <= 0).any():
             raise ValueError('Invalid checkpoint normalization standard deviations')
 
+    def reset(self):
+        self.pending.clear()
+        self.chunks.clear()
+        self.time = 0
+
+    def _normalized_chunk(self, rgb, state):
+        pixels = np.asarray(Image.fromarray(rgb).resize((320, 240), Image.BILINEAR))
+        image = torch.tensor(pixels, device=self.device).permute(2, 0, 1).float() / 255
+        qpos = torch.as_tensor((state - self.qmean) / self.qstd,
+                               dtype=torch.float32, device=self.device)
+        chunk = self.model(qpos[None], image[None, None])[0].detach().cpu().numpy()
+        if chunk.shape != (self.num_queries, 216) or not np.isfinite(chunk).all():
+            raise ValueError('Nonfinite or unexpected ACT prediction')
+        return chunk
+
+    def _denormalize(self, raw):
+        action = np.asarray(raw) * self.astd + self.amean
+        if action.shape != (216,) or not np.isfinite(action).all():
+            raise ValueError('Nonfinite ACT prediction')
+        return action
+
     @torch.inference_mode()
     def step(self, rgb, state):
+        if self.temporal_agg:
+            return self._ensemble_step(rgb, state)
         if not self.pending:
-            pixels = np.asarray(Image.fromarray(rgb).resize((320, 240), Image.BILINEAR))
-            image = torch.tensor(pixels, device=self.device).permute(2, 0, 1).float() / 255
-            qpos = torch.as_tensor((state - self.qmean) / self.qstd,
-                                   dtype=torch.float32, device=self.device)
-            chunk = self.model(qpos[None], image[None, None])[0, :self.length].cpu().numpy()
-            actions = chunk * self.astd + self.amean
+            raw = self._normalized_chunk(rgb, state)[:self.length]
+            actions = raw * self.astd + self.amean
             if not np.isfinite(actions).all():
                 raise ValueError('Nonfinite ACT prediction')
             self.pending.extend(actions)
         offset = self.length - len(self.pending)
         return offset, self.pending.popleft()
+
+    def _ensemble_step(self, rgb, state):
+        """Match test.py: oldest covering query has weight 1, then exp(-k), exp(-2k), ..."""
+        t = self.time
+        if t % self.agg_steps == 0:
+            self.chunks.append((t, self._normalized_chunk(rgb, state)))
+        while self.chunks and t - self.chunks[0][0] >= self.num_queries:
+            self.chunks.popleft()
+        covered = [chunk[t - query] for query, chunk in self.chunks if 0 <= t - query < self.num_queries]
+        if not covered:
+            raise RuntimeError('No temporal ensemble predictions cover this step')
+        weights = np.exp(-self.agg_weight * np.arange(len(covered)))
+        weights /= weights.sum()
+        action = self._denormalize(weights @ np.stack(covered))
+        self.time += 1
+        return t % self.agg_steps, action
 
 
 class ToroboCommands:
@@ -145,7 +243,7 @@ class ToroboCommands:
         self.rospy = rospy
         self.trajectory = JointTrajectory
         self.point = JointTrajectoryPoint
-        joints = {j.attrib['name']: j for j in ET.fromstring(rospy.get_param('/robot_description')).findall('joint')}
+        joints = {j.attrib['name']: j for j in ET.fromstring(rospy.get_param('/torobo/robot_description')).findall('joint')}
         limits = [joints[name].find('limit').attrib for name in JOINT_NAMES]
         self.lower = vector([v['lower'] for v in limits], 18, 'lower limits')
         self.upper = vector([v['upper'] for v in limits], 18, 'upper limits')
@@ -155,20 +253,24 @@ class ToroboCommands:
             if mimic is None or mimic.get('joint') != JOINT_NAMES[i - 1]:
                 raise ValueError(f'Unexpected URDF mimic for {JOINT_NAMES[i]}')
             self.mimic[i] = (float(mimic.get('multiplier', 1)), float(mimic.get('offset', 0)))
-        self.max_step = np.full(18, args.max_arm_step)
-        self.max_step[[7, 8, 16, 17]] = args.max_finger_step
         self.period = 1 / args.control_freq
         self.publishers = {topic: rospy.Publisher(topic, JointTrajectory, queue_size=1)
                            for topic in COMMAND_GROUPS}
 
-    def send(self, target, measured):
+    def send(self, target):
         target = target.copy()
+        fingers = [i for i, name in enumerate(JOINT_NAMES) if name.endswith('/finger_joint')]
+        target[fingers] = np.clip(target[fingers], self.lower[fingers], self.upper[fingers])
         for i, (multiplier, offset) in self.mimic.items():
-            target[i] = target[i - 1] * multiplier + offset
+            target[i] = np.clip(target[i - 1] * multiplier + offset, self.lower[i], self.upper[i])
         vector(target, 18, 'command')
-        if ((target < self.lower) | (target > self.upper) |
-                (np.abs(target - measured) > self.max_step)).any():
-            raise ValueError('Command exceeds URDF or step limits')
+        arms = [i for i, name in enumerate(JOINT_NAMES) if '/gripper/' not in name]
+        outside = [i for i in arms if target[i] < self.lower[i] or target[i] > self.upper[i]]
+        if outside:
+            details = '; '.join(
+                f'{JOINT_NAMES[i]} target={target[i]:.6g} limits=[{self.lower[i]:.6g}, {self.upper[i]:.6g}]'
+                for i in outside)
+            raise ValueError(f'Command exceeds URDF limits: {details}')
         stamp = self.rospy.Time.now()
         for topic, indices in COMMAND_GROUPS.items():
             msg = self.trajectory()
@@ -185,15 +287,14 @@ class ToroboCommands:
 
 def run(args):
     import rospy
-    from cv_bridge import CvBridge
     from sensor_msgs.msg import Image as RosImage
     from torobo_sensor_msgs.msg import ToroboState
 
     rospy.init_node('rt_control_act_xela', anonymous=True)
     device = 'cpu' if args.device < 0 else f'cuda:{args.device}'
-    policy = ChunkPolicy(args.ckpt_path, device, args.adoption_length)
+    policy = ChunkPolicy(args.ckpt_path, device, args.adoption_length,
+                         args.temporal_agg, args.temporal_agg_weight, args.temporal_agg_steps)
     commands = ToroboCommands(rospy, args) if args.execute else None
-    bridge = CvBridge()
     obs = Observations()
 
     def subscribe(topic, message, callback, **kwargs):
@@ -210,7 +311,7 @@ def run(args):
 
     subscribe(ROBOT_TOPIC, ToroboState, obs.robot)
     subscribe(CAMERA_TOPIC, RosImage, lambda msg, t: obs.update(
-        'image', bridge.imgmsg_to_cv2(msg, 'rgb8'), t), buff_size=2**24)
+        'image', camera_rgb(msg), t), buff_size=2**24)
     sockets = []
     stop = threading.Event()
 
@@ -255,7 +356,13 @@ def run_steps(rospy, args, policy, obs, commands):
     filters = StateFilter()
     step = 0
     last_image = None
-    rospy.loginfo(f'Waiting for camera, robot and XELA. Warming up 30 observations. Log: {path}')
+    tactile_source = args.tactile_topic or f'{args.xela_can0}, {args.xela_can1}'
+    if args.temporal_agg:
+        mode = (f'temporal ensemble weight={args.temporal_agg_weight}, '
+                f'query every {args.temporal_agg_steps} step(s)')
+    else:
+        mode = f'adoption length {args.adoption_length}'
+    rospy.loginfo(f'XELA input: {tactile_source}. {mode}. Warming up 30 observations. Log: {path}')
     with path.open('x', newline='') as file:
         writer = csv.writer(file)
         writer.writerow(['step', 'image_monotonic_s', 'chunk_offset', 'published'] +
@@ -264,13 +371,13 @@ def run_steps(rospy, args, policy, obs, commands):
         while not rospy.is_shutdown() and step < args.steps:
             now = time.monotonic()
             if last_image is not None and now - last_image > args.max_age:
-                policy.pending.clear()
+                policy.reset()
                 filters = StateFilter()
                 last_image = None
-            frame = obs.snapshot(now, args.max_age, last_image)
+            frame, waiting = obs.snapshot(now, args.max_age, last_image)
             if frame is None:
                 policy.pending.clear()
-                rospy.logwarn_throttle(5, 'Waiting for a fresh right camera, Torobo state and both XELA buses')
+                rospy.logwarn_throttle(5, f'Waiting for inputs: {waiting}')
             else:
                 last_image, oldest, rgb, angles, torque, touch = frame
                 state = filters.observe(angles, torque, touch)
@@ -280,9 +387,7 @@ def run_steps(rospy, args, policy, obs, commands):
                     if commands is not None:
                         if time.monotonic() - oldest > args.max_age:
                             raise RuntimeError('Observation expired before command publication')
-                        with obs.lock:
-                            measured = obs.latest['robot'][1][0]
-                        command = commands.send(prediction[:18], measured)
+                        command = commands.send(prediction[:18])
                     writer.writerow([step, last_image, offset, bool(commands)] +
                                     [*state, *prediction, *command])
                     file.flush()
@@ -295,22 +400,31 @@ def parse_args(argv=None):
     parser.add_argument('--ckpt_path', type=Path, required=True)
     parser.add_argument('--device', type=int, default=0, help='CUDA index, or -1 for CPU')
     parser.add_argument('--control_freq', type=float, default=10., help='Observation and action rate in Hz')
-    parser.add_argument('--adoption_length', type=int, default=1, help='Actions per ACT query, no ensembling')
+    parser.add_argument('--adoption_length', type=int, default=1,
+                        help='Actions per ACT query when temporal ensembling is off')
+    parser.add_argument('--temporal-agg', action='store_true',
+                        help='Ensemble overlapping ACT chunks the same way as test.py')
+    parser.add_argument('--temporal-agg-weight', type=float, default=0.01,
+                        help='Ensemble coefficient k. Oldest query has weight 1, then exp(-k), exp(-2k), ...')
+    parser.add_argument('--temporal-agg-steps', type=int, default=1,
+                        help='Control steps between ACT queries while ensembling')
     parser.add_argument('--steps', type=int, default=190)
     parser.add_argument('--xela-can0', default='ws://127.0.0.1:5000')
     parser.add_argument('--xela-can1', default='ws://127.0.0.1:5001')
     parser.add_argument('--tactile-topic', help='ShareSet bridge ROS topic, e.g. /xela/tactile')
     parser.add_argument('--max-age', type=float, default=0.5, help='Maximum observation age in seconds')
     parser.add_argument('--execute', action='store_true', help='Publish predicted joint positions')
-    parser.add_argument('--max-arm-step', type=float, default=np.deg2rad(5), help='Radians per command')
-    parser.add_argument('--max-finger-step', type=float, default=0.005, help='Meters per command')
     parser.add_argument('--output', type=Path, default=Path('output/online') /
                         datetime.now().strftime('act_xela_%Y%m%d_%H%M%S_%f'))
     args = parser.parse_args(argv)
-    for key in ('control_freq', 'max_age', 'max_arm_step', 'max_finger_step', 'steps'):
+    for key in ('control_freq', 'max_age', 'steps'):
         value = getattr(args, key)
         if not np.isfinite(value) or value <= 0:
             parser.error(f'{key} must be positive and finite')
+    if args.temporal_agg and not np.isfinite(args.temporal_agg_weight):
+        parser.error('temporal_agg_weight must be finite')
+    if args.temporal_agg_steps < 1:
+        parser.error('temporal_agg_steps must be at least 1')
     return args
 
 
