@@ -152,9 +152,14 @@ class StateFilter:
 
 
 class ChunkPolicy:
+    image_modes = ('rgb',)
+
     def __init__(self, checkpoint, device, adoption_length, temporal_agg, agg_weight, agg_steps):
         with checkpoint.with_name('config.yaml').open() as file:
             config = yaml.safe_load(file)
+        self.image_mode = config.get('image_mode', 'rgb')
+        if self.image_mode not in self.image_modes:
+            raise ValueError(f'Checkpoint image_mode={self.image_mode}; this controller accepts {self.image_modes}')
         if (config['state_dim'] != 216 or config['camera_names'] != ['camera_right']
                 or config['policy_class'] != 'ACT'):
             raise ValueError('Expected a 216-channel ACT checkpoint with camera_right')
@@ -287,13 +292,18 @@ class ToroboCommands:
 
 def run(args):
     import rospy
-    from sensor_msgs.msg import Image as RosImage
-    from torobo_sensor_msgs.msg import ToroboState
 
     rospy.init_node('rt_control_act_xela', anonymous=True)
     device = 'cpu' if args.device < 0 else f'cuda:{args.device}'
     policy = ChunkPolicy(args.ckpt_path, device, args.adoption_length,
                          args.temporal_agg, args.temporal_agg_weight, args.temporal_agg_steps)
+    run_controller(rospy, args, policy, run_steps)
+
+
+def run_controller(rospy, args, policy, step_loop):
+    from sensor_msgs.msg import Image as RosImage
+    from torobo_sensor_msgs.msg import ToroboState
+
     commands = ToroboCommands(rospy, args) if args.execute else None
     obs = Observations()
 
@@ -344,7 +354,7 @@ def run(args):
             for bus, url in [('can0', args.xela_can0), ('can1', args.xela_can1)]:
                 threading.Thread(target=follow, args=(bus, url), daemon=True).start()
 
-        run_steps(rospy, args, policy, obs, commands)
+        step_loop(rospy, args, policy, obs, commands)
     finally:
         close()
 
@@ -395,8 +405,8 @@ def run_steps(rospy, args, policy, obs, commands):
             rate.sleep()
 
 
-def parse_args(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
+def controller_parser(description=__doc__):
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument('--ckpt_path', type=Path, required=True)
     parser.add_argument('--device', type=int, default=0, help='CUDA index, or -1 for CPU')
     parser.add_argument('--control_freq', type=float, default=10., help='Observation and action rate in Hz')
@@ -416,6 +426,12 @@ def parse_args(argv=None):
     parser.add_argument('--execute', action='store_true', help='Publish predicted joint positions')
     parser.add_argument('--output', type=Path, default=Path('output/online') /
                         datetime.now().strftime('act_xela_%Y%m%d_%H%M%S_%f'))
+    return parser
+
+
+def parse_args(argv=None, *, parser=None):
+    if parser is None:
+        parser = controller_parser()
     args = parser.parse_args(argv)
     for key in ('control_freq', 'max_age', 'steps'):
         value = getattr(args, key)

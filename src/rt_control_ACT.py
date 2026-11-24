@@ -59,6 +59,8 @@ class RTControl:
         # parameter
         with open(os.path.join(os.path.split(ckpt_path)[0], 'config.yaml')) as f:
             self.config = yaml.safe_load(f)
+        if self.config.get('image_mode', 'rgb') != 'rgb':
+            raise ValueError('This camera supplies RGB. Mask checkpoints require segmented camera input.')
         self.config['device'] = device
         self.device = device
         # initialize ros node

@@ -56,6 +56,28 @@ python3 src/imitate_episodes.py \
 - `temporal_agg`: temporal ensemblingを有効化（推奨）
 - `device`: GPU番号（CPUの場合は -1）
 
+### 靴下マスクを使ったACTの比較
+
+学習時の `--image_mode` で画像入力を指定します。
+
+| 値 | 画像入力 | 使用するデータセット |
+|---|---|---|
+| `rgb`（既定） | 元のRGB | RGB版 |
+| `sock_only` | 靴下マスク | 合成画像版 |
+| `sock_foot` | 靴下マスク・足マスク | 合成画像版 |
+| `sock_foot_luma` | 靴下マスク・足マスク・輝度 | 合成画像版 |
+
+合成画像版は `notebook/data_check_mask_luma.ipynb` で生成します。例えば、靴下マスクだけで学習するコマンドは次の通りです。
+
+```bash
+python3 src/imitate_episodes.py \
+  --dataset_dir ./dataset/prepro_data/sock_regrasping_dataset_v1_mask_luma \
+  --ckpt_dir ./log/sock_only --image_mode sock_only --state_dim 216 \
+  --chunk_size 50 --batch_size 8 --lr 3e-5 --num_epochs 1000 --seed 0 --device 0
+```
+
+各マスクは入力時に0/1となり、使用しないチャネルはゼロになります。輝度を使用する条件では、trainの実フレームから求めた平均と標準偏差で輝度を標準化します。各条件は個別に学習し、オフライン評価の `src/test.py` はチェックポイント付属の `config.yaml` から入力設定を復元します。
+
 ### W&Bで学習履歴を記録する
 
 学習環境で初回に `python -m pip install wandb` と `wandb login` を実行し、学習コマンドに `--wandb` を追加します。次の例は予測長50の学習を `sock-regrasping` プロジェクトに記録します。
@@ -64,7 +86,7 @@ python3 src/imitate_episodes.py \
 WANDB_PROJECT=sock-regrasping WANDB_NAME=act-chunk50-seed0 \
 python3 src/imitate_episodes.py \
   --dataset_dir ./dataset/prepro_data/sock_regrasping_dataset_v1 \
-  --ckpt_dir ./log/sock_regrasping --episode_len 190 --state_dim 216 \
+  --ckpt_dir ./log/sock_regrasping --state_dim 216 \
   --chunk_size 50 --batch_size 8 --lr 3e-5 --num_epochs 1000 --seed 0 \
   --device 0 --wandb
 ```
@@ -134,6 +156,23 @@ python3 src/rt_control_ACT.py --xela \
 - 既定は10 Hz、先頭1行動を採用して再推論、190ステップです。`--adoption_length 2` なら1回の予測から先頭2行動を順に使います。時間アンサンブルは使用しません。初回と入力途絶後は30観測を蓄積してから推論します。
 - 既定は推論とCSV記録です。`--execute` を追加すると、ShareSetと同じ腕・手首・左右グリッパーのコントローラに関節目標を送ります。mimic関節はURDFから計算し、関節範囲と実測からの変位を確認します。`output/online/act_xela_<日時>/inference.csv` に観測、予測、チャンク内の採用位置、送信した目標を保存します。
 
+
+### SAM 2のマスクを使うXELA実機推論（216次元）
+
+`src/rt_control_ACT_xela_mask.py` は右カメラから靴下を追跡し、チェックポイントの `image_mode` に応じて足マスクと輝度を追加します。ROS1・XELAの接続は上のRGB版と共通です。ShareSet版のSAM 2カメラ予測器、対応する重み、CUDAを使用します。
+
+```bash
+python3 src/rt_control_ACT_xela_mask.py \
+  --ckpt_path log/sock_foot_luma/20261124_1722_40/policy_best.ckpt \
+  --image_mode sock_foot_luma --device 0 --adoption_length 5 --control_freq 10 \
+  --save-inputs
+```
+
+- `--image_mode` は省略すればチェックポイントから読み取ります。明示する場合は学習時と同じ `sock_only`、`sock_foot`、`sock_foot_luma` のいずれかを指定します。`sock_only` は靴下だけを追跡します。
+- 最初の右カメラ画像で、ウィンドウ名の対象を左クリックし、除外点は右クリック、Enterで確定します。靴下、足の順に同じ静止画を使います。画面を使わない場合は、元画像のピクセル座標を `--sock-point X Y` と、足が必要な条件では `--foot-point X Y` で渡します。各オプションは複数回指定できます。
+- 新しい観測ごとに追跡し、同じ撮影フレームからマスクと輝度を生成します。既定は10 Hzでチャンク先頭5行動を採用します。観測の期限は `--max-age`（既定0.5秒）です。期限切れでは残りの予測を破棄します。対象マスクの欠落や消失では実行を終了するので、新しいフレームで対象を指定し直してください。
+- 上のコマンドは推論と記録を行います。`--execute` を追加するとロボットに指令を送ります。`inference.csv` の `segmentation_ms` はマスク処理時間、`image_age_ms` は行動を取得した時点での元画像の経過時間です。`--save-inputs` で各記録ステップのACT用画像を `inputs/` にも保存します。CSVの `chunk_offset` で先頭行動と後続行動を区別できます。
+- 標準のSAM 2配置はcatkinワークスペースの `src/ShareSet/sam2_realtime` です。配置やモデルが異なる場合は `--sam2-root`、`--sam2-config`、`--sam2-checkpoint` で指定できます。
 
 ### Simulated experiments
 

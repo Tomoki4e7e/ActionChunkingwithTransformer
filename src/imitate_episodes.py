@@ -14,6 +14,7 @@ import datetime
 from utils import EpisodicDataset, load_data
 from utils import compute_dict_mean, set_seed, detach_dict # helper functions
 from policy import ACTPolicy, CNNMLPPolicy
+from image_input import ACTIVE_CHANNELS, training_image_config
 from visualize_episodes import save_videos
 
 # from sim_env import BOX_POSE
@@ -64,6 +65,9 @@ def main(args):
     
     # fixed parameters
     state_dim = args['state_dim']
+    image_mode = args.get('image_mode')
+    if image_mode is not None and policy_class != 'ACT':
+        raise ValueError('--image_mode is an ACT option')
     start_metric_splits = args.get('start_metric_splits') or []
     if start_metric_splits and (state_dim != 216 or policy_class != 'ACT'):
         raise ValueError('Start metrics require the 216-channel sock ACT joint layout')
@@ -96,6 +100,8 @@ def main(args):
         action_horizon=policy_config.get('num_queries', 1))
     if episode_len is None:
         episode_len = int(train_dataloader.dataset.lengths.max())
+    if policy_class == 'ACT':
+        policy_config.update(training_image_config(image_mode or 'rgb', train_dataloader.dataset))
 
     _config = {
         'num_epochs': num_epochs,
@@ -172,7 +178,7 @@ def main(args):
 
 def make_policy(policy_class, config):
     if policy_class == 'ACT':
-        policy = ACTPolicy(config)
+        policy = ACTPolicy(config, model_argv=[])
     elif policy_class == 'CNNMLP':
         policy = CNNMLPPolicy(config)
     else:
@@ -552,6 +558,8 @@ if __name__ == '__main__':
     # for ACT
     parser.add_argument('--kl_weight', action='store', type=int, help='KL Weight', default=10)
     parser.add_argument('--chunk_size', action='store', type=int, help='chunk_size', default=100)
+    parser.add_argument('--image_mode', choices=tuple(ACTIVE_CHANNELS),
+                        help='ACT image channels (default: rgb). Mask modes read [sock, foot, luminance].')
     parser.add_argument('--hidden_dim', action='store', type=int, help='hidden_dim', default=512)
     parser.add_argument('--dim_feedforward', action='store', type=int, help='dim_feedforward', default=3200)
     parser.add_argument('--temporal_agg', action='store_true')
