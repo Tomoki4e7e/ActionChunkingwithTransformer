@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """ROS1 XELA inference with live SAM 2 sock and foot masks from the right camera."""
 import csv
+from collections import deque
 from datetime import datetime
 from functools import partial
+import math
 from pathlib import Path
 import sys
+import threading
 import time
 
 import numpy as np
@@ -131,95 +134,386 @@ class MaskTracker:
         return self.predictor.track(bgr)
 
 
-def run_steps(rospy, args, policy, obs, commands, *, tracker):
+class _PreparedChunk:
+    def __init__(self, actions, pixels, segmentation_ms, depth_ms, stamp, ready, seconds):
+        self.actions = actions
+        self.pixels = pixels
+        self.segmentation_ms = segmentation_ms
+        self.depth_ms = depth_ms
+        self.stamp = stamp
+        self.ready = ready
+        self.seconds = seconds
+
+
+class ChunkPrefetch:
+    """Prepare the next ACT chunk while the current actions are published."""
+
+    def __init__(self, policy, tracker, depth_input, args):
+        self.policy = policy
+        self.tracker = tracker
+        self.depth_input = depth_input
+        self.args = args
+        self.lock = threading.Lock()
+        self.thread = None
+        self.generation = 0
+        self.staged = None
+        self.lost = None
+        self.error = None
+        self.expired = None
+        self.lead = 1
+        self.meta = None
+        self.meta_fresh = False
+
+    def invalidate(self):
+        with self.lock:
+            self.generation += 1
+            self.staged = None
+            self.expired = None
+        if self.thread is not None:
+            self.thread.join()
+            self.thread = None
+
+    def close(self):
+        self.invalidate()
+        self._raise_if_failed()
+
+    def infer(self, rgb, state, oldest, stamp):
+        try:
+            prepared, expired = self._compute(rgb, state, oldest, stamp, self.generation)
+        except TrackingLost:
+            self.policy.reset()
+            raise
+        if prepared is None:
+            return None, expired
+        self._remember(prepared)
+        return prepared, None
+
+    def start(self, rgb, state, oldest, stamp):
+        generation = self.generation
+        self.thread = threading.Thread(
+            target=self._background,
+            args=(np.ascontiguousarray(rgb), np.array(state, copy=True), oldest, stamp, generation),
+            daemon=True)
+        self.thread.start()
+
+    def poll(self, block):
+        thread = self.thread
+        if thread is not None:
+            if thread.is_alive() and not block:
+                return False
+            thread.join()
+            self.thread = None
+        self._raise_if_failed()
+        return self.staged is not None
+
+    def take_staged(self):
+        with self.lock:
+            prepared = self.staged
+            self.staged = None
+            expired = self.expired
+            self.expired = None
+        if prepared is not None:
+            self._remember(prepared)
+        return prepared, expired
+
+    def should_prefetch(self, step):
+        pending = len(self.policy.pending)
+        if self.thread is not None or self.staged is not None or pending <= 0:
+            return False
+        if step + pending >= self.args.steps:
+            return False
+        return pending <= self.lead
+
+    def install(self, prepared):
+        self.policy.pending.extend(prepared.actions)
+        self.meta = prepared
+        self.meta_fresh = True
+
+    def pop(self):
+        offset = self.policy.length - len(self.policy.pending)
+        action = self.policy.pending.popleft()
+        meta = self.meta if self.meta_fresh else None
+        self.meta_fresh = False
+        return action, offset, meta
+
+    def _remember(self, prepared):
+        self.lead = max(1, math.ceil(prepared.seconds * self.args.control_freq) + 1)
+
+    def _raise_if_failed(self):
+        with self.lock:
+            lost, error = self.lost, self.error
+            self.lost = self.error = None
+        if lost is not None:
+            self.policy.reset()
+            raise lost
+        if error is not None:
+            raise error
+
+    def _background(self, rgb, state, oldest, stamp, generation):
+        try:
+            prepared, expired = self._compute(rgb, state, oldest, stamp, generation)
+        except TrackingLost as error:
+            with self.lock:
+                self.lost = error
+            return
+        except Exception as error:
+            with self.lock:
+                self.error = error
+            return
+        with self.lock:
+            if generation != self.generation:
+                return
+            self.staged = prepared
+            self.expired = expired
+
+    def _compute(self, rgb, state, oldest, stamp, generation):
+        begin = time.monotonic()
+        kind, segmentation_ms, pixels, depth_ms = _query_vision(
+            self.tracker, self.depth_input, self.args, rgb, oldest)
+        if generation != self.generation:
+            return None, None
+        if kind != 'ok':
+            return None, kind
+        actions = self.policy.adopted_actions(pixels, state)
+        ready = time.monotonic()
+        if generation != self.generation:
+            return None, None
+        if ready - oldest > self.args.max_age:
+            return None, 'act'
+        return _PreparedChunk(actions, pixels, segmentation_ms, depth_ms, stamp, ready,
+                              ready - begin), None
+
+
+def _query_vision(tracker, depth_input, args, rgb, oldest):
+    begin = time.monotonic()
+    try:
+        pixels = tracker.process(rgb)
+    except TrackingLost as error:
+        raise TrackingLost(f'{error}. Restart with new sock/foot prompts.') from error
+    segmented = time.monotonic()
+    segmentation_ms = (segmented - begin) * 1000
+    if segmented - oldest > args.max_age:
+        return 'segmentation', segmentation_ms, None, 0.
+    depth_ms = 0.
+    if depth_input is not None:
+        started = time.monotonic()
+        pixels = depth_input(rgb, pixels)
+        finished = time.monotonic()
+        depth_ms = (finished - started) * 1000
+        if finished - oldest > args.max_age:
+            return 'depth', segmentation_ms, None, depth_ms
+    return 'ok', segmentation_ms, pixels, depth_ms
+
+
+def _expiry_message(kind):
+    if kind == 'depth':
+        return 'Observation expired during depth inference'
+    if kind == 'act':
+        return 'Observation expired during ACT inference'
+    return 'Mask or robot observation expired during segmentation'
+
+
+def run_steps(rospy, args, policy, obs, commands, *, tracker, depth_input=None):
     args.output.mkdir(parents=True, exist_ok=True)
     if args.save_inputs:
         (args.output / 'inputs').mkdir(exist_ok=True)
     rate = rospy.Rate(args.control_freq)
     filters = xela.StateFilter()
     step, last_stamp = 0, None
-    rospy.loginfo(f'ACT {policy.image_mode}, SAM 2 on right camera; output: {args.output}')
-    with (args.output / 'inference.csv').open('x', newline='') as file:
-        writer = csv.writer(file)
-        writer.writerow(['step', 'image_monotonic_s', 'segmentation_ms', 'image_age_ms',
-                         'chunk_offset', 'published'] + [f'observed_{i}' for i in range(216)]
-                        + [f'predicted_{i}' for i in range(216)] + list(xela.JOINT_NAMES))
-        while not rospy.is_shutdown() and step < args.steps:
-            now = time.monotonic()
-            frame, waiting = obs.snapshot(now, args.max_age, last_stamp)
-            if frame is None:
-                if waiting != 'no new right camera frame' or (last_stamp is not None and now - last_stamp > args.max_age):
-                    policy.reset()
-                    filters = xela.StateFilter()
-                rospy.logwarn_throttle(5, f'Waiting for fresh observations: {waiting}')
-                rate.sleep()
-                continue
-            stamp, oldest, rgb, angles, torque, touch = frame
-            if last_stamp is not None and stamp <= last_stamp:
-                rate.sleep()
-                continue
-            if last_stamp is not None and stamp - last_stamp > args.max_age:
-                policy.reset()
-                filters = xela.StateFilter()
-            last_stamp = stamp
-            begin = time.monotonic()
-            try:
-                pixels = tracker.process(rgb)
-            except TrackingLost as error:
-                policy.reset()
-                raise TrackingLost(f'{error}. Restart with new sock/foot prompts.') from error
-            segmented = time.monotonic()
-            if segmented - oldest > args.max_age:
-                # A human may have spent several seconds prompting the first image.
-                policy.reset()
-                filters = xela.StateFilter()
-                rospy.logwarn_throttle(2, 'Mask or robot observation expired during segmentation')
-            else:
-                state = filters.observe(angles, torque, touch)
-                if state is not None:
-                    offset, prediction = policy.step(pixels, state)
-                    ready = time.monotonic()
-                    if ready - oldest > args.max_age:
-                        policy.reset()
-                        filters = xela.StateFilter()
-                        rospy.logwarn_throttle(2, 'Observation expired during ACT inference')
-                    else:
-                        target = commands.send(prediction[:18]) if commands is not None else [None] * 18
-                        writer.writerow([step, stamp, (segmented - begin) * 1000, (ready - stamp) * 1000,
-                                         offset, commands is not None, *state, *prediction, *target])
-                        file.flush()
-                        if args.save_inputs:
-                            Image.fromarray(pixels).save(args.output / 'inputs' / f'{step:06d}.png')
-                        step += 1
+    queued = (getattr(policy, 'temporal_agg', False) is not True
+              and isinstance(getattr(policy, 'pending', None), deque))
+    prefetch = ChunkPrefetch(policy, tracker, depth_input, args) if queued else None
+    rospy.loginfo(f'ACT {policy.image_mode}, SAM 2 when refreshing a chunk, '
+                  f'actions at {args.control_freq:g} Hz; output: {args.output}')
+
+    def reset_stream():
+        nonlocal filters
+        policy.reset()
+        filters = xela.StateFilter()
+        if prefetch is not None:
+            prefetch.invalidate()
+
+    def publish(prediction, offset, image_stamp, age_ms, segmentation_ms, depth_stats, pixels, state):
+        nonlocal step
+        target = commands.send(prediction[:18]) if commands is not None else [None] * 18
+        writer.writerow([step, image_stamp, segmentation_ms, *depth_stats, age_ms, offset,
+                         commands is not None, *state, *prediction, *target])
+        file.flush()
+        if args.save_inputs and pixels is not None:
+            Image.fromarray(pixels).save(args.output / 'inputs' / f'{step:06d}.png')
+        step += 1
+        rate.sleep()
+
+    def legacy_tick(rgb, oldest, stamp, angles, torque, touch):
+        # Monotonic calls stay begin, segmented, optional depth pair, then ready.
+        try:
+            kind, segmentation_ms, pixels, depth_ms = _query_vision(
+                tracker, depth_input, args, rgb, oldest)
+        except TrackingLost:
+            policy.reset()
+            raise
+        if kind != 'ok':
+            reset_stream()
+            rospy.logwarn_throttle(2, _expiry_message(kind))
             rate.sleep()
+            return
+        state = filters.observe(angles, torque, touch)
+        if state is None:
+            rate.sleep()
+            return
+        query = True
+        if depth_input is not None:
+            query = bool(policy.needs_query())
+            if not query:
+                pixels = None
+                depth_ms = 0.
+        depth_stats = [query, depth_ms] if depth_input is not None else []
+        offset, prediction = policy.step(pixels, state)
+        ready = time.monotonic()
+        if ready - oldest > args.max_age:
+            reset_stream()
+            rospy.logwarn_throttle(2, 'Observation expired during ACT inference')
+            rate.sleep()
+            return
+        publish(prediction, offset, stamp, (ready - stamp) * 1000, segmentation_ms, depth_stats,
+                pixels if query else None, state)
+
+    def temporal_tick(rgb, oldest, stamp, angles, torque, touch):
+        state = filters.observe(angles, torque, touch)
+        if state is None:
+            rate.sleep()
+            return
+        query = policy.needs_query()
+        segmentation_ms, depth_ms, pixels = 0., 0., None
+        if query:
+            try:
+                kind, segmentation_ms, pixels, depth_ms = _query_vision(
+                    tracker, depth_input, args, rgb, oldest)
+            except TrackingLost:
+                policy.reset()
+                raise
+            if kind != 'ok':
+                reset_stream()
+                rospy.logwarn_throttle(2, _expiry_message(kind))
+                rate.sleep()
+                return
+        depth_stats = [query, depth_ms] if depth_input is not None else []
+        offset, prediction = policy.step(pixels, state)
+        ready = time.monotonic()
+        if ready - oldest > args.max_age:
+            reset_stream()
+            rospy.logwarn_throttle(2, 'Observation expired during ACT inference')
+            rate.sleep()
+            return
+        publish(prediction, offset, stamp, (ready - stamp) * 1000, segmentation_ms, depth_stats,
+                pixels, state)
+
+    def chunk_tick(rgb, oldest, stamp, angles, torque, touch):
+        state = filters.observe(angles, torque, touch)
+        if state is None:
+            rate.sleep()
+            return
+        prefetch.poll(block=not policy.pending)
+        if prefetch.staged is None and prefetch.expired is not None:
+            _, expired = prefetch.take_staged()
+            if expired and policy.pending:
+                rospy.logwarn(f'{_expiry_message(expired)}; continuing the current actions')
+            elif expired:
+                rospy.logwarn_throttle(2, _expiry_message(expired))
+        if not policy.pending and prefetch.staged is not None:
+            prepared, _ = prefetch.take_staged()
+            prefetch.install(prepared)
+        if not policy.pending:
+            try:
+                prepared, expired = prefetch.infer(rgb, state, oldest, stamp)
+            except TrackingLost:
+                raise
+            if prepared is None:
+                reset_stream()
+                rospy.logwarn_throttle(2, _expiry_message(expired))
+                rate.sleep()
+                return
+            prefetch.install(prepared)
+        if prefetch.should_prefetch(step):
+            prefetch.start(rgb, state, oldest, stamp)
+        prediction, offset, meta = prefetch.pop()
+        if meta is None:
+            depth_stats = [False, 0.] if depth_input is not None else []
+            publish(prediction, offset, stamp, (time.monotonic() - stamp) * 1000, 0., depth_stats, None, state)
+            return
+        depth_stats = [True, meta.depth_ms] if depth_input is not None else []
+        publish(prediction, offset, meta.stamp, (meta.ready - meta.stamp) * 1000, meta.segmentation_ms,
+                depth_stats, meta.pixels, state)
+
+    try:
+        with (args.output / 'inference.csv').open('x', newline='') as file:
+            writer = csv.writer(file)
+            depth_columns = ['act_query', 'depth_ms'] if depth_input is not None else []
+            writer.writerow(['step', 'image_monotonic_s', 'segmentation_ms', *depth_columns, 'image_age_ms',
+                             'chunk_offset', 'published'] + [f'observed_{i}' for i in range(216)]
+                            + [f'predicted_{i}' for i in range(216)] + list(xela.JOINT_NAMES))
+            while not rospy.is_shutdown() and step < args.steps:
+                now = time.monotonic()
+                frame, waiting = obs.snapshot(now, args.max_age, last_stamp)
+                if frame is None:
+                    if (waiting != 'no new right camera frame'
+                            or (last_stamp is not None and now - last_stamp > args.max_age)):
+                        reset_stream()
+                    rospy.logwarn_throttle(5, f'Waiting for fresh observations: {waiting}')
+                    rate.sleep()
+                    continue
+                stamp, oldest, rgb, angles, torque, touch = frame
+                if last_stamp is not None and stamp <= last_stamp:
+                    rate.sleep()
+                    continue
+                if last_stamp is not None and stamp - last_stamp > args.max_age:
+                    reset_stream()
+                last_stamp = stamp
+                if prefetch is not None:
+                    chunk_tick(rgb, oldest, stamp, angles, torque, touch)
+                elif getattr(policy, 'temporal_agg', False) is True:
+                    temporal_tick(rgb, oldest, stamp, angles, torque, touch)
+                else:
+                    legacy_tick(rgb, oldest, stamp, angles, torque, touch)
+    finally:
+        if prefetch is not None:
+            prefetch.close()
+
+
+def build_tracker(args, mode, shutting_down):
+    def prompt(bgr, name):
+        points = args.sock_point if name == 'sock' else args.foot_point
+        if points:
+            return points, [1] * len(points)
+        return select_points(bgr, name, shutting_down)
+
+    sam_device = f'cuda:{max(0, args.device)}'
+    return MaskTracker(build_predictor(args, sam_device), mode, prompt, args.mask_threshold)
+
+
+def load_policy(args, policy_class):
+    device = 'cpu' if args.device < 0 else f'cuda:{args.device}'
+    policy = policy_class(args.ckpt_path, device, args.adoption_length, args.temporal_agg,
+                          args.temporal_agg_weight, args.temporal_agg_steps)
+    if args.image_mode and args.image_mode != policy.image_mode:
+        raise ValueError(f'--image_mode {args.image_mode} conflicts with checkpoint {policy.image_mode}')
+    return policy
 
 
 def run(args):
     import rospy
 
     rospy.init_node('rt_control_act_xela_mask', anonymous=True)
-    device = 'cpu' if args.device < 0 else f'cuda:{args.device}'
-    policy = MaskChunkPolicy(args.ckpt_path, device, args.adoption_length, args.temporal_agg,
-                             args.temporal_agg_weight, args.temporal_agg_steps)
-    if args.image_mode and args.image_mode != policy.image_mode:
-        raise ValueError(f'--image_mode {args.image_mode} conflicts with checkpoint {policy.image_mode}')
-
-    def prompt(bgr, name):
-        points = args.sock_point if name == 'sock' else args.foot_point
-        if points:
-            return points, [1] * len(points)
-        return select_points(bgr, name, rospy.is_shutdown)
-
-    sam_device = f'cuda:{max(0, args.device)}'
-    tracker = MaskTracker(build_predictor(args, sam_device), policy.image_mode, prompt, args.mask_threshold)
+    policy = load_policy(args, MaskChunkPolicy)
+    tracker = build_tracker(args, policy.image_mode, rospy.is_shutdown)
     xela.run_controller(rospy, args, policy, partial(run_steps, tracker=tracker))
 
 
-def parse_args(argv=None):
-    parser = xela.controller_parser(__doc__)
+def mask_parser(description=__doc__, modes=MASK_MODES):
+    parser = xela.controller_parser(description)
     parser.set_defaults(adoption_length=5, output=Path('output/online') /
                         datetime.now().strftime('act_xela_mask_%Y%m%d_%H%M%S_%f'))
-    parser.add_argument('--image_mode', choices=MASK_MODES, help='Expected checkpoint mode (default: read config.yaml)')
+    parser.add_argument('--image_mode', choices=modes, help='Expected checkpoint mode (default: read config.yaml)')
     parser.add_argument('--sam2-root', type=Path,
                         default=Path(__file__).resolve().parents[3] / 'ShareSet/sam2_realtime',
                         help='ShareSet sam2_realtime source directory')
@@ -230,6 +524,12 @@ def parse_args(argv=None):
         parser.add_argument(f'--{name}-point', nargs=2, action='append', type=int, metavar=('X', 'Y'),
                             help=f'Positive {name} point in original camera pixels (repeatable; default: click)')
     parser.add_argument('--save-inputs', action='store_true', help='Save 320x240 composite PNGs alongside the CSV')
+    return parser
+
+
+def parse_args(argv=None, *, parser=None):
+    if parser is None:
+        parser = mask_parser()
     args = xela.parse_args(argv, parser=parser)
     if not np.isfinite(args.mask_threshold):
         parser.error('--mask-threshold must be finite')

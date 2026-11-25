@@ -66,6 +66,7 @@ python3 src/imitate_episodes.py \
 | `sock_only` | 靴下マスク | 合成画像版 |
 | `sock_foot` | 靴下マスク・足マスク | 合成画像版 |
 | `sock_foot_luma` | 靴下マスク・足マスク・輝度 | 合成画像版 |
+| `sock_foot_depth_luma` | 靴下の相対深度・足の相対深度・輝度 | 深度マスク版 |
 
 合成画像版は `notebook/data_check_mask_luma.ipynb` で生成します。例えば、靴下マスクだけで学習するコマンドは次の通りです。
 
@@ -76,7 +77,15 @@ python3 src/imitate_episodes.py \
   --chunk_size 50 --batch_size 8 --lr 3e-5 --num_epochs 1000 --seed 0 --device 0
 ```
 
-各マスクは入力時に0/1となり、使用しないチャネルはゼロになります。輝度を使用する条件では、trainの実フレームから求めた平均と標準偏差で輝度を標準化します。各条件は個別に学習し、オフライン評価の `src/test.py` はチェックポイント付属の `config.yaml` から入力設定を復元します。
+二値マスクは入力時に0/1となり、使用しないチャネルはゼロになります。輝度を使用する条件では、trainの実フレームから求めた平均と標準偏差で輝度を標準化します。各条件は個別に学習し、オフライン評価の `src/test.py` はチェックポイント付属の `config.yaml` から入力設定を復元します。
+
+深度マスク版は `notebook/data_check_depth_mask_luma.ipynb` を上から実行して生成します。同一フレームの `depth_mask/sock_depth` と `depth_mask/foot_depth` の画素値を保ち、学習時に255で割ります。リポジトリ直下で次を実行すると、生成した `dataset/prepro_data/sock_regrasping_dataset_v1_depth_mask_luma` を使って学習し、結果を `log/sock_foot_depth_luma` に保存します。
+
+```bash
+python3 src/train_sock_depth_luma.py --device 0
+```
+
+この学習コマンドの既定は状態216次元、予測長50、バッチサイズ8、学習率 `3e-5`、1,000エポック、seed 0です。`--wandb` などは通常のACT学習と同じ引数を指定できます。
 
 ### W&Bで学習履歴を記録する
 
@@ -170,9 +179,25 @@ python3 src/rt_control_ACT_xela_mask.py \
 
 - `--image_mode` は省略すればチェックポイントから読み取ります。明示する場合は学習時と同じ `sock_only`、`sock_foot`、`sock_foot_luma` のいずれかを指定します。`sock_only` は靴下だけを追跡します。
 - 最初の右カメラ画像で、ウィンドウ名の対象を左クリックし、除外点は右クリック、Enterで確定します。靴下、足の順に同じ静止画を使います。画面を使わない場合は、元画像のピクセル座標を `--sock-point X Y` と、足が必要な条件では `--foot-point X Y` で渡します。各オプションは複数回指定できます。
-- 新しい観測ごとに追跡し、同じ撮影フレームからマスクと輝度を生成します。既定は10 Hzでチャンク先頭5行動を採用します。観測の期限は `--max-age`（既定0.5秒）です。期限切れでは残りの予測を破棄します。対象マスクの欠落や消失では実行を終了するので、新しいフレームで対象を指定し直してください。
-- 上のコマンドは推論と記録を行います。`--execute` を追加するとロボットに指令を送ります。`inference.csv` の `segmentation_ms` はマスク処理時間、`image_age_ms` は行動を取得した時点での元画像の経過時間です。`--save-inputs` で各記録ステップのACT用画像を `inputs/` にも保存します。CSVの `chunk_offset` で先頭行動と後続行動を区別できます。
+- 新しいチャンクを作るときだけ追跡し、同じ撮影フレームからマスクと輝度を生成します。採用済みの行動は制御周期で送り、その間に次のチャンクを並列に用意します。既定は10 Hzでチャンク先頭5行動を採用します。観測の期限は `--max-age`（既定0.5秒）です。期限を超えた新しいチャンクは破棄します。実行中の行動が残っている間は、その破棄で平滑化フィルタを最初からやり直すことはありません。対象マスクの欠落や消失では実行を終了するので、新しいフレームで対象を指定し直してください。
+- 上のコマンドは推論と記録を行います。`--execute` を追加するとロボットに指令を送ります。`inference.csv` の `segmentation_ms` は新しいチャンクを作ったときのマスク処理時間で、採用済み行動を送るだけのステップでは 0 です。`image_age_ms` は行動を取得した時点での元画像の経過時間です。`--save-inputs` で各記録ステップのACT用画像を `inputs/` にも保存します。CSVの `chunk_offset` で先頭行動と後続行動を区別できます。
 - 標準のSAM 2配置はcatkinワークスペースの `src/ShareSet/sam2_realtime` です。配置やモデルが異なる場合は `--sam2-root`、`--sam2-config`、`--sam2-checkpoint` で指定できます。
+
+### 靴下・足の相対深度と輝度を使うXELA実機推論
+
+`src/rt_control_ACT_xela_mask_depth.py` はチェックポイントの `config.yaml` から入力条件を読み取ります。深度モデルには `sock_foot_depth_luma` を使用します。従来の二値マスク3条件も指定できます。
+
+```bash
+python3 src/rt_control_ACT_xela_mask_depth.py \
+  --ckpt_path "log/sock_foot_depth_luma/<学習日時>/policy_best.ckpt" \
+  --device 0 --adoption_length 5 --save-inputs
+```
+
+`<学習日時>` は使用する学習結果のディレクトリ名に置き換えてください。起動後、最初の右カメラ画像で靴下と足を順に指定します。上のコマンドは推論と記録を行い、`--execute` を追加したときに実機へ指令を送ります。
+
+深度モードでは、ACTが新しいチャンクを用意するときにSAM 2で追跡し、同じフレームでDepth Anything V2（ViT-S、入力サイズ518）を実行します。採用済みの行動を制御周期で送っている間に、次のチャンクの追跡と深度推定を並列に進めます。同一フレームから靴下の相対深度、足の相対深度、全画面の輝度の順で320×240の画像を作ります。深度の8ビット化には `dataset/raw_data/sock_regrasping_dataset_v1/train/depth.json` の固定範囲を使います。別データで学習した場合は対応するファイルを `--depth-range` で指定してください。深度モデルの既定配置はcatkinワークスペースの `src/ShareSet/Depth-Anything-V2` で、`--depth-root` と `--depth-checkpoint` で変更できます。
+
+深度モードの `inference.csv` では `act_query` が新しいチャンクを推論したステップを示し、`depth_ms` に深度入力の作成時間を記録します。チャンクを再利用するステップでは `segmentation_ms` と `depth_ms` は 0 です。`--save-inputs` は採用したチャンクの推論に使った画像をステップ番号付きで保存します。
 
 ### Simulated experiments
 

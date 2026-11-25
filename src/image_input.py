@@ -3,7 +3,8 @@ import numpy as np
 from torchvision.transforms import Normalize
 
 
-ACTIVE_CHANNELS = {"rgb": 3, "sock_only": 1, "sock_foot": 2, "sock_foot_luma": 3}
+ACTIVE_CHANNELS = {"rgb": 3, "sock_only": 1, "sock_foot": 2,
+                   "sock_foot_luma": 3, "sock_foot_depth_luma": 3}
 RGB_MEAN = [0.485, 0.456, 0.406]
 RGB_STD = [0.229, 0.224, 0.225]
 
@@ -13,7 +14,7 @@ def training_image_config(mode, dataset):
     mean, std = [0.0] * 3, [1.0] * 3
     if mode == "rgb":
         mean, std = RGB_MEAN, RGB_STD
-    elif mode == "sock_foot_luma":
+    elif mode in ("sock_foot_luma", "sock_foot_depth_luma"):
         counts = np.zeros(256, dtype=np.int64)
         for images in dataset.images.values():
             if images.dtype != np.uint8 or images.shape[-1] != 3:

@@ -536,7 +536,7 @@ def plot_history(train_history, validation_history, num_epochs, ckpt_dir, seed):
     print(f'Saved plots to {ckpt_dir}')
 
 
-if __name__ == '__main__':
+def training_parser():
     parser = argparse.ArgumentParser()
     # parser.add_argument('--eval', action='store_true')
     parser.add_argument('--onscreen_render', action='store_true')
@@ -559,10 +559,14 @@ if __name__ == '__main__':
     parser.add_argument('--kl_weight', action='store', type=int, help='KL Weight', default=10)
     parser.add_argument('--chunk_size', action='store', type=int, help='chunk_size', default=100)
     parser.add_argument('--image_mode', choices=tuple(ACTIVE_CHANNELS),
-                        help='ACT image channels (default: rgb). Mask modes read [sock, foot, luminance].')
+                        help='ACT image channels (default: %(default)s). Match the mode to the input dataset.')
     parser.add_argument('--hidden_dim', action='store', type=int, help='hidden_dim', default=512)
     parser.add_argument('--dim_feedforward', action='store', type=int, help='dim_feedforward', default=3200)
     parser.add_argument('--temporal_agg', action='store_true')
     parser.add_argument('--device', action='store', type=int, default=0)
     
-    main(vars(parser.parse_args()))
+    return parser
+
+
+if __name__ == '__main__':
+    main(vars(training_parser().parse_args()))

@@ -29,3 +29,13 @@ class ACTImageInputTest(unittest.TestCase):
         expected = Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225])(image)
         for config in ({}, training_image_config('rgb', None)):
             torch.testing.assert_close(ACTImageInput(config)(image), expected)
+
+    def test_depth_values_survive_and_only_luminance_is_standardized(self):
+        pixels = np.array([[0, 127, 64], [80, 0, 192], [255, 255, 255]],
+                          dtype=np.uint8).reshape(1, 3, 1, 1, 3)
+        dataset = SimpleNamespace(images={'camera_right': pixels}, lengths=[2])
+        config = training_image_config('sock_foot_depth_luma', dataset)
+        image = torch.from_numpy(pixels[:, :2]).permute(0, 1, 4, 2, 3).float() / 255
+        result = ACTImageInput(config)(image)
+        torch.testing.assert_close(result[:, :, :2], image[:, :, :2])
+        torch.testing.assert_close(result[0, :, 2, 0, 0], torch.tensor([-1., 1.]))

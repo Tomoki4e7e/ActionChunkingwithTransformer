@@ -195,6 +195,19 @@ class ChunkPolicy:
         self.chunks.clear()
         self.time = 0
 
+    def needs_query(self):
+        if self.temporal_agg:
+            return self.time % self.agg_steps == 0
+        return not self.pending
+
+    def adopted_actions(self, rgb, state):
+        """Return the next adopted actions without consuming the queued chunk."""
+        raw = self._normalized_chunk(rgb, state)[:self.length]
+        actions = np.asarray(raw) * self.astd + self.amean
+        if actions.shape != (self.length, 216) or not np.isfinite(actions).all():
+            raise ValueError('Nonfinite ACT prediction')
+        return np.array(actions, dtype=np.float64, copy=True)
+
     def _normalized_chunk(self, rgb, state):
         pixels = np.asarray(Image.fromarray(rgb).resize((320, 240), Image.BILINEAR))
         image = torch.tensor(pixels, device=self.device).permute(2, 0, 1).float() / 255
@@ -215,7 +228,7 @@ class ChunkPolicy:
     def step(self, rgb, state):
         if self.temporal_agg:
             return self._ensemble_step(rgb, state)
-        if not self.pending:
+        if self.needs_query():
             raw = self._normalized_chunk(rgb, state)[:self.length]
             actions = raw * self.astd + self.amean
             if not np.isfinite(actions).all():
@@ -227,7 +240,7 @@ class ChunkPolicy:
     def _ensemble_step(self, rgb, state):
         """Match test.py: oldest covering query has weight 1, then exp(-k), exp(-2k), ..."""
         t = self.time
-        if t % self.agg_steps == 0:
+        if self.needs_query():
             self.chunks.append((t, self._normalized_chunk(rgb, state)))
         while self.chunks and t - self.chunks[0][0] >= self.num_queries:
             self.chunks.popleft()
