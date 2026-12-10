@@ -1,0 +1,134 @@
+{
+  "description": "Positive SAM 2 points for the robot in the episode start frame (both arms in the initial pose, grippers open), right head camera, 1280x960 pixels (x, y). Gripper points cover the finger pads and the metal finger brackets, so the gripper stays visible while the pads are inside the garment. Each object's negatives are the points of the objects listed in negative_pairs (arm vs its own gripper) plus interior points of that episode's sock and foot masks. The forearms (red covers and white links entering from the image sides later) are seeded automatically by generate_robot_masks.py.",
+  "frame_size": [
+    1280,
+    960
+  ],
+  "objects": {
+    "left_arm": [
+      [
+        60,
+        240
+      ],
+      [
+        100,
+        330
+      ],
+      [
+        150,
+        250
+      ],
+      [
+        180,
+        330
+      ],
+      [
+        120,
+        200
+      ],
+      [
+        30,
+        300
+      ]
+    ],
+    "left_gripper": [
+      [
+        280,
+        250
+      ],
+      [
+        300,
+        300
+      ],
+      [
+        260,
+        330
+      ],
+      [
+        240,
+        235
+      ],
+      [
+        215,
+        320
+      ]
+    ],
+    "right_arm": [
+      [
+        1000,
+        180
+      ],
+      [
+        1120,
+        260
+      ],
+      [
+        1220,
+        220
+      ],
+      [
+        1240,
+        340
+      ]
+    ],
+    "right_gripper": [
+      [
+        790,
+        236
+      ],
+      [
+        810,
+        310
+      ],
+      [
+        840,
+        250
+      ],
+      [
+        875,
+        225
+      ],
+      [
+        870,
+        315
+      ]
+    ],
+    "torso": [
+      [
+        460,
+        840
+      ],
+      [
+        700,
+        900
+      ],
+      [
+        600,
+        740
+      ],
+      [
+        760,
+        600
+      ],
+      [
+        420,
+        640
+      ]
+    ]
+  },
+  "negative_pairs": {
+    "left_arm": [
+      "left_gripper"
+    ],
+    "left_gripper": [
+      "left_arm"
+    ],
+    "right_arm": [
+      "right_gripper"
+    ],
+    "right_gripper": [
+      "right_arm"
+    ],
+    "torso": []
+  }
+}

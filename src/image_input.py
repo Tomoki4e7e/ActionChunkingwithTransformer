@@ -3,7 +3,8 @@ import numpy as np
 from torchvision.transforms import Normalize
 
 
-ACTIVE_CHANNELS = {"rgb": 3, "sock_only": 1, "sock_foot": 2,
+UNION_DEPTH_RGB = "union_depth_rgb"
+ACTIVE_CHANNELS = {"rgb": 3, UNION_DEPTH_RGB: 3, "sock_only": 1, "sock_foot": 2,
                    "sock_foot_luma": 3, "sock_foot_depth_luma": 3}
 RGB_MEAN = [0.485, 0.456, 0.406]
 RGB_STD = [0.229, 0.224, 0.225]
@@ -12,7 +13,7 @@ RGB_STD = [0.229, 0.224, 0.225]
 def training_image_config(mode, dataset):
     """Fit luminance in loader units (0..1) using only real training frames."""
     mean, std = [0.0] * 3, [1.0] * 3
-    if mode == "rgb":
+    if mode in ("rgb", UNION_DEPTH_RGB):
         mean, std = RGB_MEAN, RGB_STD
     elif mode in ("sock_foot_luma", "sock_foot_depth_luma"):
         counts = np.zeros(256, dtype=np.int64)

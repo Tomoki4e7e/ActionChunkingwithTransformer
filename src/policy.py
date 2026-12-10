@@ -1,3 +1,6 @@
+import math
+
+import torch
 import torch.nn as nn
 from torch.nn import functional as F
 import torchvision.transforms as transforms
@@ -16,8 +19,39 @@ class ACTPolicy(nn.Module):
         self.kl_weight = args_override['kl_weight']
         self.image_input = ACTImageInput(args_override)
         print(f'KL Weight {self.kl_weight}')
+        # D-2 attention guidance: the cross-attention of decoder layer 1 (the only layer whose output
+        # reaches the action head) is read with gradients through a forward hook.
+        self.attn_guide_weight = args_override.get('attn_guide_weight', 0.0)
+        self.attn_guide_goal = args_override.get('attn_guide_goal', 0.5)
+        self.attn_guide_min_cover = args_override.get('attn_guide_min_cover', 0.1)
+        self._decoder_attn = None
+        if self.attn_guide_weight > 0:
+            self.model.transformer.decoder.layers[0].multihead_attn.register_forward_hook(self._keep_attention)
 
-    def __call__(self, qpos, image, actions=None, is_pad=None):
+    def _keep_attention(self, module, inputs, output):
+        self._decoder_attn = output[1] if self.training else None  # (batch, queries, memory), heads averaged
+
+    def attention_guidance(self, target):
+        """Hinge on the share of image attention inside the target tokens:
+        relu(log(goal) - log(share)), averaged over samples and queries. target: (B, cams, h8, w8)
+        coverage at 1/8 resolution; pooled to the backbone grid and concatenated along width like
+        the camera features. Tokens covered at least attn_guide_min_cover count as target."""
+        attn = self._decoder_attn
+        batch, cams, height, width = target.shape
+        grid_h, grid_w = math.ceil(height / 4), math.ceil(width / 4)  # 1/8 -> 1/32 (ResNet stride)
+        cells = torch.cat([F.adaptive_avg_pool2d(target[:, c:c + 1], (grid_h, grid_w)) for c in range(cams)], dim=3)
+        cells = (cells.flatten(1) >= self.attn_guide_min_cover).float()  # (B, tokens)
+        tokens = cells.shape[1]
+        if attn.shape[-1] < tokens:
+            raise ValueError(f'Decoder memory has {attn.shape[-1]} tokens, fewer than {tokens} image tokens')
+        image_attn = attn[..., -tokens:]  # Image tokens follow the [z, state, (tactile)] prefix.
+        share = (image_attn * cells[:, None]).sum(-1) / image_attn.sum(-1).clamp_min(1e-8)
+        loss = F.relu(math.log(self.attn_guide_goal) - torch.log(share.clamp_min(1e-6)))
+        has_target = cells.sum(1) > 0
+        loss = (loss.mean(1) * has_target).sum() / has_target.sum().clamp_min(1)
+        return loss, share.mean().detach(), cells.mean().detach()
+
+    def __call__(self, qpos, image, actions=None, is_pad=None, attn_target=None):
         env_state = None
         image = self.image_input(image)
         if actions is not None: # training time
@@ -33,6 +67,12 @@ class ACTPolicy(nn.Module):
             loss_dict['l1'] = l1
             loss_dict['kl'] = total_kld[0]
             loss_dict['loss'] = loss_dict['l1'] + loss_dict['kl'] * self.kl_weight
+            if attn_target is not None and self.attn_guide_weight > 0 and self.training:
+                guide, share, area = self.attention_guidance(attn_target)
+                loss_dict['attn_guide'] = guide
+                loss_dict['attn_target_share'] = share  # monitoring: image attention inside target
+                loss_dict['attn_target_area'] = area    # monitoring: token share of the target
+                loss_dict['loss'] = loss_dict['loss'] + self.attn_guide_weight * guide
             return loss_dict
         else: # inference time
             # import ipdb;ipdb.set_trace()

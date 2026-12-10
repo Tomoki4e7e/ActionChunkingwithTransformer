@@ -63,6 +63,7 @@ def get_args_parser():
     parser.add_argument('--seed', action='store', type=int, help='seed', required=False)
     parser.add_argument('--num_epochs', action='store', type=int, help='num_epochs', required=False)
     parser.add_argument('--wandb', action='store_true') # used by imitate_episodes.py
+    parser.add_argument('--strong_background_aug', action='store_true') # used by the training dataset
     parser.add_argument('--start_metric_splits', nargs='+') # used by imitate_episodes.py
     parser.add_argument('--kl_weight', action='store', type=int, help='KL Weight', required=False)
     parser.add_argument('--chunk_size', action='store', type=int, help='chunk_size', required=False)

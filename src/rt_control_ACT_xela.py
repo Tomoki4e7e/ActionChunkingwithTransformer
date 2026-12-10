@@ -51,6 +51,9 @@ COMMAND_GROUPS = {
 }
 CAMERA_TOPIC = '/torobo/head/see3cam_right/camera/color/image_raw'
 ROBOT_TOPIC = '/torobo/torobo_states'
+# The robot state stream is about 1 kHz. Parsing every message holds the GIL and
+# stretches a 10 ms ACT forward to several seconds, so keep 50 samples/s.
+INPUT_SAMPLE_PERIOD = 0.02
 
 
 def vector(values, width, label):
@@ -190,6 +193,20 @@ class ChunkPolicy:
         if (self.qstd <= 0).any() or (self.astd <= 0).any():
             raise ValueError('Invalid checkpoint normalization standard deviations')
 
+    def warmup(self):
+        """Pay the first-forward CUDA cost before observation ages are measured."""
+        rgb = np.full((240, 320, 3), 128, dtype=np.uint8)
+        state = np.array(self.qmean, dtype=np.float64, copy=True)
+        elapsed = []
+        with torch.inference_mode():
+            for _ in range(2):
+                started = time.monotonic()
+                self._normalized_chunk(rgb, state)
+                if self.device != 'cpu':
+                    torch.cuda.synchronize(self.device)
+                elapsed.append(time.monotonic() - started)
+        return elapsed
+
     def reset(self):
         self.pending.clear()
         self.chunks.clear()
@@ -310,12 +327,68 @@ def run(args):
     device = 'cpu' if args.device < 0 else f'cuda:{args.device}'
     policy = ChunkPolicy(args.ckpt_path, device, args.adoption_length,
                          args.temporal_agg, args.temporal_agg_weight, args.temporal_agg_steps)
+    first, steady = policy.warmup()
+    rospy.loginfo(f'ACT forward warmup on {device}: first {first:.2f}s, next {steady:.2f}s')
+    if steady >= args.max_age:
+        rospy.logwarn(
+            f'ACT inference {steady:.2f}s exceeds --max-age {args.max_age:.2f}s. '
+            'A command would be rejected as stale.')
     run_controller(rospy, args, policy, run_steps)
+
+
+def subscribe_robot(rospy, obs):
+    """Sample ~1 kHz ToroboState without decoding every packet into Python objects."""
+    from rospy.msg import AnyMsg
+    from torobo_sensor_msgs.msg import ToroboState
+
+    next_ok = [0.0]
+    typed = {'on': False}
+
+    def accept(msg, now):
+        stamp = now
+        header = getattr(msg, 'header', None)
+        if header is not None and header.stamp.to_sec() > 0:
+            stamp -= max(0., (rospy.Time.now() - header.stamp).to_sec())
+        obs.robot(msg, stamp)
+
+    def typed_receive(msg):
+        now = time.monotonic()
+        if now < next_ok[0]:
+            return
+        next_ok[0] = now + INPUT_SAMPLE_PERIOD
+        try:
+            accept(msg, now)
+        except (ValueError, IndexError, KeyError, TypeError) as error:
+            rospy.logwarn_throttle(2, f'{ROBOT_TOPIC}: {error}')
+
+    def raw_receive(msg):
+        if typed['on']:
+            return
+        now = time.monotonic()
+        if now < next_ok[0]:
+            return
+        next_ok[0] = now + INPUT_SAMPLE_PERIOD
+        try:
+            state = ToroboState()
+            state.deserialize(msg._buff)
+        except Exception as error:
+            typed['on'] = True
+            rospy.logwarn(
+                f'{ROBOT_TOPIC}: undecoded sample failed ({error}); '
+                'falling back to decoded messages')
+            rospy.Subscriber(ROBOT_TOPIC, ToroboState, typed_receive, queue_size=1)
+            return
+        try:
+            accept(state, now)
+        except (ValueError, IndexError, KeyError, TypeError) as error:
+            rospy.logwarn_throttle(2, f'{ROBOT_TOPIC}: {error}')
+
+    rospy.Subscriber(ROBOT_TOPIC, AnyMsg, raw_receive, queue_size=1, buff_size=2**20)
+    rospy.loginfo(f'{ROBOT_TOPIC}: keeping {1 / INPUT_SAMPLE_PERIOD:.0f} samples/s')
 
 
 def run_controller(rospy, args, policy, step_loop):
     from sensor_msgs.msg import Image as RosImage
-    from torobo_sensor_msgs.msg import ToroboState
 
     commands = ToroboCommands(rospy, args) if args.execute else None
     obs = Observations()
@@ -332,7 +405,7 @@ def run_controller(rospy, args, policy, step_loop):
                 rospy.logwarn_throttle(2, f'{topic}: {error}')
         rospy.Subscriber(topic, message, receive, queue_size=1, **kwargs)
 
-    subscribe(ROBOT_TOPIC, ToroboState, obs.robot)
+    subscribe_robot(rospy, obs)
     subscribe(CAMERA_TOPIC, RosImage, lambda msg, t: obs.update(
         'image', camera_rgb(msg), t), buff_size=2**24)
     sockets = []
@@ -352,9 +425,15 @@ def run_controller(rospy, args, policy, step_loop):
             from websocket import WebSocketApp
 
             def follow(bus, url):
+                next_ok = [0.0]
+
                 def receive(ws, payload):
+                    now = time.monotonic()
+                    if now < next_ok[0]:
+                        return
+                    next_ok[0] = now + INPUT_SAMPLE_PERIOD
                     try:
-                        obs.bus(bus, payload, time.monotonic())
+                        obs.bus(bus, payload, now)
                     except (ValueError, TypeError, KeyError) as error:
                         rospy.logwarn_throttle(2, f'{bus}: {error}')
                 socket = WebSocketApp(url, on_message=receive)
@@ -374,6 +453,12 @@ def run_controller(rospy, args, policy, step_loop):
 
 def run_steps(rospy, args, policy, obs, commands):
     args.output.mkdir(parents=True, exist_ok=True)
+    if args.save_inputs:
+        (args.output / 'inputs').mkdir(exist_ok=True)
+    # Which checkpoint and options produced this run (read by prepare_online_eval.py).
+    (args.output / 'run.json').write_text(json.dumps(
+        {'started': datetime.now().isoformat(timespec='seconds'), 'controller': Path(__file__).name,
+         **{k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()}}, indent=2))
     path = args.output / 'inference.csv'
     rate = rospy.Rate(args.control_freq)
     filters = StateFilter()
@@ -405,15 +490,24 @@ def run_steps(rospy, args, policy, obs, commands):
                 last_image, oldest, rgb, angles, torque, touch = frame
                 state = filters.observe(angles, torque, touch)
                 if state is not None:
+                    started = time.monotonic()
                     offset, prediction = policy.step(rgb, state)
+                    inferred = time.monotonic()
                     command = [None] * len(JOINT_NAMES)
                     if commands is not None:
-                        if time.monotonic() - oldest > args.max_age:
-                            raise RuntimeError('Observation expired before command publication')
+                        age = inferred - oldest
+                        if age > args.max_age:
+                            raise RuntimeError(
+                                'Observation expired before command publication '
+                                f'(age {age:.2f}s, inference {inferred - started:.2f}s, '
+                                f'limit {args.max_age:.2f}s)')
                         command = commands.send(prediction[:18])
                     writer.writerow([step, last_image, offset, bool(commands)] +
                                     [*state, *prediction, *command])
                     file.flush()
+                    if args.save_inputs:
+                        resized = np.asarray(Image.fromarray(rgb).resize((320, 240), Image.BILINEAR))
+                        Image.fromarray(resized).save(args.output / 'inputs' / f'{step:06d}.png')
                     step += 1
             rate.sleep()
 
@@ -437,6 +531,8 @@ def controller_parser(description=__doc__):
     parser.add_argument('--tactile-topic', help='ShareSet bridge ROS topic, e.g. /xela/tactile')
     parser.add_argument('--max-age', type=float, default=0.5, help='Maximum observation age in seconds')
     parser.add_argument('--execute', action='store_true', help='Publish predicted joint positions')
+    parser.add_argument('--save-inputs', action='store_true',
+                        help='Save each 320x240 model-input PNG next to inference.csv')
     parser.add_argument('--output', type=Path, default=Path('output/online') /
                         datetime.now().strftime('act_xela_%Y%m%d_%H%M%S_%f'))
     return parser

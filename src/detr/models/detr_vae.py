@@ -33,7 +33,8 @@ def get_sinusoid_encoding_table(n_position, d_hid):
 
 class DETRVAE(nn.Module):
     """ This is the DETR module that performs object detection """
-    def __init__(self, backbones, transformer, encoder, state_dim, num_queries, camera_names):
+    def __init__(self, backbones, transformer, encoder, state_dim, num_queries, camera_names,
+                 separate_tactile_token=False):
         """ Initializes the model.
         Parameters:
             backbones: torch module of the backbone to be used. See backbone.py
@@ -49,13 +50,24 @@ class DETRVAE(nn.Module):
         self.transformer = transformer
         self.encoder = encoder
         hidden_dim = transformer.d_model
+        self.separate_tactile_token = separate_tactile_token
+        self.proprio_dim = state_dim
+        if separate_tactile_token:
+            # Recorded channel order: joint angles, external torques, tactile values.
+            if state_dim not in (36, 216) or backbones is None:
+                raise ValueError('Separate tactile tokens require a camera ACT with state_dim 36 or 216')
+            self.proprio_dim = {36: 28, 216: 36}[state_dim]
+            tactile_dim = state_dim - self.proprio_dim
+            self.input_proj_tactile = nn.Linear(tactile_dim, hidden_dim)
+            self.encoder_tactile_proj = nn.Linear(tactile_dim, hidden_dim)
+        prefix_len = 3 if separate_tactile_token else 2
         self.action_head = nn.Linear(hidden_dim, state_dim)
         self.is_pad_head = nn.Linear(hidden_dim, 1)
         self.query_embed = nn.Embedding(num_queries, hidden_dim)
         if backbones is not None:
             self.input_proj = nn.Conv2d(backbones[0].num_channels, hidden_dim, kernel_size=1)
             self.backbones = nn.ModuleList(backbones)
-            self.input_proj_robot_state = nn.Linear(state_dim, hidden_dim)
+            self.input_proj_robot_state = nn.Linear(self.proprio_dim, hidden_dim)
         else:
             # input_dim = state_dim + 7 # robot_state + env_state
             self.input_proj_robot_state = nn.Linear(state_dim, hidden_dim)
@@ -67,13 +79,13 @@ class DETRVAE(nn.Module):
         self.latent_dim = 32 # final size of latent z # TODO tune
         self.cls_embed = nn.Embedding(1, hidden_dim) # extra cls token embedding
         self.encoder_action_proj = nn.Linear(state_dim, hidden_dim) # project action to embedding
-        self.encoder_joint_proj = nn.Linear(state_dim, hidden_dim)  # project qpos to embedding
+        self.encoder_joint_proj = nn.Linear(self.proprio_dim, hidden_dim)
         self.latent_proj = nn.Linear(hidden_dim, self.latent_dim*2) # project hidden state to latent std, var
-        self.register_buffer('pos_table', get_sinusoid_encoding_table(1+1+num_queries, hidden_dim)) # [CLS], qpos, a_seq
+        self.register_buffer('pos_table', get_sinusoid_encoding_table(prefix_len + num_queries, hidden_dim))
 
         # decoder extra parameters
         self.latent_out_proj = nn.Linear(self.latent_dim, hidden_dim) # project latent sample to embedding
-        self.additional_pos_embed = nn.Embedding(2, hidden_dim) # learned position embedding for proprio and latent
+        self.additional_pos_embed = nn.Embedding(prefix_len, hidden_dim)
 
     def forward(self, qpos, image, env_state, actions=None, is_pad=None):
         """
@@ -84,19 +96,19 @@ class DETRVAE(nn.Module):
         """
         is_training = actions is not None # train or val
         bs, _ = qpos.shape
+        proprio = qpos.float()
+        tactile = None
+        if self.separate_tactile_token:
+            proprio, tactile = proprio.split([self.proprio_dim, self.input_proj_tactile.in_features], dim=-1)
         ### Obtain latent z from action sequence
         if is_training:
             # project action sequence to embedding dim, and concat with a CLS token
             action_embed = self.encoder_action_proj(actions.float()) # (bs, seq, hidden_dim)
-            qpos_embed = self.encoder_joint_proj(qpos.float())  # (bs, hidden_dim)
-            qpos_embed = torch.unsqueeze(qpos_embed, axis=1)  # (bs, 1, hidden_dim)
-            cls_embed = self.cls_embed.weight # (1, hidden_dim)
-            cls_embed = torch.unsqueeze(cls_embed, axis=0).repeat(bs, 1, 1) # (bs, 1, hidden_dim)
-            encoder_input = torch.cat([cls_embed, qpos_embed, action_embed], axis=1) # (bs, seq+1, hidden_dim)
-            encoder_input = encoder_input.permute(1, 0, 2) # (seq+1, bs, hidden_dim)
-            # do not mask cls token
-            cls_joint_is_pad = torch.full((bs, 2), False).to(qpos.device) # False: not a padding
-            is_pad = torch.cat([cls_joint_is_pad, is_pad], axis=1)  # (bs, seq+1)
+            prefix = [self.cls_embed.weight.expand(bs, -1), self.encoder_joint_proj(proprio)]
+            if tactile is not None:
+                prefix.append(self.encoder_tactile_proj(tactile))
+            encoder_input = torch.cat([torch.stack(prefix, dim=1), action_embed], dim=1).transpose(0, 1)
+            is_pad = torch.cat([is_pad.new_zeros((bs, len(prefix))), is_pad], dim=1)
             # obtain position embedding
             pos_embed = self.pos_table.clone().detach()
             pos_embed = pos_embed.permute(1, 0, 2)  # (seq+1, 1, hidden_dim)
@@ -125,11 +137,13 @@ class DETRVAE(nn.Module):
                 all_cam_features.append(self.input_proj(features))
                 all_cam_pos.append(pos)
             # proprioception features
-            proprio_input = self.input_proj_robot_state(qpos.float())
+            proprio_input = self.input_proj_robot_state(proprio)
+            tactile_input = self.input_proj_tactile(tactile) if tactile is not None else None
             # fold camera dimension into width dimension
             src = torch.cat(all_cam_features, axis=3)
             pos = torch.cat(all_cam_pos, axis=3)
-            hs = self.transformer(src, None, self.query_embed.weight, pos, latent_input, proprio_input, self.additional_pos_embed.weight)[0]
+            hs = self.transformer(src, None, self.query_embed.weight, pos, latent_input, proprio_input,
+                                  self.additional_pos_embed.weight, tactile_input=tactile_input)[0]
         else:
             qpos = self.input_proj_robot_state(qpos.float())
             env_state = self.input_proj_env_state(env_state)
@@ -248,6 +262,7 @@ def build(args):
         state_dim=state_dim,
         num_queries=args.num_queries,
         camera_names=args.camera_names,
+        separate_tactile_token=getattr(args, 'separate_tactile_token', False),
     )
 
     n_parameters = sum(p.numel() for p in model.parameters() if p.requires_grad)

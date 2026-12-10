@@ -1,0 +1,35 @@
+
+```
+L=log/sock_v4
+
+NONE=$L/rgb_tactile_token/20261209_1830_13/policy_last.ckpt              # 拡張なし(基準)
+D2=$L/rgb_full_aug_d2_tactile_token/20261210_1345_30/policy_last.ckpt    # 全部入り+D-2(本命)
+CONT=$L/rgb_full_aug_cont_tactile_token/20261210_1345_51/policy_last.ckpt # 全部入り、D-2 なし(余裕があれば)
+
+python3 src/rt_control_ACT.py --xela --ckpt_path $D2 \
+--temporal-agg --temporal-agg-steps 1 --temporal-agg-weight 0.01 --control_freq 10 --steps 600 --device 0 \
+--save-inputs --execute --output output/online/eval_d2_normal_01
+
+python3 src/rt_control_ACT.py --xela --ckpt_path $NONE \
+--temporal-agg --temporal-agg-steps 1 --temporal-agg-weight 0.01 --control_freq 10 --steps 600 --device 0 \
+--save-inputs --execute --output output/online/eval_none_normal_01
+
+python3 src/rt_control_ACT.py --xela --ckpt_path $CONT \
+--temporal-agg --temporal-agg-steps 1 --temporal-agg-weight 0.01 --control_freq 10 --steps 600 --device 0 \
+--save-inputs --execute --output output/online/eval_cont_normal_01
+
+```
+
+
+実機データの評価
+  
+  # 1) 変換:SAM2 でマスクを作り、評価用のデータにする(1 run あたり約1分)
+  python src/prepare_online_eval.py --runs output/online/eval_* --out dataset/online_eval/v4_rgb
+ 
+  # 2) マスクの確認:dataset/online_eval/v4_rgb/sheets/<run>.jpg
+ 
+  # 3) 評価
+  python src/sensitivity_eval.py --fill swap --ckpt $NONE $D2 $CONT \
+    --dataset_dir dataset/online_eval/v4_rgb --split online --stride 5 --out output/sensitivity_eval/online
+  python src/attention_eval.py --heat decoder --ckpt $NONE $D2 $CONT \
+    --dataset_dir dataset/online_eval/v4_rgb --split online --stride 5 --out output/attention_eval/online

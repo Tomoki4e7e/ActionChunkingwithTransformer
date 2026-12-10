@@ -36,9 +36,12 @@ Ubuntu 20.04 CUDA version 12.5
     cd act/detr && pip install -e .
 
 ### Train
+
+このマシンでは、学習を実行するターミナルで既存のConda環境 `env_inoue` を有効にします。Installationの手順で新規に環境を作成した場合は、`conda activate .act` を使ってください。
+
 ```bash
 cd ActionChunkingwithTransformer
-conda activate .act
+conda activate env_inoue
 
 python3 src/imitate_episodes.py \
   --dataset_dir './dataset/prepro_data/data_temp' \
@@ -87,6 +90,39 @@ python3 src/train_sock_depth_luma.py --device 0
 
 この学習コマンドの既定は状態216次元、予測長50、バッチサイズ8、学習率 `3e-5`、1,000エポック、seed 0です。`--wandb` などは通常のACT学習と同じ引数を指定できます。
 
+### v2の背景をランダム化して学習する
+
+`sock_regrasping_dataset_v2_background_aug` は、元のグレースケール画像とフレームごとの拡張範囲を保存しています。SAM 2で追跡した両腕・グリッパと既存の足・靴下マスクを保護し、木床の色に該当する領域の境界からさらに4画素を除いています。学習時はサンプルを読み込むたびに50%の確率で、その範囲の輝度にランダムな明暗の模様と細かなノイズを混ぜます。test・evalでは元の画像を使います。
+
+```bash
+conda activate env_inoue
+python3 src/imitate_episodes.py \
+  --dataset_dir ./dataset/prepro_data/sock_regrasping_dataset_v2_background_aug \
+  --ckpt_dir ./log/sock_v2_background_aug --image_mode sock_foot_luma --state_dim 216 \
+  --chunk_size 50 --batch_size 8 --lr 3e-5 --num_epochs 1000 --seed 0 --device 0
+```
+
+靴下・足・両腕・グリッパーのマスク外全体を拡張する場合は次のコマンドを使います。全背景版は各フレームでこれらのマスクの和集合を反転するため、機体の胴体や床にある物も拡張対象です。適用確率とノイズの設定は木床版と共通です。
+
+```bash
+python3 src/imitate_episodes.py \
+  --dataset_dir ./dataset/prepro_data/sock_regrasping_dataset_v2_full_background_aug \
+  --ckpt_dir ./log/sock_v2_full_background_aug --image_mode sock_foot_luma --state_dim 216 \
+  --chunk_size 50 --batch_size 8 --lr 3e-5 --num_epochs 1000 --seed 0 --device 0
+```
+
+全背景の見え方をより大きく変えるには、学習時に `--strong_background_aug` を追加します。適用確率は50%から90%、適用時にランダム模様が占める割合は30–70%から85–100%、画素単位のガウスノイズの標準偏差は0.04から0.10になります（輝度は0–1）。変更対象は保存済みの背景マスク内の輝度です。靴下と足の深度チャネルおよび保護領域の輝度は元の観測を使います。
+
+深度マスク・強い全背景拡張・触覚分離を組み合わせる例です。
+
+```bash
+WANDB_MODE=offline MPLBACKEND=Agg python3 src/imitate_episodes.py \
+  --dataset_dir ./dataset/prepro_data/sock_regrasping_dataset_v2_depth_mask_luma_full_background_aug \
+  --ckpt_dir ./log/sock_v2_updated_split/depth_mask_luma_full_background_aug_tactile_token_strong_bg \
+  --image_mode sock_foot_depth_luma --state_dim 216 --separate_tactile_token --strong_background_aug \
+  --chunk_size 50 --batch_size 8 --lr 3e-5 --num_epochs 1000 --seed 0 --device 0 --wandb
+```
+
 ### W&Bで学習履歴を記録する
 
 学習環境で初回に `python -m pip install wandb` と `wandb login` を実行し、学習コマンドに `--wandb` を追加します。次の例は予測長50の学習を `sock-regrasping` プロジェクトに記録します。
@@ -103,6 +139,28 @@ python3 src/imitate_episodes.py \
 各エポックの学習・検証指標（ACTでは `loss`、`l1`、`kl`）と学習設定を記録します。`best_epoch` と `best_val_loss` は `policy_best.ckpt` の選択に使った値です。`WANDB_PROJECT` を省略するとプロジェクト名は `act`、`WANDB_NAME` を省略すると実行名はチェックポイントの日時フォルダ名になります。
 
 オフラインで記録する場合は、ログインを省略し、上のコマンドに環境変数 `WANDB_MODE=offline` を追加します。ログはチェックポイントと同じ日時フォルダの `wandb/offline-run-*` に保存されます。後から同期するには `wandb login` の後で `wandb sync <offline-runのパス>` を実行します。
+
+### 触覚を独立したトークンとして扱うACT
+
+学習時に `--separate_tactile_token` を指定すると、現在の観測を「関節角度＋外部トルク」と「触覚」の2トークンに分けます。216次元のXELAデータでは先頭36値（角度18＋トルク18）と残り180値、36次元データでは先頭28値（角度14＋トルク14）と残り8値をそれぞれ射影します。学習時の潜在変数エンコーダと、学習・推論で共通の画像特徴を扱うTransformerの両方に適用します。各時刻の予測対象は従来どおり全状態です。
+
+直近の全背景拡張モデルと同じデータ・学習条件で比較するには、リポジトリ直下で次を実行します。
+
+```bash
+python3 src/imitate_episodes.py \
+  --dataset_dir ./dataset/prepro_data/sock_regrasping_dataset_v2_full_background_aug \
+  --ckpt_dir ./log/sock_v2_full_background_aug_tactile_token \
+  --policy_class ACT --state_dim 216 --image_mode sock_foot_luma --separate_tactile_token \
+  --chunk_size 50 --batch_size 8 --lr 3e-5 --num_epochs 1000 --seed 0 --device 0
+```
+
+学習時にフラグを省略すると従来の1トークン方式になります。オフライン検証と実機推論はチェックポイントに付属する `config.yaml` から方式を復元し、この設定項目がない既存チェックポイントにも対応します。上のモデルをXELA実機で推論・記録する例です。`<学習日時>` は学習で作成されたディレクトリ名に置き換えてください。
+
+```bash
+python3 src/rt_control_ACT_xela_mask.py \
+  --ckpt_path "log/sock_v2_full_background_aug_tactile_token/<学習日時>/policy_best.ckpt" \
+  --device 0 --adoption_length 5 --control_freq 10
+```
 
 ### 靴下ACTの開始姿勢に関する評価
 
@@ -166,6 +224,29 @@ python3 src/rt_control_ACT.py --xela \
 - 既定は推論とCSV記録です。`--execute` を追加すると、ShareSetと同じ腕・手首・左右グリッパーのコントローラに関節目標を送ります。mimic関節はURDFから計算し、関節範囲と実測からの変位を確認します。`output/online/act_xela_<日時>/inference.csv` に観測、予測、チャンク内の採用位置、送信した目標を保存します。
 
 
+#### v2の全体背景色拡張で学習したRGBモデル
+
+背景をランダムな単色で塗る拡張は学習時に行い、実機推論には右カメラの元のRGB画像を使います。上記のROS1・XELA環境で、リポジトリ直下から次を実行すると推論結果をCSVに記録します。
+
+```bash
+python3 src/rt_control_ACT.py --xela \
+  --ckpt_path log/sock_v2_updated_split/rgb_color_background_tactile_token/20261205_1544_26/policy_best.ckpt \
+  --adoption_length 5 --control_freq 10 --device 0
+```
+
+オフライン検証と同じく、予測した50行動のうち先頭5行動を使ってから再推論します。実機に関節目標を送る場合は、末尾に `--execute` を追加します。
+
+同じモデルで時間アンサンブル（temporal ensemble）を有効にして推論・記録するには、次を実行します。
+
+```bash
+python3 src/rt_control_ACT.py --xela \
+  --ckpt_path log/sock_v2_updated_split/rgb_color_background_tactile_token/20261205_1544_26/policy_best.ckpt \
+  --temporal-agg --temporal-agg-steps 1 --temporal-agg-weight 0.01 \
+  --control_freq 10 --device 0
+```
+
+`--temporal-agg-steps 1` は毎制御ステップで再推論し、同じ時刻を対象とする複数の予測を重み付き平均します。係数 `0.01` では先に生成した予測ほど重みが大きくなります。上の例と同じ5ステップ間隔で再推論する場合は `--temporal-agg-steps 5` に変更します。
+
 ### SAM 2のマスクを使うXELA実機推論（216次元）
 
 `src/rt_control_ACT_xela_mask.py` は右カメラから靴下を追跡し、チェックポイントの `image_mode` に応じて足マスクと輝度を追加します。ROS1・XELAの接続は上のRGB版と共通です。ShareSet版のSAM 2カメラ予測器、対応する重み、CUDAを使用します。
@@ -198,6 +279,30 @@ python3 src/rt_control_ACT_xela_mask_depth.py \
 深度モードでは、ACTが新しいチャンクを用意するときにSAM 2で追跡し、同じフレームでDepth Anything V2（ViT-S、入力サイズ518）を実行します。採用済みの行動を制御周期で送っている間に、次のチャンクの追跡と深度推定を並列に進めます。同一フレームから靴下の相対深度、足の相対深度、全画面の輝度の順で320×240の画像を作ります。深度の8ビット化には `dataset/raw_data/sock_regrasping_dataset_v1/train/depth.json` の固定範囲を使います。別データで学習した場合は対応するファイルを `--depth-range` で指定してください。深度モデルの既定配置はcatkinワークスペースの `src/ShareSet/Depth-Anything-V2` で、`--depth-root` と `--depth-checkpoint` で変更できます。
 
 深度モードの `inference.csv` では `act_query` が新しいチャンクを推論したステップを示し、`depth_ms` に深度入力の作成時間を記録します。チャンクを再利用するステップでは `segmentation_ms` と `depth_ms` は 0 です。`--save-inputs` は採用したチャンクの推論に使った画像をステップ番号付きで保存します。
+
+### v2の前景深度とRGB背景を使う学習・実機推論
+
+合成済みv2データセットで同じモデルを学習するには、次を実行します。
+
+```bash
+python3 src/imitate_episodes.py \
+  --dataset_dir dataset/prepro_data/sock_regrasping_dataset_v2_union_depth_rgb_lab_background \
+  --ckpt_dir log/sock_v2_updated_split/union_depth_rgb_lab_background_tactile_token \
+  --policy_class ACT --image_mode union_depth_rgb --state_dim 216 --separate_tactile_token \
+  --chunk_size 50 --batch_size 8 --lr 3e-5 --num_epochs 1000 --seed 0 --device 0
+```
+
+`union_depth_rgb` のチェックポイントでは、右カメラの同一フレームを使ってSAM 2の前景マスクとDepth Anything V2の相対深度を計算します。前景に深度をグレースケールで入れ、背景にはカメラのRGBを使います。深度の8ビット変換にはチェックポイントと同じディレクトリの `depth.json` を使います。
+
+```bash
+python3 src/rt_control_ACT_xela_mask_depth.py \
+  --ckpt_path log/sock_v2_updated_split/union_depth_rgb_lab_background_tactile_token/20261207_1958_41/policy_best.ckpt \
+  --device 0 --control_freq 10 --adoption_length 5 --save-inputs
+```
+
+最初の右カメラ画像で、靴下、足、ロボットの左アーム、左グリッパー、右アーム、右グリッパーの順に指定します。左クリックで対象点、右クリックで除外点を追加し、対象ごとにEnterで確定します。座標を直接指定する場合は `--sock-point`、`--foot-point`、`--left-arm-point`、`--left-gripper-point`、`--right-arm-point`、`--right-gripper-point` に元画像の `X Y` を渡せます。
+
+このコマンドは推論を記録します。`inputs/` の合成画像で指先と開口縁のマスクを確認できます。実機に関節指令を送る場合は `--execute` を追加します。
 
 ### Simulated experiments
 

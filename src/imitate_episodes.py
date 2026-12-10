@@ -1,5 +1,7 @@
 import csv
 import os
+from pathlib import Path
+import shutil
 import yaml
 import numpy as np
 import pickle
@@ -11,10 +13,13 @@ from copy import deepcopy
 from tqdm import tqdm
 from einops import rearrange
 import datetime
+from dataclasses import asdict
 from utils import EpisodicDataset, load_data
+from rgb_augment import RGBAugmentConfig
+from mask_augment import MaskAugmentConfig, OcclusionAugmentConfig
 from utils import compute_dict_mean, set_seed, detach_dict # helper functions
 from policy import ACTPolicy, CNNMLPPolicy
-from image_input import ACTIVE_CHANNELS, training_image_config
+from image_input import ACTIVE_CHANNELS, UNION_DEPTH_RGB, training_image_config
 from visualize_episodes import save_videos
 
 # from sim_env import BOX_POSE
@@ -65,6 +70,9 @@ def main(args):
     
     # fixed parameters
     state_dim = args['state_dim']
+    separate_tactile_token = args.get('separate_tactile_token', False)
+    if separate_tactile_token and policy_class != 'ACT':
+        raise ValueError('--separate_tactile_token is an ACT option')
     image_mode = args.get('image_mode')
     if image_mode is not None and policy_class != 'ACT':
         raise ValueError('--image_mode is an ACT option')
@@ -88,6 +96,10 @@ def main(args):
                          'dec_layers': dec_layers,
                          'nheads': nheads,
                          'camera_names': camera_names,
+                         'separate_tactile_token': separate_tactile_token,
+                         'attn_guide_weight': args.get('attn_guide_weight') or 0.0,
+                         'attn_guide_goal': args.get('attn_guide_goal') or 0.5,
+                         'attn_guide_min_cover': args.get('attn_guide_min_cover') or 0.1,
                          }
     elif policy_class == 'CNNMLP':
         policy_config = {'lr': args['lr'], 'lr_backbone': lr_backbone, 'backbone' : backbone, 'num_queries': 1,
@@ -95,18 +107,63 @@ def main(args):
     else:
         raise NotImplementedError
 
+    strong_background_aug = args.get('strong_background_aug', False)
+    rgb_aug = args.get('rgb_aug', False)
+    if args.get('shadow_aug'):
+        if not rgb_aug:
+            raise ValueError('--shadow_aug extends --rgb_aug; pass both')
+        rgb_aug = RGBAugmentConfig(p_shadow=0.3)
+    mask_aug = args.get('mask_aug', False)
+    occlusion_aug = args.get('occlusion_aug', False)
+    attention_target = policy_class == 'ACT' and policy_config['attn_guide_weight'] > 0
+    if attention_target and not 0 < policy_config['attn_guide_goal'] <= 1:
+        raise ValueError('--attn_guide_goal must be in (0, 1]')
+    if (rgb_aug or mask_aug or occlusion_aug or attention_target) and (image_mode or 'rgb') != 'rgb':
+        raise ValueError('--rgb_aug/--mask_aug/--occlusion_aug apply to RGB inputs only; use them with --image_mode rgb')
     train_dataloader, val_dataloader, stats, _ = load_data(
         dataset_dir, camera_names, batch_size_train, batch_size_val,
-        action_horizon=policy_config.get('num_queries', 1))
+        action_horizon=policy_config.get('num_queries', 1), strong_background_aug=strong_background_aug,
+        rgb_aug=rgb_aug, mask_aug=mask_aug, num_workers=args.get('num_workers', 4), occlusion_aug=occlusion_aug,
+        attention_target=attention_target)
     if episode_len is None:
         episode_len = int(train_dataloader.dataset.lengths.max())
     if policy_class == 'ACT':
         policy_config.update(training_image_config(image_mode or 'rgb', train_dataloader.dataset))
 
+    init_ckpt = args.get('init_ckpt')
+    epoch_offset = 0
+    if init_ckpt:
+        init_ckpt = Path(init_ckpt).resolve()
+        previous = yaml.safe_load(init_ckpt.with_name('config.yaml').read_text())
+        for key in ('policy_class', 'state_dim', 'camera_names'):
+            if previous[key] != {'policy_class': policy_class, 'state_dim': state_dim, 'camera_names': camera_names}[key]:
+                raise ValueError(f'--init_ckpt {key} differs: {previous[key]}')
+        for key in ('num_queries', 'hidden_dim', 'dim_feedforward', 'image_mode', 'separate_tactile_token'):
+            if previous['policy_config'].get(key) != policy_config.get(key):
+                raise ValueError(f"--init_ckpt policy_config.{key} differs: {previous['policy_config'].get(key)} "
+                                 f'vs {policy_config.get(key)}')
+        with np.load(init_ckpt.with_name('dataset_stats.npz')) as old:
+            for key in ('qpos_mean', 'qpos_std'):
+                if not np.allclose(old[key], stats[key]):
+                    raise ValueError(f'--init_ckpt was trained with different normalization ({key}); same dataset?')
+        # Number epochs after the previous run (unless it was itself a continuation of another one).
+        epoch_offset = previous.get('epoch_offset', 0) + previous['num_epochs']
+        init_ckpt = str(init_ckpt)
+
     _config = {
+        'init_ckpt': init_ckpt,
+        'epoch_offset': epoch_offset,
         'num_epochs': num_epochs,
         'ckpt_dir': ckpt_dir,
         'start_metric_splits': start_metric_splits,
+        'strong_background_aug': strong_background_aug,
+        'mask_aug': {k: list(v) if isinstance(v, tuple) else v for k, v in asdict(MaskAugmentConfig()).items()}
+        if mask_aug else False,
+        'mask_aug_regions': sorted(train_dataloader.dataset.region_masks.get(camera_names[0], {}))
+        if (mask_aug or occlusion_aug) else [],
+        'occlusion_aug': {k: list(v) if isinstance(v, tuple) else v for k, v in asdict(OcclusionAugmentConfig()).items()}
+        if occlusion_aug else False,
+        'rgb_aug': {k: list(v) if isinstance(v, tuple) else v for k, v in asdict(rgb_aug if isinstance(rgb_aug, RGBAugmentConfig) else RGBAugmentConfig()).items()} if rgb_aug else False,
         'dataset_dir': dataset_dir,
         'episode_len': episode_len,
         'state_dim': state_dim,
@@ -121,6 +178,8 @@ def main(args):
     }
 
     config = dict(**policy_config, **_config)
+    if image_mode == UNION_DEPTH_RGB:
+        shutil.copyfile(os.path.join(dataset_dir, 'depth.json'), os.path.join(ckpt_dir, 'depth.json'))
 
     # save config
     yaml_dir = os.path.join(ckpt_dir, 'config.yaml')
@@ -372,9 +431,10 @@ def get_image(ts, camera_names):
 
 
 def forward_pass(data, policy, device='cpu'):
-    image_data, qpos_data, action_data, is_pad = data
-    image_data, qpos_data, action_data, is_pad = image_data.to(device), qpos_data.to(device), action_data.to(device), is_pad.to(device)
-    return policy(qpos_data, image_data, action_data, is_pad) # TODO remove None
+    image_data, qpos_data, action_data, is_pad = (x.to(device) for x in data[:4])
+    if len(data) > 4:  # Training batches with --attn_guide_weight carry the attention target.
+        return policy(qpos_data, image_data, action_data, is_pad, attn_target=data[4].to(device))
+    return policy(qpos_data, image_data, action_data, is_pad)
 
 
 @torch.inference_mode()
@@ -417,6 +477,12 @@ def train_bc(train_dataloader, val_dataloader, config, run=None):
     set_seed(seed)
 
     policy = make_policy(policy_class, config)
+    offset = config.get('epoch_offset', 0)
+    if config.get('init_ckpt'):
+        # Continue from saved weights. The optimizer (AdamW, constant lr) starts fresh: its moment
+        # estimates rebuild within a few hundred steps.
+        policy.load_state_dict(torch.load(config['init_ckpt'], map_location='cpu', weights_only=True))
+        print(f"Initialized from {config['init_ckpt']}; epochs are numbered from {offset}")
     policy.to(device)
     optimizer = make_optimizer(policy_class, policy)
 
@@ -478,7 +544,7 @@ def train_bc(train_dataloader, val_dataloader, config, run=None):
             with open(path, 'a', newline='') as file:
                 for split, dataset in metric_datasets.items():
                     metrics = start_metrics(policy, dataset, device, train_dataloader.batch_size)
-                    row = {'epoch': epoch, 'split': split, **metrics}
+                    row = {'epoch': epoch + offset, 'split': split, **metrics}
                     writer = csv.DictWriter(file, fieldnames=row.keys())
                     if file.tell() == 0:
                         writer.writeheader()
@@ -489,11 +555,11 @@ def train_bc(train_dataloader, val_dataloader, config, run=None):
                     tracked.update({f'start_metrics/{split}_{key}': value for key, value in metrics.items()})
         if run is not None:
             run.log({
-                'epoch': epoch,
+                'epoch': epoch + offset,
                 **tracked,
                 **{f'train/{key}': value.item() for key, value in epoch_summary.items()},
                 **{f'val/{key}': value.item() for key, value in validation_history[-1].items()},
-            }, step=epoch)
+            }, step=epoch + offset)
         print(f'Train loss: {epoch_train_loss:.5f}')
         summary_string = ''
         for k, v in epoch_summary.items():
@@ -501,7 +567,7 @@ def train_bc(train_dataloader, val_dataloader, config, run=None):
         print(summary_string)
 
         if epoch % 1000 == 0 and epoch != 0:
-            ckpt_path = os.path.join(ckpt_dir, f'policy_epoch_{epoch}_seed_{seed}.ckpt')
+            ckpt_path = os.path.join(ckpt_dir, f'policy_epoch_{epoch + offset}_seed_{seed}.ckpt')
             torch.save(policy.state_dict(), ckpt_path)
             plot_history(train_history, validation_history, epoch, ckpt_dir, seed)
 
@@ -509,9 +575,9 @@ def train_bc(train_dataloader, val_dataloader, config, run=None):
     torch.save(policy.state_dict(), ckpt_path)
 
     best_epoch, min_val_loss, best_state_dict = best_ckpt_info
-    ckpt_path = os.path.join(ckpt_dir, f'policy_epoch_{best_epoch}_seed_{seed}.ckpt')
+    ckpt_path = os.path.join(ckpt_dir, f'policy_epoch_{best_epoch + offset}_seed_{seed}.ckpt')
     torch.save(best_state_dict, ckpt_path)
-    print(f'Training finished:\nSeed {seed}, val loss {min_val_loss:.6f} at epoch {best_epoch}')
+    print(f'Training finished:\nSeed {seed}, val loss {min_val_loss:.6f} at epoch {best_epoch + offset}')
 
     # save training curves
     plot_history(train_history, validation_history, num_epochs, ckpt_dir, seed)
@@ -525,9 +591,10 @@ def plot_history(train_history, validation_history, num_epochs, ckpt_dir, seed):
         plot_path = os.path.join(ckpt_dir, f'train_val_{key}_seed_{seed}.png')
         plt.figure()
         train_values = [summary[key].item() for summary in train_history]
-        val_values = [summary[key].item() for summary in validation_history]
         plt.plot(np.linspace(0, num_epochs-1, len(train_history)), train_values, label='train')
-        plt.plot(np.linspace(0, num_epochs-1, len(validation_history)), val_values, label='validation')
+        if validation_history and key in validation_history[0]:  # attn_* terms exist in training only
+            val_values = [summary[key].item() for summary in validation_history]
+            plt.plot(np.linspace(0, num_epochs-1, len(validation_history)), val_values, label='validation')
         # plt.ylim([-0.1, 1])
         plt.tight_layout()
         plt.legend()
@@ -551,11 +618,36 @@ def training_parser():
     parser.add_argument('--seed', action='store', type=int, help='seed', default=0)
     parser.add_argument('--num_epochs', action='store', type=int, help='num_epochs', default=5000)
     parser.add_argument('--wandb', action='store_true', help='Log training history to Weights & Biases')
+    parser.add_argument('--strong_background_aug', action='store_true',
+                        help='Use stronger luminance noise and blending inside training background masks')
+    parser.add_argument('--init_ckpt', type=Path,
+                        help='Continue training from these weights (e.g. a previous policy_last.ckpt); '
+                             '--num_epochs then counts additional epochs')
+    parser.add_argument('--num_workers', type=int, default=4, help='Training DataLoader workers')
+    parser.add_argument('--mask_aug', action='store_true',
+                        help='Mask-guided recoloring of garment/body (and background if a robot mask exists); '
+                             'needs camera_right_{sock,foot}.packbits.npy, see src/mask_augment.py')
+    parser.add_argument('--attn_guide_weight', type=float, default=0.0,
+                        help='Stage D-2: weight of the attention-guidance loss on decoder layer 1 cross-attention '
+                             '(0 = off; try 0.05). Needs camera_right_{sock,foot,gripper}.packbits.npy')
+    parser.add_argument('--attn_guide_goal', type=float, default=0.5,
+                        help='D-2 hinge: no loss once this share of image attention is on the target tokens')
+    parser.add_argument('--attn_guide_min_cover', type=float, default=0.1,
+                        help='D-2: a token is a target when the protected region covers this fraction of its cell')
+    parser.add_argument('--occlusion_aug', action='store_true',
+                        help='Stage C-2: random erasing and distractor objects outside the gripper and the '
+                             'garment-body contact zone; needs camera_right_{sock,foot,gripper}.packbits.npy')
+    parser.add_argument('--shadow_aug', action='store_true',
+                        help='With --rgb_aug: also cast random soft shadows (p=0.3)')
+    parser.add_argument('--rgb_aug', action='store_true',
+                        help='Mask-free RGB augmentation (shift/rotate/scale, color, blur/noise/JPEG); see src/rgb_augment.py')
     parser.add_argument('--start_metric_splits', nargs='+', choices=['train', 'test', 'eval'],
                         help='Record first-five J4 MAE and initial 14-arm-joint pass rate after each epoch')
     parser.add_argument('--lr', action='store', type=float, help='lr', default=1e-5)
 
     # for ACT
+    parser.add_argument('--separate_tactile_token', action='store_true',
+                        help='Embed tactile input separately from joint angles and torques (state_dim 36 or 216)')
     parser.add_argument('--kl_weight', action='store', type=int, help='KL Weight', default=10)
     parser.add_argument('--chunk_size', action='store', type=int, help='chunk_size', default=100)
     parser.add_argument('--image_mode', choices=tuple(ACTIVE_CHANNELS),

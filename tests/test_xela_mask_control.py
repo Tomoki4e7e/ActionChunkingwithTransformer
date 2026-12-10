@@ -16,6 +16,30 @@ import rt_control_ACT_xela_mask_depth as depth_live
 
 
 class MaskInputTest(unittest.TestCase):
+    def test_union_depth_rgb_preserves_background_and_each_prompted_object(self):
+        rgb = np.random.default_rng(4).integers(0, 256, (360, 480, 3), dtype=np.uint8)
+        masks = {}
+        for i, name in enumerate(live.UNION_IDS):
+            region = np.zeros(rgb.shape[:2], np.uint8)
+            region[100:130, 40*i:40*i+25] = 255
+            masks[name] = region
+        raw_depth = np.linspace(-1, 8, 360*480, dtype=np.float32).reshape(360, 480)
+        model = Mock()
+        model.infer_image.return_value = raw_depth
+        mode = depth_live.UNION_DEPTH_RGB
+        union = live.compose_image(rgb, masks, mode)
+        image = depth_live.DepthInput(model, 1., 6., mode)(rgb, union)
+        depth = (np.clip((raw_depth - 1) / 5, 0, 1) * 255).astype(np.uint8)
+        z = np.asarray(Image.fromarray(depth).resize(live.INPUT_SIZE, Image.Resampling.NEAREST))
+        expected = np.array(Image.fromarray(rgb).resize(live.INPUT_SIZE, Image.Resampling.BILINEAR))
+        for region in masks.values():
+            fg = np.asarray(Image.fromarray(region).resize(live.INPUT_SIZE, Image.Resampling.NEAREST)) > 0
+            expected[fg] = z[fg, None]
+        np.testing.assert_array_equal(image, expected)
+        del masks['left_gripper']
+        with self.assertRaisesRegex(live.TrackingLost, 'left_gripper'):
+            live.compose_image(rgb, masks, mode)
+
     def test_masked_depth_matches_training_resampling(self):
         rng = np.random.default_rng(31)
         rgb = rng.integers(0, 256, (349, 497, 3), dtype=np.uint8)

@@ -15,10 +15,12 @@ from PIL import Image
 import torch
 
 import rt_control_ACT_xela as xela
+from image_input import UNION_DEPTH_RGB
 
 
 MASK_MODES = ('sock_only', 'sock_foot', 'sock_foot_luma')
 OBJECT_IDS = {'sock': 1, 'foot': 2}
+UNION_IDS = {**OBJECT_IDS, 'left_arm': 3, 'left_gripper': 4, 'right_arm': 5, 'right_gripper': 6}
 INPUT_SIZE = (320, 240)
 
 
@@ -76,19 +78,26 @@ def select_points(bgr, name, shutting_down):
 
 
 def compose_image(rgb, masks, mode):
-    """Use the notebook's channel order, 0/255 mask encoding and resampling."""
-    if mode not in MASK_MODES:
+    """Align each required mask, returning either image channels or the depth foreground."""
+    if mode not in (*MASK_MODES, UNION_DEPTH_RGB):
         raise ValueError(f'Unsupported image mode: {mode}')
     width, height = INPUT_SIZE
-    pixels = np.zeros((height, width, 3), dtype=np.uint8)
-    objects = ('sock',) if mode == 'sock_only' else ('sock', 'foot')
-    for channel, name in enumerate(objects):
+    objects = UNION_IDS if mode == UNION_DEPTH_RGB else OBJECT_IDS
+    if mode == 'sock_only':
+        objects = ('sock',)
+    resized = []
+    for name in objects:
         mask = masks.get(name)
         if mask is None or mask.shape != rgb.shape[:2]:
             raise TrackingLost(f'Missing or misaligned {name} mask')
-        pixels[..., channel] = Image.fromarray(mask).resize(INPUT_SIZE, Image.Resampling.NEAREST)
-        if not pixels[..., channel].any():
+        small = np.asarray(Image.fromarray(mask).resize(INPUT_SIZE, Image.Resampling.NEAREST))
+        if not small.any():
             raise TrackingLost(f'Empty {name} mask at ACT resolution')
+        resized.append(small)
+    if mode == UNION_DEPTH_RGB:
+        return np.logical_or.reduce(resized)
+    pixels = np.zeros((height, width, 3), dtype=np.uint8)
+    pixels[..., :len(resized)] = np.stack(resized, axis=-1)
     if mode == 'sock_foot_luma':
         pixels[..., 2] = Image.fromarray(rgb).convert('L').resize(INPUT_SIZE, Image.Resampling.BILINEAR)
     return pixels
@@ -98,7 +107,8 @@ class MaskTracker:
     def __init__(self, predictor, mode, prompt, threshold):
         self.predictor = predictor
         self.mode = mode
-        self.names = ('sock',) if mode == 'sock_only' else ('sock', 'foot')
+        self.ids = UNION_IDS if mode == UNION_DEPTH_RGB else OBJECT_IDS
+        self.names = ('sock',) if mode == 'sock_only' else tuple(self.ids)
         self.prompt = prompt
         self.threshold = threshold
         self.shape = None
@@ -114,7 +124,7 @@ class MaskTracker:
             raise TrackingLost('Invalid SAM 2 mask scores')
         masks = (logits[:, 0] > self.threshold).to(torch.uint8).mul_(255).cpu().numpy()
         by_id = dict(zip(ids, masks))
-        return compose_image(rgb, {name: by_id.get(OBJECT_IDS[name]) for name in self.names}, self.mode)
+        return compose_image(rgb, {name: by_id.get(self.ids[name]) for name in self.names}, self.mode)
 
     def predict(self, bgr):
         if self.shape is None:
@@ -126,7 +136,7 @@ class MaskTracker:
                         or not ((points >= 0) & (points < (bgr.shape[1], bgr.shape[0]))).all()):
                     raise ValueError(f'Invalid {name} prompt for camera size {bgr.shape[1]} x {bgr.shape[0]}')
                 _, ids, logits = self.predictor.add_new_points(
-                    frame_idx=0, obj_id=OBJECT_IDS[name], points=points, labels=np.asarray(labels, np.int32))
+                    frame_idx=0, obj_id=self.ids[name], points=points, labels=np.asarray(labels, np.int32))
             self.shape = bgr.shape
             return ids, logits
         if bgr.shape != self.shape:
@@ -251,6 +261,9 @@ class ChunkPrefetch:
 
     def _background(self, rgb, state, oldest, stamp, generation):
         try:
+            if self.args.device > 0:
+                # The SAM and depth backends allocate on the thread's current CUDA device.
+                torch.cuda.set_device(self.args.device)
             prepared, expired = self._compute(rgb, state, oldest, stamp, generation)
         except TrackingLost as error:
             with self.lock:
@@ -289,7 +302,7 @@ def _query_vision(tracker, depth_input, args, rgb, oldest):
     try:
         pixels = tracker.process(rgb)
     except TrackingLost as error:
-        raise TrackingLost(f'{error}. Restart with new sock/foot prompts.') from error
+        raise TrackingLost(f'{error}. Restart with new object prompts.') from error
     segmented = time.monotonic()
     segmentation_ms = (segmented - begin) * 1000
     if segmented - oldest > args.max_age:
@@ -482,7 +495,7 @@ def run_steps(rospy, args, policy, obs, commands, *, tracker, depth_input=None):
 
 def build_tracker(args, mode, shutting_down):
     def prompt(bgr, name):
-        points = args.sock_point if name == 'sock' else args.foot_point
+        points = getattr(args, f'{name}_point')
         if points:
             return points, [1] * len(points)
         return select_points(bgr, name, shutting_down)
@@ -520,10 +533,9 @@ def mask_parser(description=__doc__, modes=MASK_MODES):
     parser.add_argument('--sam2-config', default='sam2_hiera_s.yaml')
     parser.add_argument('--sam2-checkpoint', type=Path, help='Default: <sam2-root>/checkpoints/sam2_hiera_small.pt')
     parser.add_argument('--mask-threshold', type=float, default=0.2, help='SAM 2 mask logit threshold')
-    for name in OBJECT_IDS:
-        parser.add_argument(f'--{name}-point', nargs=2, action='append', type=int, metavar=('X', 'Y'),
+    for name in (UNION_IDS if UNION_DEPTH_RGB in modes else OBJECT_IDS):
+        parser.add_argument(f'--{name.replace("_", "-")}-point', nargs=2, action='append', type=int, metavar=('X', 'Y'),
                             help=f'Positive {name} point in original camera pixels (repeatable; default: click)')
-    parser.add_argument('--save-inputs', action='store_true', help='Save 320x240 composite PNGs alongside the CSV')
     return parser
 
 
