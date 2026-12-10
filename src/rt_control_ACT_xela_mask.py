@@ -187,9 +187,9 @@ class ChunkPrefetch:
         self.invalidate()
         self._raise_if_failed()
 
-    def infer(self, rgb, state, oldest, stamp):
+    def infer(self, rgb, state, oldest, stamp, timestep):
         try:
-            prepared, expired = self._compute(rgb, state, oldest, stamp, self.generation)
+            prepared, expired = self._compute(rgb, state, oldest, stamp, self.generation, timestep)
         except TrackingLost:
             self.policy.reset()
             raise
@@ -198,11 +198,11 @@ class ChunkPrefetch:
         self._remember(prepared)
         return prepared, None
 
-    def start(self, rgb, state, oldest, stamp):
+    def start(self, rgb, state, oldest, stamp, timestep):
         generation = self.generation
         self.thread = threading.Thread(
             target=self._background,
-            args=(np.ascontiguousarray(rgb), np.array(state, copy=True), oldest, stamp, generation),
+            args=(np.ascontiguousarray(rgb), np.array(state, copy=True), oldest, stamp, generation, timestep),
             daemon=True)
         self.thread.start()
 
@@ -259,12 +259,12 @@ class ChunkPrefetch:
         if error is not None:
             raise error
 
-    def _background(self, rgb, state, oldest, stamp, generation):
+    def _background(self, rgb, state, oldest, stamp, generation, timestep):
         try:
             if self.args.device > 0:
                 # The SAM and depth backends allocate on the thread's current CUDA device.
                 torch.cuda.set_device(self.args.device)
-            prepared, expired = self._compute(rgb, state, oldest, stamp, generation)
+            prepared, expired = self._compute(rgb, state, oldest, stamp, generation, timestep)
         except TrackingLost as error:
             with self.lock:
                 self.lost = error
@@ -279,7 +279,7 @@ class ChunkPrefetch:
             self.staged = prepared
             self.expired = expired
 
-    def _compute(self, rgb, state, oldest, stamp, generation):
+    def _compute(self, rgb, state, oldest, stamp, generation, timestep):
         begin = time.monotonic()
         kind, segmentation_ms, pixels, depth_ms = _query_vision(
             self.tracker, self.depth_input, self.args, rgb, oldest)
@@ -287,7 +287,7 @@ class ChunkPrefetch:
             return None, None
         if kind != 'ok':
             return None, kind
-        actions = self.policy.adopted_actions(pixels, state)
+        actions = self.policy.adopted_actions(pixels, state, timestep)
         ready = time.monotonic()
         if generation != self.generation:
             return None, None
@@ -333,7 +333,8 @@ def run_steps(rospy, args, policy, obs, commands, *, tracker, depth_input=None):
     rate = rospy.Rate(args.control_freq)
     filters = xela.StateFilter()
     step, last_stamp = 0, None
-    queued = (getattr(policy, 'temporal_agg', False) is not True
+    adaptive = getattr(getattr(policy, 'aac', None), 'mode', None) == 'adaptive'
+    queued = (not adaptive and getattr(policy, 'temporal_agg', False) is not True
               and isinstance(getattr(policy, 'pending', None), deque))
     prefetch = ChunkPrefetch(policy, tracker, depth_input, args) if queued else None
     rospy.loginfo(f'ACT {policy.image_mode}, SAM 2 when refreshing a chunk, '
@@ -381,7 +382,7 @@ def run_steps(rospy, args, policy, obs, commands, *, tracker, depth_input=None):
                 pixels = None
                 depth_ms = 0.
         depth_stats = [query, depth_ms] if depth_input is not None else []
-        offset, prediction = policy.step(pixels, state)
+        offset, prediction = policy.step(pixels, state, step)
         ready = time.monotonic()
         if ready - oldest > args.max_age:
             reset_stream()
@@ -391,7 +392,7 @@ def run_steps(rospy, args, policy, obs, commands, *, tracker, depth_input=None):
         publish(prediction, offset, stamp, (ready - stamp) * 1000, segmentation_ms, depth_stats,
                 pixels if query else None, state)
 
-    def temporal_tick(rgb, oldest, stamp, angles, torque, touch):
+    def query_tick(rgb, oldest, stamp, angles, torque, touch):
         state = filters.observe(angles, torque, touch)
         if state is None:
             rate.sleep()
@@ -411,7 +412,7 @@ def run_steps(rospy, args, policy, obs, commands, *, tracker, depth_input=None):
                 rate.sleep()
                 return
         depth_stats = [query, depth_ms] if depth_input is not None else []
-        offset, prediction = policy.step(pixels, state)
+        offset, prediction = policy.step(pixels, state, step)
         ready = time.monotonic()
         if ready - oldest > args.max_age:
             reset_stream()
@@ -438,7 +439,7 @@ def run_steps(rospy, args, policy, obs, commands, *, tracker, depth_input=None):
             prefetch.install(prepared)
         if not policy.pending:
             try:
-                prepared, expired = prefetch.infer(rgb, state, oldest, stamp)
+                prepared, expired = prefetch.infer(rgb, state, oldest, stamp, step)
             except TrackingLost:
                 raise
             if prepared is None:
@@ -448,7 +449,7 @@ def run_steps(rospy, args, policy, obs, commands, *, tracker, depth_input=None):
                 return
             prefetch.install(prepared)
         if prefetch.should_prefetch(step):
-            prefetch.start(rgb, state, oldest, stamp)
+            prefetch.start(rgb, state, oldest, stamp, step)
         prediction, offset, meta = prefetch.pop()
         if meta is None:
             depth_stats = [False, 0.] if depth_input is not None else []
@@ -484,8 +485,8 @@ def run_steps(rospy, args, policy, obs, commands, *, tracker, depth_input=None):
                 last_stamp = stamp
                 if prefetch is not None:
                     chunk_tick(rgb, oldest, stamp, angles, torque, touch)
-                elif getattr(policy, 'temporal_agg', False) is True:
-                    temporal_tick(rgb, oldest, stamp, angles, torque, touch)
+                elif adaptive or getattr(policy, 'temporal_agg', False) is True:
+                    query_tick(rgb, oldest, stamp, angles, torque, touch)
                 else:
                     legacy_tick(rgb, oldest, stamp, angles, torque, touch)
     finally:

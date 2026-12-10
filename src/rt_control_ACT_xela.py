@@ -17,6 +17,7 @@ from PIL import Image
 from scipy.signal import savgol_coeffs
 
 from policy import ACTPolicy
+from aac_inference import AACInference, add_aac_options, resolve_aac
 
 
 JOINT_NAMES = (
@@ -156,10 +157,12 @@ class StateFilter:
 
 class ChunkPolicy:
     image_modes = ('rgb',)
+    aac = None
 
     def __init__(self, checkpoint, device, adoption_length, temporal_agg, agg_weight, agg_steps):
         with checkpoint.with_name('config.yaml').open() as file:
             config = yaml.safe_load(file)
+        self.aac_settings = config.get('adaptive_chunking', {})
         self.image_mode = config.get('image_mode', 'rgb')
         if self.image_mode not in self.image_modes:
             raise ValueError(f'Checkpoint image_mode={self.image_mode}; this controller accepts {self.image_modes}')
@@ -193,6 +196,19 @@ class ChunkPolicy:
         if (self.qstd <= 0).any() or (self.astd <= 0).any():
             raise ValueError('Invalid checkpoint normalization standard deviations')
 
+    def configure_aac(self, args, episode_id=None):
+        mode, config = resolve_aac(self.aac_settings, args, self.num_queries, self.temporal_agg)
+        if config is not None:
+            planner = AACInference(mode, config, args.output, episode_id or args.output.name)
+            try:
+                rgb = np.full((240, 320, 3), 128, dtype=np.uint8)
+                qpos, image = self._policy_inputs(rgb, self.qmean)
+                planner.warmup(self.model, qpos, image, self._action_reference(self.qmean))
+            except BaseException:
+                planner.close()
+                raise
+            self.aac = planner
+
     def warmup(self):
         """Pay the first-forward CUDA cost before observation ages are measured."""
         rgb = np.full((240, 320, 3), 128, dtype=np.uint8)
@@ -217,20 +233,35 @@ class ChunkPolicy:
             return self.time % self.agg_steps == 0
         return not self.pending
 
-    def adopted_actions(self, rgb, state):
+    @torch.inference_mode()
+    def adopted_actions(self, rgb, state, timestep=0):
         """Return the next adopted actions without consuming the queued chunk."""
-        raw = self._normalized_chunk(rgb, state)[:self.length]
-        actions = np.asarray(raw) * self.astd + self.amean
-        if actions.shape != (self.length, 216) or not np.isfinite(actions).all():
+        raw, length = self._query(rgb, state, timestep)
+        actions = np.asarray(raw[:length]) * self.astd + self.amean
+        if actions.shape != (length, 216) or not np.isfinite(actions).all():
             raise ValueError('Nonfinite ACT prediction')
         return np.array(actions, dtype=np.float64, copy=True)
 
-    def _normalized_chunk(self, rgb, state):
+    def _policy_inputs(self, rgb, state):
         pixels = np.asarray(Image.fromarray(rgb).resize((320, 240), Image.BILINEAR))
         image = torch.tensor(pixels, device=self.device).permute(2, 0, 1).float() / 255
         qpos = torch.as_tensor((state - self.qmean) / self.qstd,
                                dtype=torch.float32, device=self.device)
-        chunk = self.model(qpos[None], image[None, None])[0].detach().cpu().numpy()
+        return qpos[None], image[None, None]
+
+    def _action_reference(self, state):
+        return torch.as_tensor((state - self.amean) / self.astd, device=self.device, dtype=torch.float32)
+
+    def _query(self, rgb, state, timestep):
+        if self.aac is None:
+            return self._normalized_chunk(rgb, state), self.length
+        qpos, image = self._policy_inputs(rgb, state)
+        reference = self._action_reference(state)
+        return self.aac.query(self.model, qpos, image, reference, timestep, self.length)
+
+    def _normalized_chunk(self, rgb, state):
+        qpos, image = self._policy_inputs(rgb, state)
+        chunk = self.model(qpos, image)[0].detach().cpu().numpy()
         if chunk.shape != (self.num_queries, 216) or not np.isfinite(chunk).all():
             raise ValueError('Nonfinite or unexpected ACT prediction')
         return chunk
@@ -242,23 +273,22 @@ class ChunkPolicy:
         return action
 
     @torch.inference_mode()
-    def step(self, rgb, state):
+    def step(self, rgb, state, timestep=0):
         if self.temporal_agg:
-            return self._ensemble_step(rgb, state)
+            return self._ensemble_step(rgb, state, timestep)
         if self.needs_query():
-            raw = self._normalized_chunk(rgb, state)[:self.length]
-            actions = raw * self.astd + self.amean
-            if not np.isfinite(actions).all():
-                raise ValueError('Nonfinite ACT prediction')
+            actions = self.adopted_actions(rgb, state, timestep)
             self.pending.extend(actions)
-        offset = self.length - len(self.pending)
+            self.active_length = len(actions)
+        offset = self.active_length - len(self.pending)
         return offset, self.pending.popleft()
 
-    def _ensemble_step(self, rgb, state):
+    def _ensemble_step(self, rgb, state, timestep):
         """Match test.py: oldest covering query has weight 1, then exp(-k), exp(-2k), ..."""
         t = self.time
         if self.needs_query():
-            self.chunks.append((t, self._normalized_chunk(rgb, state)))
+            chunk, _ = self._query(rgb, state, timestep)
+            self.chunks.append((t, chunk))
         while self.chunks and t - self.chunks[0][0] >= self.num_queries:
             self.chunks.popleft()
         covered = [chunk[t - query] for query, chunk in self.chunks if 0 <= t - query < self.num_queries]
@@ -446,9 +476,12 @@ def run_controller(rospy, args, policy, step_loop):
             for bus, url in [('can0', args.xela_can0), ('can1', args.xela_can1)]:
                 threading.Thread(target=follow, args=(bus, url), daemon=True).start()
 
+        policy.configure_aac(args)
         step_loop(rospy, args, policy, obs, commands)
     finally:
         close()
+        if policy.aac is not None:
+            policy.aac.close()
 
 
 def run_steps(rospy, args, policy, obs, commands):
@@ -465,7 +498,9 @@ def run_steps(rospy, args, policy, obs, commands):
     step = 0
     last_image = None
     tactile_source = args.tactile_topic or f'{args.xela_can0}, {args.xela_can1}'
-    if args.temporal_agg:
+    if policy.aac is not None and policy.aac.mode == 'adaptive':
+        mode = f'adaptive AAC horizon {policy.aac.config.min_chunk_size}–{policy.aac.config.max_chunk_size}'
+    elif args.temporal_agg:
         mode = (f'temporal ensemble weight={args.temporal_agg_weight}, '
                 f'query every {args.temporal_agg_steps} step(s)')
     else:
@@ -484,14 +519,15 @@ def run_steps(rospy, args, policy, obs, commands):
                 last_image = None
             frame, waiting = obs.snapshot(now, args.max_age, last_image)
             if frame is None:
-                policy.pending.clear()
+                if waiting != 'no new right camera frame' or policy.aac is None or policy.aac.mode != 'adaptive':
+                    policy.pending.clear()
                 rospy.logwarn_throttle(5, f'Waiting for inputs: {waiting}')
             else:
                 last_image, oldest, rgb, angles, torque, touch = frame
                 state = filters.observe(angles, torque, touch)
                 if state is not None:
                     started = time.monotonic()
-                    offset, prediction = policy.step(rgb, state)
+                    offset, prediction = policy.step(rgb, state, step)
                     inferred = time.monotonic()
                     command = [None] * len(JOINT_NAMES)
                     if commands is not None:
@@ -535,6 +571,7 @@ def controller_parser(description=__doc__):
                         help='Save each 320x240 model-input PNG next to inference.csv')
     parser.add_argument('--output', type=Path, default=Path('output/online') /
                         datetime.now().strftime('act_xela_%Y%m%d_%H%M%S_%f'))
+    add_aac_options(parser)
     return parser
 
 

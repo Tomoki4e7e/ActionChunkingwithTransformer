@@ -33,3 +33,25 @@ python3 src/rt_control_ACT.py --xela --ckpt_path $CONT \
     --dataset_dir dataset/online_eval/v4_rgb --split online --stride 5 --out output/sensitivity_eval/online
   python src/attention_eval.py --heat decoder --ckpt $NONE $D2 $CONT \
     --dataset_dir dataset/online_eval/v4_rgb --split online --stride 5 --out output/attention_eval/online
+
+CKPT=log/sock_v4/rgb_tactile_token/20261209_1830_13/policy_best.ckpt
+  ALPHA=0.5628591
+ 
+  1. 実機のセンサー入力でshadow推論する（指令送信なし）
+ 
+  python3 src/rt_control_ACT.py --xela --ckpt_path "$CKPT" \
+    --aac-mode shadow --aac-motion-alpha "$ALPHA" --aac-max-chunk-size 5 \
+    --adoption_length 5 --control_freq 10 --device 0
+ 
+  固定長5で推論しながら、AACが選ぶ長さを output/online/act_xela_<日時>/aac.jsonl に記録します。
+ 
+  2. AACが選んだ長さで実機に指令を送る
+ 
+  python3 src/rt_control_ACT.py --xela --ckpt_path "$CKPT" \
+    --aac-mode adaptive --aac-motion-alpha "$ALPHA" --aac-max-chunk-size 5 \
+    --control_freq 10 --device 0 --execute
+
+  python3 src/rt_control_ACT.py --xela --ckpt_path "$NONE" \
+    --aac-mode adaptive --aac-motion-alpha "$ALPHA" --aac-max-chunk-size 50 \
+    --control_freq 10 --steps 600 --device 0 \
+    --save-inputs --execute --output output/online/eval_none_aac_5cm_01

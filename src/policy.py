@@ -79,6 +79,32 @@ class ACTPolicy(nn.Module):
             a_hat, _, (_, _) = self.model(qpos, image, env_state) # no action, sample from prior
             return a_hat
 
+    @torch.inference_mode()
+    def predict_chunk(self, qpos, image, latent_sample=None):
+        if self.training:
+            raise ValueError('Call eval() before predicting action chunks')
+        chunk, _, _ = self.model(qpos, self.image_input(image), None, latent_sample=latent_sample)
+        return chunk
+
+    @torch.inference_mode()
+    def sample_action_chunks(self, qpos, image, num_samples, candidate_batch_size=None):
+        """Sample the prior for one snapshot, expanding only the batch axis."""
+        if self.training or qpos.shape[0] != 1 or image.shape[0] != 1:
+            raise ValueError('Sampling requires eval mode and one observation')
+        batch_size = num_samples if candidate_batch_size is None else candidate_batch_size
+        if num_samples < 2 or batch_size < 1:
+            raise ValueError('Expected at least two samples and a positive candidate batch size')
+        image = self.image_input(image)
+        z = torch.randn(num_samples, self.model.latent_dim, device=qpos.device,
+                        dtype=self.model.latent_out_proj.weight.dtype)
+        chunks = []
+        for latent in z.split(batch_size):
+            n = len(latent)
+            chunk, _, _ = self.model(qpos.expand(n, *qpos.shape[1:]),
+                                     image.expand(n, *image.shape[1:]), None, latent_sample=latent)
+            chunks.append(chunk)
+        return torch.cat(chunks)
+
     def configure_optimizers(self):
         return self.optimizer
 

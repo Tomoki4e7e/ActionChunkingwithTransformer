@@ -87,7 +87,7 @@ class DETRVAE(nn.Module):
         self.latent_out_proj = nn.Linear(self.latent_dim, hidden_dim) # project latent sample to embedding
         self.additional_pos_embed = nn.Embedding(prefix_len, hidden_dim)
 
-    def forward(self, qpos, image, env_state, actions=None, is_pad=None):
+    def forward(self, qpos, image, env_state, actions=None, is_pad=None, *, latent_sample=None):
         """
         qpos: batch, qpos_dim
         image: batch, num_cam, channel, height, width
@@ -122,7 +122,10 @@ class DETRVAE(nn.Module):
             latent_input = self.latent_out_proj(latent_sample)
         else:
             mu = logvar = None
-            latent_sample = torch.zeros([bs, self.latent_dim], dtype=torch.float32).to(qpos.device)
+            if latent_sample is None:
+                latent_sample = self.latent_out_proj.weight.new_zeros(bs, self.latent_dim)
+            elif latent_sample.shape != (bs, self.latent_dim):
+                raise ValueError(f'Expected latent_sample shaped {(bs, self.latent_dim)}, got {latent_sample.shape}')
             latent_input = self.latent_out_proj(latent_sample)
 
         if self.backbones is not None:

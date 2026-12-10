@@ -224,6 +224,10 @@ python3 src/rt_control_ACT.py --xela \
 - 既定は推論とCSV記録です。`--execute` を追加すると、ShareSetと同じ腕・手首・左右グリッパーのコントローラに関節目標を送ります。mimic関節はURDFから計算し、関節範囲と実測からの変位を確認します。`output/online/act_xela_<日時>/inference.csv` に観測、予測、チャンク内の採用位置、送信した目標を保存します。
 
 
+#### XELAでの Adaptive Action Chunking
+
+`--aac-mode shadow` で普段の指令系列を維持して選択長を記録し、`--aac-mode adaptive` で通常のACT予測の先頭 `h_star` ステップを採用できます。既定は無効です。RGB・マスク・深度版で同じオプションを使えます。[校正・記録再生・設定例](docs/AAC_XELA.md) と [チャネル対応表](docs/AAC_CODEMAP.md) を参照してください。
+
 #### v2の全体背景色拡張で学習したRGBモデル
 
 背景をランダムな単色で塗る拡張は学習時に行い、実機推論には右カメラの元のRGB画像を使います。上記のROS1・XELA環境で、リポジトリ直下から次を実行すると推論結果をCSVに記録します。
