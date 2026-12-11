@@ -34,7 +34,7 @@ def get_sinusoid_encoding_table(n_position, d_hid):
 class DETRVAE(nn.Module):
     """ This is the DETR module that performs object detection """
     def __init__(self, backbones, transformer, encoder, state_dim, num_queries, camera_names,
-                 separate_tactile_token=False):
+                 separate_tactile_token=False, proprio_dropout=0.0, tactile_dropout=0.0):
         """ Initializes the model.
         Parameters:
             backbones: torch module of the backbone to be used. See backbone.py
@@ -52,6 +52,16 @@ class DETRVAE(nn.Module):
         hidden_dim = transformer.d_model
         self.separate_tactile_token = separate_tactile_token
         self.proprio_dim = state_dim
+        # State-input dropout (training only): per sample, the decoder-side state token is zeroed
+        # (only its position embedding is left) so that the image has to carry the decision. The CVAE
+        # encoder still sees the full state; inference never drops.
+        for name, p in (('proprio_dropout', proprio_dropout), ('tactile_dropout', tactile_dropout)):
+            if not 0 <= p < 1:
+                raise ValueError(f'{name} must be in [0, 1), got {p}')
+        if tactile_dropout > 0 and not separate_tactile_token:
+            raise ValueError('tactile_dropout needs separate_tactile_token (the tactile values have no token of their own)')
+        self.proprio_dropout = proprio_dropout
+        self.tactile_dropout = tactile_dropout
         if separate_tactile_token:
             # Recorded channel order: joint angles, external torques, tactile values.
             if state_dim not in (36, 216) or backbones is None:
@@ -142,6 +152,10 @@ class DETRVAE(nn.Module):
             # proprioception features
             proprio_input = self.input_proj_robot_state(proprio)
             tactile_input = self.input_proj_tactile(tactile) if tactile is not None else None
+            if self.training:
+                proprio_input = drop_token(proprio_input, self.proprio_dropout)
+                if tactile_input is not None:
+                    tactile_input = drop_token(tactile_input, self.tactile_dropout)
             # fold camera dimension into width dimension
             src = torch.cat(all_cam_features, axis=3)
             pos = torch.cat(all_cam_pos, axis=3)
@@ -244,6 +258,14 @@ def build_encoder(args):
     return encoder
 
 
+def drop_token(token, p):
+    """Zero whole tokens (batch, hidden) with probability p per sample."""
+    if p <= 0:
+        return token
+    keep = (torch.rand(token.shape[0], 1, device=token.device) >= p).to(token.dtype)
+    return token * keep
+
+
 def build(args):
     state_dim = args.state_dim
 
@@ -266,6 +288,8 @@ def build(args):
         num_queries=args.num_queries,
         camera_names=args.camera_names,
         separate_tactile_token=getattr(args, 'separate_tactile_token', False),
+        proprio_dropout=getattr(args, 'proprio_dropout', 0.0) or 0.0,
+        tactile_dropout=getattr(args, 'tactile_dropout', 0.0) or 0.0,
     )
 
     n_parameters = sum(p.numel() for p in model.parameters() if p.requires_grad)

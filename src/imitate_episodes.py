@@ -100,6 +100,8 @@ def main(args):
                          'attn_guide_weight': args.get('attn_guide_weight') or 0.0,
                          'attn_guide_goal': args.get('attn_guide_goal') or 0.5,
                          'attn_guide_min_cover': args.get('attn_guide_min_cover') or 0.1,
+                         'proprio_dropout': args.get('proprio_dropout') or 0.0,
+                         'tactile_dropout': args.get('tactile_dropout') or 0.0,
                          }
     elif policy_class == 'CNNMLP':
         policy_config = {'lr': args['lr'], 'lr_backbone': lr_backbone, 'backbone' : backbone, 'num_queries': 1,
@@ -634,6 +636,12 @@ def training_parser():
                         help='D-2 hinge: no loss once this share of image attention is on the target tokens')
     parser.add_argument('--attn_guide_min_cover', type=float, default=0.1,
                         help='D-2: a token is a target when the protected region covers this fraction of its cell')
+    parser.add_argument('--proprio_dropout', type=float, default=0.0,
+                        help='Training only: per sample, zero the decoder state token (joint angles + torques; '
+                             'all of the state without --separate_tactile_token) with this probability, so the '
+                             'image must carry the decision (try 0.3). The CVAE encoder keeps the full state')
+    parser.add_argument('--tactile_dropout', type=float, default=0.0,
+                        help='Training only: the same for the tactile token (needs --separate_tactile_token)')
     parser.add_argument('--occlusion_aug', action='store_true',
                         help='Stage C-2: random erasing and distractor objects outside the gripper and the '
                              'garment-body contact zone; needs camera_right_{sock,foot,gripper}.packbits.npy')

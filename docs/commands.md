@@ -24,7 +24,11 @@ python3 src/rt_control_ACT.py --xela --ckpt_path $CONT \
 実機データの評価
   
   # 1) 変換:SAM2 でマスクを作り、評価用のデータにする(1 run あたり約1分)
-  python src/prepare_online_eval.py --runs output/online/eval_* --out dataset/online_eval/v4_rgb
+
+  OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 \
+    python src/prepare_online_eval.py \
+    --runs output/online/eval_* \
+    --out dataset/online_eval/v4_rgb
  
   # 2) マスクの確認:dataset/online_eval/v4_rgb/sheets/<run>.jpg
  
