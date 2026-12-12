@@ -6,9 +6,29 @@ from torch.nn import functional as F
 import torchvision.transforms as transforms
 
 from detr.main import build_ACT_model_and_optimizer, build_CNNMLP_model_and_optimizer
+from geometry_target import GEOM_DIM
 from image_input import ACTImageInput
 import IPython
 e = IPython.embed
+
+class GeometryHead(nn.Module):
+    """Garment geometry from image tokens: a few learned queries attend over the tokens (keys carry the
+    sine position embedding, so the pooled result can encode where things are), then an MLP regresses
+    the targets of geometry_target.py for every camera."""
+
+    def __init__(self, dim, out_dim, queries=4, heads=8, hidden=256):
+        super().__init__()
+        self.queries = nn.Parameter(torch.randn(queries, dim) * 0.02)
+        self.attn = nn.MultiheadAttention(dim, heads, batch_first=True)
+        self.mlp = nn.Sequential(nn.LayerNorm(queries * dim), nn.Linear(queries * dim, hidden), nn.ReLU(),
+                                 nn.Linear(hidden, out_dim))
+
+    def forward(self, tokens, pos):
+        """tokens (B, N, dim), pos (1 or B, N, dim) -> (B, out_dim)."""
+        queries = self.queries.expand(tokens.shape[0], -1, -1)
+        pooled, _ = self.attn(queries, tokens + pos, tokens, need_weights=False)
+        return self.mlp(pooled.flatten(1))
+
 
 class ACTPolicy(nn.Module):
     def __init__(self, args_override, *, model_argv=None):
@@ -27,6 +47,58 @@ class ACTPolicy(nn.Module):
         self._decoder_attn = None
         if self.attn_guide_weight > 0:
             self.model.transformer.decoder.layers[0].multihead_attn.register_forward_hook(self._keep_attention)
+        # Auxiliary geometry loss (geometry_target.py): the head reads the image tokens through forward hooks,
+        # either the projected backbone features (image only) or the transformer-encoder output for them.
+        self.geom_aux_weight = args_override.get('geom_aux_weight', 0.0) or 0.0
+        self.geom_aux_source = args_override.get('geom_aux_source', 'backbone') or 'backbone'
+        self._capture = False
+        self._tokens, self._pos, self._memory = [], [], None
+        if self.geom_aux_weight > 0:
+            if self.model.backbones is None:
+                raise ValueError('--geom_aux_weight needs a camera ACT')
+            if self.geom_aux_source not in ('backbone', 'memory'):
+                raise ValueError(f'geom_aux_source must be backbone or memory, got {self.geom_aux_source}')
+            dim = self.model.transformer.d_model
+            self.geom_head = GeometryHead(dim, GEOM_DIM * len(self.model.camera_names))
+            self.model.input_proj.register_forward_hook(self._keep_tokens)
+            self.model.backbones[0].register_forward_hook(self._keep_pos)
+            if self.geom_aux_source == 'memory':
+                self.model.transformer.encoder.register_forward_hook(self._keep_memory)
+            # The DETR optimizer only holds the model's parameters; the head learns at the transformer lr.
+            self.optimizer.add_param_group({'params': list(self.geom_head.parameters()),
+                                            'lr': args_override['lr']})
+
+    def _keep_tokens(self, module, inputs, output):
+        if self._capture:
+            self._tokens.append(output)  # (B, dim, h, w) per camera
+
+    def _keep_pos(self, module, inputs, output):
+        if self._capture:
+            self._pos.append(output[1][0])  # (1, dim, h, w) per camera
+
+    def _keep_memory(self, module, inputs, output):
+        if self._capture:
+            self._memory = output  # (prefix + tokens, B, dim)
+
+    def geometry_prediction(self):
+        """Geometry predicted from the image tokens captured in the last forward pass: (B, cams * GEOM_DIM)."""
+        tokens = torch.cat(self._tokens, dim=3).flatten(2).transpose(1, 2)  # cameras side by side, as the model
+        pos = torch.cat(self._pos, dim=3).flatten(2).transpose(1, 2)
+        if self.geom_aux_source == 'memory':
+            tokens = self._memory[-tokens.shape[1]:].transpose(0, 1)  # image tokens follow the prefix
+        return self.geom_head(tokens, pos)
+
+    def geometry_loss(self, target, valid, image_size):
+        """Smooth L1 over the defined entries. target/valid: (B, cams, GEOM_DIM). Also the mean absolute
+        error in pixels (x entries scaled by W/10, y entries by H/10) for monitoring."""
+        pred = self.geometry_prediction().view_as(target)
+        valid = valid.float()
+        count = valid.sum().clamp_min(1)
+        loss = (F.smooth_l1_loss(pred, target, beta=0.1, reduction='none') * valid).sum() / count
+        height, width = image_size
+        px = torch.tensor([width / 10, height / 10], device=target.device).repeat(GEOM_DIM // 2)
+        err_px = ((pred - target).abs() * px * valid).sum() / count
+        return loss, err_px.detach()
 
     def _keep_attention(self, module, inputs, output):
         self._decoder_attn = output[1] if self.training else None  # (batch, queries, memory), heads averaged
@@ -51,9 +123,13 @@ class ACTPolicy(nn.Module):
         loss = (loss.mean(1) * has_target).sum() / has_target.sum().clamp_min(1)
         return loss, share.mean().detach(), cells.mean().detach()
 
-    def __call__(self, qpos, image, actions=None, is_pad=None, attn_target=None):
+    def __call__(self, qpos, image, actions=None, is_pad=None, attn_target=None, geom_target=None, geom_valid=None):
         env_state = None
+        image_size = image.shape[-2:]
         image = self.image_input(image)
+        use_geometry = geom_target is not None and self.geom_aux_weight > 0 and self.training
+        self._capture = use_geometry
+        self._tokens, self._pos, self._memory = [], [], None
         if actions is not None: # training time
             actions = actions[:, :self.model.num_queries]
             is_pad = is_pad[:, :self.model.num_queries]
@@ -73,6 +149,13 @@ class ACTPolicy(nn.Module):
                 loss_dict['attn_target_share'] = share  # monitoring: image attention inside target
                 loss_dict['attn_target_area'] = area    # monitoring: token share of the target
                 loss_dict['loss'] = loss_dict['loss'] + self.attn_guide_weight * guide
+            if use_geometry:
+                geom, err_px = self.geometry_loss(geom_target, geom_valid, image_size)
+                loss_dict['geom_aux'] = geom
+                loss_dict['geom_err_px'] = err_px  # monitoring: mean absolute error in pixels
+                loss_dict['loss'] = loss_dict['loss'] + self.geom_aux_weight * geom
+            self._capture = False
+            self._tokens, self._pos, self._memory = [], [], None
             return loss_dict
         else: # inference time
             # import ipdb;ipdb.set_trace()

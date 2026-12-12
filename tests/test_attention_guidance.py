@@ -118,7 +118,7 @@ class DatasetTargetTest(unittest.TestCase):
                 np.save(root / 'train' / f'camera_{name}.packbits.npy', np.broadcast_to(packed, (1, 3, *packed.shape)))
             sample = EpisodicDataset(root, ['camera'], stats, 'train', attention_target=True)[0]
             self.assertEqual(len(sample), 5)
-            target = sample[4]
+            target = sample[4]['attn_target']
             self.assertEqual(tuple(target.shape), (1, 8, 12))
             self.assertGreater(target[0, 1, 1].item(), 0.5)   # gripper
             self.assertEqual(target[0, 7, 11].item(), 0.0)    # far corner

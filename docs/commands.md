@@ -5,6 +5,10 @@ L=log/sock_v4
 NONE=$L/rgb_tactile_token/20261209_1830_13/policy_last.ckpt              # 拡張なし(基準)
 D2=$L/rgb_full_aug_d2_tactile_token/20261210_1345_30/policy_last.ckpt    # 全部入り+D-2(本命)
 CONT=$L/rgb_full_aug_cont_tactile_token/20261210_1345_51/policy_last.ckpt # 全部入り、D-2 なし(余裕があれば)
+P03T0=$L/rgb_full_aug_d2_statedrop_p03_t0/20261211_0200_04/policy_last.ckpt # 継続学習
+SCRATCH_RUN=$L/rgb_full_aug_d2_statedrop_scratch_p03_t0/20261211_0849_22
+P03T0_SCRATCH=$SCRATCH_RUN/policy_last.ckpt # スクラッチ学習の終了後に生成
+P03T0_16000=$SCRATCH_RUN/policy_epoch_16000_seed_0.ckpt
 
 python3 src/rt_control_ACT.py --xela --ckpt_path $D2 \
 --temporal-agg --temporal-agg-steps 1 --temporal-agg-weight 0.01 --control_freq 10 --steps 600 --device 0 \
@@ -18,6 +22,14 @@ python3 src/rt_control_ACT.py --xela --ckpt_path $CONT \
 --temporal-agg --temporal-agg-steps 1 --temporal-agg-weight 0.01 --control_freq 10 --steps 600 --device 0 \
 --save-inputs --execute --output output/online/eval_cont_normal_01
 
+python3 src/rt_control_ACT.py --xela --ckpt_path $P03T0 \
+--temporal-agg --temporal-agg-steps 1 --temporal-agg-weight 0.01 --control_freq 10 --steps 600 --device 0 \
+--save-inputs --execute --output output/online/eval_p03t0_normal_01
+
+python3 src/rt_control_ACT.py --xela --ckpt_path $P03T0_16000 \
+--temporal-agg --temporal-agg-steps 1 --temporal-agg-weight 0.01 --control_freq 10 --steps 600 --device 0 \
+--save-inputs --execute --output output/online/eval_p03t0_16000_normal_5cm_01
+
 ```
 
 
@@ -28,6 +40,11 @@ python3 src/rt_control_ACT.py --xela --ckpt_path $CONT \
   OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 \
     python src/prepare_online_eval.py \
     --runs output/online/eval_* \
+    --out dataset/online_eval/v4_rgb
+
+  OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 \
+    python src/prepare_online_eval.py \
+    --runs output/online/eval_p03t0_normal_* \
     --out dataset/online_eval/v4_rgb
  
   # 2) マスクの確認:dataset/online_eval/v4_rgb/sheets/<run>.jpg
@@ -59,3 +76,10 @@ CKPT=log/sock_v4/rgb_tactile_token/20261209_1830_13/policy_best.ckpt
     --aac-mode adaptive --aac-motion-alpha "$ALPHA" --aac-max-chunk-size 50 \
     --control_freq 10 --steps 600 --device 0 \
     --save-inputs --execute --output output/online/eval_none_aac_5cm_01
+
+## 補助損失(幾何量の予測、docs/rgb_aug_progress.md §7.9)
+
+```bash
+nohup ./train_sock_v4_geom.sh > log/sock_v4/geom_w10_backbone.log 2>&1 &
+ALLOW_PARALLEL=1 GEOM_SOURCE=memory nohup ./train_sock_v4_geom.sh > log/sock_v4/geom_w10_memory.log 2>&1 &
+```

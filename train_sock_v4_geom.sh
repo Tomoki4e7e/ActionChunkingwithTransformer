@@ -1,0 +1,73 @@
+#!/usr/bin/env bash
+# Auxiliary garment-geometry loss (docs/rgb_aug_progress.md §3, §7.9): the scratch state-dropout recipe
+# (full augmentation + D-2 + proprio dropout 0.3) plus a head that predicts the sock centroid, the opening
+# and the gripper -> opening offsets from the image tokens. Then gating_eval (per position) and the
+# position gain (position_readout_eval) against the no-augmentation model and the scratch state-dropout model.
+#   nohup ./train_sock_v4_geom.sh > log/sock_v4/geom_w1_backbone.log 2>&1 &
+# Environment variables (defaults in brackets):
+#   GEOM_WEIGHT [1.0]   auxiliary loss weight            GEOM_SOURCE [backbone]  backbone | memory
+#   PROPRIO_DROP [0.3]  ATTN_WEIGHT [0.05]  EPOCHS [20000]  INIT_CKPT [none = from scratch]
+#   RGB_GEOM [none]     --rgb_aug_geometry ranges (measure with src/camera_alignment.py, docs §7.11); adds _camgeom to the tag
+#   CKPT_DIR / WANDB_NAME   ALLOW_PARALLEL=1 for side-by-side runs
+set -euo pipefail
+cd "$(dirname -- "$0")"
+
+python_bin=/home/airec/anaconda3/envs/env_inoue/bin/python
+geom=${GEOM_WEIGHT:-1.0}
+source=${GEOM_SOURCE:-backbone}
+proprio=${PROPRIO_DROP:-0.3}
+weight=${ATTN_WEIGHT:-0.05}
+epochs=${EPOCHS:-20000}
+init=${INIT_CKPT:-none}
+rgb_geom=${RGB_GEOM:-none}
+tag="w${geom/./}_${source}_p${proprio/./}"
+[[ $rgb_geom != none ]] && tag="${tag}_camgeom"
+ckpt_dir=${CKPT_DIR:-./log/sock_v4/rgb_full_aug_d2_geom_${tag}}
+
+if [[ ${ALLOW_PARALLEL:-0} != 1 ]] && pgrep -f "src/imitate_episodes.py" > /dev/null; then
+    echo "Another imitate_episodes.py is running; stop it first (or set ALLOW_PARALLEL=1)." >&2
+    exit 1
+fi
+init_args=()
+[[ $init != none ]] && init_args=(--init_ckpt "$init")
+geom_args=()
+[[ $rgb_geom != none ]] && geom_args=(--rgb_aug_geometry "$rgb_geom")
+
+args=(
+    --dataset_dir ./dataset/prepro_data/sock_regrasping_dataset_v4_rgb
+    --ckpt_dir "$ckpt_dir"
+    --policy_class ACT --image_mode rgb --state_dim 216 --separate_tactile_token
+    --rgb_aug --shadow_aug --mask_aug --occlusion_aug --attn_guide_weight "$weight"
+    --proprio_dropout "$proprio" --tactile_dropout 0
+    --geom_aux_weight "$geom" --geom_aux_source "$source"
+    --chunk_size 50 --batch_size 8 --lr 3e-5 --kl_weight 10
+    --num_epochs "$epochs" --seed 0 --device 0 --num_workers 4
+    --start_metric_splits test eval --wandb
+    "${init_args[@]}" "${geom_args[@]}"
+)
+echo "$(date '+%F %T') start geometry aux (weight $geom, source $source, proprio $proprio, D-2 $weight, $epochs epochs, init $init, rgb geometry $rgb_geom)"
+WANDB_NAME=${WANDB_NAME:-v4_full_d2_geom_${tag}} MPLBACKEND=Agg "$python_bin" src/imitate_episodes.py "${args[@]}"
+
+run_dir=$(ls -td "$ckpt_dir"/*/ | head -1)
+run_dir=${run_dir%/}
+none=log/sock_v4/rgb_tactile_token/20261209_1830_13/policy_last.ckpt
+scr=log/sock_v4/rgb_full_aug_d2_statedrop_scratch_p03_t0/20261211_0849_22/policy_epoch_16000_seed_0.ckpt
+refs=("$none" "$scr")
+geom_ref=log/sock_v4/rgb_full_aug_d2_geom_w10_backbone_p03/20261211_1619_23/policy_last.ckpt
+[[ -f $geom_ref && $run_dir != */rgb_full_aug_d2_geom_w10_backbone_p03/* ]] && refs+=("$geom_ref")
+candidates=("$run_dir/policy_last.ckpt")
+for e in 12000 16000; do
+    [[ -f "$run_dir/policy_epoch_${e}_seed_0.ckpt" ]] && candidates+=("$run_dir/policy_epoch_${e}_seed_0.ckpt")
+done
+out=output/geom_aux/${tag}
+for split in test eval train; do
+    echo "$(date '+%F %T') gating_eval $split"
+    "$python_bin" src/gating_eval.py --ckpt "${refs[@]}" "${candidates[@]}" \
+        --dataset_dir dataset/prepro_data/sock_regrasping_dataset_v4_rgb --split "$split" --out "$out/gating_$split"
+done
+"$python_bin" src/gating_by_position.py "$out"/gating_{test,eval,train}/per_frame.csv \
+    --bins near:5,7.5 far:10,12.5,15 --pool_splits --out "$out/gating_near_far.csv"
+echo "$(date '+%F %T') position_readout_eval"
+"$python_bin" src/position_readout_eval.py --ckpt "${refs[@]}" "${candidates[@]}" \
+    --splits test eval train --out "$out/position_readout"
+echo "$(date '+%F %T') done: $run_dir, results in $out"

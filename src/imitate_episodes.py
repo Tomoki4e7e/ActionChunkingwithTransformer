@@ -15,7 +15,7 @@ from einops import rearrange
 import datetime
 from dataclasses import asdict
 from utils import EpisodicDataset, load_data
-from rgb_augment import RGBAugmentConfig
+from rgb_augment import RGBAugmentConfig, parse_geometry
 from mask_augment import MaskAugmentConfig, OcclusionAugmentConfig
 from utils import compute_dict_mean, set_seed, detach_dict # helper functions
 from policy import ACTPolicy, CNNMLPPolicy
@@ -102,6 +102,8 @@ def main(args):
                          'attn_guide_min_cover': args.get('attn_guide_min_cover') or 0.1,
                          'proprio_dropout': args.get('proprio_dropout') or 0.0,
                          'tactile_dropout': args.get('tactile_dropout') or 0.0,
+                         'geom_aux_weight': args.get('geom_aux_weight') or 0.0,
+                         'geom_aux_source': args.get('geom_aux_source') or 'backbone',
                          }
     elif policy_class == 'CNNMLP':
         policy_config = {'lr': args['lr'], 'lr_backbone': lr_backbone, 'backbone' : backbone, 'num_queries': 1,
@@ -115,18 +117,24 @@ def main(args):
         if not rgb_aug:
             raise ValueError('--shadow_aug extends --rgb_aug; pass both')
         rgb_aug = RGBAugmentConfig(p_shadow=0.3)
+    if args.get('rgb_aug_geometry'):
+        if not rgb_aug:
+            raise ValueError('--rgb_aug_geometry changes --rgb_aug; pass both')
+        rgb_aug = parse_geometry(args['rgb_aug_geometry'], rgb_aug if isinstance(rgb_aug, RGBAugmentConfig) else None)
     mask_aug = args.get('mask_aug', False)
     occlusion_aug = args.get('occlusion_aug', False)
     attention_target = policy_class == 'ACT' and policy_config['attn_guide_weight'] > 0
+    geometry_target = policy_class == 'ACT' and policy_config['geom_aux_weight'] > 0
     if attention_target and not 0 < policy_config['attn_guide_goal'] <= 1:
         raise ValueError('--attn_guide_goal must be in (0, 1]')
-    if (rgb_aug or mask_aug or occlusion_aug or attention_target) and (image_mode or 'rgb') != 'rgb':
-        raise ValueError('--rgb_aug/--mask_aug/--occlusion_aug apply to RGB inputs only; use them with --image_mode rgb')
+    if (rgb_aug or mask_aug or occlusion_aug or attention_target or geometry_target) and (image_mode or 'rgb') != 'rgb':
+        raise ValueError('--rgb_aug/--mask_aug/--occlusion_aug/--attn_guide_weight/--geom_aux_weight apply to RGB inputs '
+                         'only; use them with --image_mode rgb')
     train_dataloader, val_dataloader, stats, _ = load_data(
         dataset_dir, camera_names, batch_size_train, batch_size_val,
         action_horizon=policy_config.get('num_queries', 1), strong_background_aug=strong_background_aug,
         rgb_aug=rgb_aug, mask_aug=mask_aug, num_workers=args.get('num_workers', 4), occlusion_aug=occlusion_aug,
-        attention_target=attention_target)
+        attention_target=attention_target, geometry_target=geometry_target)
     if episode_len is None:
         episode_len = int(train_dataloader.dataset.lengths.max())
     if policy_class == 'ACT':
@@ -434,8 +442,9 @@ def get_image(ts, camera_names):
 
 def forward_pass(data, policy, device='cpu'):
     image_data, qpos_data, action_data, is_pad = (x.to(device) for x in data[:4])
-    if len(data) > 4:  # Training batches with --attn_guide_weight carry the attention target.
-        return policy(qpos_data, image_data, action_data, is_pad, attn_target=data[4].to(device))
+    if len(data) > 4:  # Training batches with --attn_guide_weight / --geom_aux_weight carry their targets.
+        extras = {key: value.to(device) for key, value in data[4].items()}
+        return policy(qpos_data, image_data, action_data, is_pad, **extras)
     return policy(qpos_data, image_data, action_data, is_pad)
 
 
@@ -483,7 +492,13 @@ def train_bc(train_dataloader, val_dataloader, config, run=None):
     if config.get('init_ckpt'):
         # Continue from saved weights. The optimizer (AdamW, constant lr) starts fresh: its moment
         # estimates rebuild within a few hundred steps.
-        policy.load_state_dict(torch.load(config['init_ckpt'], map_location='cpu', weights_only=True))
+        # A new auxiliary head (--geom_aux_weight on a checkpoint trained without it) starts from its own
+        # initialization; every other weight must match.
+        missing, unexpected = policy.load_state_dict(
+            torch.load(config['init_ckpt'], map_location='cpu', weights_only=True), strict=False)
+        missing = [k for k in missing if not k.startswith('geom_head.')]
+        if missing or unexpected:
+            raise RuntimeError(f'--init_ckpt weights do not match: missing {missing}, unexpected {unexpected}')
         print(f"Initialized from {config['init_ckpt']}; epochs are numbered from {offset}")
     policy.to(device)
     optimizer = make_optimizer(policy_class, policy)
@@ -642,6 +657,13 @@ def training_parser():
                              'image must carry the decision (try 0.3). The CVAE encoder keeps the full state')
     parser.add_argument('--tactile_dropout', type=float, default=0.0,
                         help='Training only: the same for the tactile token (needs --separate_tactile_token)')
+    parser.add_argument('--geom_aux_weight', type=float, default=0.0,
+                        help='Weight of the auxiliary garment-geometry loss: a head predicts the sock centroid, the '
+                             'opening and the gripper -> opening offsets (src/geometry_target.py) from the image '
+                             'tokens (0 = off; try 1.0). Needs camera_right_{sock,foot,gripper}.packbits.npy')
+    parser.add_argument('--geom_aux_source', choices=('backbone', 'memory'), default='backbone',
+                        help='Image tokens the geometry head reads: backbone = projected ResNet features (image '
+                             'only); memory = transformer-encoder output (also mixed with the latent and state)')
     parser.add_argument('--occlusion_aug', action='store_true',
                         help='Stage C-2: random erasing and distractor objects outside the gripper and the '
                              'garment-body contact zone; needs camera_right_{sock,foot,gripper}.packbits.npy')
@@ -649,6 +671,10 @@ def training_parser():
                         help='With --rgb_aug: also cast random soft shadows (p=0.3)')
     parser.add_argument('--rgb_aug', action='store_true',
                         help='Mask-free RGB augmentation (shift/rotate/scale, color, blur/noise/JPEG); see src/rgb_augment.py')
+    parser.add_argument('--rgb_aug_geometry',
+                        help='With --rgb_aug: replace the shift/rotate/scale ranges, e.g. "shift_x=4.9,shift_up=3.3,'
+                             'shift_down=3.3,rotate_deg=1.15,scale=0.979:1.021,anchor=0.5:0.5". Size them to the '
+                             'measured camera-to-robot misalignment with src/camera_alignment.py')
     parser.add_argument('--start_metric_splits', nargs='+', choices=['train', 'test', 'eval'],
                         help='Record first-five J4 MAE and initial 14-arm-joint pass rate after each epoch')
     parser.add_argument('--lr', action='store', type=float, help='lr', default=1e-5)

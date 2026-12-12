@@ -4,9 +4,11 @@ import os
 from torch.utils.data import DataLoader
 
 try:
+    from geometry_target import geometry_target as garment_geometry
     from mask_augment import MaskAugmentConfig, OcclusionAugmentConfig, augment_regions, occlude, protected_region, unpack
     from rgb_augment import RGBAugmentConfig, augment_rgb
 except ImportError:  # Imported as src.utils (tests).
+    from .geometry_target import geometry_target as garment_geometry
     from .mask_augment import MaskAugmentConfig, OcclusionAugmentConfig, augment_regions, occlude, protected_region, unpack
     from .rgb_augment import RGBAugmentConfig, augment_rgb
 
@@ -52,7 +54,7 @@ def episode_lengths(split_dir, states):
 class EpisodicDataset(torch.utils.data.Dataset):
     def __init__(self, dataset_dir, camera_names, norm_stats, mode, action_horizon=None,
                  strong_background_aug=False, rgb_aug=False, mask_aug=False, occlusion_aug=False,
-                 attention_target=False):
+                 attention_target=False, geometry_target=False):
         self.norm_stats = norm_stats
         self.mode = mode
         self.strong_background_aug = strong_background_aug
@@ -63,6 +65,9 @@ class EpisodicDataset(torch.utils.data.Dataset):
         # D-2: also return the protected region (gripper + garment-body contact) at 1/8 resolution,
         # warped like the image, as the target of the attention-guidance loss. Training split only.
         self.attention_target = bool(attention_target) and mode == 'train'
+        # Auxiliary geometry loss: garment geometry (geometry_target.py) from the sock, foot and gripper
+        # masks after the same warp as the image. Training split only.
+        self.geometry_target = bool(geometry_target) and mode == 'train'
         if mode != 'train':
             self.rgb_aug = self.mask_aug = self.occlusion_aug = None
         self.region_masks = {}
@@ -87,7 +92,7 @@ class EpisodicDataset(torch.utils.data.Dataset):
                         or masks.shape != (*images.shape[:3], (images.shape[3] + 7) // 8)):
                     raise ValueError(f'{mask_path}: expected a packed background mask aligned with images')
                 self.background_masks[cam] = masks
-            if self.mask_aug is not None or self.occlusion_aug is not None or self.attention_target:
+            if self.mask_aug is not None or self.occlusion_aug is not None or self.attention_target or self.geometry_target:
                 regions = {}
                 for region, suffix in REGION_FILES.items():
                     path = os.path.join(split_dir, f'{cam}_{suffix}.packbits.npy')
@@ -99,8 +104,8 @@ class EpisodicDataset(torch.utils.data.Dataset):
                 if not {'garment', 'body'} <= set(regions):
                     raise ValueError(f'--mask_aug/--occlusion_aug need {cam}_sock.packbits.npy and '
                                      f'{cam}_foot.packbits.npy in {split_dir}')
-                if (self.occlusion_aug is not None or self.attention_target) and 'gripper' not in regions:
-                    raise ValueError(f'--occlusion_aug/--attn_guide_weight need {cam}_gripper.packbits.npy in {split_dir} '
+                if (self.occlusion_aug is not None or self.attention_target or self.geometry_target) and 'gripper' not in regions:
+                    raise ValueError(f'--occlusion_aug/--attn_guide_weight/--geom_aux_weight need {cam}_gripper.packbits.npy in {split_dir} '
                                      '(generate_robot_masks.py, then prepare_sock_v4_rgb.py --add-masks robot gripper)')
                 self.region_masks[cam] = regions
         if mode == 'train' and strong_background_aug and not self.background_masks:
@@ -121,9 +126,9 @@ class EpisodicDataset(torch.utils.data.Dataset):
 
         images = np.stack([frames[index, start] for frames in self.images.values()])
         image_data = torch.from_numpy(images).permute(0, 3, 1, 2).float() / 255
-        targets = []
+        targets, geometry, geometry_valid = [], [], []
         for camera_index, cam in enumerate(self.images):
-            target = None
+            masks = None
             if cam in self.background_masks:
                 augment_background_luma(image_data[camera_index], self.background_masks[cam][index, start],
                                         strong=self.strong_background_aug)
@@ -134,18 +139,33 @@ class EpisodicDataset(torch.utils.data.Dataset):
                     image_data[camera_index] = augment_regions(image_data[camera_index], masks, self.mask_aug)
                 if self.occlusion_aug is not None:
                     image_data[camera_index] = occlude(image_data[camera_index], masks, self.occlusion_aug)
-                if self.attention_target:
-                    target = protected_region(masks, self.occlusion_aug or OcclusionAugmentConfig()).float()[None]
+            # Mask channels that must follow the image warp: [attention target][sock, foot, gripper].
+            extra = []
+            if self.attention_target:
+                extra.append(protected_region(masks, self.occlusion_aug or OcclusionAugmentConfig()).float())
+            if self.geometry_target:
+                extra += [masks[region].float() for region in ('garment', 'body', 'gripper')]
+            extra = torch.stack(extra) if extra else None
             if self.rgb_aug is not None:
-                if target is None:
+                if extra is None:
                     image_data[camera_index] = augment_rgb(image_data[camera_index], self.rgb_aug)
                 else:
-                    image_data[camera_index], target = augment_rgb(image_data[camera_index], self.rgb_aug, target)
+                    image_data[camera_index], extra = augment_rgb(image_data[camera_index], self.rgb_aug, extra)
             if self.attention_target:
-                targets.append(torch.nn.functional.avg_pool2d(target, 8)[0])  # (H/8, W/8) coverage in [0, 1]
+                targets.append(torch.nn.functional.avg_pool2d(extra[:1], 8)[0])  # (H/8, W/8) coverage in [0, 1]
+            if self.geometry_target:
+                value, valid = garment_geometry(*(extra[-3:] > 0.5))
+                geometry.append(value)
+                geometry_valid.append(valid)
         sample = (image_data, torch.from_numpy(qpos).float(), torch.from_numpy(padded), torch.from_numpy(is_pad))
+        extras = {}
         if self.attention_target:
-            sample += (torch.stack(targets),)  # (cameras, H/8, W/8)
+            extras['attn_target'] = torch.stack(targets)  # (cameras, H/8, W/8)
+        if self.geometry_target:
+            extras['geom_target'] = torch.stack(geometry)  # (cameras, GEOM_DIM)
+            extras['geom_valid'] = torch.stack(geometry_valid)
+        if extras:
+            sample += (extras,)
         return sample
 
 
@@ -165,13 +185,13 @@ def get_norm_stats(dataset_dir):
 
 def load_data(dataset_dir, camera_names, batch_size_train, batch_size_val, action_horizon=None,
               strong_background_aug=False, rgb_aug=False, mask_aug=False, num_workers=4, occlusion_aug=False,
-              attention_target=False):
+              attention_target=False, geometry_target=False):
     print(f'\nData from: {dataset_dir}\n')
     norm_stats = get_norm_stats(dataset_dir)
     train_dataset = EpisodicDataset(dataset_dir, camera_names, norm_stats, 'train', action_horizon,
                                     strong_background_aug=strong_background_aug, rgb_aug=rgb_aug,
                                     mask_aug=mask_aug, occlusion_aug=occlusion_aug,
-                                    attention_target=attention_target)
+                                    attention_target=attention_target, geometry_target=geometry_target)
     val_dataset = EpisodicDataset(dataset_dir, camera_names, norm_stats, 'test', action_horizon)
     # Several persistent workers: CPU-side augmentation (~10 ms/sample) and short epochs (one sample per episode).
     train_dataloader = DataLoader(train_dataset, batch_size=batch_size_train, shuffle=True, pin_memory=True,

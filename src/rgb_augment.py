@@ -48,6 +48,33 @@ class RGBAugmentConfig:
     shadow_softness: tuple = (5.0, 25.0)    # Edge blur sigma in pixels.
 
 
+GEOMETRY_FIELDS = ('shift_x', 'shift_up', 'shift_down', 'rotate_deg', 'scale', 'anchor')
+
+
+def parse_geometry(text, base=None):
+    """'shift_x=4.9,shift_up=3.3,...,scale=0.979:1.021,anchor=0.5:0.5' -> RGBAugmentConfig with only the
+    geometric fields replaced (size them with src/camera_alignment.py). Pairs are written a:b."""
+    from dataclasses import replace
+    values = {}
+    for item in filter(None, (part.strip() for part in text.split(','))):
+        key, _, value = item.partition('=')
+        key = key.strip()
+        if key not in GEOMETRY_FIELDS or not value:
+            raise ValueError(f'--rgb_aug_geometry: expected key=value with key in {GEOMETRY_FIELDS}, got {item!r}')
+        numbers = tuple(float(v) for v in value.split(':'))
+        if key in ('scale', 'anchor'):
+            if len(numbers) != 2:
+                raise ValueError(f'--rgb_aug_geometry: {key} needs two values a:b, got {value!r}')
+            values[key] = numbers
+        else:
+            if len(numbers) != 1 or numbers[0] < 0:
+                raise ValueError(f'--rgb_aug_geometry: {key} needs one non-negative value, got {value!r}')
+            values[key] = numbers[0]
+    if 'scale' in values and not 0 < values['scale'][0] <= values['scale'][1]:
+        raise ValueError(f'--rgb_aug_geometry: scale must be 0 < low <= high, got {values["scale"]}')
+    return replace(base or RGBAugmentConfig(), **values)
+
+
 def _uniform(low, high):
     return low + (high - low) * torch.rand(()).item()
 
