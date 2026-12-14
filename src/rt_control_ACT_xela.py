@@ -155,6 +155,57 @@ class StateFilter:
                                self.touch_weights @ np.asarray(self.touches)))
 
 
+RIGHT_J6 = JOINT_NAMES.index('right_arm/joint_6')
+RIGHT_WIDTH = JOINT_NAMES.index('right_gripper/finger_joint')
+
+
+class RightJ6Offset:
+    """Add a fixed offset to the right joint_6 command until the right gripper has closed.
+
+    Actions are future *observed* angles, but on the robot the soft right joint_6 stops about 5 deg short of
+    its command even when the arm is nearly still (docs/real_robot_tacaug.md §6.4). The offset moves only the
+    target; the stiffness is unchanged. It ramps in over `ramp` steps, and ramps out (for good) once the
+    observed right width falls below `close_width` or the measured right joint_6 torque leaves
+    [torque_low, torque_high] (outside the demonstrated free-space range: contact)."""
+
+    def __init__(self, degrees, ramp=20, close_width=0.035, torque_low=0.0, torque_high=1.0):
+        self.offset = np.deg2rad(degrees)
+        self.step = 1 / max(int(ramp), 1)
+        self.close_width = close_width
+        self.torque_range = (torque_low, torque_high)
+        self.level = 0.0
+        self.released = None        # reason, once released
+
+    @property
+    def enabled(self):
+        return self.offset != 0
+
+    def update(self, angles, torque):
+        """Advance one control step from the raw observation; return the offset (rad) to add now."""
+        if not self.enabled:
+            return 0.0
+        if self.released is None:
+            if angles[RIGHT_WIDTH] < self.close_width:
+                self.released = f'right gripper closed (width {angles[RIGHT_WIDTH]:.4f})'
+            elif not self.torque_range[0] <= torque[RIGHT_J6] <= self.torque_range[1]:
+                self.released = f'right joint_6 torque {torque[RIGHT_J6]:.3f} outside {self.torque_range}'
+        target = 0.0 if self.released else 1.0
+        self.level = float(np.clip(target, self.level - self.step, self.level + self.step))
+        return self.level * self.offset
+
+    @staticmethod
+    def apply(command, offset, lower=None, upper=None):
+        """command (18,) with the offset on right joint_6, kept inside the joint limits when given."""
+        command = np.array(command, dtype=np.float64, copy=True)
+        if offset:
+            value = command[RIGHT_J6] + offset
+            if lower is not None:
+                value = np.clip(value, min(lower[RIGHT_J6], command[RIGHT_J6]),
+                                max(upper[RIGHT_J6], command[RIGHT_J6]))
+            command[RIGHT_J6] = value
+        return command
+
+
 class ChunkPolicy:
     image_modes = ('rgb',)
     aac = None
@@ -505,12 +556,19 @@ def run_steps(rospy, args, policy, obs, commands):
                 f'query every {args.temporal_agg_steps} step(s)')
     else:
         mode = f'adoption length {args.adoption_length}'
+    j6 = RightJ6Offset(getattr(args, 'right_j6_offset_deg', 0.0), getattr(args, 'right_j6_offset_ramp', 20),
+                       getattr(args, 'right_j6_offset_close_width', 0.035),
+                       *getattr(args, 'right_j6_offset_torque_range', (0.0, 1.0)))
+    if j6.enabled:
+        rospy.logwarn(f'Right joint_6 command offset {args.right_j6_offset_deg:+.2f} deg until the right close '
+                      f'(ramp {args.right_j6_offset_ramp} steps, torque range {j6.torque_range})')
     rospy.loginfo(f'XELA input: {tactile_source}. {mode}. Warming up 30 observations. Log: {path}')
     with path.open('x', newline='') as file:
         writer = csv.writer(file)
         writer.writerow(['step', 'image_monotonic_s', 'chunk_offset', 'published'] +
                         [f'observed_{i}' for i in range(216)] +
-                        [f'predicted_{i}' for i in range(216)] + list(JOINT_NAMES))
+                        [f'predicted_{i}' for i in range(216)] + list(JOINT_NAMES) +
+                        (['right_j6_offset_rad'] if j6.enabled else []))
         while not rospy.is_shutdown() and step < args.steps:
             now = time.monotonic()
             if last_image is not None and now - last_image > args.max_age:
@@ -529,6 +587,10 @@ def run_steps(rospy, args, policy, obs, commands):
                     started = time.monotonic()
                     offset, prediction = policy.step(rgb, state, step)
                     inferred = time.monotonic()
+                    released = j6.released
+                    j6_offset = j6.update(state[:18], state[18:36])  # filtered torque, as in the demos
+                    if j6.released and not released:
+                        rospy.logwarn(f'Right joint_6 offset released at step {step}: {j6.released}')
                     command = [None] * len(JOINT_NAMES)
                     if commands is not None:
                         age = inferred - oldest
@@ -537,9 +599,10 @@ def run_steps(rospy, args, policy, obs, commands):
                                 'Observation expired before command publication '
                                 f'(age {age:.2f}s, inference {inferred - started:.2f}s, '
                                 f'limit {args.max_age:.2f}s)')
-                        command = commands.send(prediction[:18])
+                        command = commands.send(RightJ6Offset.apply(
+                            prediction[:18], j6_offset, commands.lower, commands.upper))
                     writer.writerow([step, last_image, offset, bool(commands)] +
-                                    [*state, *prediction, *command])
+                                    [*state, *prediction, *command] + ([j6_offset] if j6.enabled else []))
                     file.flush()
                     if args.save_inputs:
                         resized = np.asarray(Image.fromarray(rgb).resize((320, 240), Image.BILINEAR))
@@ -575,10 +638,39 @@ def controller_parser(description=__doc__):
     return parser
 
 
+def add_right_j6_offset_options(parser):
+    group = parser.add_argument_group(
+        'right joint_6 offset (off by default; docs/real_robot_tacaug.md §6.4)',
+        'Add a fixed offset to the right joint_6 command until the right gripper closes. Only the target moves; '
+        'the joint stays as soft as before. Released for the rest of the run (ramped out) at the right close '
+        'or when the measured torque leaves the demonstrated free-space range.')
+    group.add_argument('--right-j6-offset-deg', type=float, default=0.0,
+                       help='Offset in degrees (0 = off). The 12-14 runs lagged about +5 deg (command - observed) '
+                            'while nearly still')
+    group.add_argument('--right-j6-offset-ramp', type=int, default=20,
+                       help='Control steps to ramp the offset in at the start and out at the release')
+    group.add_argument('--right-j6-offset-close-width', type=float, default=0.035,
+                       help='Release when the observed right gripper width falls below this (m)')
+    group.add_argument('--right-j6-offset-torque-range', type=float, nargs=2, default=(0.0, 1.0),
+                       metavar=('LOW', 'HIGH'),
+                       help='Release when the measured right joint_6 torque leaves [LOW, HIGH]. Before the right '
+                            'close it stayed within 0.23-0.80 in the demos (0.1-99.9 %%) and 0.22-0.77 on the robot')
+
+
 def parse_args(argv=None, *, parser=None):
+    offset_options = parser is None
     if parser is None:
         parser = controller_parser()
+        add_right_j6_offset_options(parser)
     args = parser.parse_args(argv)
+    if offset_options:
+        if not np.isfinite(args.right_j6_offset_deg) or abs(args.right_j6_offset_deg) > 10:
+            parser.error('--right-j6-offset-deg must be within +-10 deg')
+        if args.right_j6_offset_ramp < 1:
+            parser.error('--right-j6-offset-ramp must be at least 1')
+        low, high = args.right_j6_offset_torque_range
+        if not low < high:
+            parser.error('--right-j6-offset-torque-range needs LOW < HIGH')
     for key in ('control_freq', 'max_age', 'steps'):
         value = getattr(args, key)
         if not np.isfinite(value) or value <= 0:
