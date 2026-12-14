@@ -17,6 +17,7 @@ from dataclasses import asdict
 from utils import EpisodicDataset, load_data
 from rgb_augment import RGBAugmentConfig, parse_geometry
 from mask_augment import MaskAugmentConfig, OcclusionAugmentConfig
+from tactile_augment import parse_tactile_aug
 from utils import compute_dict_mean, set_seed, detach_dict # helper functions
 from policy import ACTPolicy, CNNMLPPolicy
 from image_input import ACTIVE_CHANNELS, UNION_DEPTH_RGB, training_image_config
@@ -122,6 +123,9 @@ def main(args):
             raise ValueError('--rgb_aug_geometry changes --rgb_aug; pass both')
         rgb_aug = parse_geometry(args['rgb_aug_geometry'], rgb_aug if isinstance(rgb_aug, RGBAugmentConfig) else None)
     mask_aug = args.get('mask_aug', False)
+    tactile_aug = parse_tactile_aug(args['tactile_aug']) if args.get('tactile_aug') else False
+    if tactile_aug and state_dim != 216:
+        raise ValueError('--tactile_aug needs --state_dim 216')
     occlusion_aug = args.get('occlusion_aug', False)
     attention_target = policy_class == 'ACT' and policy_config['attn_guide_weight'] > 0
     geometry_target = policy_class == 'ACT' and policy_config['geom_aux_weight'] > 0
@@ -134,7 +138,7 @@ def main(args):
         dataset_dir, camera_names, batch_size_train, batch_size_val,
         action_horizon=policy_config.get('num_queries', 1), strong_background_aug=strong_background_aug,
         rgb_aug=rgb_aug, mask_aug=mask_aug, num_workers=args.get('num_workers', 4), occlusion_aug=occlusion_aug,
-        attention_target=attention_target, geometry_target=geometry_target)
+        attention_target=attention_target, geometry_target=geometry_target, tactile_aug=tactile_aug)
     if episode_len is None:
         episode_len = int(train_dataloader.dataset.lengths.max())
     if policy_class == 'ACT':
@@ -174,6 +178,8 @@ def main(args):
         'occlusion_aug': {k: list(v) if isinstance(v, tuple) else v for k, v in asdict(OcclusionAugmentConfig()).items()}
         if occlusion_aug else False,
         'rgb_aug': {k: list(v) if isinstance(v, tuple) else v for k, v in asdict(rgb_aug if isinstance(rgb_aug, RGBAugmentConfig) else RGBAugmentConfig()).items()} if rgb_aug else False,
+        'tactile_aug': {k: list(v) if isinstance(v, tuple) else v for k, v in asdict(tactile_aug).items()}
+        if tactile_aug else False,
         'dataset_dir': dataset_dir,
         'episode_len': episode_len,
         'state_dim': state_dim,
@@ -657,6 +663,11 @@ def training_parser():
                              'image must carry the decision (try 0.3). The CVAE encoder keeps the full state')
     parser.add_argument('--tactile_dropout', type=float, default=0.0,
                         help='Training only: the same for the tactile token (needs --separate_tactile_token)')
+    parser.add_argument('--tactile_aug', nargs='?', const='default',
+                        help='Training only: tactile contact-strength augmentation (src/tactile_augment.py): per '
+                             'gripper contact gain, per-taxel footprint gain and baseline offset, applied to the '
+                             'observation and the action chunk alike. Bare flag = measured defaults, or e.g. '
+                             '"p=0.8,gain=0.3:1.6,taxel_sd=1.0,offset_scale=1.5" (size with src/tactile_alignment.py)')
     parser.add_argument('--geom_aux_weight', type=float, default=0.0,
                         help='Weight of the auxiliary garment-geometry loss: a head predicts the sock centroid, the '
                              'opening and the gripper -> opening offsets (src/geometry_target.py) from the image '

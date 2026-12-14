@@ -7,10 +7,12 @@ try:
     from geometry_target import geometry_target as garment_geometry
     from mask_augment import MaskAugmentConfig, OcclusionAugmentConfig, augment_regions, occlude, protected_region, unpack
     from rgb_augment import RGBAugmentConfig, augment_rgb
+    from tactile_augment import TactileAugmentConfig, augment_tactile, episode_baselines
 except ImportError:  # Imported as src.utils (tests).
     from .geometry_target import geometry_target as garment_geometry
     from .mask_augment import MaskAugmentConfig, OcclusionAugmentConfig, augment_regions, occlude, protected_region, unpack
     from .rgb_augment import RGBAugmentConfig, augment_rgb
+    from .tactile_augment import TactileAugmentConfig, augment_tactile, episode_baselines
 
 # Region masks for mask-guided augmentation: region name -> file suffix next to <camera>.npy.
 REGION_FILES = {'garment': 'sock', 'body': 'foot', 'robot': 'robot', 'gripper': 'gripper'}
@@ -54,7 +56,7 @@ def episode_lengths(split_dir, states):
 class EpisodicDataset(torch.utils.data.Dataset):
     def __init__(self, dataset_dir, camera_names, norm_stats, mode, action_horizon=None,
                  strong_background_aug=False, rgb_aug=False, mask_aug=False, occlusion_aug=False,
-                 attention_target=False, geometry_target=False):
+                 attention_target=False, geometry_target=False, tactile_aug=False):
         self.norm_stats = norm_stats
         self.mode = mode
         self.strong_background_aug = strong_background_aug
@@ -68,8 +70,10 @@ class EpisodicDataset(torch.utils.data.Dataset):
         # Auxiliary geometry loss: garment geometry (geometry_target.py) from the sock, foot and gripper
         # masks after the same warp as the image. Training split only.
         self.geometry_target = bool(geometry_target) and mode == 'train'
+        # Tactile contact-strength augmentation (tactile_augment.py); 216-channel state only.
+        self.tactile_aug = TactileAugmentConfig() if tactile_aug is True else (tactile_aug or None)
         if mode != 'train':
-            self.rgb_aug = self.mask_aug = self.occlusion_aug = None
+            self.rgb_aug = self.mask_aug = self.occlusion_aug = self.tactile_aug = None
         self.region_masks = {}
         self.is_sim = False
         split_dir = os.path.join(dataset_dir, mode)
@@ -78,6 +82,11 @@ class EpisodicDataset(torch.utils.data.Dataset):
         self.action_horizon = self.joints.shape[1] if action_horizon is None else action_horizon
         if self.action_horizon < 1:
             raise ValueError('action_horizon must be positive')
+        if self.tactile_aug is not None:
+            if self.joints.shape[-1] != 216:
+                raise ValueError('--tactile_aug needs the 216-channel state (18 angle + 18 torque + 180 tactile)')
+            self.tactile_baselines = episode_baselines(self.joints, self.lengths)
+            self.tactile_offset_sd = self.tactile_baselines.std(axis=0)  # spread of baselines over train episodes
         self.images = {}
         self.background_masks = {}
         for cam in camera_names:
@@ -118,8 +127,14 @@ class EpisodicDataset(torch.utils.data.Dataset):
         length = self.lengths[index]
         start = np.random.randint(length - 1)  # Every observation has a real next action.
         joints = self.joints[index, :length]
-        qpos = (joints[start] - self.norm_stats['qpos_mean']) / self.norm_stats['qpos_std']
+        observed = joints[start]
         actions = joints[start + 1:start + 1 + self.action_horizon]
+        if self.tactile_aug is not None:
+            # One draw for the observation and the whole chunk: arm targets unchanged, tactile targets consistent.
+            rows = augment_tactile(np.concatenate([observed[None], actions]), self.tactile_baselines[index],
+                                   self.tactile_offset_sd, self.tactile_aug)
+            observed, actions = rows[0], rows[1:]
+        qpos = (observed - self.norm_stats['qpos_mean']) / self.norm_stats['qpos_std']
         padded = np.zeros((self.action_horizon, joints.shape[1]), dtype=np.float32)
         padded[:len(actions)] = (actions - self.norm_stats['action_mean']) / self.norm_stats['action_std']
         is_pad = np.arange(self.action_horizon) >= len(actions)
@@ -185,13 +200,14 @@ def get_norm_stats(dataset_dir):
 
 def load_data(dataset_dir, camera_names, batch_size_train, batch_size_val, action_horizon=None,
               strong_background_aug=False, rgb_aug=False, mask_aug=False, num_workers=4, occlusion_aug=False,
-              attention_target=False, geometry_target=False):
+              attention_target=False, geometry_target=False, tactile_aug=False):
     print(f'\nData from: {dataset_dir}\n')
     norm_stats = get_norm_stats(dataset_dir)
     train_dataset = EpisodicDataset(dataset_dir, camera_names, norm_stats, 'train', action_horizon,
                                     strong_background_aug=strong_background_aug, rgb_aug=rgb_aug,
                                     mask_aug=mask_aug, occlusion_aug=occlusion_aug,
-                                    attention_target=attention_target, geometry_target=geometry_target)
+                                    attention_target=attention_target, geometry_target=geometry_target,
+                                    tactile_aug=tactile_aug)
     val_dataset = EpisodicDataset(dataset_dir, camera_names, norm_stats, 'test', action_horizon)
     # Several persistent workers: CPU-side augmentation (~10 ms/sample) and short epochs (one sample per episode).
     train_dataloader = DataLoader(train_dataset, batch_size=batch_size_train, shuffle=True, pin_memory=True,

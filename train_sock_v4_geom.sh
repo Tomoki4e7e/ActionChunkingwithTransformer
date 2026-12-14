@@ -8,6 +8,8 @@
 #   GEOM_WEIGHT [1.0]   auxiliary loss weight            GEOM_SOURCE [backbone]  backbone | memory
 #   PROPRIO_DROP [0.3]  ATTN_WEIGHT [0.05]  EPOCHS [20000]  INIT_CKPT [none = from scratch]
 #   RGB_GEOM [none]     --rgb_aug_geometry ranges (measure with src/camera_alignment.py, docs §7.11); adds _camgeom to the tag
+#   TACTILE_AUG [none]  --tactile_aug ("default" = measured ranges, or "p=..,gain=a:b,taxel_sd=..,offset_scale=.."; size with
+#                       src/tactile_alignment.py, docs §7.12); adds _tacaug to the tag and runs src/regrasp_reach_eval.py
 #   CKPT_DIR / WANDB_NAME   ALLOW_PARALLEL=1 for side-by-side runs
 set -euo pipefail
 cd "$(dirname -- "$0")"
@@ -20,8 +22,10 @@ weight=${ATTN_WEIGHT:-0.05}
 epochs=${EPOCHS:-20000}
 init=${INIT_CKPT:-none}
 rgb_geom=${RGB_GEOM:-none}
+tactile_aug=${TACTILE_AUG:-none}
 tag="w${geom/./}_${source}_p${proprio/./}"
 [[ $rgb_geom != none ]] && tag="${tag}_camgeom"
+[[ $tactile_aug != none ]] && tag="${tag}_tacaug"
 ckpt_dir=${CKPT_DIR:-./log/sock_v4/rgb_full_aug_d2_geom_${tag}}
 
 if [[ ${ALLOW_PARALLEL:-0} != 1 ]] && pgrep -f "src/imitate_episodes.py" > /dev/null; then
@@ -32,6 +36,7 @@ init_args=()
 [[ $init != none ]] && init_args=(--init_ckpt "$init")
 geom_args=()
 [[ $rgb_geom != none ]] && geom_args=(--rgb_aug_geometry "$rgb_geom")
+[[ $tactile_aug != none ]] && geom_args+=(--tactile_aug "$tactile_aug")
 
 args=(
     --dataset_dir ./dataset/prepro_data/sock_regrasping_dataset_v4_rgb
@@ -45,7 +50,7 @@ args=(
     --start_metric_splits test eval --wandb
     "${init_args[@]}" "${geom_args[@]}"
 )
-echo "$(date '+%F %T') start geometry aux (weight $geom, source $source, proprio $proprio, D-2 $weight, $epochs epochs, init $init, rgb geometry $rgb_geom)"
+echo "$(date '+%F %T') start geometry aux (weight $geom, source $source, proprio $proprio, D-2 $weight, $epochs epochs, init $init, rgb geometry $rgb_geom, tactile aug $tactile_aug)"
 WANDB_NAME=${WANDB_NAME:-v4_full_d2_geom_${tag}} MPLBACKEND=Agg "$python_bin" src/imitate_episodes.py "${args[@]}"
 
 run_dir=$(ls -td "$ckpt_dir"/*/ | head -1)
@@ -55,6 +60,8 @@ scr=log/sock_v4/rgb_full_aug_d2_statedrop_scratch_p03_t0/20261211_0849_22/policy
 refs=("$none" "$scr")
 geom_ref=log/sock_v4/rgb_full_aug_d2_geom_w10_backbone_p03/20261211_1619_23/policy_last.ckpt
 [[ -f $geom_ref && $run_dir != */rgb_full_aug_d2_geom_w10_backbone_p03/* ]] && refs+=("$geom_ref")
+cam_ref=log/sock_v4/rgb_full_aug_d2_geom_w10_backbone_p03_camgeom/20261212_0057_13/policy_epoch_16000_seed_0.ckpt
+[[ -f $cam_ref && $run_dir != */rgb_full_aug_d2_geom_w10_backbone_p03_camgeom/* ]] && refs+=("$cam_ref")
 candidates=("$run_dir/policy_last.ckpt")
 for e in 12000 16000; do
     [[ -f "$run_dir/policy_epoch_${e}_seed_0.ckpt" ]] && candidates+=("$run_dir/policy_epoch_${e}_seed_0.ckpt")
@@ -70,4 +77,9 @@ done
 echo "$(date '+%F %T') position_readout_eval"
 "$python_bin" src/position_readout_eval.py --ckpt "${refs[@]}" "${candidates[@]}" \
     --splits test eval train --out "$out/position_readout"
+if [[ $tactile_aug != none ]]; then
+    echo "$(date '+%F %T') regrasp_reach_eval"
+    "$python_bin" src/regrasp_reach_eval.py --ckpt "${refs[@]}" "${candidates[@]}" --splits test train \
+        --out "$out/regrasp_reach"
+fi
 echo "$(date '+%F %T') done: $run_dir, results in $out"
