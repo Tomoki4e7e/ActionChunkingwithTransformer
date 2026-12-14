@@ -21,6 +21,13 @@ Inputs:
                 k-th real run of a position uses the (k mod n)-th demo test episode of that position. Images,
                 angles, torques and right tactile stay real.
 
+Grasp offset (--grasp_offset scene_shift_fit.npz, docs/rgb_aug_progress.md §7.13): the planned right close pose
+(first step of the chunk with the right width < 25 mm) is mapped to the gripper's image position with the joint -> pixel fit of src/scene_shift_fit.py, and compared
+with the garment opening in the image at t (from the masks: the dataset's own for demos, --real_masks for real
+runs). rdy_plan = opening y - planned gripper y (px; negative = gripper below the opening), median over t.
+executed_rdy is the same for the pose at the actual right close. Demo rdy at the close is about -9 to -17 px
+(mask based); the real right gripper closed at -19 to -26 px with TAC12K/TACLAST (docs/real_robot_tacaug.md §6).
+
 Usage:
   python src/regrasp_reach_eval.py --ckpt A.ckpt B.ckpt --out output/regrasp_reach/<name>
 """
@@ -36,6 +43,7 @@ import torch
 from PIL import Image
 
 from attention_eval import load_policy
+from geometry_target import geometry_target
 
 RIGHT_ARM = list(range(9, 16))
 LEFT_TACTILE = slice(126, 216)
@@ -47,15 +55,33 @@ def first_below(x, threshold):
     return int(index[0]) if len(index) else -1
 
 
+def mask_reader(split_dir):
+    """episode name -> (t -> opening (x, y) px or None), from the packed sock/foot/gripper masks of a split."""
+    d = Path(split_dir)
+    if not (d / 'camera_right_sock.packbits.npy').is_file():
+        return {}
+    packed = {k: np.load(d / f'camera_right_{k}.packbits.npy', mmap_mode='r') for k in ('sock', 'foot', 'gripper')}
+    height, width = packed['sock'].shape[2], packed['sock'].shape[3] * 8
+
+    def opening(i, t):
+        m = [np.unpackbits(np.asarray(packed[k][i, t]), axis=-1)[:, :width].astype(bool) for k in ('sock', 'foot', 'gripper')]
+        target, valid = geometry_target(*m)
+        return (target[2] * width / 10, target[3] * height / 10) if valid[2] else None
+
+    names = [e['episode'] for e in csv.DictReader((d / 'episodes.csv').open())]
+    return {n: (lambda t, i=i: opening(i, t)) for i, n in enumerate(names)}
+
+
 def demo_episodes(dataset_dir, split):
     d = Path(dataset_dir) / split
     states = np.load(d / 'robot_states.npy', mmap_mode='r')
     images = np.load(d / 'camera_right.npy', mmap_mode='r')
     lengths = np.diff(np.load(d / 'episode_end.npy'), prepend=0)
+    openings = mask_reader(d)
     for i, e in enumerate(csv.DictReader((d / 'episodes.csv').open())):
         yield dict(src='demo_' + split, name=e['episode'], pos=float(re.search(r'([0-9.]+)cm', e['episode']).group(1)),
                    S=np.asarray(states[i, :lengths[i]], dtype=np.float32),
-                   img=lambda t, images=images, i=i: np.asarray(images[i, t]))
+                   img=lambda t, images=images, i=i: np.asarray(images[i, t]), opening=openings.get(e['episode']))
 
 
 def real_episodes(pattern, min_steps=200):
@@ -96,11 +122,30 @@ class Planner:
         return self.model(q, x).cpu().numpy() * self.stats['action_std'] + self.stats['action_mean']
 
 
-def plan_score(planner, proj, states, images):
+def planned_close(planner, states, images):
+    """Right-arm pose (rad) at the planned close of each chunk: (narrowest step, first step below 25 mm).
+
+    The narrowest step is used by the score (as before); it lies after the close onset, when the demonstrated
+    arm has already moved on (about 15 deg in 20 frames), so the grasp offset uses the onset, like Rc."""
     actions = planner(states, images)                       # (T, 50, 216)
-    step = actions[..., 16].argmin(axis=1)                  # planned right close within each chunk
-    poses = np.rad2deg(actions[np.arange(len(actions)), step][:, RIGHT_ARM])
-    return float(np.median(proj(poses)))
+    rows = np.arange(len(actions))
+    narrowest = actions[..., 16].argmin(axis=1)
+    below = actions[..., 16] < 0.025
+    onset = np.where(below.any(axis=1), below.argmax(axis=1), narrowest)
+    return actions[rows, narrowest][:, RIGHT_ARM], actions[rows, onset][:, RIGHT_ARM]
+
+
+def plan_score(planner, proj, states, images):
+    return float(np.median(proj(np.rad2deg(planned_close(planner, states, images)[0]))))
+
+
+def grasp_offset(fit, poses, openings):
+    """Median over frames of opening y - gripper y (px) for right-arm poses (rad); NaN without masks."""
+    if fit is None:
+        return np.nan
+    gy = poses @ fit['J_right'][1] + fit['b_right'][1]
+    dy = [o[1] - g for o, g in zip(openings, gy) if o is not None]
+    return float(np.median(dy)) if dy else np.nan
 
 
 def main():
@@ -112,10 +157,21 @@ def main():
                    help='Glob of real runs used as fixed inputs')
     p.add_argument('--device', default='cuda:0' if torch.cuda.is_available() else 'cpu')
     p.add_argument('--out', type=Path, default=Path('output/regrasp_reach'))
+    p.add_argument('--grasp_offset', type=Path,
+                   help='scene_shift_fit.npz (src/scene_shift_fit.py): also report rdy_plan, the planned right grasp '
+                        'height relative to the garment opening (px)')
+    p.add_argument('--real_masks', default='dataset/online_eval/v4_rgb/online',
+                   help='prepare_online_eval.py output with the masks of the real runs (for --grasp_offset)')
     args = p.parse_args()
+    fit = dict(np.load(args.grasp_offset)) if args.grasp_offset else None
 
     episodes = [e for s in sorted(set(args.splits) | {'train', 'test'}) for e in demo_episodes(args.dataset_dir, s)]
     episodes += list(real_episodes(args.real))
+    if fit is not None:
+        real_openings = mask_reader(args.real_masks)
+        for e in episodes:
+            if e['src'] == 'real':
+                e['opening'] = real_openings.get(e['name'])
     mark_closes(episodes)
     proj = pose_axis(episodes)
     used = [e for e in episodes if e['Lc'] >= 0 and (e['src'] == 'real' or e['src'][5:] in args.splits)]
@@ -130,9 +186,15 @@ def main():
             ts = list(range(e['Lc'], min(e['Lc'] + 91, len(e['S'])), 3))
             states = [e['S'][t] for t in ts]
             images = [e['img'](t) for t in ts]
+            poses, onset_poses = planned_close(planner, states, images)
+            opening = e.get('opening') if fit is not None else None
+            openings = [opening(t) for t in ts] if opening else []
             rows.append(dict(checkpoint=tag, input=e['src'], episode=e['name'], pos=e['pos'],
-                             score=plan_score(planner, proj, states, images),
-                             executed=float(proj(np.rad2deg(e['S'][e['Rc'], RIGHT_ARM]))) if e['Rc'] >= 0 else np.nan))
+                             score=float(np.median(proj(np.rad2deg(poses)))),
+                             executed=float(proj(np.rad2deg(e['S'][e['Rc'], RIGHT_ARM]))) if e['Rc'] >= 0 else np.nan,
+                             rdy_plan=grasp_offset(fit, onset_poses, openings) if openings else np.nan,
+                             executed_rdy=grasp_offset(fit, e['S'][e['Rc'], RIGHT_ARM][None], [opening(e['Rc'])])
+                             if openings and e['Rc'] >= 0 else np.nan))
             if e['src'] == 'real' and demo_test[e['pos']]:
                 k = seen.get(e['pos'], 0)
                 seen[e['pos']] = k + 1
@@ -159,6 +221,15 @@ def main():
     table.to_csv(args.out / 'summary.csv')
     pd.set_option('display.width', 250)
     print(table.to_string())
+    if fit is not None:
+        offsets = df.pivot_table(index=['checkpoint', 'input'], columns='pos', values='rdy_plan', aggfunc='mean').round(1)
+        offsets['all'] = df.groupby(['checkpoint', 'input']).rdy_plan.mean().round(1)
+        offsets.to_csv(args.out / 'summary_rdy_plan.csv')
+        print('\nrdy_plan (px, opening y - planned right gripper y; demo close about -9 to -17)')
+        print(offsets.to_string())
+        executed = df[df.checkpoint == df.checkpoint.iloc[0]].groupby(['input', 'pos']).executed_rdy.mean().unstack().round(1)
+        print('\nexecuted rdy at the actual right close (same fit)')
+        print(executed.to_string())
 
 
 if __name__ == '__main__':

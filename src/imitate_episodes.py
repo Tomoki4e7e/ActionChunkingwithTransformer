@@ -18,6 +18,7 @@ from utils import EpisodicDataset, load_data
 from rgb_augment import RGBAugmentConfig, parse_geometry
 from mask_augment import MaskAugmentConfig, OcclusionAugmentConfig
 from tactile_augment import parse_tactile_aug
+from scene_shift import SceneShift, parse_scene_shift
 from utils import compute_dict_mean, set_seed, detach_dict # helper functions
 from policy import ACTPolicy, CNNMLPPolicy
 from image_input import ACTIVE_CHANNELS, UNION_DEPTH_RGB, training_image_config
@@ -126,19 +127,23 @@ def main(args):
     tactile_aug = parse_tactile_aug(args['tactile_aug']) if args.get('tactile_aug') else False
     if tactile_aug and state_dim != 216:
         raise ValueError('--tactile_aug needs --state_dim 216')
+    scene_shift = SceneShift(parse_scene_shift(args['scene_shift']), dataset_dir) if args.get('scene_shift') else False
+    if scene_shift and len(camera_names) != 1:
+        raise ValueError('--scene_shift is fitted for one camera (src/scene_shift_fit.py); got ' + str(camera_names))
     occlusion_aug = args.get('occlusion_aug', False)
     attention_target = policy_class == 'ACT' and policy_config['attn_guide_weight'] > 0
     geometry_target = policy_class == 'ACT' and policy_config['geom_aux_weight'] > 0
     if attention_target and not 0 < policy_config['attn_guide_goal'] <= 1:
         raise ValueError('--attn_guide_goal must be in (0, 1]')
-    if (rgb_aug or mask_aug or occlusion_aug or attention_target or geometry_target) and (image_mode or 'rgb') != 'rgb':
+    if (rgb_aug or mask_aug or occlusion_aug or attention_target or geometry_target or scene_shift) and (image_mode or 'rgb') != 'rgb':
         raise ValueError('--rgb_aug/--mask_aug/--occlusion_aug/--attn_guide_weight/--geom_aux_weight apply to RGB inputs '
                          'only; use them with --image_mode rgb')
     train_dataloader, val_dataloader, stats, _ = load_data(
         dataset_dir, camera_names, batch_size_train, batch_size_val,
         action_horizon=policy_config.get('num_queries', 1), strong_background_aug=strong_background_aug,
         rgb_aug=rgb_aug, mask_aug=mask_aug, num_workers=args.get('num_workers', 4), occlusion_aug=occlusion_aug,
-        attention_target=attention_target, geometry_target=geometry_target, tactile_aug=tactile_aug)
+        attention_target=attention_target, geometry_target=geometry_target, tactile_aug=tactile_aug,
+        scene_shift=scene_shift)
     if episode_len is None:
         episode_len = int(train_dataloader.dataset.lengths.max())
     if policy_class == 'ACT':
@@ -180,6 +185,7 @@ def main(args):
         'rgb_aug': {k: list(v) if isinstance(v, tuple) else v for k, v in asdict(rgb_aug if isinstance(rgb_aug, RGBAugmentConfig) else RGBAugmentConfig()).items()} if rgb_aug else False,
         'tactile_aug': {k: list(v) if isinstance(v, tuple) else v for k, v in asdict(tactile_aug).items()}
         if tactile_aug else False,
+        'scene_shift': asdict(scene_shift.config) if scene_shift else False,
         'dataset_dir': dataset_dir,
         'episode_len': episode_len,
         'state_dim': state_dim,
@@ -668,6 +674,11 @@ def training_parser():
                              'gripper contact gain, per-taxel footprint gain and baseline offset, applied to the '
                              'observation and the action chunk alike. Bare flag = measured defaults, or e.g. '
                              '"p=0.8,gain=0.3:1.6,taxel_sd=1.0,offset_scale=1.5" (size with src/tactile_alignment.py)')
+    parser.add_argument('--scene_shift', nargs='?', const='default',
+                        help='Training only: move the person and the garment (and an arm holding it) in the image and '
+                             'relabel the arm targets to grasp the same garment point (src/scene_shift.py). Needs '
+                             '<dataset_dir>/scene_shift_fit.npz from src/scene_shift_fit.py and the sock/foot/robot/'
+                             'gripper masks. Bare flag = fitted ranges, or e.g. "p=0.5,dx=6,dy=23,min_lead=10"')
     parser.add_argument('--geom_aux_weight', type=float, default=0.0,
                         help='Weight of the auxiliary garment-geometry loss: a head predicts the sock centroid, the '
                              'opening and the gripper -> opening offsets (src/geometry_target.py) from the image '

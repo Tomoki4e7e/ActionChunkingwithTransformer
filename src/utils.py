@@ -8,11 +8,13 @@ try:
     from mask_augment import MaskAugmentConfig, OcclusionAugmentConfig, augment_regions, occlude, protected_region, unpack
     from rgb_augment import RGBAugmentConfig, augment_rgb
     from tactile_augment import TactileAugmentConfig, augment_tactile, episode_baselines
+    from scene_shift import SceneShift
 except ImportError:  # Imported as src.utils (tests).
     from .geometry_target import geometry_target as garment_geometry
     from .mask_augment import MaskAugmentConfig, OcclusionAugmentConfig, augment_regions, occlude, protected_region, unpack
     from .rgb_augment import RGBAugmentConfig, augment_rgb
     from .tactile_augment import TactileAugmentConfig, augment_tactile, episode_baselines
+    from .scene_shift import SceneShift
 
 # Region masks for mask-guided augmentation: region name -> file suffix next to <camera>.npy.
 REGION_FILES = {'garment': 'sock', 'body': 'foot', 'robot': 'robot', 'gripper': 'gripper'}
@@ -56,7 +58,7 @@ def episode_lengths(split_dir, states):
 class EpisodicDataset(torch.utils.data.Dataset):
     def __init__(self, dataset_dir, camera_names, norm_stats, mode, action_horizon=None,
                  strong_background_aug=False, rgb_aug=False, mask_aug=False, occlusion_aug=False,
-                 attention_target=False, geometry_target=False, tactile_aug=False):
+                 attention_target=False, geometry_target=False, tactile_aug=False, scene_shift=False):
         self.norm_stats = norm_stats
         self.mode = mode
         self.strong_background_aug = strong_background_aug
@@ -72,8 +74,10 @@ class EpisodicDataset(torch.utils.data.Dataset):
         self.geometry_target = bool(geometry_target) and mode == 'train'
         # Tactile contact-strength augmentation (tactile_augment.py); 216-channel state only.
         self.tactile_aug = TactileAugmentConfig() if tactile_aug is True else (tactile_aug or None)
+        # Scene shift (scene_shift.py): move person + garment, relabel the arm targets. A SceneShift instance.
+        self.scene_shift = scene_shift or None
         if mode != 'train':
-            self.rgb_aug = self.mask_aug = self.occlusion_aug = self.tactile_aug = None
+            self.rgb_aug = self.mask_aug = self.occlusion_aug = self.tactile_aug = self.scene_shift = None
         self.region_masks = {}
         self.is_sim = False
         split_dir = os.path.join(dataset_dir, mode)
@@ -101,7 +105,8 @@ class EpisodicDataset(torch.utils.data.Dataset):
                         or masks.shape != (*images.shape[:3], (images.shape[3] + 7) // 8)):
                     raise ValueError(f'{mask_path}: expected a packed background mask aligned with images')
                 self.background_masks[cam] = masks
-            if self.mask_aug is not None or self.occlusion_aug is not None or self.attention_target or self.geometry_target:
+            if (self.mask_aug is not None or self.occlusion_aug is not None or self.attention_target or self.geometry_target
+                    or self.scene_shift is not None):
                 regions = {}
                 for region, suffix in REGION_FILES.items():
                     path = os.path.join(split_dir, f'{cam}_{suffix}.packbits.npy')
@@ -116,6 +121,8 @@ class EpisodicDataset(torch.utils.data.Dataset):
                 if (self.occlusion_aug is not None or self.attention_target or self.geometry_target) and 'gripper' not in regions:
                     raise ValueError(f'--occlusion_aug/--attn_guide_weight/--geom_aux_weight need {cam}_gripper.packbits.npy in {split_dir} '
                                      '(generate_robot_masks.py, then prepare_sock_v4_rgb.py --add-masks robot gripper)')
+                if self.scene_shift is not None and not {'robot', 'gripper'} <= set(regions):
+                    raise ValueError(f'--scene_shift needs {cam}_robot.packbits.npy and {cam}_gripper.packbits.npy in {split_dir}')
                 self.region_masks[cam] = regions
         if mode == 'train' and strong_background_aug and not self.background_masks:
             raise ValueError('--strong_background_aug requires a training dataset with packed background masks')
@@ -134,12 +141,26 @@ class EpisodicDataset(torch.utils.data.Dataset):
             rows = augment_tactile(np.concatenate([observed[None], actions]), self.tactile_baselines[index],
                                    self.tactile_offset_sd, self.tactile_aug)
             observed, actions = rows[0], rows[1:]
+        shift = self.scene_shift.plan(joints, start) if self.scene_shift is not None else None
+        if shift is not None:
+            observed, actions = self.scene_shift.relabel(observed, actions, *shift)
         qpos = (observed - self.norm_stats['qpos_mean']) / self.norm_stats['qpos_std']
         padded = np.zeros((self.action_horizon, joints.shape[1]), dtype=np.float32)
         padded[:len(actions)] = (actions - self.norm_stats['action_mean']) / self.norm_stats['action_std']
         is_pad = np.arange(self.action_horizon) >= len(actions)
 
         images = np.stack([frames[index, start] for frames in self.images.values()])
+        all_masks = {}
+        for camera_index, cam in enumerate(self.images):
+            if cam in self.region_masks:
+                width = images.shape[2]
+                all_masks[cam] = {region: unpack(packed[index, start], width)
+                                  for region, packed in self.region_masks[cam].items()}
+                if shift is not None:
+                    edited, moved = self.scene_shift.edit(
+                        images[camera_index], {k: v.numpy() for k, v in all_masks[cam].items()}, shift[0], shift[1])
+                    images[camera_index] = edited
+                    all_masks[cam] = {k: torch.from_numpy(v) for k, v in moved.items()}
         image_data = torch.from_numpy(images).permute(0, 3, 1, 2).float() / 255
         targets, geometry, geometry_valid = [], [], []
         for camera_index, cam in enumerate(self.images):
@@ -148,8 +169,7 @@ class EpisodicDataset(torch.utils.data.Dataset):
                 augment_background_luma(image_data[camera_index], self.background_masks[cam][index, start],
                                         strong=self.strong_background_aug)
             if cam in self.region_masks:
-                width = image_data.shape[-1]
-                masks = {region: unpack(packed[index, start], width) for region, packed in self.region_masks[cam].items()}
+                masks = all_masks[cam]
                 if self.mask_aug is not None:
                     image_data[camera_index] = augment_regions(image_data[camera_index], masks, self.mask_aug)
                 if self.occlusion_aug is not None:
@@ -200,14 +220,14 @@ def get_norm_stats(dataset_dir):
 
 def load_data(dataset_dir, camera_names, batch_size_train, batch_size_val, action_horizon=None,
               strong_background_aug=False, rgb_aug=False, mask_aug=False, num_workers=4, occlusion_aug=False,
-              attention_target=False, geometry_target=False, tactile_aug=False):
+              attention_target=False, geometry_target=False, tactile_aug=False, scene_shift=False):
     print(f'\nData from: {dataset_dir}\n')
     norm_stats = get_norm_stats(dataset_dir)
     train_dataset = EpisodicDataset(dataset_dir, camera_names, norm_stats, 'train', action_horizon,
                                     strong_background_aug=strong_background_aug, rgb_aug=rgb_aug,
                                     mask_aug=mask_aug, occlusion_aug=occlusion_aug,
                                     attention_target=attention_target, geometry_target=geometry_target,
-                                    tactile_aug=tactile_aug)
+                                    tactile_aug=tactile_aug, scene_shift=scene_shift)
     val_dataset = EpisodicDataset(dataset_dir, camera_names, norm_stats, 'test', action_horizon)
     # Several persistent workers: CPU-side augmentation (~10 ms/sample) and short epochs (one sample per episode).
     train_dataloader = DataLoader(train_dataset, batch_size=batch_size_train, shuffle=True, pin_memory=True,

@@ -10,6 +10,9 @@
 #   RGB_GEOM [none]     --rgb_aug_geometry ranges (measure with src/camera_alignment.py, docs §7.11); adds _camgeom to the tag
 #   TACTILE_AUG [none]  --tactile_aug ("default" = measured ranges, or "p=..,gain=a:b,taxel_sd=..,offset_scale=.."; size with
 #                       src/tactile_alignment.py, docs §7.12); adds _tacaug to the tag and runs src/regrasp_reach_eval.py
+#   SCENE_SHIFT [none]  --scene_shift ("default" = fitted ranges, or "p=..,dx=..,dy=..,min_lead=.."; needs
+#                       <dataset>/scene_shift_fit.npz from src/scene_shift_fit.py, docs §7.13); adds _sceneshift to the
+#                       tag and runs src/regrasp_reach_eval.py on the real tacaug runs with --grasp_offset
 #   CKPT_DIR / WANDB_NAME   ALLOW_PARALLEL=1 for side-by-side runs
 set -euo pipefail
 cd "$(dirname -- "$0")"
@@ -23,9 +26,11 @@ epochs=${EPOCHS:-20000}
 init=${INIT_CKPT:-none}
 rgb_geom=${RGB_GEOM:-none}
 tactile_aug=${TACTILE_AUG:-none}
+scene_shift=${SCENE_SHIFT:-none}
 tag="w${geom/./}_${source}_p${proprio/./}"
 [[ $rgb_geom != none ]] && tag="${tag}_camgeom"
 [[ $tactile_aug != none ]] && tag="${tag}_tacaug"
+[[ $scene_shift != none ]] && tag="${tag}_sceneshift"
 ckpt_dir=${CKPT_DIR:-./log/sock_v4/rgb_full_aug_d2_geom_${tag}}
 
 if [[ ${ALLOW_PARALLEL:-0} != 1 ]] && pgrep -f "src/imitate_episodes.py" > /dev/null; then
@@ -37,6 +42,7 @@ init_args=()
 geom_args=()
 [[ $rgb_geom != none ]] && geom_args=(--rgb_aug_geometry "$rgb_geom")
 [[ $tactile_aug != none ]] && geom_args+=(--tactile_aug "$tactile_aug")
+[[ $scene_shift != none ]] && geom_args+=(--scene_shift "$scene_shift")
 
 args=(
     --dataset_dir ./dataset/prepro_data/sock_regrasping_dataset_v4_rgb
@@ -50,7 +56,7 @@ args=(
     --start_metric_splits test eval --wandb
     "${init_args[@]}" "${geom_args[@]}"
 )
-echo "$(date '+%F %T') start geometry aux (weight $geom, source $source, proprio $proprio, D-2 $weight, $epochs epochs, init $init, rgb geometry $rgb_geom, tactile aug $tactile_aug)"
+echo "$(date '+%F %T') start geometry aux (weight $geom, source $source, proprio $proprio, D-2 $weight, $epochs epochs, init $init, rgb geometry $rgb_geom, tactile aug $tactile_aug, scene shift $scene_shift)"
 WANDB_NAME=${WANDB_NAME:-v4_full_d2_geom_${tag}} MPLBACKEND=Agg "$python_bin" src/imitate_episodes.py "${args[@]}"
 
 run_dir=$(ls -td "$ckpt_dir"/*/ | head -1)
@@ -81,5 +87,13 @@ if [[ $tactile_aug != none ]]; then
     echo "$(date '+%F %T') regrasp_reach_eval"
     "$python_bin" src/regrasp_reach_eval.py --ckpt "${refs[@]}" "${candidates[@]}" --splits test train \
         --out "$out/regrasp_reach"
+fi
+if [[ $scene_shift != none ]]; then
+    # Planned right grasp height vs the opening, on the real inputs of the 12-14 tacaug runs (docs §7.13).
+    tac=log/sock_v4/rgb_full_aug_d2_geom_w10_backbone_p03_camgeom_tacaug/20261213_1837_30
+    echo "$(date '+%F %T') regrasp_reach_eval --grasp_offset"
+    "$python_bin" src/regrasp_reach_eval.py --ckpt "$cam_ref" "$tac/policy_last.ckpt" "$tac/policy_epoch_12000_seed_0.ckpt" \
+        "${candidates[@]}" --real 'output/online/eval_tac*_normal_*cm_*' --splits test \
+        --grasp_offset ./dataset/prepro_data/sock_regrasping_dataset_v4_rgb/scene_shift_fit.npz --out "$out/grasp_offset"
 fi
 echo "$(date '+%F %T') done: $run_dir, results in $out"
