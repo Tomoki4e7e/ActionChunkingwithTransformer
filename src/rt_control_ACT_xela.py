@@ -28,14 +28,11 @@ JOINT_NAMES = (
     'right_arm/joint_5', 'right_arm/joint_6', 'right_arm/joint_7',
     'right_gripper/finger_joint', 'right_gripper/mimic_joint',
 )
-# Upper-arm command order matches rt_control_ACT.py: left 1-6, then right 1-6.
-ARM_JOINT_NAMES = (
-    'left_arm/joint_1', 'left_arm/joint_2', 'left_arm/joint_3', 'left_arm/joint_4',
-    'left_arm/joint_5', 'left_arm/joint_6',
-    'right_arm/joint_1', 'right_arm/joint_2', 'right_arm/joint_3', 'right_arm/joint_4',
-    'right_arm/joint_5', 'right_arm/joint_6',
-)
-WRIST_JOINT_NAMES = ('left_arm/joint_7', 'right_arm/joint_7')
+# Controller split on the robot (StateViewer, ShareSet interplation_node.py): joints 1-5 of both arms are on the
+# trajectory controller, joints 6 and 7 on the wrist impedance controller. Until 2026-12-15 joint_6 was sent to the
+# trajectory controller, which does not own it, so it never moved in any real run before that date.
+ARM_JOINT_NAMES = tuple(f'{side}_arm/joint_{i}' for side in ('left', 'right') for i in range(1, 6))
+WRIST_JOINT_NAMES = tuple(f'{side}_arm/joint_{i}' for side in ('left', 'right') for i in (6, 7))
 
 
 def _joint_indices(names):
@@ -162,9 +159,9 @@ RIGHT_WIDTH = JOINT_NAMES.index('right_gripper/finger_joint')
 class RightJ6Offset:
     """Add a fixed offset to the right joint_6 command until the right gripper has closed.
 
-    Actions are future *observed* angles, but on the robot the soft right joint_6 stops about 5 deg short of
-    its command even when the arm is nearly still (docs/real_robot_tacaug.md §6.4). The offset moves only the
-    target; the stiffness is unchanged. It ramps in over `ramp` steps, and ramps out (for good) once the
+    Do not use this to compensate the joint_6 gap of the runs before 2026-12-15: that gap was the joint not being
+    commanded at all (see ARM_JOINT_NAMES), not a lag. Measure the real tracking error first. The offset moves only
+    the target; the stiffness is unchanged. It ramps in over `ramp` steps, and ramps out (for good) once the
     observed right width falls below `close_width` or the measured right joint_6 torque leaves
     [torque_low, torque_high] (outside the demonstrated free-space range: contact)."""
 
@@ -645,8 +642,8 @@ def add_right_j6_offset_options(parser):
         'the joint stays as soft as before. Released for the rest of the run (ramped out) at the right close '
         'or when the measured torque leaves the demonstrated free-space range.')
     group.add_argument('--right-j6-offset-deg', type=float, default=0.0,
-                       help='Offset in degrees (0 = off). The 12-14 runs lagged about +5 deg (command - observed) '
-                            'while nearly still')
+                       help='Offset in degrees (0 = off). Measure the tracking error with the corrected '
+                            'joint_6 controller first; runs before 2026-12-15 never moved joint_6')
     group.add_argument('--right-j6-offset-ramp', type=int, default=20,
                        help='Control steps to ramp the offset in at the start and out at the release')
     group.add_argument('--right-j6-offset-close-width', type=float, default=0.035,

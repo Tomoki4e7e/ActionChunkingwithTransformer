@@ -1,5 +1,14 @@
 # 実機実験:人体と衣服を動かす拡張(scene shift)モデル SS16K(2026-12-15)
 
+> **重要(12-15):この手順書の前提を訂正する。** 12-14 までの実機実験では、左右の joint_6 が一度も指令で動いていなかった。
+> `rt_control_ACT_xela.py` が、joint_6 を担当外の腕の制御器(`both_arms_online_joint_trajectory_controller`)へ送っていたため。
+> 正しい担当は、joint_7 と同じ `both_wrists_online_joint_impedance_controller`。コードは修正済み。12-15 の `eval_ss16k_normal_5cm_01〜03` で、joint_6 が指令に追従することを確認した(観測/指令の傾き:左 0.94〜1.03、右 0.99〜1.04。平均の差:左 0.8〜1.2°、右 1.8〜2.0°)。
+>
+> - **最初に動作確認をする**:修正後は joint_6 が初めて動く。人のいない状態で短く走らせ、緊急停止を用意する。
+>   `inference.csv` の `observed_5`・`observed_14` が `predicted_5`・`predicted_14` に付いて動くことを確かめる。
+> - **前回の実機の値は基準に使えない**(§6 の「前回」の列を含む)。TAC12K も修正後のコードで、SS16K と同じ位置・同じ回数で走らせ直す。
+> - 以下の「joint_6 の追従不足」「定常の遅れ 約5°」は誤り。**§7.1 の補正は使わない。** 修正後の追従誤差を測ってから要否を決める。
+
 ## 0. 背景と確認点
 
 TAC モデルに、人体と衣服を動かす拡張(scene shift、`docs/rgb_aug_progress.md` §7.13)を加えて学習した。そのエポック 16000 のチェックポイント(SS16K)を実機で評価する。
@@ -73,7 +82,7 @@ pgrep -af rt_control     # 前の制御が残っていないこと
 run 名は `eval_<モデル>_normal_<位置>cm_<番号>` にする。モデル名は `ss16k` とする。解析のスクリプトは、この名前で run を探す。
 
 ```bash
-POS=10      # 5 / 7.5 / 10 / 12.5 / 15
+POS=5      # 5 / 7.5 / 10 / 12.5 / 15
 N=01
 python3 src/rt_control_ACT.py --xela --ckpt_path $SS16K \
 --temporal-agg --temporal-agg-steps 1 --temporal-agg-weight 0.01 --control_freq 10 --steps 600 --device 0 \
@@ -162,7 +171,9 @@ python src/regrasp_reach_eval.py --ckpt $TAC12K $SS16K $SS12K --real 'output/onl
 - **右腕が伸びなくなった場合**(射影 < 0.6):SS12K を試す(§3 の 4)。それでもだめなら、TAC12K に戻す。
 - **15cm の左が閉じない状態が続く場合**:靴下の位置がデモの範囲の外にあるかを `output/tacaug_real_1214/sockshape.py` で確認する。範囲の外なら、置き方を直すのが先。
 
-### 7.1 右の joint_6 の指令補正(`--right-j6-offset-deg`)
+### 7.1 【使用しない】右の joint_6 の指令補正(`--right-j6-offset-deg`)
+
+冒頭の訂正を参照。補正量 5° の根拠だった「遅れ」は、joint_6 が動いていなかったことによる見かけの値だった。
 
 右の joint_6 の指令にだけ、一定の角度を足す。剛性は変えず、目標位置だけをずらす。
 

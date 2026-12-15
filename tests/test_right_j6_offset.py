@@ -69,6 +69,16 @@ class RightJ6OffsetTest(unittest.TestCase):
             xela.parse_args(['--ckpt_path', 'a.ckpt', '--right-j6-offset-deg', '5'], parser=xela.controller_parser())
 
 
+class CommandGroupsTest(unittest.TestCase):
+    def test_each_joint_goes_to_the_controller_that_owns_it(self):
+        names = {topic: {xela.JOINT_NAMES[i] for i in idx} for topic, idx in xela.COMMAND_GROUPS.items()}
+        self.assertEqual(names['/torobo/both_wrists_online_joint_impedance_controller/command'],
+                         {f'{s}_arm/joint_{i}' for s in ('left', 'right') for i in (6, 7)})
+        self.assertEqual(names['/torobo/both_arms_online_joint_trajectory_controller/command'],
+                         {f'{s}_arm/joint_{i}' for s in ('left', 'right') for i in range(1, 6)})
+        self.assertEqual(sorted(i for idx in xela.COMMAND_GROUPS.values() for i in idx), list(range(18)))
+
+
 class RunStepsTest(unittest.TestCase):
     def run_steps(self, extra, widths):
         with TemporaryDirectory() as tmp:
