@@ -110,6 +110,10 @@ RGB画像、ロボット状態、エピソード境界、切り出し区間、�
 [初回保存版](https://huggingface.co/datasets/Prome4e7e/act-sock-evaluation/tree/c6a750df1d56c1f96ffaf23ab4b0212bc6a43512)
 には実機記録344件があり、推論 CSV にデータ行があるのは314件です。ヘッダーのみの28件と空の2件も履歴として含みます。
 前処理済みの評価データは52件、合計30,965ステップです。
+
+[12月15日更新版](https://huggingface.co/datasets/Prome4e7e/act-sock-evaluation/tree/5aa1c963a7cb6a6a615d2f06db1a52326ba9bf44)
+は初回の344件と追加の64件、合計408件を含みます。前処理済みの評価データは83件、49,565ステップです。
+
 実機記録にはカメラ画像やロボットの状態系列が含まれます。解析用の Python ファイル、キャッシュ、
 前処理の実行ログ、`output/hf_*` にある復元コピーは送信対象から外しています。
 
@@ -127,7 +131,7 @@ from huggingface_hub import HfApi
 repo = "Prome4e7e/act-sock-evaluation"
 name = "online/eval_taclast_normal_10cm_01.tar"
 api = HfApi(token=True)
-revision = "c6a750df1d56c1f96ffaf23ab4b0212bc6a43512"
+revision = "5aa1c963a7cb6a6a615d2f06db1a52326ba9bf44"
 def fetch(filename):
     return Path(api.hf_hub_download(repo, filename, repo_type="dataset", revision=revision))
 
@@ -151,9 +155,25 @@ python scripts/hf_evaluation.py
 python scripts/hf_evaluation.py --apply
 ```
 
-1行目はローカルの集計です。2行目は非公開設定を確認し、複数のコミットに分けて保存します。
-転送が中断した場合は元のファイルを変えずに再実行してください。保存済みの同一ファイルはスキップします。
-同名ファイルの内容が変わった場合は上書きせずに停止するため、既存の一覧が変わる追加実験の保存には別途対応が必要です。
+1行目はローカルの集計です。2行目は非公開設定と前回のハッシュ一覧を確認し、新規実験を追加します。
+途中で停止した場合も同じコマンドで再開できます。保存済みの同一ファイルは照合だけを行います。
+
+- `online/*.tar` は上書きしません。差があれば保存済みの `run.json` を使い、一時ファイルとして再構築します。
+  その結果が保存済みの tar と完全に一致した場合だけ、警告を出して保存済みの記録を維持します。
+  画像、CSV、AAC 記録などにも差がある場合は停止します。ローカルの実験フォルダは変更しません。
+- `online_eval/`、`results/`、実験一覧、ハッシュ一覧は、変更分を最後の1コミットで更新します。
+  以前の版はコミットIDを指定して取得できます。前回の一覧と Hub の内容に不整合がある場合や、
+  手元の保存対象から既存の実験や集計ファイルが欠落している場合は停止します。
+- 完了時の `Verified` 行に、全体の照合件数と復元に使えるコミットIDが表示されます。
+
+### TAC12K の記録に関する注意
+
+`eval_tac12k_normal_5cm_01` は [実験メモの第9節](real_robot_sceneshift.md#L225) にあるとおり、
+12月14日の TAC12K の測定です。翌日の起動で手元の `run.json` だけが SS16K の設定に変わりました。
+元の記録は初回保存版の `online/eval_tac12k_normal_5cm_01.tar` にあります。
+12月15日に作成された `online_eval/v4_rgb/online/episodes.csv` と
+`output/real_eval/sceneshift_1215.csv` の当該行も SS16K を指しています。
+これらの表は保存時点のままなので、SS16K の成績にこの実験を含めないでください。
 
 ## オフラインテスト
 

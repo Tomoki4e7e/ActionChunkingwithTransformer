@@ -71,13 +71,17 @@ def inventory(root):
     return items
 
 
-def pack(root, files, dest):
+def pack(root, files, dest, *, run_json=None):
     """Stable order and headers keep hashes independent of local ownership and mtime."""
     if not files:
         raise ValueError(f"empty archive {dest}")
     with tarfile.open(dest, "w") as tar:
         for path in files:
             info = tarfile.TarInfo(path.relative_to(root).as_posix())
+            if path.name == "run.json" and run_json is not None:
+                info.size = len(run_json)
+                tar.addfile(info, io.BytesIO(run_json))
+                continue
             before = path.stat()
             info.size = before.st_size
             with path.open("rb") as stream:
@@ -102,14 +106,47 @@ def fingerprint(op):
     return {"bytes": size, "sha256": op.upload_info.sha256.hex(), "git": digest.hexdigest()}
 
 
+def matches(obj, meta):
+    return (obj.size == meta["bytes"] and
+            (obj.lfs.sha256 == meta["sha256"] if obj.lfs else obj.blob_id == meta["git"]))
+
+
 def verify(remote, expected):
     for name, meta in expected.items():
         obj = remote.get(name)
         if obj is None or obj.size != meta["bytes"]:
             raise ValueError(f"missing file or different size: {name}")
-        match = obj.lfs.sha256 == meta["sha256"] if obj.lfs else obj.blob_id == meta["git"]
-        if not match:
+        if not matches(obj, meta):
             raise ValueError(f"different content: {name}")
+
+
+def archived_metadata(api, revision, root, name, files, path, obj):
+    """Recover a run descriptor overwritten by a later launch, never measurements."""
+    from huggingface_hub import CommitOperationAdd
+
+    descriptor = next((p for p in files if p.name == "run.json"), None)
+    if descriptor is None:
+        raise ValueError(f"different content: {name}")
+    with tempfile.TemporaryDirectory() as tmp:
+        saved = api.hf_hub_download(REPO, name, repo_type="dataset", revision=revision, local_dir=tmp)
+        with tarfile.open(saved, "r:") as tar:
+            try:
+                member = tar.getmember(descriptor.relative_to(root).as_posix())
+            except KeyError as exc:
+                raise ValueError(f"different content: {name} (no archived run.json)") from exc
+            if not member.isfile() or member.size > 1_000_000:
+                raise ValueError(f"invalid archived metadata: {name}")
+            original = tar.extractfile(member).read()
+    if original == descriptor.read_bytes():
+        raise ValueError(f"different content: {name}")
+    # A byte-for-byte match after substituting just run.json proves that all
+    # CSVs, images, AAC data, and the set of files are identical.
+    pack(root, files, path, run_json=original)
+    meta = fingerprint(CommitOperationAdd(path_in_repo=name, path_or_fileobj=path))
+    if not matches(obj, meta):
+        raise ValueError(f"different content: {name} (measurements changed)")
+    print(f"WARNING: {name}: only run.json differs. Keeping the archived run.json.", flush=True)
+    return meta
 
 
 def batches(items):
@@ -134,10 +171,24 @@ def archive(api, root, items):
 
     expected = {}
     revision, remote = private_info(api)
-    groups = list(batches(items))
-    for number, batch in enumerate(groups + [None], 1):
-        if batch is None:
-            batch = {MANIFEST: json.dumps(expected, sort_keys=True, indent=2).encode()}
+    missing = {n for n in remote if n.startswith(("online/", "online_eval/", "results/"))} - items.keys()
+    if missing:
+        raise ValueError(f"local inventory incomplete; missing {len(missing)} paths including {min(missing)}")
+    previous = {}
+    if MANIFEST in remote:
+        with tempfile.TemporaryDirectory() as tmp:
+            saved = api.hf_hub_download(REPO, MANIFEST, repo_type="dataset", revision=revision, local_dir=tmp)
+            previous = json.loads(Path(saved).read_text())
+        verify(remote, previous)
+
+    # Only add immutable runs in batches. Publish all derived files and
+    # both indexes in one commit so they always describe the same snapshot.
+    runs = {k: v for k, v in items.items() if k.startswith("online/")}
+    derived = {k: v for k, v in items.items() if k not in runs}
+    groups = [*batches(runs), derived]
+    for number, batch in enumerate(groups, 1):
+        label = f"{number}/{len(groups)}"
+        print(f"Checking {label} ({len(batch)} files)", flush=True)
         with tempfile.TemporaryDirectory() as tmp:
             ops = []
             for name, source in batch.items():
@@ -148,15 +199,28 @@ def archive(api, root, items):
                     source = path
                 op = CommitOperationAdd(path_in_repo=name, path_or_fileobj=source)
                 expected[name] = fingerprint(op)
-                if name in remote:
-                    verify(remote, {name: expected[name]})
-                else:
+                obj = remote.get(name)
+                if obj is None:
+                    ops.append(op)
+                elif not matches(obj, expected[name]):
+                    if name in runs:
+                        expected[name] = archived_metadata(api, revision, root, name, batch[name], source, obj)
+                    elif name in previous:
+                        # Only replace a generated file that still matches the
+                        # last verified manifest. Its previous version stays in Git.
+                        ops.append(op)
+                    else:
+                        raise ValueError(f"different content outside previous manifest: {name}")
+            if batch is derived:
+                manifest = json.dumps(expected, sort_keys=True, indent=2).encode()
+                op = CommitOperationAdd(path_in_repo=MANIFEST, path_or_fileobj=manifest)
+                expected[MANIFEST] = fingerprint(op)
+                if MANIFEST not in remote or not matches(remote[MANIFEST], expected[MANIFEST]):
                     ops.append(op)
             if ops:
-                revision, remote = private_info(api)
-                if any(op.path_in_repo in remote for op in ops):
+                head, _ = private_info(api)
+                if head != revision:
                     raise ValueError("remote changed during archiving")
-                label = f"{number}/{len(groups)+1}"
                 print(f"Uploading batch {label}, {len(ops)} objects, "
                       f"{sum(op.upload_info.size for op in ops)} bytes", flush=True)
                 commit = api.create_commit(repo_id=REPO, repo_type="dataset", operations=ops,
@@ -172,7 +236,8 @@ def archive(api, root, items):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--apply", action="store_true", help="upload missing archives and verify all")
+    parser.add_argument("--apply", action="store_true",
+                        help="add new runs, update derived evaluation files and verify all")
     args = parser.parse_args()
     items = inventory(ROOT)
     if not args.apply:

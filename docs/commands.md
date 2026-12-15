@@ -83,3 +83,14 @@ CKPT=log/sock_v4/rgb_tactile_token/20261209_1830_13/policy_best.ckpt
 nohup ./train_sock_v4_geom.sh > log/sock_v4/geom_w10_backbone.log 2>&1 &
 ALLOW_PARALLEL=1 GEOM_SOURCE=memory nohup ./train_sock_v4_geom.sh > log/sock_v4/geom_w10_memory.log 2>&1 &
 ```
+
+## 実験前:はき口の高さの確認(デモとのずれ)
+
+```bash
+# ロボット用コンテナ内(カメラの映像を約 1 秒ごとに測定。Ctrl-C で終了。ロボットには何も送らない)
+python3 src/check_sock_height.py --pos 5
+# 記録済みの run(env_inoue)
+python src/check_sock_height.py --runs 'output/online/eval_ss16k*'
+```
+
+OK = デモ平均から 3px 以内、RANGE = デモの範囲内、NG = 範囲外。画像は `output/sock_height/`。

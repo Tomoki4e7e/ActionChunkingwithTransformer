@@ -153,6 +153,7 @@ class StateFilter:
 
 
 RIGHT_J6 = JOINT_NAMES.index('right_arm/joint_6')
+LEFT_WIDTH = JOINT_NAMES.index('left_gripper/finger_joint')
 RIGHT_WIDTH = JOINT_NAMES.index('right_gripper/finger_joint')
 
 
@@ -201,6 +202,42 @@ class RightJ6Offset:
                                 max(upper[RIGHT_J6], command[RIGHT_J6]))
             command[RIGHT_J6] = value
         return command
+
+
+class BinaryGrippers:
+    """Turn the ensembled gripper widths into a fully open / fully closed command, per gripper.
+
+    Temporal ensembling averages chunks that close at slightly different times, so the width ramps down over about
+    3 s (demos: 0.3 s) and the fingers reach the garment half closed (docs/real_robot_sceneshift.md §9). Here the
+    gripper stays open until the predicted width falls below `close_below`, then closes; it reopens once the
+    prediction rises above `open_above`. The command moves between the two ends over `steps` control steps."""
+
+    def __init__(self, close_below=0.025, open_above=0.035, open_width=0.05, closed_width=0.0, steps=3):
+        self.close_below, self.open_above = close_below, open_above
+        self.open_width, self.closed_width = open_width, closed_width
+        self.rate = (open_width - closed_width) / steps
+        self.closed = {}            # joint index -> state; filled at the first step
+        self.width = {}             # joint index -> last commanded width
+
+    def apply(self, command, observed):
+        """command (18,) with both finger widths replaced; also the [(gripper, closed)] switches of this step."""
+        command = np.array(command, dtype=np.float64, copy=True)
+        switched = []
+        for side, i in (('left', LEFT_WIDTH), ('right', RIGHT_WIDTH)):
+            if i not in self.closed:    # continue from where the gripper is
+                self.width[i] = float(np.clip(observed[i], self.closed_width, self.open_width))
+                self.closed[i] = self.width[i] < self.close_below
+            before = self.closed[i]
+            if command[i] < self.close_below:
+                self.closed[i] = True
+            elif command[i] > self.open_above:
+                self.closed[i] = False
+            if self.closed[i] != before:
+                switched.append((side, self.closed[i]))
+            target = self.closed_width if self.closed[i] else self.open_width
+            self.width[i] = float(np.clip(target, self.width[i] - self.rate, self.width[i] + self.rate))
+            command[i] = self.width[i]
+        return command, switched
 
 
 class ChunkPolicy:
@@ -533,6 +570,8 @@ def run_controller(rospy, args, policy, step_loop):
 
 
 def run_steps(rospy, args, policy, obs, commands):
+    if (args.output / 'inference.csv').exists():    # before run.json is written: it must keep describing that run
+        raise FileExistsError(f'{args.output} already holds a run; choose another --output')
     args.output.mkdir(parents=True, exist_ok=True)
     if args.save_inputs:
         (args.output / 'inputs').mkdir(exist_ok=True)
@@ -559,6 +598,12 @@ def run_steps(rospy, args, policy, obs, commands):
     if j6.enabled:
         rospy.logwarn(f'Right joint_6 command offset {args.right_j6_offset_deg:+.2f} deg until the right close '
                       f'(ramp {args.right_j6_offset_ramp} steps, torque range {j6.torque_range})')
+    grippers = None
+    if getattr(args, 'binary_gripper', False):
+        grippers = BinaryGrippers(args.binary_gripper_close_below, args.binary_gripper_open_above,
+                                  steps=args.binary_gripper_steps)
+        rospy.logwarn(f'Binary gripper command: close below {1000 * grippers.close_below:.0f} mm, reopen above '
+                      f'{1000 * grippers.open_above:.0f} mm, {args.binary_gripper_steps} steps per stroke')
     rospy.loginfo(f'XELA input: {tactile_source}. {mode}. Warming up 30 observations. Log: {path}')
     with path.open('x', newline='') as file:
         writer = csv.writer(file)
@@ -596,8 +641,12 @@ def run_steps(rospy, args, policy, obs, commands):
                                 'Observation expired before command publication '
                                 f'(age {age:.2f}s, inference {inferred - started:.2f}s, '
                                 f'limit {args.max_age:.2f}s)')
-                        command = commands.send(RightJ6Offset.apply(
-                            prediction[:18], j6_offset, commands.lower, commands.upper))
+                        target = RightJ6Offset.apply(prediction[:18], j6_offset, commands.lower, commands.upper)
+                        if grippers is not None:
+                            target, switched = grippers.apply(target, state)
+                            for side, closed in switched:
+                                rospy.loginfo(f'{side} gripper {"closes" if closed else "opens"} at step {step}')
+                        command = commands.send(target)
                     writer.writerow([step, last_image, offset, bool(commands)] +
                                     [*state, *prediction, *command] + ([j6_offset] if j6.enabled else []))
                     file.flush()
@@ -654,13 +703,32 @@ def add_right_j6_offset_options(parser):
                             'close it stayed within 0.23-0.80 in the demos (0.1-99.9 %%) and 0.22-0.77 on the robot')
 
 
+def add_binary_gripper_options(parser):
+    group = parser.add_argument_group(
+        'binary gripper command (off by default; docs/real_robot_sceneshift.md §10)',
+        'Keep each gripper fully open until the predicted width falls below a threshold, then close it as fast as '
+        'in the demos. Arm joints are unchanged; predicted_* in inference.csv stays the model output.')
+    group.add_argument('--binary-gripper', action='store_true', help='Turn it on for both grippers')
+    group.add_argument('--binary-gripper-close-below', type=float, default=0.025,
+                       help='Close when the predicted width falls below this (m)')
+    group.add_argument('--binary-gripper-open-above', type=float, default=0.035,
+                       help='Reopen when the predicted width rises above this (m)')
+    group.add_argument('--binary-gripper-steps', type=int, default=3,
+                       help='Control steps for a full stroke (demos: 3 at 10 Hz)')
+
+
 def parse_args(argv=None, *, parser=None):
-    offset_options = parser is None
+    own_options = parser is None
     if parser is None:
         parser = controller_parser()
         add_right_j6_offset_options(parser)
+        add_binary_gripper_options(parser)
     args = parser.parse_args(argv)
-    if offset_options:
+    if own_options:
+        if not 0 < args.binary_gripper_close_below < args.binary_gripper_open_above < 0.05:
+            parser.error('binary gripper thresholds need 0 < close-below < open-above < 0.05 m')
+        if args.binary_gripper_steps < 1:
+            parser.error('--binary-gripper-steps must be at least 1')
         if not np.isfinite(args.right_j6_offset_deg) or abs(args.right_j6_offset_deg) > 10:
             parser.error('--right-j6-offset-deg must be within +-10 deg')
         if args.right_j6_offset_ramp < 1:

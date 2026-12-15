@@ -162,7 +162,7 @@ def main():
     parser.add_argument('--device', default='cuda:0')
     args = parser.parse_args()
 
-    runs, loaded = [], []
+    runs, lengths = [], []
     for folder in args.runs:
         if not (folder / 'inference.csv').is_file() or not (folder / 'inputs').is_dir():
             print(f'skip {folder}: needs inference.csv and inputs/ (controller --save-inputs)')
@@ -179,14 +179,18 @@ def main():
             print(f'skip {folder}: only {len(run[0])} steps')
             continue
         runs.append(folder)
-        loaded.append(run)
+        lengths.append(len(run[0]))     # Images are read again per run: 83 runs at once need > 11 GB (OOM, 12-15).
+        del run
     if not runs:
         raise SystemExit('No usable runs')
-    max_len = max(len(steps) for steps, _, _ in loaded)
+    max_len = max(lengths)
     split = args.out / args.split
     split.mkdir(parents=True, exist_ok=True)
     (args.out / 'sheets').mkdir(exist_ok=True)
     shape = (len(runs), max_len)
+    # A killed run must not leave old metadata next to new, still empty masks.
+    for name in ('episodes.csv', 'episode_end.npy', 'robot_states.npy'):
+        (split / name).unlink(missing_ok=True)
     images_out = np.lib.format.open_memmap(split / 'camera_right.npy', 'w+', np.uint8, (*shape, *SMALL[::-1], 3))
     states_out = np.zeros((*shape, 216), np.float32)
     packed = {name: np.lib.format.open_memmap(split / f'camera_right_{name}.packbits.npy', 'w+', np.uint8,
@@ -203,7 +207,8 @@ def main():
     predictor = G.build_predictor(args.sam2_root.resolve(), args.sam2_config,
                                   args.sam2_checkpoint or args.sam2_root / 'checkpoints/sam2_hiera_small.pt', args.device)
     rows = []
-    for k, (folder, (steps, images, states)) in enumerate(zip(runs, loaded)):
+    for k, folder in enumerate(runs):
+        steps, images, states = load_run(folder)
         count = len(steps)
         frames = Frames(images)
         scene, ref, score = sock_foot(predictor, frames, count, refs, ref_thumbs, args.ref_candidates, args.threshold)
