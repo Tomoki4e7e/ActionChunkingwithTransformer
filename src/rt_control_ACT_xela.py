@@ -240,6 +240,151 @@ class BinaryGrippers:
         return command, switched
 
 
+class RightMissReopen:
+    """Force the right gripper open when it closed on nothing (docs/real_robot_sceneshift.md §12).
+
+    A miss is the finger-on-finger taxel pattern: cosine to the recorded reference >= `cos` and norm > `min_norm`
+    for `confirm` steps in a row with the observed width < `closed_width`, within `window` steps of the close (later
+    matches are mostly garment slipping out during the dressing motion). The right width is then held open for at
+    least `hold` steps and until the model itself asks for an open gripper, at most `max_hold` steps (by then every
+    chunk predicted before the opening has left the ensemble). At most `max_retries` times per run. Without
+    `return_arm` the arm joints are never changed: the model keeps moving both arms while the gripper is open.
+
+    With `return_arm`, once the gripper is observed open the right arm retraces its own commands back to the one
+    sent just before the close (last step with the observed width >= `open_above`) and waits there. On arrival
+    apply() reports 'returned' and the caller must reset the policy, so that the plans made while it believed in the
+    grasp are dropped. Where the command source changes (left arm at the reset, right arm at the hand-back) the
+    command is blended from the last sent one over BLEND_STEPS. The left arm otherwise keeps following the model.
+
+    With `return_left` as well, the left arm stops at the detection, retraces together with the right arm and waits
+    at its own pose before the right close; the left gripper keeps its last command so that it does not drop the
+    garment. Both arms and the left gripper go back to the model at the hand-back."""
+
+    REFERENCE = Path(__file__).with_name('right_finger_contact.json')
+    TOUCH = slice(36, 126)
+    BASELINE_STEPS = 20
+    BLEND_STEPS = 20
+    ARMS = {'left': slice(0, 7), 'right': slice(9, 16)}
+
+    def __init__(self, cos=0.9, confirm=5, window=20, hold=10, max_hold=50, max_retries=3, min_norm=3000.0,
+                 closed_width=0.005, close_below=0.025, open_above=0.035, open_width=0.05, steps=3,
+                 return_arm=False, return_left=False):
+        self.return_arm = return_arm or return_left
+        self.return_left = return_left
+        self.moved = [JOINT_NAMES.index(f'{side}_arm/joint_{i}')       # joints that retrace
+                      for side in (('left', 'right') if return_left else ('right',)) for i in range(1, 8)]
+        self.left_width = None      # left gripper command kept while holding (return_left)
+        self.path = []              # commands of those joints since the last step with the gripper open
+        self.back = []              # commands still to retrace, next one last
+        self.pose = None            # their command while holding
+        self.returned = False
+        self.after_reset = False
+        self.sent = None            # last command (18,)
+        self.blend = {}             # arm -> (command to blend from, remaining weight)
+        self.reference = vector(json.loads(self.REFERENCE.read_text())['pattern'], 90, 'finger contact reference')
+        self.reference = self.reference / np.linalg.norm(self.reference)
+        self.cos, self.confirm, self.window = cos, confirm, window
+        self.hold, self.max_hold, self.max_retries = hold, max_hold, max_retries
+        self.min_norm, self.closed_width = min_norm, closed_width
+        self.close_below, self.open_above, self.open_width = close_below, open_above, open_width
+        self.rate = open_width / steps
+        self.samples = []           # open-gripper tactile observations, until the baseline is complete
+        self.baseline = None
+        self.since_close = None     # steps since the observed width fell below close_below; None while open
+        self.matches = 0
+        self.held = None            # steps since the forced opening started; None when not holding
+        self.width = None           # last width sent by this class; None when the command passes through
+        self.retries = 0
+        self.similarity = float('nan')
+
+    def observe(self, state):
+        """Update the miss detector; True when a miss is confirmed at this step."""
+        width, touch = state[RIGHT_WIDTH], state[self.TOUCH]
+        if width < self.close_below:
+            self.since_close = 0 if self.since_close is None else self.since_close + 1
+        else:
+            self.since_close = None
+        if self.baseline is None:
+            if width > self.open_above:
+                self.samples.append(np.array(touch))
+                if len(self.samples) == self.BASELINE_STEPS:
+                    self.baseline = np.mean(self.samples, axis=0)
+            return False
+        change = touch - self.baseline
+        norm = np.linalg.norm(change)
+        self.similarity = float(change @ self.reference / max(norm, 1e-9))
+        match = (self.since_close is not None and self.since_close <= self.window and width < self.closed_width
+                 and norm > self.min_norm and self.similarity >= self.cos)
+        self.matches = self.matches + 1 if match else 0
+        return self.matches >= self.confirm
+
+    def apply(self, command, state, predicted_width):
+        """command (18,) with the right width overridden while holding; also 'open', 'release' or None."""
+        command = np.array(command, dtype=np.float64, copy=True)
+        missed, event = self.observe(state), None
+        if self.held is not None:
+            self.held += 1
+            ready = self.held >= self.hold and (self.returned or not self.return_arm)
+            if self.held >= self.max_hold or (ready and predicted_width > self.open_above):
+                self.held, event = None, 'release'
+        elif missed and self.retries < self.max_retries:
+            self.retries += 1
+            self.held, self.matches, event = 0, 0, 'open'
+            self.width = float(np.clip(state[RIGHT_WIDTH], 0.0, self.open_width))
+        if self.width is not None:
+            target = self.open_width if self.held is not None else command[RIGHT_WIDTH]
+            # Rate-limited both ways, so handing back a closed command is a normal close and not a jump.
+            self.width = float(np.clip(target, self.width - self.rate, self.width + self.rate))
+            command[RIGHT_WIDTH] = self.width
+            if self.held is None and self.width == target:
+                self.width = None
+        if self.return_arm:
+            event = self._move_arms(command, state, event)
+        return command, event
+
+    def _move_arms(self, command, state, event):
+        """Retrace / hold the returning arm(s) and blend the hand-overs, in place; returns the event of this step."""
+        is_open = state[RIGHT_WIDTH] >= self.open_above
+        returning = ('left', 'right') if self.return_left else ('right',)
+        if event == 'open':
+            self.back, self.returned = list(self.path), False
+            last = command if self.sent is None else self.sent
+            self.pose, self.left_width = last[self.moved].copy(), last[LEFT_WIDTH]
+            for arm in returning:
+                self.blend.pop(arm, None)
+        elif event == 'release':
+            for arm in returning:
+                self.blend[arm] = (self.sent[self.ARMS[arm]].copy(), 1.0)
+        if self.after_reset:
+            if not self.return_left:
+                self.blend['left'] = (self.sent[self.ARMS['left']].copy(), 1.0)
+            self.after_reset = False
+        for arm, (start, weight) in list(self.blend.items()):
+            # A convex combination of two valid commands stays inside the joint limits.
+            command[self.ARMS[arm]] = weight * start + (1 - weight) * command[self.ARMS[arm]]
+            weight -= 1 / self.BLEND_STEPS
+            if weight > 1e-9:
+                self.blend[arm] = (start, weight)
+            else:
+                del self.blend[arm]
+        if self.held is not None:
+            if is_open and self.held > 0 and not self.returned:     # never drag the arm with the gripper closed
+                if self.back:
+                    self.pose = self.back.pop()
+                else:
+                    self.returned = self.after_reset = True
+                    event = 'returned'
+            command[self.moved] = self.pose
+            if self.return_left:
+                command[LEFT_WIDTH] = self.left_width
+        if is_open:
+            self.path = [command[self.moved].copy()]
+        elif self.path:
+            self.path.append(command[self.moved].copy())
+        self.sent = command.copy()
+        return event
+
+
 class ChunkPolicy:
     image_modes = ('rgb',)
     aac = None
@@ -604,13 +749,25 @@ def run_steps(rospy, args, policy, obs, commands):
                                   steps=args.binary_gripper_steps)
         rospy.logwarn(f'Binary gripper command: close below {1000 * grippers.close_below:.0f} mm, reopen above '
                       f'{1000 * grippers.open_above:.0f} mm, {args.binary_gripper_steps} steps per stroke')
+    reopen = None
+    if getattr(args, 'right_miss_reopen', False):
+        reopen = RightMissReopen(args.right_miss_cos, args.right_miss_confirm, args.right_miss_window,
+                                 args.right_miss_hold, args.right_miss_max_hold, args.right_miss_max_retries,
+                                 return_arm=args.right_miss_return_arm,
+                                 return_left=args.right_miss_return_left)
+        rospy.logwarn(f'Right gripper is forced open after a finger-on-finger close (cos >= {reopen.cos}, '
+                      f'{reopen.confirm} steps, at most {reopen.max_retries} times). ' +
+                      ('Both arms return to their pose before the close; the left gripper keeps its command.'
+                       if reopen.return_left else 'The right arm returns to its pose before the close; the left arm keeps moving.'
+                       if reopen.return_arm else 'Both arms keep moving.'))
     rospy.loginfo(f'XELA input: {tactile_source}. {mode}. Warming up 30 observations. Log: {path}')
     with path.open('x', newline='') as file:
         writer = csv.writer(file)
         writer.writerow(['step', 'image_monotonic_s', 'chunk_offset', 'published'] +
                         [f'observed_{i}' for i in range(216)] +
                         [f'predicted_{i}' for i in range(216)] + list(JOINT_NAMES) +
-                        (['right_j6_offset_rad'] if j6.enabled else []))
+                        (['right_j6_offset_rad'] if j6.enabled else []) +
+                        (['right_miss_cos', 'right_miss_hold'] if reopen is not None else []))
         while not rospy.is_shutdown() and step < args.steps:
             now = time.monotonic()
             if last_image is not None and now - last_image > args.max_age:
@@ -646,9 +803,20 @@ def run_steps(rospy, args, policy, obs, commands):
                             target, switched = grippers.apply(target, state)
                             for side, closed in switched:
                                 rospy.loginfo(f'{side} gripper {"closes" if closed else "opens"} at step {step}')
+                        if reopen is not None:
+                            target, event = reopen.apply(target, state, prediction[RIGHT_WIDTH])
+                            if event == 'open':
+                                rospy.logwarn(f'Right grasp missed: forced open at step {step} '
+                                              f'({reopen.retries}/{reopen.max_retries}, cos {reopen.similarity:.2f})')
+                            elif event == 'returned':
+                                policy.reset()      # drop the plans made while it believed in the grasp
+                                rospy.loginfo(f'{"Both arms are" if reopen.return_left else "Right arm is"} back at the pose before the close at step {step}')
+                            elif event == 'release':
+                                rospy.loginfo(f'Right gripper handed back to the model at step {step}')
                         command = commands.send(target)
                     writer.writerow([step, last_image, offset, bool(commands)] +
-                                    [*state, *prediction, *command] + ([j6_offset] if j6.enabled else []))
+                                    [*state, *prediction, *command] + ([j6_offset] if j6.enabled else []) +
+                                    ([reopen.similarity, 0 if reopen.held is None else 2 if reopen.returned else 1] if reopen is not None else []))
                     file.flush()
                     if args.save_inputs:
                         resized = np.asarray(Image.fromarray(rgb).resize((320, 240), Image.BILINEAR))
@@ -717,18 +885,52 @@ def add_binary_gripper_options(parser):
                        help='Control steps for a full stroke (demos: 3 at 10 Hz)')
 
 
+def add_right_miss_options(parser):
+    group = parser.add_argument_group(
+        'reopen the right gripper after a miss (off by default; docs/real_robot_sceneshift.md §12)',
+        'When the right fingers close on each other (known taxel pattern), command the right gripper open and then '
+        'hand it back to the model. Works with --execute only.')
+    group.add_argument('--right-miss-reopen', action='store_true', help='Turn it on')
+    group.add_argument('--right-miss-return-arm', action='store_true',
+                       help='While it is open, also move the right arm back to its pose just before the close and '
+                            'restart the model plans there (needs --right-miss-reopen). The left arm is not held')
+    group.add_argument('--right-miss-return-left', action='store_true',
+                       help='Also return the left arm to its pose just before the right close, with the left gripper '
+                            'command unchanged, until the hand-back (needs --right-miss-return-arm)')
+    group.add_argument('--right-miss-cos', type=float, default=0.9,
+                       help='Minimum cosine to the finger-on-finger pattern (misses 0.99-1.00, grasps 0.3-0.7)')
+    group.add_argument('--right-miss-confirm', type=int, default=5, help='Consecutive matching steps needed')
+    group.add_argument('--right-miss-window', type=int, default=20,
+                       help='Only look this many steps after the right close')
+    group.add_argument('--right-miss-hold', type=int, default=10, help='Minimum steps to hold the gripper open')
+    group.add_argument('--right-miss-max-hold', type=int, default=50,
+                       help='Hand back after this many steps even if the model still wants it closed')
+    group.add_argument('--right-miss-max-retries', type=int, default=3, help='Forced openings per run')
+
+
 def parse_args(argv=None, *, parser=None):
     own_options = parser is None
     if parser is None:
         parser = controller_parser()
         add_right_j6_offset_options(parser)
         add_binary_gripper_options(parser)
+        add_right_miss_options(parser)
     args = parser.parse_args(argv)
     if own_options:
         if not 0 < args.binary_gripper_close_below < args.binary_gripper_open_above < 0.05:
             parser.error('binary gripper thresholds need 0 < close-below < open-above < 0.05 m')
         if args.binary_gripper_steps < 1:
             parser.error('--binary-gripper-steps must be at least 1')
+        if args.right_miss_return_arm and not args.right_miss_reopen:
+            parser.error('--right-miss-return-arm needs --right-miss-reopen')
+        if args.right_miss_return_left and not args.right_miss_return_arm:
+            parser.error('--right-miss-return-left needs --right-miss-return-arm')
+        if not 0 < args.right_miss_cos <= 1:
+            parser.error('--right-miss-cos must be in (0, 1]')
+        if min(args.right_miss_confirm, args.right_miss_hold, args.right_miss_max_retries) < 1:
+            parser.error('--right-miss-confirm, -hold and -max-retries must be at least 1')
+        if args.right_miss_window < args.right_miss_confirm or args.right_miss_max_hold < args.right_miss_hold:
+            parser.error('need --right-miss-window >= -confirm and --right-miss-max-hold >= -hold')
         if not np.isfinite(args.right_j6_offset_deg) or abs(args.right_j6_offset_deg) > 10:
             parser.error('--right-j6-offset-deg must be within +-10 deg')
         if args.right_j6_offset_ramp < 1:
