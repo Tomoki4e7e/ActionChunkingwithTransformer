@@ -7,6 +7,7 @@ import threading
 import time
 import xml.etree.ElementTree as ET
 from collections import deque
+from contextlib import nullcontext
 from datetime import datetime
 from pathlib import Path
 
@@ -761,8 +762,16 @@ def run_steps(rospy, args, policy, obs, commands):
                        if reopen.return_left else 'The right arm returns to its pose before the close; the left arm keeps moving.'
                        if reopen.return_arm else 'Both arms keep moving.'))
     rospy.loginfo(f'XELA input: {tactile_source}. {mode}. Warming up 30 observations. Log: {path}')
-    with path.open('x', newline='') as file:
+    raw_path = args.output / 'raw_state.csv'
+    with path.open('x', newline='') as file, \
+            (raw_path.open('w', newline='') if args.save_inputs else nullcontext()) as raw_file:
         writer = csv.writer(file)
+        if raw_file is not None:
+            # Every observation given to StateFilter, unfiltered, so that the offline (centred) filter of the
+            # training data can be applied later. step = -1 while the filter is warming up.
+            raw_writer = csv.writer(raw_file)
+            raw_writer.writerow(['step', 'image_monotonic_s'] + [f'angle_{i}' for i in range(18)] +
+                                [f'torque_{i}' for i in range(18)] + [f'tactile_{i}' for i in range(180)])
         writer.writerow(['step', 'image_monotonic_s', 'chunk_offset', 'published'] +
                         [f'observed_{i}' for i in range(216)] +
                         [f'predicted_{i}' for i in range(216)] + list(JOINT_NAMES) +
@@ -782,6 +791,9 @@ def run_steps(rospy, args, policy, obs, commands):
             else:
                 last_image, oldest, rgb, angles, torque, touch = frame
                 state = filters.observe(angles, torque, touch)
+                if raw_file is not None:
+                    raw_writer.writerow([-1 if state is None else step, last_image, *angles, *torque, *touch])
+                    raw_file.flush()
                 if state is not None:
                     started = time.monotonic()
                     offset, prediction = policy.step(rgb, state, step)
@@ -845,7 +857,8 @@ def controller_parser(description=__doc__):
     parser.add_argument('--max-age', type=float, default=0.5, help='Maximum observation age in seconds')
     parser.add_argument('--execute', action='store_true', help='Publish predicted joint positions')
     parser.add_argument('--save-inputs', action='store_true',
-                        help='Save each 320x240 model-input PNG next to inference.csv')
+                        help='Save each 320x240 model-input PNG and the unfiltered angles, torques and tactile '
+                             'values (raw_state.csv) next to inference.csv')
     parser.add_argument('--output', type=Path, default=Path('output/online') /
                         datetime.now().strftime('act_xela_%Y%m%d_%H%M%S_%f'))
     add_aac_options(parser)

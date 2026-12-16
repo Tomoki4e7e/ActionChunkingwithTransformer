@@ -94,3 +94,10 @@ python src/check_sock_height.py --runs 'output/online/eval_ss16k*'
 ```
 
 OK = デモ平均から 3px 以内、RANGE = デモの範囲内、NG = 範囲外。画像は `output/sock_height/`。
+
+## `--save-inputs` の保存内容
+
+- `inputs/<step>.png`:モデル入力の画像(320×240、RGB)。
+- `raw_state.csv`:フィルタ前の関節角 18、外部トルク 18、触覚 180(can0 = 右、can1 = 左の順)。`step` は `inference.csv` と同じ番号。フィルタの準備中(最初の 29 回と、入力が途切れた後)は -1。
+- `inference.csv` の `observed_*` は従来どおりフィルタ後の値(過去だけを使う savgol)。学習データ(`prepare_sock_v4_rgb.py`)は前後を使う savgol なので、学習に使うときは `raw_state.csv` からかけ直す。
+- `raw_state.csv` が付くのは `rt_control_ACT.py --xela`(`rt_control_ACT_xela.py`)だけ。マスク入力の制御器は対象外。
