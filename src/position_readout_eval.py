@@ -40,6 +40,8 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from attention_eval import load_policy  # noqa: E402
+from residual_tactile import checkpoint_features  # noqa: E402
+from tactile_empty_pattern import checkpoint_pattern  # noqa: E402
 
 LEFT_ARM = list(range(7))
 POSITIONS = (5.0, 7.5, 10.0, 12.5, 15.0)
@@ -76,7 +78,7 @@ def online_runs(pattern):
         if len(rows) < 30:
             continue
         S = np.asarray(rows, dtype=np.float32)
-        yield dict(source='online', name=d.name, pos=position(d.name), length=len(S), ckpt=info['ckpt_path'],
+        yield dict(source='online', S=S, name=d.name, pos=position(d.name), length=len(S), ckpt=info['ckpt_path'],
                    state=lambda t, S=S: S[t],
                    image=lambda t, d=d: np.asarray(Image.open(d / 'inputs' / f'{t:06d}.png').convert('RGB')))
 
@@ -116,17 +118,31 @@ def main():
     online = list(online_runs(args.online)) if args.online else []
     rows = []
     for ckpt in args.ckpt:
-        model, config, _ = load_policy(ckpt, args.device)
+        model, config, _ = load_policy(ckpt, args.device, state_transform=True)
+        empty_pattern = checkpoint_pattern(ckpt.parent, config)
         K = int(config['num_queries'])
         tag = f'{ckpt.parent.parent.name}/{ckpt.parent.name}/{ckpt.stem}'
         with np.load(ckpt.with_name('dataset_stats.npz')) as s:
             st = {k: s[k].astype(np.float32) for k in ('qpos_mean', 'qpos_std', 'action_mean', 'action_std')}
+        residual, own, fixed = checkpoint_features(ckpt, config), {}, None
+        if residual:
+            own = {s: residual.split(args.dataset_dir, s) for s in {'train', *args.splits}}
+            fixed = {t: np.mean([h[t] for h in own['train'].values()], 0) for t in args.frames}
         mine = [e for e in online if args.online_any or Path(e['ckpt']).resolve() == ckpt.resolve()
                 or e['ckpt'] == str(ckpt)]
         for e in episodes + mine:
             ts = [t for t in args.frames if t < e['length']]
             q = np.stack([fixed_state[t] if args.state == 'fixed' else e['state'](t) for t in ts])
-            q = torch.as_tensor((q - st['qpos_mean']) / st['qpos_std'], device=args.device)
+            if empty_pattern is not None:
+                q = empty_pattern.apply(q)
+            q = (q - st['qpos_mean']) / st['qpos_std']
+            if residual:
+                if args.state == 'fixed':
+                    h = fixed
+                else:
+                    h = residual.episode(e['S']) if e['source'] == 'online' else own[e['source'][5:]][e['name']]
+                q = np.concatenate([q, np.stack([h[t] for t in ts])], 1)
+            q = torch.as_tensor(q, device=args.device)
             x = torch.stack([torch.from_numpy(np.ascontiguousarray(e['image'](t))).permute(2, 0, 1).float().div(255)
                              for t in ts]).to(args.device)[:, None]
             with torch.inference_mode():

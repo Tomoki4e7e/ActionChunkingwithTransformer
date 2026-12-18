@@ -13,12 +13,14 @@ from copy import deepcopy
 from tqdm import tqdm
 from einops import rearrange
 import datetime
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from utils import EpisodicDataset, load_data
 from rgb_augment import RGBAugmentConfig, parse_geometry
 from mask_augment import MaskAugmentConfig, OcclusionAugmentConfig
 from tactile_augment import parse_tactile_aug
 from scene_shift import SceneShift, parse_scene_shift
+from residual_tactile import ResidualTactileFeatures
+from tactile_empty_pattern import FILE as EMPTY_PATTERN_FILE, EmptyPattern, checkpoint_pattern
 from utils import compute_dict_mean, set_seed, detach_dict # helper functions
 from policy import ACTPolicy, CNNMLPPolicy
 from image_input import ACTIVE_CHANNELS, UNION_DEPTH_RGB, training_image_config
@@ -113,6 +115,15 @@ def main(args):
     else:
         raise NotImplementedError
 
+    residual_features = None
+    if args.get('residual_tactile'):
+        if policy_class != 'ACT' or state_dim != 216:
+            raise ValueError('--residual_tactile is an ACT option and needs --state_dim 216')
+        # The checkpoint folder keeps its own copy of the frozen encoders.
+        shutil.copytree(args['residual_tactile'], os.path.join(ckpt_dir, 'residual_tactile'))
+        residual_features = ResidualTactileFeatures(os.path.join(ckpt_dir, 'residual_tactile'))
+        policy_config['residual_tactile_dim'] = residual_features.feature_dim
+
     strong_background_aug = args.get('strong_background_aug', False)
     rgb_aug = args.get('rgb_aug', False)
     if args.get('shadow_aug'):
@@ -127,6 +138,17 @@ def main(args):
     tactile_aug = parse_tactile_aug(args['tactile_aug']) if args.get('tactile_aug') else False
     if tactile_aug and state_dim != 216:
         raise ValueError('--tactile_aug needs --state_dim 216')
+    if args.get('tactile_aug_right'):
+        if not tactile_aug:
+            raise ValueError('--tactile_aug_right changes --tactile_aug; pass both')
+        tactile_aug = replace(tactile_aug, right=parse_tactile_aug(args['tactile_aug_right']))
+    empty_pattern = None
+    if args.get('tactile_empty_pattern'):
+        if state_dim != 216:
+            raise ValueError('--tactile_empty_pattern needs --state_dim 216')
+        # The checkpoint folder keeps its own copy; evaluators and the robot controller read it from there.
+        shutil.copyfile(args['tactile_empty_pattern'], os.path.join(ckpt_dir, EMPTY_PATTERN_FILE))
+        empty_pattern = EmptyPattern(os.path.join(ckpt_dir, EMPTY_PATTERN_FILE))
     scene_shift = SceneShift(parse_scene_shift(args['scene_shift']), dataset_dir) if args.get('scene_shift') else False
     if scene_shift and len(camera_names) != 1:
         raise ValueError('--scene_shift is fitted for one camera (src/scene_shift_fit.py); got ' + str(camera_names))
@@ -143,7 +165,7 @@ def main(args):
         action_horizon=policy_config.get('num_queries', 1), strong_background_aug=strong_background_aug,
         rgb_aug=rgb_aug, mask_aug=mask_aug, num_workers=args.get('num_workers', 4), occlusion_aug=occlusion_aug,
         attention_target=attention_target, geometry_target=geometry_target, tactile_aug=tactile_aug,
-        scene_shift=scene_shift)
+        scene_shift=scene_shift, residual_features=residual_features, empty_pattern=empty_pattern)
     if episode_len is None:
         episode_len = int(train_dataloader.dataset.lengths.max())
     if policy_class == 'ACT':
@@ -157,7 +179,8 @@ def main(args):
         for key in ('policy_class', 'state_dim', 'camera_names'):
             if previous[key] != {'policy_class': policy_class, 'state_dim': state_dim, 'camera_names': camera_names}[key]:
                 raise ValueError(f'--init_ckpt {key} differs: {previous[key]}')
-        for key in ('num_queries', 'hidden_dim', 'dim_feedforward', 'image_mode', 'separate_tactile_token'):
+        for key in ('num_queries', 'hidden_dim', 'dim_feedforward', 'image_mode', 'separate_tactile_token',
+                    'residual_tactile_dim'):
             if previous['policy_config'].get(key) != policy_config.get(key):
                 raise ValueError(f"--init_ckpt policy_config.{key} differs: {previous['policy_config'].get(key)} "
                                  f'vs {policy_config.get(key)}')
@@ -183,9 +206,13 @@ def main(args):
         'occlusion_aug': {k: list(v) if isinstance(v, tuple) else v for k, v in asdict(OcclusionAugmentConfig()).items()}
         if occlusion_aug else False,
         'rgb_aug': {k: list(v) if isinstance(v, tuple) else v for k, v in asdict(rgb_aug if isinstance(rgb_aug, RGBAugmentConfig) else RGBAugmentConfig()).items()} if rgb_aug else False,
-        'tactile_aug': {k: list(v) if isinstance(v, tuple) else v for k, v in asdict(tactile_aug).items()}
-        if tactile_aug else False,
+        'tactile_aug': {k: list(v) if isinstance(v, tuple) else v for k, v in asdict(tactile_aug).items()
+                        if k != 'right'} if tactile_aug else False,
+        **({'tactile_aug_right': {k: list(v) if isinstance(v, tuple) else v for k, v in asdict(tactile_aug.right).items()
+                                  if k not in ('right', 'p')}} if tactile_aug and tactile_aug.right else {}),
+        **({'tactile_empty_pattern': str(args['tactile_empty_pattern'])} if empty_pattern else {}),
         'scene_shift': asdict(scene_shift.config) if scene_shift else False,
+        **({'residual_tactile': str(args['residual_tactile'])} if residual_features else {}),
         'dataset_dir': dataset_dir,
         'episode_len': episode_len,
         'state_dim': state_dim,
@@ -255,6 +282,11 @@ def main(args):
         ckpt_path = os.path.join(ckpt_dir, 'policy_best.ckpt')
         torch.save(best_state_dict, ckpt_path)
         print(f'Best ckpt, val loss {min_val_loss:.6f} @ epoch{best_epoch}')
+
+
+def config_features(config):
+    return (ResidualTactileFeatures(os.path.join(config['ckpt_dir'], 'residual_tactile'))
+            if config.get('residual_tactile_dim') else None)
 
 
 def make_policy(policy_class, config):
@@ -470,7 +502,7 @@ def start_metrics(policy, dataset, device, batch_size):
     for start in range(0, len(steps), batch_size):
         batch = slice(start, start + batch_size)
         idx, t = episodes[batch], steps[batch]
-        qpos = (dataset.joints[idx, t] - stats['qpos_mean']) / stats['qpos_std']
+        qpos = dataset.policy_state(dataset.joints[idx, t], idx, t)
         pixels = np.stack([images[idx, t] for images in dataset.images.values()], axis=1)
         images = torch.as_tensor(pixels, device=device).permute(0, 1, 4, 2, 3).float() / 255
         states = torch.as_tensor(qpos, dtype=torch.float32, device=device)
@@ -523,7 +555,9 @@ def train_bc(train_dataloader, val_dataloader, config, run=None):
             metric_datasets[split] = val_dataloader.dataset
         else:
             metric_datasets[split] = EpisodicDataset(config['dataset_dir'], config['camera_names'],
-                                                      train_dataloader.dataset.norm_stats, split)
+                                                      train_dataloader.dataset.norm_stats, split,
+                                                      residual_features=config_features(config),
+                                                      empty_pattern=checkpoint_pattern(config['ckpt_dir'], config))
 
     train_history = []
     validation_history = []
@@ -565,6 +599,9 @@ def train_bc(train_dataloader, val_dataloader, config, run=None):
             optimizer.zero_grad()
             train_history.append(detach_dict(forward_dict))
         epoch_summary = compute_dict_mean(train_history[(batch_idx+1)*epoch:(batch_idx+1)*(epoch+1)])
+        # The history is only plotted from here on: host floats instead of GPU scalars (~2 GB of host memory per 20000 epochs).
+        host_history(train_history, (batch_idx+1)*epoch)
+        host_history(validation_history, epoch)
         epoch_train_loss = epoch_summary['loss']
         tracked = {}
         if metric_datasets:
@@ -614,6 +651,15 @@ def train_bc(train_dataloader, val_dataloader, config, run=None):
     return best_ckpt_info
 
 
+def host_history(history, start):
+    """Replace the scalar tensors of history[start:] by numpy scalars, in place (the summaries keep their tensors)."""
+    if history[start:]:
+        keys = list(history[start])
+        values = torch.stack([row[k].detach() for row in history[start:] for k in keys]).cpu().numpy()
+        for i in range(start, len(history)):
+            history[i] = dict(zip(keys, values[(i - start) * len(keys):(i - start + 1) * len(keys)]))
+
+
 def plot_history(train_history, validation_history, num_epochs, ckpt_dir, seed):
     # save training curves
     for key in train_history[0]:
@@ -629,6 +675,7 @@ def plot_history(train_history, validation_history, num_epochs, ckpt_dir, seed):
         plt.legend()
         plt.title(key)
         plt.savefig(plot_path)
+        plt.close()
     print(f'Saved plots to {ckpt_dir}')
 
 
@@ -674,6 +721,16 @@ def training_parser():
                              'gripper contact gain, per-taxel footprint gain and baseline offset, applied to the '
                              'observation and the action chunk alike. Bare flag = measured defaults, or e.g. '
                              '"p=0.8,gain=0.3:1.6,taxel_sd=1.0,offset_scale=1.5" (size with src/tactile_alignment.py)')
+    parser.add_argument('--tactile_aug_right',
+                        help='Training only, with --tactile_aug: other settings for the right gripper, e.g. '
+                             '"gain=1:1,taxel_sd=0,offset_scale=1.5" (baseline offset only); unset keys take the '
+                             'defaults of --tactile_aug, not its values')
+    parser.add_argument('--tactile_empty_pattern', type=Path,
+                        help='src/tactile_empty_pattern.py output: remove the empty-close contact pattern of the '
+                             'gripper(s) in the file from every state (training, evaluators and robot read the copy in the checkpoint folder)')
+    parser.add_argument('--residual_tactile', type=Path,
+                        help='Folder of src/pretrain_residual_tactile.py (left.pt, right.pt): add one token per gripper '
+                             'with its frozen residual tactile feature; the other inputs stay')
     parser.add_argument('--scene_shift', nargs='?', const='default',
                         help='Training only: move the person and the garment (and an arm holding it) in the image and '
                              'relabel the arm targets to grasp the same garment point (src/scene_shift.py). Needs '

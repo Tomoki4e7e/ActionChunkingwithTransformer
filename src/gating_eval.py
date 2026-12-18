@@ -47,6 +47,8 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from attention_eval import load_policy  # noqa: E402
+from residual_tactile import checkpoint_features  # noqa: E402
+from tactile_empty_pattern import checkpoint_pattern  # noqa: E402
 
 GRIPPERS = {'left': 7, 'right': 16}      # Opening in metres in the 216-d state.
 ARMS = [*range(7), *range(9, 16)]
@@ -153,10 +155,13 @@ def main():
     rows = []
     for ckpt in args.ckpt:
         tag = f'{ckpt.parent.parent.name}/{ckpt.parent.name}/{ckpt.stem}'
-        model, config, _ = load_policy(ckpt, args.device)
+        model, config, _ = load_policy(ckpt, args.device, state_transform=True)
+        empty_pattern = checkpoint_pattern(ckpt.parent, config)
         with np.load(ckpt.with_name('dataset_stats.npz')) as s:
             stats = {k: s[k].astype(np.float32) for k in ('qpos_mean', 'qpos_std', 'action_mean', 'action_std')}
         steps = min(args.steps, config['policy_config']['num_queries'])
+        residual = checkpoint_features(ckpt, config)
+        residual = residual and residual.split(args.dataset_dir, args.split)
         for ep, gripper, onset, frames in jobs:
             dim = GRIPPERS[gripper]
             first, back, at = image(ep, 0), image(ep, max(0, onset - args.back)), image(ep, onset)
@@ -168,8 +173,12 @@ def main():
                     current, state = image(ep, t), np.asarray(states[ep, t])
                     imgs += [current, first, back, at, current]
                     qs += [state, state, state, state, state0]
-                qpos = torch.as_tensor((np.stack(qs) - stats['qpos_mean']) / stats['qpos_std'],
-                                       dtype=torch.float32, device=args.device)
+                qs = np.stack(qs) if empty_pattern is None else empty_pattern.apply(np.stack(qs))
+                qs = (qs - stats['qpos_mean']) / stats['qpos_std']
+                if residual:    # like the state: own frame, and frame 0 for state_first
+                    h = residual[names[ep]]
+                    qs = np.concatenate([qs, np.concatenate([[h[t]] * 4 + [h[0]] for t in ts])], 1)
+                qpos = torch.as_tensor(qs, dtype=torch.float32, device=args.device)
                 with torch.inference_mode():
                     chunk = model(qpos, torch.stack(imgs).to(args.device)[:, None])[:, :steps].cpu().numpy()
                 actions = (chunk * stats['action_std'] + stats['action_mean']).reshape(len(ts), len(VARIANTS), steps, -1)

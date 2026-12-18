@@ -15,6 +15,12 @@ that should decide where the other arm goes. The ranges come from measurements
   offset     per channel, Gaussian offset with offset_scale x the spread of the episode baselines over the
              train episodes (sensor drift between days; real baselines are within ~3 such sds, p95).
 
+`right` (optional, another TactileAugmentConfig) replaces gain / taxel_sd / offset_scale for the right gripper only
+(its p is unused): e.g. the left keeps the full augmentation (the right-arm reach depends on the left grasp feel) while
+the right keeps only the baseline offset, which does not blur an empty close against a sock grasp
+(output/residual_probe_pilot/aug_separability.txt: taxel_sd breaks the empty-close pattern, gain 0.3 shrinks a grasp to
+the size of an empty close).
+
 One draw per sample is applied to the observed state and to every action step of the chunk, so the target
 tactile stays consistent with the input and the arm targets are unchanged: the policy learns that the
 contact strength and footprint do not change the arm motion. Train split only.
@@ -35,6 +41,7 @@ class TactileAugmentConfig:
     gain: tuple = (0.3, 1.6)    # Log-uniform contact gain per gripper.
     taxel_sd: float = 1.0       # Sd of the per-taxel log gain (footprint change); 0 = off.
     offset_scale: float = 1.5   # Baseline offset sd in units of the train baseline spread; 0 = off.
+    right: object = None        # Optional TactileAugmentConfig for the right gripper (can0); None = same as left.
 
 
 FIELDS = ('p', 'gain', 'taxel_sd', 'offset_scale')
@@ -76,19 +83,20 @@ def augment_tactile(rows, baseline, offset_sd, config, rng=np.random):
     out = np.array(rows, dtype=np.float64, copy=True)   # float64: contact is small against a ~34000 baseline
     if rng.random_sample() >= config.p:
         return out.astype(np.float32)
-    log_low, log_high = np.log(config.gain)
     for sl in GRIPPERS:
+        side = config.right if (sl is GRIPPERS[0] and config.right is not None) else config
+        log_low, log_high = np.log(side.gain)
         base = np.asarray(baseline[sl], dtype=np.float64)
         dev = (out[:, sl] - base).reshape(len(out), TAXELS, 3)
         gain = np.exp(rng.uniform(log_low, log_high))
-        if config.taxel_sd > 0:
-            taxel = np.exp(rng.normal(0.0, config.taxel_sd, TAXELS))
+        if side.taxel_sd > 0:
+            taxel = np.exp(rng.normal(0.0, side.taxel_sd, TAXELS))
             # Keep the contact norm (energy-weighted over the chunk): the footprint moves, the strength is `gain`.
             energy = np.square(dev).sum(axis=(0, 2))
             if energy.sum() > 0:
                 taxel /= np.sqrt((energy * taxel ** 2).sum() / energy.sum())
             dev = dev * taxel[None, :, None]
         out[:, sl] = base + gain * dev.reshape(len(out), -1)
-        if config.offset_scale > 0 and offset_sd is not None:
-            out[:, sl] += rng.normal(0.0, 1.0, sl.stop - sl.start) * config.offset_scale * offset_sd[sl]
+        if side.offset_scale > 0 and offset_sd is not None:
+            out[:, sl] += rng.normal(0.0, 1.0, sl.stop - sl.start) * side.offset_scale * offset_sd[sl]
     return out.astype(np.float32)

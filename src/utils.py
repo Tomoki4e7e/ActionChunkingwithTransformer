@@ -58,8 +58,12 @@ def episode_lengths(split_dir, states):
 class EpisodicDataset(torch.utils.data.Dataset):
     def __init__(self, dataset_dir, camera_names, norm_stats, mode, action_horizon=None,
                  strong_background_aug=False, rgb_aug=False, mask_aug=False, occlusion_aug=False,
-                 attention_target=False, geometry_target=False, tactile_aug=False, scene_shift=False):
+                 attention_target=False, geometry_target=False, tactile_aug=False, scene_shift=False,
+                 residual_features=None, empty_pattern=None):
         self.norm_stats = norm_stats
+        # Right empty-close pattern removal (tactile_empty_pattern.py): applied to every state row (observation and
+        # action chunk) before the tactile augmentation, in every split; the normalization statistics include it.
+        self.empty_pattern = empty_pattern
         self.mode = mode
         self.strong_background_aug = strong_background_aug
         # Mask-free RGB augmentation; training split only.
@@ -86,10 +90,23 @@ class EpisodicDataset(torch.utils.data.Dataset):
         self.action_horizon = self.joints.shape[1] if action_horizon is None else action_horizon
         if self.action_horizon < 1:
             raise ValueError('action_horizon must be positive')
+        # Residual tactile tokens (residual_tactile.py), computed once from the measured tactile, so --tactile_aug
+        # does not change them: (episodes, T, 2 * feature_dim), appended to the normalized state.
+        self.residual = None
+        if residual_features is not None:
+            names = [line.split(',')[1] for line in open(os.path.join(split_dir, 'episodes.csv')).read().split()[1:]]
+            features = residual_features.split(dataset_dir, mode)
+            self.residual = np.zeros((*self.joints.shape[:2], 2 * residual_features.feature_dim), dtype=np.float32)
+            for i, (name, length) in enumerate(zip(names, self.lengths, strict=True)):
+                if len(features[name]) != length:
+                    raise ValueError(f'{split_dir}: {name} has {length} steps but {len(features[name])} feature rows')
+                self.residual[i, :length] = features[name]
         if self.tactile_aug is not None:
             if self.joints.shape[-1] != 216:
                 raise ValueError('--tactile_aug needs the 216-channel state (18 angle + 18 torque + 180 tactile)')
             self.tactile_baselines = episode_baselines(self.joints, self.lengths)
+            if self.empty_pattern is not None:
+                self.tactile_baselines = self.empty_pattern.apply(self.tactile_baselines)
             self.tactile_offset_sd = self.tactile_baselines.std(axis=0)  # spread of baselines over train episodes
         self.images = {}
         self.background_masks = {}
@@ -130,12 +147,20 @@ class EpisodicDataset(torch.utils.data.Dataset):
     def __len__(self):
         return len(self.lengths)
 
+    def policy_state(self, observed, index, step):
+        """Normalized state(s) and, with residual tokens, the features of the same episode(s) and step(s)."""
+        qpos = (observed - self.norm_stats['qpos_mean']) / self.norm_stats['qpos_std']
+        return qpos if self.residual is None else np.concatenate([qpos, self.residual[index, step]], axis=-1)
+
     def __getitem__(self, index):
         length = self.lengths[index]
         start = np.random.randint(length - 1)  # Every observation has a real next action.
         joints = self.joints[index, :length]
         observed = joints[start]
         actions = joints[start + 1:start + 1 + self.action_horizon]
+        if self.empty_pattern is not None:
+            rows = self.empty_pattern.apply(np.concatenate([observed[None], actions]))
+            observed, actions = rows[0], rows[1:]
         if self.tactile_aug is not None:
             # One draw for the observation and the whole chunk: arm targets unchanged, tactile targets consistent.
             rows = augment_tactile(np.concatenate([observed[None], actions]), self.tactile_baselines[index],
@@ -144,7 +169,7 @@ class EpisodicDataset(torch.utils.data.Dataset):
         shift = self.scene_shift.plan(joints, start) if self.scene_shift is not None else None
         if shift is not None:
             observed, actions = self.scene_shift.relabel(observed, actions, *shift)
-        qpos = (observed - self.norm_stats['qpos_mean']) / self.norm_stats['qpos_std']
+        qpos = self.policy_state(observed, index, start)
         padded = np.zeros((self.action_horizon, joints.shape[1]), dtype=np.float32)
         padded[:len(actions)] = (actions - self.norm_stats['action_mean']) / self.norm_stats['action_std']
         is_pad = np.arange(self.action_horizon) >= len(actions)
@@ -204,12 +229,14 @@ class EpisodicDataset(torch.utils.data.Dataset):
         return sample
 
 
-def get_norm_stats(dataset_dir):
+def get_norm_stats(dataset_dir, empty_pattern=None):
     real_frames = []
     for mode in ('train', 'test'):
         split_dir = os.path.join(dataset_dir, mode)
         states = np.load(os.path.join(split_dir, 'robot_states.npy'))
         lengths = episode_lengths(split_dir, states)
+        if empty_pattern is not None:
+            states = empty_pattern.apply(states)
         real_frames.extend(torch.from_numpy(episode[:length]) for episode, length in zip(states, lengths))
     frames = torch.cat(real_frames)
     mean = frames.mean(dim=0).numpy()
@@ -220,15 +247,18 @@ def get_norm_stats(dataset_dir):
 
 def load_data(dataset_dir, camera_names, batch_size_train, batch_size_val, action_horizon=None,
               strong_background_aug=False, rgb_aug=False, mask_aug=False, num_workers=4, occlusion_aug=False,
-              attention_target=False, geometry_target=False, tactile_aug=False, scene_shift=False):
+              attention_target=False, geometry_target=False, tactile_aug=False, scene_shift=False,
+              residual_features=None, empty_pattern=None):
     print(f'\nData from: {dataset_dir}\n')
-    norm_stats = get_norm_stats(dataset_dir)
+    norm_stats = get_norm_stats(dataset_dir, empty_pattern)
     train_dataset = EpisodicDataset(dataset_dir, camera_names, norm_stats, 'train', action_horizon,
                                     strong_background_aug=strong_background_aug, rgb_aug=rgb_aug,
                                     mask_aug=mask_aug, occlusion_aug=occlusion_aug,
                                     attention_target=attention_target, geometry_target=geometry_target,
-                                    tactile_aug=tactile_aug, scene_shift=scene_shift)
-    val_dataset = EpisodicDataset(dataset_dir, camera_names, norm_stats, 'test', action_horizon)
+                                    tactile_aug=tactile_aug, scene_shift=scene_shift,
+                                    residual_features=residual_features, empty_pattern=empty_pattern)
+    val_dataset = EpisodicDataset(dataset_dir, camera_names, norm_stats, 'test', action_horizon,
+                                  residual_features=residual_features, empty_pattern=empty_pattern)
     # Several persistent workers: CPU-side augmentation (~10 ms/sample) and short epochs (one sample per episode).
     train_dataloader = DataLoader(train_dataset, batch_size=batch_size_train, shuffle=True, pin_memory=True,
                                   num_workers=num_workers, prefetch_factor=2 if num_workers else None,

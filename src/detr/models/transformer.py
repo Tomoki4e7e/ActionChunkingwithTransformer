@@ -47,7 +47,7 @@ class Transformer(nn.Module):
                 nn.init.xavier_uniform_(p)
 
     def forward(self, src, mask, query_embed, pos_embed, latent_input=None, proprio_input=None,
-                additional_pos_embed=None, tactile_input=None):
+                additional_pos_embed=None, tactile_input=None, residual_input=None):
         # TODO flatten only when input has H and W
         if len(src.shape) == 4: # has H and W
             # flatten NxCxHxW to HWxNxC
@@ -63,6 +63,8 @@ class Transformer(nn.Module):
             prefix = [latent_input, proprio_input]
             if tactile_input is not None:
                 prefix.append(tactile_input)
+            if residual_input is not None:      # (tokens, bs, dim)
+                prefix.extend(residual_input)
             addition_input = torch.stack(prefix, axis=0)
             src = torch.cat([addition_input, src], axis=0)
         else:

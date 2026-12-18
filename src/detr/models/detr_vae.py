@@ -34,7 +34,8 @@ def get_sinusoid_encoding_table(n_position, d_hid):
 class DETRVAE(nn.Module):
     """ This is the DETR module that performs object detection """
     def __init__(self, backbones, transformer, encoder, state_dim, num_queries, camera_names,
-                 separate_tactile_token=False, proprio_dropout=0.0, tactile_dropout=0.0):
+                 separate_tactile_token=False, proprio_dropout=0.0, tactile_dropout=0.0,
+                 residual_tactile_dim=0):
         """ Initializes the model.
         Parameters:
             backbones: torch module of the backbone to be used. See backbone.py
@@ -97,15 +98,32 @@ class DETRVAE(nn.Module):
         self.latent_out_proj = nn.Linear(self.latent_dim, hidden_dim) # project latent sample to embedding
         self.additional_pos_embed = nn.Embedding(prefix_len, hidden_dim)
 
+        # Residual tactile tokens (residual_tactile.py), one per gripper: qpos carries 2 * residual_tactile_dim more
+        # channels after state_dim. Decoder side only. The RNG is restored, so every other weight starts as without them.
+        self.state_dim = state_dim
+        self.residual_tactile_dim = residual_tactile_dim
+        if residual_tactile_dim:
+            if backbones is None:
+                raise ValueError('residual_tactile_dim needs a camera ACT')
+            with torch.random.fork_rng(devices=[]):
+                self.input_proj_residual = nn.ModuleList(nn.Linear(residual_tactile_dim, hidden_dim) for _ in range(2))
+                self.residual_pos_embed = nn.Embedding(2, hidden_dim)
+
     def forward(self, qpos, image, env_state, actions=None, is_pad=None, *, latent_sample=None):
         """
-        qpos: batch, qpos_dim
+        qpos: batch, qpos_dim (+ 2 * residual_tactile_dim)
         image: batch, num_cam, channel, height, width
         env_state: None
         actions: batch, seq, action_dim
         """
         is_training = actions is not None # train or val
         bs, _ = qpos.shape
+        residual = None
+        if self.residual_tactile_dim:
+            if qpos.shape[1] != self.state_dim + 2 * self.residual_tactile_dim:
+                raise ValueError(f'This policy has residual tactile tokens: expected {self.state_dim} state + '
+                                 f'2 x {self.residual_tactile_dim} feature channels, got {qpos.shape[1]}')
+            qpos, *residual = qpos.split([self.state_dim] + 2 * [self.residual_tactile_dim], dim=-1)
         proprio = qpos.float()
         tactile = None
         if self.separate_tactile_token:
@@ -156,11 +174,16 @@ class DETRVAE(nn.Module):
                 proprio_input = drop_token(proprio_input, self.proprio_dropout)
                 if tactile_input is not None:
                     tactile_input = drop_token(tactile_input, self.tactile_dropout)
+            prefix_pos, residual_input = self.additional_pos_embed.weight, None
+            if residual is not None:
+                residual_input = torch.stack([proj(h.float())
+                                              for proj, h in zip(self.input_proj_residual, residual)])
+                prefix_pos = torch.cat([prefix_pos, self.residual_pos_embed.weight])
             # fold camera dimension into width dimension
             src = torch.cat(all_cam_features, axis=3)
             pos = torch.cat(all_cam_pos, axis=3)
             hs = self.transformer(src, None, self.query_embed.weight, pos, latent_input, proprio_input,
-                                  self.additional_pos_embed.weight, tactile_input=tactile_input)[0]
+                                  prefix_pos, tactile_input=tactile_input, residual_input=residual_input)[0]
         else:
             qpos = self.input_proj_robot_state(qpos.float())
             env_state = self.input_proj_env_state(env_state)
@@ -290,6 +313,7 @@ def build(args):
         separate_tactile_token=getattr(args, 'separate_tactile_token', False),
         proprio_dropout=getattr(args, 'proprio_dropout', 0.0) or 0.0,
         tactile_dropout=getattr(args, 'tactile_dropout', 0.0) or 0.0,
+        residual_tactile_dim=getattr(args, 'residual_tactile_dim', 0) or 0,
     )
 
     n_parameters = sum(p.numel() for p in model.parameters() if p.requires_grad)

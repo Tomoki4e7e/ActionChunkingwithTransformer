@@ -44,6 +44,8 @@ from PIL import Image
 
 from attention_eval import load_policy
 from geometry_target import geometry_target
+from residual_tactile import checkpoint_features
+from tactile_empty_pattern import checkpoint_pattern
 
 RIGHT_ARM = list(range(9, 16))
 LEFT_TACTILE = slice(126, 216)
@@ -109,25 +111,44 @@ def pose_axis(episodes):
 
 class Planner:
     def __init__(self, ckpt, device):
-        self.model, _, _ = load_policy(Path(ckpt), device)
+        self.model, config, _ = load_policy(Path(ckpt), device, state_transform=True)
         self.device = device
+        self.residual = checkpoint_features(ckpt, config)
+        # Right empty-close pattern removal (tactile_empty_pattern.py), applied to the measured states in __call__.
+        self.empty_pattern = checkpoint_pattern(Path(ckpt).parent, config)
+        self.demos = {}
         with np.load(Path(ckpt).with_name('dataset_stats.npz')) as s:
             self.stats = {k: s[k].astype(np.float32) for k in ('qpos_mean', 'qpos_std', 'action_mean', 'action_std')}
 
+    def features(self, episode, dataset_dir):
+        """Residual tactile features (T, 2 * dim) of an episode, None for a policy without these tokens."""
+        if self.residual is None:
+            return None
+        if episode['src'] == 'real':
+            return self.residual.episode(episode['S'])
+        split = episode['src'][5:]
+        if split not in self.demos:
+            self.demos[split] = self.residual.split(dataset_dir, split)
+        return self.demos[split][episode['name']]
+
     @torch.inference_mode()
-    def __call__(self, states, images):
-        q = torch.as_tensor((np.stack(states) - self.stats['qpos_mean']) / self.stats['qpos_std'], device=self.device)
+    def __call__(self, states, images, features=None):
+        states = np.stack(states)
+        if self.empty_pattern is not None:
+            states = self.empty_pattern.apply(states)
+        q = (states - self.stats['qpos_mean']) / self.stats['qpos_std']
+        q = torch.as_tensor(q if features is None else np.concatenate([q, np.stack(features)], 1), device=self.device)
         x = torch.stack([torch.from_numpy(np.ascontiguousarray(i)).permute(2, 0, 1).float().div(255)
                          for i in images]).to(self.device)[:, None]
         return self.model(q, x).cpu().numpy() * self.stats['action_std'] + self.stats['action_mean']
 
 
-def planned_close(planner, states, images):
+def planned_close(planner, states, images, features=None):
     """Right-arm pose (rad) at the planned close of each chunk: (narrowest step, first step below 25 mm).
 
     The narrowest step is used by the score (as before); it lies after the close onset, when the demonstrated
     arm has already moved on (about 15 deg in 20 frames), so the grasp offset uses the onset, like Rc."""
-    actions = planner(states, images)                       # (T, 50, 216)
+    actions = planner(states, images, features)                       # (T, 50, 216)
     rows = np.arange(len(actions))
     narrowest = actions[..., 16].argmin(axis=1)
     below = actions[..., 16] < 0.025
@@ -135,8 +156,8 @@ def planned_close(planner, states, images):
     return actions[rows, narrowest][:, RIGHT_ARM], actions[rows, onset][:, RIGHT_ARM]
 
 
-def plan_score(planner, proj, states, images):
-    return float(np.median(proj(np.rad2deg(planned_close(planner, states, images)[0]))))
+def plan_score(planner, proj, states, images, features=None):
+    return float(np.median(proj(np.rad2deg(planned_close(planner, states, images, features)[0]))))
 
 
 def grasp_offset(fit, poses, openings):
@@ -186,7 +207,9 @@ def main():
             ts = list(range(e['Lc'], min(e['Lc'] + 91, len(e['S'])), 3))
             states = [e['S'][t] for t in ts]
             images = [e['img'](t) for t in ts]
-            poses, onset_poses = planned_close(planner, states, images)
+            residual = planner.features(e, args.dataset_dir)
+            features = None if residual is None else [residual[t] for t in ts]
+            poses, onset_poses = planned_close(planner, states, images, features)
             opening = e.get('opening') if fit is not None else None
             openings = [opening(t) for t in ts] if opening else []
             rows.append(dict(checkpoint=tag, input=e['src'], episode=e['name'], pos=e['pos'],
@@ -199,14 +222,18 @@ def main():
                 k = seen.get(e['pos'], 0)
                 seen[e['pos']] = k + 1
                 ref = demo_test[e['pos']][k % len(demo_test[e['pos']])]
-                swapped = []
+                swapped, swapped_features = [], None if residual is None else []
+                ref_residual = planner.features(ref, args.dataset_dir)
                 for t, s in zip(ts, states):
                     u = int(np.clip(ref['Lc'] + (t - e['Lc']), 0, len(ref['S']) - 1))
                     s = s.copy()
                     s[LEFT_TACTILE] = ref['S'][u][LEFT_TACTILE]
                     swapped.append(s)
+                    if residual is not None:    # the left token is the demo's too
+                        half = residual.shape[1] // 2
+                        swapped_features.append(np.concatenate([ref_residual[u, :half], residual[t, half:]]))
                 rows.append(dict(checkpoint=tag, input='real+demoLtac', episode=e['name'], pos=e['pos'],
-                                 score=plan_score(planner, proj, swapped, images), executed=np.nan, ref=ref['name']))
+                                 score=plan_score(planner, proj, swapped, images, swapped_features), executed=np.nan, ref=ref['name']))
         print(tag, flush=True)
         del planner
         torch.cuda.empty_cache()

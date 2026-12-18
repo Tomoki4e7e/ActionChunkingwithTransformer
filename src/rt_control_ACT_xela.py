@@ -18,6 +18,7 @@ from PIL import Image
 from scipy.signal import savgol_coeffs
 
 from policy import ACTPolicy
+from tactile_empty_pattern import checkpoint_pattern
 from aac_inference import AACInference, add_aac_options, resolve_aac
 
 
@@ -426,6 +427,9 @@ class ChunkPolicy:
             ]
         if (self.qstd <= 0).any() or (self.astd <= 0).any():
             raise ValueError('Invalid checkpoint normalization standard deviations')
+        # A checkpoint trained with --tactile_empty_pattern sees the right tactile with the empty-close pattern removed
+        # (src/tactile_empty_pattern.py); read from its folder, so it is on exactly for such checkpoints.
+        self.empty_pattern = checkpoint_pattern(checkpoint.parent, config)
 
     def configure_aac(self, args, episode_id=None):
         mode, config = resolve_aac(self.aac_settings, args, self.num_queries, self.temporal_agg)
@@ -476,6 +480,8 @@ class ChunkPolicy:
     def _policy_inputs(self, rgb, state):
         pixels = np.asarray(Image.fromarray(rgb).resize((320, 240), Image.BILINEAR))
         image = torch.tensor(pixels, device=self.device).permute(2, 0, 1).float() / 255
+        if self.empty_pattern is not None:
+            state = self.empty_pattern.apply(state)
         qpos = torch.as_tensor((state - self.qmean) / self.qstd,
                                dtype=torch.float32, device=self.device)
         return qpos[None], image[None, None]

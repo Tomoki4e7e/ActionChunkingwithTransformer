@@ -57,8 +57,12 @@ def phases(states):
     return labels
 
 
-def load_policy(ckpt, device):
+def load_policy(ckpt, device, state_transform=False):
+    """state_transform: the caller applies the checkpoint's state transform (tactile_empty_pattern.py) to the states."""
     config = yaml.safe_load(ckpt.with_name('config.yaml').read_text())
+    if config.get('tactile_empty_pattern') and not state_transform:
+        raise ValueError(f'{ckpt}: trained with --tactile_empty_pattern, which this evaluator does not apply to the '
+                         'states; use src/regrasp_reach_eval.py Planner')
     model = ACTPolicy(dict(config, device=device, pretrained_backbone=False), model_argv=[])
     model.load_state_dict(torch.load(ckpt, map_location='cpu', weights_only=True))
     model.to(device).eval()

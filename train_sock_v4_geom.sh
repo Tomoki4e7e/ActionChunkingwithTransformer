@@ -13,6 +13,14 @@
 #   SCENE_SHIFT [none]  --scene_shift ("default" = fitted ranges, or "p=..,dx=..,dy=..,min_lead=.."; needs
 #                       <dataset>/scene_shift_fit.npz from src/scene_shift_fit.py, docs §7.13); adds _sceneshift to the
 #                       tag and runs src/regrasp_reach_eval.py on the real tacaug runs with --grasp_offset
+#   RESIDUAL [none]     --residual_tactile: folder of src/pretrain_residual_tactile.py (docs/residual_tactile_encoder_design.md);
+#                       adds _<folder name> to the tag
+#   TACTILE_AUG_RIGHT [none]  --tactile_aug_right: other --tactile_aug settings for the right gripper, e.g.
+#                       "gain=1:1,taxel_sd=0,offset_scale=1.5" (baseline offset only); adds _tacR to the tag
+#   EMPTY_PATTERN [none]  --tactile_empty_pattern: right empty-close pattern removal (src/tactile_empty_pattern.py fit
+#                       output, e.g. log/tactile_empty_pattern/right.npz); adds _empty to the tag
+#   TAG_EXTRA [none]    adds _<value> to the tag (and to the folders of checkpoints and results): runs that differ only in values
+#   SKIP_EVAL=1         stop after training (smoke tests)
 #   CKPT_DIR / WANDB_NAME   ALLOW_PARALLEL=1 for side-by-side runs
 set -euo pipefail
 cd "$(dirname -- "$0")"
@@ -27,10 +35,17 @@ init=${INIT_CKPT:-none}
 rgb_geom=${RGB_GEOM:-none}
 tactile_aug=${TACTILE_AUG:-none}
 scene_shift=${SCENE_SHIFT:-none}
+residual=${RESIDUAL:-none}
+tactile_aug_right=${TACTILE_AUG_RIGHT:-none}
+empty_pattern=${EMPTY_PATTERN:-none}
 tag="w${geom/./}_${source}_p${proprio/./}"
 [[ $rgb_geom != none ]] && tag="${tag}_camgeom"
 [[ $tactile_aug != none ]] && tag="${tag}_tacaug"
 [[ $scene_shift != none ]] && tag="${tag}_sceneshift"
+[[ $residual != none ]] && tag="${tag}_$(basename "$residual")"
+[[ $tactile_aug_right != none ]] && tag="${tag}_tacR"
+[[ $empty_pattern != none ]] && tag="${tag}_empty"
+[[ ${TAG_EXTRA:-none} != none ]] && tag="${tag}_${TAG_EXTRA}"
 ckpt_dir=${CKPT_DIR:-./log/sock_v4/rgb_full_aug_d2_geom_${tag}}
 
 if [[ ${ALLOW_PARALLEL:-0} != 1 ]] && pgrep -f "src/imitate_episodes.py" > /dev/null; then
@@ -43,6 +58,9 @@ geom_args=()
 [[ $rgb_geom != none ]] && geom_args=(--rgb_aug_geometry "$rgb_geom")
 [[ $tactile_aug != none ]] && geom_args+=(--tactile_aug "$tactile_aug")
 [[ $scene_shift != none ]] && geom_args+=(--scene_shift "$scene_shift")
+[[ $residual != none ]] && geom_args+=(--residual_tactile "$residual")
+[[ $tactile_aug_right != none ]] && geom_args+=(--tactile_aug_right "$tactile_aug_right")
+[[ $empty_pattern != none ]] && geom_args+=(--tactile_empty_pattern "$empty_pattern")
 
 args=(
     --dataset_dir ./dataset/prepro_data/sock_regrasping_dataset_v4_rgb
@@ -56,11 +74,12 @@ args=(
     --start_metric_splits test eval --wandb
     "${init_args[@]}" "${geom_args[@]}"
 )
-echo "$(date '+%F %T') start geometry aux (weight $geom, source $source, proprio $proprio, D-2 $weight, $epochs epochs, init $init, rgb geometry $rgb_geom, tactile aug $tactile_aug, scene shift $scene_shift)"
+echo "$(date '+%F %T') start geometry aux (weight $geom, source $source, proprio $proprio, D-2 $weight, $epochs epochs, init $init, rgb geometry $rgb_geom, tactile aug $tactile_aug, scene shift $scene_shift, residual tactile $residual, right tactile aug $tactile_aug_right, empty pattern $empty_pattern)"
 WANDB_NAME=${WANDB_NAME:-v4_full_d2_geom_${tag}} MPLBACKEND=Agg "$python_bin" src/imitate_episodes.py "${args[@]}"
 
 run_dir=$(ls -td "$ckpt_dir"/*/ | head -1)
 run_dir=${run_dir%/}
+[[ ${SKIP_EVAL:-0} == 1 ]] && { echo "$(date '+%F %T') done (SKIP_EVAL=1): $run_dir"; exit 0; }
 none=log/sock_v4/rgb_tactile_token/20261209_1830_13/policy_last.ckpt
 scr=log/sock_v4/rgb_full_aug_d2_statedrop_scratch_p03_t0/20261211_0849_22/policy_epoch_16000_seed_0.ckpt
 refs=("$none" "$scr")
@@ -68,6 +87,8 @@ geom_ref=log/sock_v4/rgb_full_aug_d2_geom_w10_backbone_p03/20261211_1619_23/poli
 [[ -f $geom_ref && $run_dir != */rgb_full_aug_d2_geom_w10_backbone_p03/* ]] && refs+=("$geom_ref")
 cam_ref=log/sock_v4/rgb_full_aug_d2_geom_w10_backbone_p03_camgeom/20261212_0057_13/policy_epoch_16000_seed_0.ckpt
 [[ -f $cam_ref && $run_dir != */rgb_full_aug_d2_geom_w10_backbone_p03_camgeom/* ]] && refs+=("$cam_ref")
+ss_ref=log/sock_v4/rgb_full_aug_d2_geom_w10_backbone_p03_camgeom_tacaug_sceneshift/20261214_1751_06/policy_epoch_16000_seed_0.ckpt
+[[ ($residual != none || $tactile_aug_right != none || $empty_pattern != none) && -f $ss_ref ]] && refs+=("$ss_ref")   # same recipe otherwise
 candidates=("$run_dir/policy_last.ckpt")
 for e in 12000 16000; do
     [[ -f "$run_dir/policy_epoch_${e}_seed_0.ckpt" ]] && candidates+=("$run_dir/policy_epoch_${e}_seed_0.ckpt")
