@@ -14,11 +14,14 @@ RUN = r"[a-zA-Z0-9_-]+/\d{8}_\d{4}_\d{2}"
 EPOCH = r"policy_epoch_\d+_seed_\d+"
 REQUIRED = {"config.yaml", "dataset_stats.npz", "policy_best.ckpt", "policy_last.ckpt"}
 OPTIONAL = {"dataset_stats.pkl", "depth.json", "start_metrics.csv"}
+# Files a run cannot be loaded without when its config.yaml has the key (--tactile_empty_pattern, --residual_tactile).
+INPUTS = {"tactile_empty_pattern": {"tactile_empty_pattern.npz"},
+          "residual_tactile": {"residual_tactile/left.pt", "residual_tactile/right.pt", "residual_tactile/metrics.json"}}
 MANIFEST = "metadata.json"
 
 
 def allowed(name):
-    return name in REQUIRED | OPTIONAL or bool(re.fullmatch(
+    return name in REQUIRED | OPTIONAL | set().union(*INPUTS.values()) or bool(re.fullmatch(
         rf"{EPOCH}\.ckpt|train_val_[a-zA-Z0-9_]+\.png", name))
 
 
@@ -51,7 +54,10 @@ def plan(root, run_id, all_epochs=False):
             continue
         files = {p.name: p for p in folder.iterdir() if allowed(p.name) and
                  (all_epochs or not p.name.startswith("policy_epoch_") or f"{key}/{p.name}" in refs)}
-        needed = REQUIRED | {Path(ref).name for ref in refs if ref.startswith(key + "/")}
+        config = (folder / "config.yaml").read_text() if (folder / "config.yaml").is_file() else ""
+        inputs = set().union(*(names for key_, names in INPUTS.items() if re.search(rf"(?m)^{key_}: (?!null|false)", config)))
+        files.update({name: folder / name for name in inputs if (folder / name).exists()})
+        needed = REQUIRED | inputs | {Path(ref).name for ref in refs if ref.startswith(key + "/")}
         if missing := needed - files.keys():
             raise ValueError(f"{key}: missing {sorted(missing)}")
         for p in files.values():

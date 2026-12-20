@@ -106,6 +106,22 @@ class ArchiveTests(unittest.TestCase):
             hf.upload(self.api, runs)
 
     @unittest.skipUnless(CommitOperationAdd, "requires huggingface_hub")
+    def test_tactile_inputs_are_required_and_restored(self):
+        with (self.run / "config.yaml").open("a") as file:
+            file.write("residual_tactile: log/residual_tactile/x\ntactile_empty_pattern: log/x.npz\n")
+        with self.assertRaisesRegex(ValueError, "missing"):
+            hf.plan(self.root, None)
+        names = set().union(*hf.INPUTS.values())
+        (self.run / "residual_tactile").mkdir()
+        for name in names:
+            (self.run / name).write_bytes(name.encode())
+        runs = hf.plan(self.root, None)
+        self.assertEqual(set(runs[self.key]), hf.REQUIRED | names)
+        hf.upload(self.api, runs)
+        hf.download(self.api, self.run.name, self.dest)
+        self.assertEqual((self.dest / self.key / "residual_tactile/left.pt").read_bytes(), b"residual_tactile/left.pt")
+
+    @unittest.skipUnless(CommitOperationAdd, "requires huggingface_hub")
     def test_private_and_integrity_checks(self):
         runs = hf.plan(self.root, None)
         self.api.private = False

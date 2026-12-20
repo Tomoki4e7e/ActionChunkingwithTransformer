@@ -390,6 +390,10 @@ class RightMissReopen:
 class ChunkPolicy:
     image_modes = ('rgb',)
     aac = None
+    gripper_agg_weight = None       # --gripper-agg-weight; None = the grippers are ensembled like every other channel
+    gripper_close_below, gripper_open_above = 0.025, 0.035      # m, as BinaryGrippers
+    gripper_keep = 3                # steps of a gripper stroke; newest queries kept when older plans are dropped
+    gripper_fade = 10               # steps over which the older plans of the arm lose their weight
 
     def __init__(self, checkpoint, device, adoption_length, temporal_agg, agg_weight, agg_steps):
         with checkpoint.with_name('config.yaml').open() as file:
@@ -415,6 +419,7 @@ class ChunkPolicy:
             self.length = adoption_length
         self.pending = deque()
         self.chunks = deque()
+        self.gripper_from, self.gripper_closed = {}, {}
         self.time = 0
         self.device = device
         self.model = ACTPolicy(dict(config, device=device, pretrained_backbone=False), model_argv=[])
@@ -461,6 +466,7 @@ class ChunkPolicy:
     def reset(self):
         self.pending.clear()
         self.chunks.clear()
+        self.gripper_from, self.gripper_closed = {}, {}
         self.time = 0
 
     def needs_query(self):
@@ -503,6 +509,44 @@ class ChunkPolicy:
             raise ValueError('Nonfinite or unexpected ACT prediction')
         return chunk
 
+    def _reopening_grippers(self, raw, covered, queries, weights, state, t):
+        """Let a closed gripper reopen when the newest plans say so (in place on raw, the normalized action).
+
+        A close is planned about 1 s ahead: the head of every new chunk still says open, and the gripper closes
+        because the older chunks reach their close. That stays as it is. A reopening after closing on nothing is
+        the opposite: every new chunk opens at its head and closes again later, so the older chunks average it away.
+        So for a closed gripper, the plans queried since it finished closing (observed width below the close
+        threshold for `gripper_keep` steps; plans made while it was open cannot ask to reopen) are ensembled
+        newest first (newest query weight 1, then exp(-k), ...). When there are `gripper_keep` of them and that
+        width is above the open threshold, the older plans of this gripper and of its arm are dropped: their
+        ensemble continues from the last `gripper_keep` queries, as at the start of a run. The arm is included
+        because the plans made while the gripper was closed move it on with the task, against the new plans that
+        bring it back for another grasp (2026-12-20: 10-13 deg planned, 3-5 deg commanded after averaging).
+        For the arm the older plans fade out over `gripper_fade` steps: dropping them at once would step the arm
+        command by 5-9 deg (usual step 0.2 deg). The other arm and the predicted tactile are not touched."""
+        for finger in (LEFT_WIDTH, RIGHT_WIDTH):
+            if state[finger] >= self.gripper_close_below:
+                self.gripper_closed.pop(finger, None)
+            else:
+                recent = queries >= self.gripper_closed.setdefault(finger, t) + self.gripper_keep
+                if recent.sum() >= self.gripper_keep:
+                    newest = np.exp(-self.gripper_agg_weight * (len(covered) - 1 - np.arange(len(covered))))[recent]
+                    planned = newest @ covered[recent, finger] / newest.sum() * self.astd[finger] + self.amean[finger]
+                    if planned > self.gripper_open_above:
+                        start, dropped, _ = self.gripper_from.get(finger, (-1, -1, -1))
+                        gone = start if t - dropped >= self.gripper_fade else _       # plans that had already faded out
+                        self.gripper_from[finger] = (t - self.gripper_keep + 1, t, gone)
+            if finger not in self.gripper_from:
+                continue
+            start, dropped, gone = self.gripper_from[finger]
+            if (queries >= start).all():
+                continue
+            hand = weights * (queries >= start)
+            raw[[finger, finger + 1]] = hand @ covered[:, [finger, finger + 1]] / hand.sum()
+            fade = max(0., 1 - (t - dropped) / self.gripper_fade)
+            arm = weights * np.where(queries >= start, 1., fade * (queries >= gone))
+            raw[finger - 7:finger] = arm @ covered[:, finger - 7:finger] / arm.sum()
+
     def _denormalize(self, raw):
         action = np.asarray(raw) * self.astd + self.amean
         if action.shape != (216,) or not np.isfinite(action).all():
@@ -528,12 +572,17 @@ class ChunkPolicy:
             self.chunks.append((t, chunk))
         while self.chunks and t - self.chunks[0][0] >= self.num_queries:
             self.chunks.popleft()
+        queries = np.array([query for query, _ in self.chunks if 0 <= t - query < self.num_queries])
         covered = [chunk[t - query] for query, chunk in self.chunks if 0 <= t - query < self.num_queries]
         if not covered:
             raise RuntimeError('No temporal ensemble predictions cover this step')
+        covered = np.stack(covered)
         weights = np.exp(-self.agg_weight * np.arange(len(covered)))
         weights /= weights.sum()
-        action = self._denormalize(weights @ np.stack(covered))
+        raw = weights @ covered
+        if self.gripper_agg_weight is not None:
+            self._reopening_grippers(raw, covered, queries, weights, state, t)
+        action = self._denormalize(raw)
         self.time += 1
         return t % self.agg_steps, action
 
@@ -594,6 +643,10 @@ def run(args):
     device = 'cpu' if args.device < 0 else f'cuda:{args.device}'
     policy = ChunkPolicy(args.ckpt_path, device, args.adoption_length,
                          args.temporal_agg, args.temporal_agg_weight, args.temporal_agg_steps)
+    policy.gripper_agg_weight = getattr(args, 'gripper_agg_weight', None)
+    if policy.gripper_agg_weight is not None:
+        policy.gripper_close_below, policy.gripper_open_above = args.binary_gripper_close_below, args.binary_gripper_open_above
+        policy.gripper_fade = args.gripper_agg_fade
     first, steady = policy.warmup()
     rospy.loginfo(f'ACT forward warmup on {device}: first {first:.2f}s, next {steady:.2f}s')
     if steady >= args.max_age:
@@ -742,6 +795,8 @@ def run_steps(rospy, args, policy, obs, commands):
     elif args.temporal_agg:
         mode = (f'temporal ensemble weight={args.temporal_agg_weight}, '
                 f'query every {args.temporal_agg_steps} step(s)')
+        if getattr(args, 'gripper_agg_weight', None) is not None:
+            mode += f', a closed gripper reopens on the newest plans and drops the older plans of its side (weight={args.gripper_agg_weight})'
     else:
         mode = f'adoption length {args.adoption_length}'
     j6 = RightJ6Offset(getattr(args, 'right_j6_offset_deg', 0.0), getattr(args, 'right_j6_offset_ramp', 20),
@@ -856,6 +911,16 @@ def controller_parser(description=__doc__):
                         help='Ensemble coefficient k. Oldest query has weight 1, then exp(-k), exp(-2k), ...')
     parser.add_argument('--temporal-agg-steps', type=int, default=1,
                         help='Control steps between ACT queries while ensembling')
+    parser.add_argument('--gripper-agg-weight', type=float,
+                        help='Let a closed gripper reopen on the newest plans: when the newest-first ensemble of its '
+                             'width (newest query weight 1, then exp(-k), exp(-2k), ...; 1 = about the last 2 queries '
+                             'decide) is above --binary-gripper-open-above, the older plans of that gripper and of '
+                             'its arm are dropped. Closing and everything else keep --temporal-agg-weight. Needs '
+                             '--temporal-agg and --binary-gripper. Off when not given')
+    parser.add_argument('--gripper-agg-fade', type=int, default=10,
+                        help='With --gripper-agg-weight: control steps over which the older plans of the arm lose '
+                             'their weight after the reopening (1 = at once: steps the arm command by 5-9 deg; '
+                             '10: at most about 2 deg per step, demos 99 %% 3.9 deg; 20: about 1 deg, less motion)')
     parser.add_argument('--steps', type=int, default=190)
     parser.add_argument('--xela-can0', default='ws://127.0.0.1:5000')
     parser.add_argument('--xela-can1', default='ws://127.0.0.1:5001')
@@ -965,6 +1030,16 @@ def parse_args(argv=None, *, parser=None):
         parser.error('temporal_agg_weight must be finite')
     if args.temporal_agg_steps < 1:
         parser.error('temporal_agg_steps must be at least 1')
+    gripper_weight = getattr(args, 'gripper_agg_weight', None)
+    if gripper_weight is not None:
+        if not args.temporal_agg:
+            parser.error('--gripper-agg-weight needs --temporal-agg')
+        if not getattr(args, 'binary_gripper', False):
+            parser.error('--gripper-agg-weight needs --binary-gripper')
+        if not np.isfinite(gripper_weight) or gripper_weight < 0:
+            parser.error('--gripper-agg-weight must be finite and not negative')
+        if args.gripper_agg_fade < 1:
+            parser.error('--gripper-agg-fade must be at least 1')
     return args
 
 

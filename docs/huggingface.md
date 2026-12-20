@@ -18,6 +18,8 @@ python scripts/hf_models.py upload --all
 
 - 必須ファイルは `policy_best.ckpt`、`policy_last.ckpt`、`config.yaml`、`dataset_stats.npz` です。
 - `dataset_stats.pkl`、`depth.json`、`start_metrics.csv`、`train_val_*.png` も存在すれば含めます。
+- `config.yaml` に `tactile_empty_pattern` や `residual_tactile` がある実験では、読み込みに必要な
+  `tactile_empty_pattern.npz` や `residual_tactile/` の3ファイルも必須とし、一緒に送ります。
 - 中間の重みは `output/online/*/run.json`、`output/` のオフライン評価 CSV、
   `log/sock_v4/*/*/config.yaml` に実験名・日時・重みの名前が揃って記録されたものを選びます。
   評価記録が手元にない場合や全エポックの保存が必要な場合は `--all-epochs` を付けます。

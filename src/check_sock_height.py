@@ -147,6 +147,20 @@ def live(meter, reference, args):
     from sensor_msgs.msg import Image as RosImage
     from rt_control_ACT_xela import CAMERA_TOPIC, camera_rgb
 
+    import os
+    import socket
+    import rosgraph
+    uri = os.environ.get('ROS_MASTER_URI', 'http://localhost:11311')
+    previous = socket.getdefaulttimeout()
+    socket.setdefaulttimeout(3.0)
+    try:    # init_node would otherwise retry forever without saying why
+        rosgraph.Master('/check_sock_height').getPid()
+    except Exception as error:
+        raise SystemExit(f'ROS マスター {uri} に接続できません ({error})。\n'
+                         'ロボット側で roscore / 制御が起動しているか、ROS_MASTER_URI と ping を確認してください。\n'
+                         '保存した画像なら --image で測れます。')
+    finally:
+        socket.setdefaulttimeout(previous)
     rospy.init_node('check_sock_height', anonymous=True, disable_signals=True)
     verdict = 'FAIL'
     while True:
