@@ -35,7 +35,7 @@ class DETRVAE(nn.Module):
     """ This is the DETR module that performs object detection """
     def __init__(self, backbones, transformer, encoder, state_dim, num_queries, camera_names,
                  separate_tactile_token=False, proprio_dropout=0.0, tactile_dropout=0.0,
-                 residual_tactile_dim=0):
+                 residual_tactile_dim=0, plan_prefix_len=0, plan_prefix_dim=18):
         """ Initializes the model.
         Parameters:
             backbones: torch module of the backbone to be used. See backbone.py
@@ -108,13 +108,27 @@ class DETRVAE(nn.Module):
             with torch.random.fork_rng(devices=[]):
                 self.input_proj_residual = nn.ModuleList(nn.Linear(residual_tactile_dim, hidden_dim) for _ in range(2))
                 self.residual_pos_embed = nn.Embedding(2, hidden_dim)
+        # Plan prefix tokens: the first steps of the plan the robot is already executing (the head of the previous
+        # chunk's remainder, command channels only), one token per step. The new chunk continues it, so consecutive
+        # chunks agree without temporal ensembling. A step without a plan takes a learned embedding. Decoder side only.
+        self.plan_prefix_len = plan_prefix_len
+        if plan_prefix_len:
+            if backbones is None or not 0 < plan_prefix_len <= num_queries or not 0 < plan_prefix_dim <= state_dim:
+                raise ValueError('plan_prefix_len needs a camera ACT, at most num_queries steps and plan_prefix_dim <= state_dim')
+            with torch.random.fork_rng(devices=[]):
+                self.input_proj_plan = nn.Linear(plan_prefix_dim, hidden_dim)
+                self.plan_absent = nn.Parameter(torch.randn(hidden_dim) * 0.02)
+                self.plan_pos_embed = nn.Embedding(plan_prefix_len, hidden_dim)
 
-    def forward(self, qpos, image, env_state, actions=None, is_pad=None, *, latent_sample=None):
+    def forward(self, qpos, image, env_state, actions=None, is_pad=None, *, latent_sample=None,
+                plan=None, plan_valid=None):
         """
         qpos: batch, qpos_dim (+ 2 * residual_tactile_dim)
         image: batch, num_cam, channel, height, width
         env_state: None
         actions: batch, seq, action_dim
+        plan: batch, plan_prefix_len, plan_prefix_dim (normalized commands of the next steps); plan_valid: batch,
+              plan_prefix_len bool, True where a plan is given. plan=None = no plan at any step.
         """
         is_training = actions is not None # train or val
         bs, _ = qpos.shape
@@ -179,6 +193,19 @@ class DETRVAE(nn.Module):
                 residual_input = torch.stack([proj(h.float())
                                               for proj, h in zip(self.input_proj_residual, residual)])
                 prefix_pos = torch.cat([prefix_pos, self.residual_pos_embed.weight])
+            if self.plan_prefix_len:
+                if plan is None:
+                    plan_input = self.plan_absent.expand(bs, self.plan_prefix_len, -1)
+                else:
+                    if plan.shape != (bs, self.plan_prefix_len, self.input_proj_plan.in_features) or plan_valid.shape != plan.shape[:2]:
+                        raise ValueError(f'Expected plan {(bs, self.plan_prefix_len, self.input_proj_plan.in_features)} '
+                                         f'and plan_valid {(bs, self.plan_prefix_len)}, got {tuple(plan.shape)}, {tuple(plan_valid.shape)}')
+                    plan_input = torch.where(plan_valid[..., None], self.input_proj_plan(plan.float()), self.plan_absent)
+                plan_input = plan_input.transpose(0, 1)      # (steps, bs, dim), as the residual tokens
+                residual_input = plan_input if residual_input is None else torch.cat([residual_input, plan_input])
+                prefix_pos = torch.cat([prefix_pos, self.plan_pos_embed.weight])
+            elif plan is not None:
+                raise ValueError('This policy has no plan prefix tokens')
             # fold camera dimension into width dimension
             src = torch.cat(all_cam_features, axis=3)
             pos = torch.cat(all_cam_pos, axis=3)
@@ -314,6 +341,7 @@ def build(args):
         proprio_dropout=getattr(args, 'proprio_dropout', 0.0) or 0.0,
         tactile_dropout=getattr(args, 'tactile_dropout', 0.0) or 0.0,
         residual_tactile_dim=getattr(args, 'residual_tactile_dim', 0) or 0,
+        plan_prefix_len=getattr(args, 'plan_prefix_len', 0) or 0,
     )
 
     n_parameters = sum(p.numel() for p in model.parameters() if p.requires_grad)

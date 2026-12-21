@@ -53,6 +53,13 @@ class ACTPolicy(nn.Module):
         self.geom_aux_source = args_override.get('geom_aux_source', 'backbone') or 'backbone'
         self._capture = False
         self._tokens, self._pos, self._memory = [], [], None
+        # Plan prefix (detr_vae.py): in training the first d steps of the teacher chunk are given as the plan in
+        # execution, d = 0 with probability plan_prefix_drop (the chunk then has to come from the observation alone),
+        # else uniform in 1..plan_prefix_len. The loss is the usual L1 over the whole chunk.
+        self.plan_prefix_len = self.model.plan_prefix_len
+        self.plan_prefix_drop = args_override.get('plan_prefix_drop', 0.3)
+        if self.plan_prefix_len and not 0 <= self.plan_prefix_drop <= 1:
+            raise ValueError(f'plan_prefix_drop must be in [0, 1], got {self.plan_prefix_drop}')
         if self.geom_aux_weight > 0:
             if self.model.backbones is None:
                 raise ValueError('--geom_aux_weight needs a camera ACT')
@@ -123,7 +130,33 @@ class ACTPolicy(nn.Module):
         loss = (loss.mean(1) * has_target).sum() / has_target.sum().clamp_min(1)
         return loss, share.mean().detach(), cells.mean().detach()
 
-    def __call__(self, qpos, image, actions=None, is_pad=None, attn_target=None, geom_target=None, geom_valid=None):
+    def teacher_plan(self, actions, is_pad):
+        """Plan prefix of a training sample: (plan (B, len, dim), valid (B, len)) from the teacher chunk."""
+        steps, dim = self.plan_prefix_len, self.model.input_proj_plan.in_features
+        given = torch.randint(1, steps + 1, (len(actions),), device=actions.device)
+        given[torch.rand(len(actions), device=actions.device) < self.plan_prefix_drop] = 0
+        valid = (torch.arange(steps, device=actions.device) < given[:, None]) & ~is_pad[:, :steps]
+        return actions[:, :steps, :dim] * valid[..., None], valid
+
+    def given_plan(self, plan, plan_valid, batch):
+        """Inference: plan (B, n <= len, dim) normalized commands of the next n steps -> the model's (plan, valid)."""
+        if plan is None:
+            return {}
+        if not self.plan_prefix_len:
+            raise ValueError('This policy has no plan prefix tokens')
+        steps, dim = self.plan_prefix_len, self.model.input_proj_plan.in_features
+        if plan.ndim != 3 or plan.shape[0] != batch or plan.shape[1] > steps or plan.shape[2] != dim:
+            raise ValueError(f'Expected plan (batch {batch}, at most {steps} steps, {dim}), got {tuple(plan.shape)}')
+        valid = plan.new_ones(plan.shape[:2], dtype=torch.bool) if plan_valid is None else plan_valid.bool()
+        if valid.shape != plan.shape[:2]:
+            raise ValueError(f'Expected plan_valid {tuple(plan.shape[:2])}, got {tuple(valid.shape)}')
+        full, full_valid = plan.new_zeros(batch, steps, dim), valid.new_zeros(batch, steps)
+        full[:, :plan.shape[1]] = torch.where(valid[..., None], plan, torch.zeros_like(plan))
+        full_valid[:, :plan.shape[1]] = valid
+        return dict(plan=full, plan_valid=full_valid)
+
+    def __call__(self, qpos, image, actions=None, is_pad=None, attn_target=None, geom_target=None, geom_valid=None,
+                 plan=None, plan_valid=None):
         env_state = None
         image_size = image.shape[-2:]
         image = self.image_input(image)
@@ -134,13 +167,25 @@ class ACTPolicy(nn.Module):
             actions = actions[:, :self.model.num_queries]
             is_pad = is_pad[:, :self.model.num_queries]
 
-            a_hat, is_pad_hat, (mu, logvar) = self.model(qpos, image, env_state, actions, is_pad)
+            teacher = {}
+            if self.plan_prefix_len:
+                teacher['plan'], teacher['plan_valid'] = self.teacher_plan(actions, is_pad)
+            a_hat, is_pad_hat, (mu, logvar) = self.model(qpos, image, env_state, actions, is_pad, **teacher)
             total_kld, dim_wise_kld, mean_kld = kl_divergence(mu, logvar)
             loss_dict = dict()
             all_l1 = F.l1_loss(actions, a_hat, reduction='none')
             valid = ~is_pad.unsqueeze(-1)
             l1 = (all_l1 * valid).sum() / (valid.sum().clamp_min(1) * actions.shape[-1])
             loss_dict['l1'] = l1
+            if self.plan_prefix_len:
+                # monitoring: the steps without a given plan (comparable with a policy without the prefix) and the
+                # command channels of the steps with one (how closely the chunk continues the plan)
+                free = valid.clone()
+                free[:, :self.plan_prefix_len] &= ~teacher['plan_valid'].unsqueeze(-1)
+                loss_dict['l1_free'] = ((all_l1 * free).sum() / (free.sum().clamp_min(1) * actions.shape[-1])).detach()
+                dim = teacher['plan'].shape[-1]
+                given = all_l1[:, :self.plan_prefix_len, :dim] * teacher['plan_valid'].unsqueeze(-1)
+                loss_dict['l1_plan'] = (given.sum() / (teacher['plan_valid'].sum().clamp_min(1) * dim)).detach()
             loss_dict['kl'] = total_kld[0]
             loss_dict['loss'] = loss_dict['l1'] + loss_dict['kl'] * self.kl_weight
             if attn_target is not None and self.attn_guide_weight > 0 and self.training:
@@ -159,14 +204,15 @@ class ACTPolicy(nn.Module):
             return loss_dict
         else: # inference time
             # import ipdb;ipdb.set_trace()
-            a_hat, _, (_, _) = self.model(qpos, image, env_state) # no action, sample from prior
+            a_hat, _, (_, _) = self.model(qpos, image, env_state, **self.given_plan(plan, plan_valid, len(qpos)))
             return a_hat
 
     @torch.inference_mode()
-    def predict_chunk(self, qpos, image, latent_sample=None):
+    def predict_chunk(self, qpos, image, latent_sample=None, plan=None, plan_valid=None):
         if self.training:
             raise ValueError('Call eval() before predicting action chunks')
-        chunk, _, _ = self.model(qpos, self.image_input(image), None, latent_sample=latent_sample)
+        chunk, _, _ = self.model(qpos, self.image_input(image), None, latent_sample=latent_sample,
+                                 **self.given_plan(plan, plan_valid, len(qpos)))
         return chunk
 
     @torch.inference_mode()

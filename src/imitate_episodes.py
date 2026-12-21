@@ -115,6 +115,12 @@ def main(args):
     else:
         raise NotImplementedError
 
+    if args.get('plan_prefix_len'):
+        if policy_class != 'ACT' or not 0 < args['plan_prefix_len'] <= args['chunk_size']:
+            raise ValueError('--plan_prefix_len is an ACT option, between 1 and --chunk_size')
+        policy_config['plan_prefix_len'] = args['plan_prefix_len']
+        policy_config['plan_prefix_drop'] = args['plan_prefix_drop']
+
     residual_features = None
     if args.get('residual_tactile'):
         if policy_class != 'ACT' or state_dim != 216:
@@ -180,7 +186,7 @@ def main(args):
             if previous[key] != {'policy_class': policy_class, 'state_dim': state_dim, 'camera_names': camera_names}[key]:
                 raise ValueError(f'--init_ckpt {key} differs: {previous[key]}')
         for key in ('num_queries', 'hidden_dim', 'dim_feedforward', 'image_mode', 'separate_tactile_token',
-                    'residual_tactile_dim'):
+                    'residual_tactile_dim', 'plan_prefix_len'):
             if previous['policy_config'].get(key) != policy_config.get(key):
                 raise ValueError(f"--init_ckpt policy_config.{key} differs: {previous['policy_config'].get(key)} "
                                  f'vs {policy_config.get(key)}')
@@ -731,6 +737,13 @@ def training_parser():
     parser.add_argument('--residual_tactile', type=Path,
                         help='Folder of src/pretrain_residual_tactile.py (left.pt, right.pt): add one token per gripper '
                              'with its frozen residual tactile feature; the other inputs stay')
+    parser.add_argument('--plan_prefix_len', type=int, default=0,
+                        help='Give the policy the first steps of the plan in execution (command channels of the '
+                             'previous chunk, one token per step, at most this many; try 15) so that the new chunk '
+                             'continues it. Training takes them from the teacher chunk (src/policy.py). 0 = off')
+    parser.add_argument('--plan_prefix_drop', type=float, default=0.3,
+                        help='With --plan_prefix_len: share of training samples without any plan, so that the '
+                             'chunk still comes from the image and the state alone')
     parser.add_argument('--scene_shift', nargs='?', const='default',
                         help='Training only: move the person and the garment (and an arm holding it) in the image and '
                              'relabel the arm targets to grasp the same garment point (src/scene_shift.py). Needs '
