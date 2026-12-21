@@ -1,0 +1,10 @@
+signal,robot firm,robot miss 1st,robot miss later,retry firm,retry miss,normal firm,AUC robot,AUC retry
+order4: P does not rise after the close,0/62,0/26,4/58,4/53,2/10,0/44,0.51,0.57
+order4: the stage does not advance after the close,1/62,0/26,3/58,2/53,1/10,2/44,0.25,0.61
+predict4: P does not rise after the close,1/62,0/26,4/58,4/53,2/10,0/44,0.5,0.6
+predict4: the stage does not advance after the close,7/62,3/26,8/58,4/53,2/10,0/44,0.22,0.6
+predict6: P does not rise after the close,0/62,0/26,3/58,5/53,2/10,0/44,0.33,0.53
+predict6: the stage does not advance after the close,1/62,1/26,3/58,4/53,2/10,0/44,0.4,0.55
+label4: P does not rise after the close,0/62,0/26,1/58,5/53,2/10,0/44,0.14,0.48
+label4: the stage does not advance after the close,0/62,5/26,17/58,6/53,5/10,0/44,0.82,0.88
+"expect: contact below the prediction, 0.4-2 s",2/62,24/26,58/58,7/53,9/10,0/44,0.99,0.96

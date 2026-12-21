@@ -12,8 +12,13 @@ Before Lc: chunks of the recorded observations (they fill the ensemble). From Lc
 Ensemble and binary gripper: ChunkPolicy._ensemble_step and BinaryGrippers of the controller. Configs: w x fade, 'plain' (option off),
 'raw' (first action of the newest chunk).
 
-  python rollout.py <part> <parts>  -> out/part<k>.npz (commands only; chunks are not kept)
+Memory: one process, GROUP scenes at a time, only the 18 command channels, one small file per group (finished groups are skipped).
+
+  systemd-run --user --scope -p MemoryMax=8G -p MemorySwapMax=0 python rollout.py          -> out/group<k>.npz
+  ... python rollout.py pilot       3 scenes, deployed setting only -> out/pilot.npz
 """
+import gc
+import resource
 import sys
 import time
 from collections import deque
@@ -32,7 +37,7 @@ from regrasp_reach_eval import Planner, real_episodes     # noqa: E402
 from detect import PATTERN                                # noqa: E402
 from replay import CKPT, EMPTY_NORM                       # noqa: E402
 
-W, H = 100, 50
+W, H, GROUP = 100, 50, 8
 TAC, WIDTH, KEY = {'L': slice(126, 216), 'R': slice(36, 126)}, {'L': 7, 'R': 16}, {'L': 'left', 'R': 'right'}
 CONFIGS = [('raw', None, None), ('plain', None, 10)] + [(f'w{w:g}_f{f}', w, f) for w in (.1, .3, 1., 3.) for f in (1, 5, 10, 20, 30)]
 
@@ -59,22 +64,17 @@ def make_policy(weight, fade):
     p = live.ChunkPolicy.__new__(live.ChunkPolicy)
     p.temporal_agg, p.agg_steps, p.agg_weight, p.num_queries = True, 1, .01, H
     p.gripper_agg_weight, p.gripper_fade, p.gripper_from, p.gripper_closed = weight, fade, {}, {}
-    p.chunks, p.time, p.amean, p.astd = deque(), 0, np.zeros(216), np.ones(216)
+    p.chunks, p.time, p.amean, p.astd = deque(), 0, np.zeros(18), np.ones(18)
+    p._denormalize = np.asarray       # the chunks are in physical units and hold the 18 command channels only
     p._query = lambda rgb, state, timestep: (p.now, H)
     return p
-
-
-def pad(chunk):
-    out = np.zeros((H, 216))
-    out[:, :18] = chunk
-    return out
 
 
 def step(p, chunk, state):
     if p is None:
         return chunk[0].astype(np.float64)
-    p.now = pad(chunk)
-    return p.step(None, state)[1][:18]
+    p.now = chunk.astype(np.float64)
+    return p.step(None, state)[1]
 
 
 def tactile(S, side, c, mode, k, closed):
@@ -87,11 +87,7 @@ def tactile(S, side, c, mode, k, closed):
     return S[c + min(k, 15), TAC[side]] if mode == 'real' else base + EMPTY_NORM[side] * PATTERN[f'{KEY[side]}_u']
 
 
-def main():
-    part, parts = int(sys.argv[1]), int(sys.argv[2])
-    torch.set_num_threads(2)
-    todo, configs = scenes()[part::parts], CONFIGS
-    planner = Planner(CKPT, 'cuda')
+def group(planner, todo, configs, path):
     started = time.time()
     data = []
     with ThreadPoolExecutor(4) as pool:
@@ -109,7 +105,7 @@ def main():
                 X[c + k, TAC[d['side']]] = tactile(S, d['side'], c, 'miss', k, X[c + k, WIDTH[d['side']]] < .010)
         chunk = np.concatenate([planner([X[t].astype(np.float32) for t in d['ts'][a:a + 64]], d['images'][a:a + 64])[..., :18] for a in range(0, len(d['ts']), 64)])
         n = c - d['ts'].start
-        before.append(chunk[:n])
+        before.append(chunk[:n].copy())
         for j, (name, weight, fade) in enumerate(configs):
             p, g = None if name == 'raw' else make_policy(weight, fade), live.BinaryGrippers()
             for q in range(len(chunk)):
@@ -118,9 +114,9 @@ def main():
                     opened[i, j, q - n] = command
                     out, _ = g.apply(command, X[c + q - n])
                     grips[1, i, j, q - n] = out[[7, 16]]
-    print('open loop done', round(time.time() - started), 's', flush=True)
     # closed loop: features of the frozen images once, one state per scene x config
     net = planner.model.model
+    backbone = net.backbones[0]
     frozen = torch.stack([torch.from_numpy(np.ascontiguousarray(d['images'][d['c'] - d['ts'].start])).permute(2, 0, 1).float().div(255) for d in data]).cuda()
     states = [d['S'][d['c']].copy() for d in data]
     with torch.inference_mode():
@@ -144,7 +140,7 @@ def main():
         return np.concatenate(out) * astd + amean
 
     check = np.abs(infer(np.stack(states), torch.arange(len(data)).cuda()) - reference[..., :18])[..., :7].max()
-    print('stored features against the full model, max', np.rad2deg(check), 'deg', flush=True)
+    assert np.rad2deg(check) < .01, check
     rolls = []
     for i, d in enumerate(data):
         S, c = d['S'], d['c']
@@ -168,10 +164,25 @@ def main():
             out, _ = g.apply(command, x)
             grips[0, i, j, k] = out[[7, 16]]
             x[:18] = out
-            x[[8, 17]] = out[[7, 16]] / 2        # mimic joint, as in the recordings
+            x[[8, 17]] = out[[7, 16]] / 2        # mimic finger = half the width, as recorded
+    net.backbones[0] = backbone
+    np.savez_compressed(path, scenes=np.array([list(map(str, s)) for s in todo]), configs=np.array([c[0] for c in configs]), closed=closed, opened=opened, grips=grips)
+    print(path.name, len(todo), 'scenes', round(time.time() - started, 1), 's, peak memory', round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2**20, 2), 'GB', flush=True)
+
+
+def main():
+    torch.set_num_threads(4)
     (HERE / 'out').mkdir(exist_ok=True)
-    np.savez_compressed(HERE / 'out' / f'part{part}.npz', scenes=np.array([list(map(str, s)) for s in todo]), configs=np.array([c[0] for c in configs]), closed=closed, opened=opened, grips=grips)
-    print('done', round(time.time() - started), 's')
+    planner = Planner(CKPT, 'cuda')
+    todo = scenes()
+    if sys.argv[1:] == ['pilot']:
+        group(planner, [todo[i] for i in (0, 1, 60)], [c for c in CONFIGS if c[0] == 'w1_f10'], HERE / 'out/pilot.npz')
+        return
+    for k in range(0, len(todo), GROUP):
+        path = HERE / 'out' / f'group{k // GROUP:02d}.npz'
+        if not path.is_file():
+            group(planner, todo[k:k + GROUP], CONFIGS, path)
+            gc.collect()
 
 
 if __name__ == '__main__':

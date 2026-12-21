@@ -1,0 +1,15 @@
+signal,robot miss 1st,robot miss later,retry miss,false: train,false: normal,false: retry,false: robot 1st,"fires in dressing, normal","fires in dressing, real"
+"rule: 0.6 s closed, no contact",24/26,57/68,6/11,0/190,0/44,0/54,0/62,,
+expectation: touch below the prediction from image + joint,24/26,58/68,9/11,2/190,0/44,7/54,2/62,14/22,12/28
+free full: joint ahead of torque / touch,13/26,13/68,3/11,2/190,0/44,5/54,4/62,3/22,19/28
+free: largest spread of any two modalities,6/26,20/68,5/11,2/190,2/44,11/54,3/62,7/22,13/28
+free: fused progress does not rise,0/26,13/68,3/11,2/190,0/44,8/54,1/62,,
+free blind: joint ahead of torque / touch,13/26,13/68,3/11,2/190,0/44,5/54,4/62,3/22,19/28
+contact7 full: joint ahead of torque / touch,15/26,16/68,7/11,2/190,0/44,8/54,6/62,6/22,20/28
+contact7: largest spread of any two modalities,17/26,21/68,7/11,2/190,3/44,7/54,8/62,5/22,11/28
+contact7: fused progress does not rise,0/26,1/68,3/11,2/190,0/44,10/54,2/62,,
+contact7 blind: joint ahead of torque / touch,15/26,16/68,7/11,2/190,0/44,8/54,6/62,6/22,20/28
+weak full: joint ahead of torque / touch,16/26,17/68,8/11,2/190,0/44,2/54,3/62,3/22,14/28
+weak: largest spread of any two modalities,23/26,51/68,6/11,2/190,2/44,9/54,12/62,6/22,15/28
+weak: fused progress does not rise,0/26,0/68,3/11,2/190,0/44,8/54,0/62,,
+weak blind: joint ahead of torque / touch,16/26,17/68,8/11,2/190,0/44,2/54,3/62,3/22,14/28

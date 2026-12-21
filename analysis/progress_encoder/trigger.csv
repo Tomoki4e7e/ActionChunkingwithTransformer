@@ -1,0 +1,43 @@
+ON,WAIT_s,signal,closes,n,fired,open_before_WAIT,t_med
+1.0,0.6,A,train firm,190,0,0,
+1.0,0.6,A,normal demos firm,44,0,0,
+1.0,0.6,A,retry demos firm,54,0,0,
+1.0,0.6,A,"robot firm, first close",62,0,0,
+1.0,0.6,A,"robot miss, first close",26,24,0,0.8
+1.0,0.6,A,"robot miss, later closes",68,39,0,0.8
+1.0,0.6,A,retry demos miss,11,2,0,0.7
+1.0,0.6,B,train firm,190,0,0,
+1.0,0.6,B,normal demos firm,44,0,0,
+1.0,0.6,B,retry demos firm,54,0,0,
+1.0,0.6,B,"robot firm, first close",62,0,0,
+1.0,0.6,B,"robot miss, first close",26,24,0,0.6
+1.0,0.6,B,"robot miss, later closes",68,57,0,0.6
+1.0,0.6,B,retry demos miss,11,6,0,0.6
+1.0,0.6,AB,train firm,190,0,0,
+1.0,0.6,AB,normal demos firm,44,0,0,
+1.0,0.6,AB,retry demos firm,54,0,0,
+1.0,0.6,AB,"robot firm, first close",62,0,0,
+1.0,0.6,AB,"robot miss, first close",26,24,0,0.6
+1.0,0.6,AB,"robot miss, later closes",68,57,0,0.6
+1.0,0.6,AB,retry demos miss,11,6,0,0.6
+6.61,13.8,A,train firm,190,0,68,
+6.61,13.8,A,normal demos firm,44,0,23,
+6.61,13.8,A,retry demos firm,54,3,33,0.8
+6.61,13.8,A,"robot firm, first close",62,1,4,3.8
+6.61,13.8,A,"robot miss, first close",26,26,0,0.8
+6.61,13.8,A,"robot miss, later closes",68,46,21,0.7
+6.61,13.8,A,retry demos miss,11,4,7,0.7
+6.61,13.8,B,train firm,190,0,68,
+6.61,13.8,B,normal demos firm,44,0,23,
+6.61,13.8,B,retry demos firm,54,0,36,
+6.61,13.8,B,"robot firm, first close",62,1,4,13.8
+6.61,13.8,B,"robot miss, first close",26,19,7,13.8
+6.61,13.8,B,"robot miss, later closes",68,3,65,13.8
+6.61,13.8,B,retry demos miss,11,0,11,
+6.61,13.8,AB,train firm,190,0,68,
+6.61,13.8,AB,normal demos firm,44,0,23,
+6.61,13.8,AB,retry demos firm,54,3,33,0.8
+6.61,13.8,AB,"robot firm, first close",62,1,4,3.8
+6.61,13.8,AB,"robot miss, first close",26,26,0,0.8
+6.61,13.8,AB,"robot miss, later closes",68,47,21,0.8
+6.61,13.8,AB,retry demos miss,11,4,7,0.7

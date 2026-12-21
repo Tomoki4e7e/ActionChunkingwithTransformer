@@ -1,0 +1,6 @@
+run,side,robot_open,robot_back,robot_reclose,robot_shift,robot_opens,sim_open,sim_back,sim_reclose,sim_shift,sim_opens
+off16kr1bin_missL_10cm_02,R,12,-0.342,47,4.04,3,4,-0.197,51,2.84,2
+off16kr1bin_missL_10cm_03,L,9,-0.604,34,4.05,3,4,-0.414,26,3.16,4
+off16kr2bin_missL_10cm_01,R,7,0.278,44,0.917,3,4,0.0407,48,1.56,2
+off16kr2bin_missL_10cm_02,L,7,-0.614,36,7.3,3,4,-0.482,19,4.34,5
+off16kr2bin_missL_10cm_04,R,26,-0.232,56,1.8,2,4,-0.427,40,2.42,3

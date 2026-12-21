@@ -1,4 +1,0 @@
-number of parameters: 84.31M
-KL Weight 10
-open loop done 17 s
-stored features against the full model, max 0.0 deg

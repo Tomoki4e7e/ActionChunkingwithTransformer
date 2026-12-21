@@ -208,4 +208,13 @@ __marimo__/
 
 dataset/*
 log/*
-output/*analysis/slip_diagnosis/cache/
+/output/
+
+# Generated analysis caches, features and predictions
+/analysis/slip_diagnosis/cache/
+/analysis/*/feat/*.npz
+/analysis/*/pred/*.npz
+/analysis/*/out/*.npz
+/analysis/learned_stage_progress/pilot/pred_learned/*.npz
+/analysis/multimodal_progress/feat.npz
+/analysis/multimodal_progress/pred.npz

@@ -1,0 +1,40 @@
+             model  image  order_s0  order_s1  order_s2  dd_normal dd>.3_normal  dd_real dd>.3_real
+0         frac_all   full      0.98      0.95      0.96       0.04         0/22     0.07       0/28
+1         frac_all  blind      0.98      0.95      0.96       0.04         0/22     0.14       4/28
+2         rank_all   full      0.98      0.96      0.97       0.03         0/22     0.08       0/28
+3         rank_all  blind      0.98      0.95      0.96       0.03         0/22     0.13       3/28
+4       rank_image   full      0.96      0.94      0.95       0.08         1/22     0.07       1/28
+5       rank_joint   full      0.98      0.95      0.96       0.08         0/22     0.04       0/28
+6    rank_no_image   full      0.98      0.95      0.97       0.03         0/22     0.13       2/28
+7    rank_no_joint   full      0.97      0.95      0.96       0.03         0/22     0.11       1/28
+8   rank_no_torque   full      0.98      0.96      0.97       0.05         0/22     0.04       0/28
+9    rank_no_touch   full      0.98      0.96      0.97       0.04         0/22     0.10       0/28
+10     rank_torque   full      0.92      0.90      0.93       0.06         0/22     0.39      18/28
+11      rank_touch   full      0.84      0.93      0.89       0.06         0/22     0.19       6/28
+
+at the events, held-out normal demos: value in the last frame before | t/T
+left grasp rank_all 0.85 [0.69-0.99] frac_all 0.90 [0.81-0.93] | t/T 0.41 [0.30-0.54] | at half of the stage 0.36 [0.18-0.52]
+right grasp rank_all 0.80 [0.68-0.88] frac_all 0.84 [0.72-0.93] | t/T 0.58 [0.46-0.76] | at half of the stage 0.35 [0.08-0.50]
+release rank_all 0.76 [0.52-0.98] frac_all 0.74 [0.47-0.93] | t/T 0.95 [0.90-0.96] | at half of the stage 0.46 [0.21-0.62]
+
+labels {('normal', 'grasp'): 44, ('real', 'empty'): 94, ('real', 'grasp'): 70, ('retry', 'empty'): 11, ('retry', 'grasp'): 54, ('retry', 'light'): 1, ('train', 'grasp'): 190}
+gap threshold from train (99 % of firm closes) 0.9
+train grasp 190 miss found by the gap 2 | no hold confirmed within 2 s 0 | either 2
+normal grasp 44 miss found by the gap 0 | no hold confirmed within 2 s 0 | either 0
+retry empty 11 miss found by the gap 4 | no hold confirmed within 2 s 5 | either 7
+retry grasp 54 miss found by the gap 2 | no hold confirmed within 2 s 0 | either 2
+real empty 94 miss found by the gap 70 | no hold confirmed within 2 s 81 | either 89
+real grasp 70 miss found by the gap 2 | no hold confirmed within 2 s 0 | either 2
+release threshold on the dressing progress (5 % of train) 0.74
+normal both hold: segments 22 seconds 235 | gap alone fires 2 segments, 2.1 % of frames
+   end of the double hold taken as finished 12 of 22 (last one) ; 0 of 0 (earlier ones = loss)
+retry both hold: segments 35 seconds 233 | gap alone fires 5 segments, 7.9 % of frames
+   end of the double hold taken as finished 16 of 18 (last one) ; 2 of 17 (earlier ones = loss)
+real both hold: segments 31 seconds 619 | gap alone fires 9 segments, 18.0 % of frames
+   end of the double hold taken as finished 13 of 16 (last one) ; 2 of 6 (earlier ones = loss)
+
+after a miss: stage stayed {'real': {'sum': 81, 'size': 94}, 'retry': {'sum': 5, 'size': 11}}
+real no regrasp 62 p at the miss 0.61 [0.35-0.84] lowest after opening 0.52 [0.40-0.66] drop >= .1: 25 median s to the low 2.6 | p at the next firm close - after s nan
+real regrasp later 32 p at the miss 0.73 [0.59-0.83] lowest after opening 0.54 [0.50-0.61] drop >= .1: 27 median s to the low 5.9 | p at the next firm close 0.71 [0.61-0.84] after s 11.8
+retry no regrasp 1 p at the miss 0.41 [0.41-0.41] lowest after opening -0.07 [-0.07--0.07] drop >= .1: 1 median s to the low 2.4000000000000004 | p at the next firm close - after s nan
+retry regrasp later 10 p at the miss 0.77 [0.66-0.86] lowest after opening 0.50 [0.28-0.65] drop >= .1: 9 median s to the low 3.0 | p at the next firm close 0.80 [0.73-0.85] after s 6.1

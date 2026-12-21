@@ -1,0 +1,65 @@
+
+== order4: frames per stage, held-out normal (net 0) [923, 1004, 865, 530] | NMI with contact stages, 5 nets [0.62, 0.62, 0.6, 0.63, 0.63] | NMI between nets 0.85
+   order over the whole demo 0.976
+   left hold: nearest learned boundary, median 2.5 s, within 0.6 s 0% (random moment 14%)
+   right hold: nearest learned boundary, median 0.4 s, within 0.6 s 75% (random moment 14%)
+   release: nearest learned boundary, median 2.2 s, within 0.6 s 8% (random moment 14%)
+   attention in contact stage 0 image 0.43±0.07 joint 0.38±0.08 torque 0.12±0.03 touch 0.07±0.01
+   attention in contact stage 1 image 0.26±0.07 joint 0.28±0.04 torque 0.21±0.05 touch 0.25±0.04
+   attention in contact stage 2 image 0.35±0.03 joint 0.22±0.01 torque 0.20±0.04 touch 0.23±0.04
+   attention in contact stage 3 image 0.24±0.05 joint 0.33±0.04 torque 0.22±0.08 touch 0.21±0.08
+   dressing, robot: drop > 0.1 of the whole range 1 / 28
+
+== predict4: frames per stage, held-out normal (net 0) [866, 1009, 921, 526] | NMI with contact stages, 5 nets [0.59, 0.6, 0.6, 0.59, 0.61] | NMI between nets 0.87
+   order over the whole demo 0.98
+   left hold: nearest learned boundary, median 2.4 s, within 0.6 s 0% (random moment 14%)
+   right hold: nearest learned boundary, median 1.0 s, within 0.6 s 0% (random moment 14%)
+   release: nearest learned boundary, median 2.3 s, within 0.6 s 5% (random moment 14%)
+   attention in contact stage 0 image 0.25±0.03 joint 0.50±0.04 torque 0.19±0.01 touch 0.06±0.01
+   attention in contact stage 1 image 0.21±0.02 joint 0.40±0.01 torque 0.21±0.02 touch 0.17±0.01
+   attention in contact stage 2 image 0.20±0.00 joint 0.27±0.01 torque 0.25±0.01 touch 0.28±0.01
+   attention in contact stage 3 image 0.16±0.01 joint 0.43±0.02 torque 0.22±0.02 touch 0.19±0.01
+   dressing, robot: drop > 0.1 of the whole range 3 / 28
+
+== predict6: frames per stage, held-out normal (net 0) [593, 652, 687, 550, 519, 321] | NMI with contact stages, 5 nets [0.64, 0.65, 0.65, 0.64, 0.64] | NMI between nets 0.86
+   order over the whole demo 0.977
+   left hold: nearest learned boundary, median 1.0 s, within 0.6 s 0% (random moment 21%)
+   right hold: nearest learned boundary, median 0.4 s, within 0.6 s 90% (random moment 21%)
+   release: nearest learned boundary, median 1.0 s, within 0.6 s 18% (random moment 21%)
+   attention in contact stage 0 image 0.20±0.03 joint 0.55±0.03 torque 0.20±0.01 touch 0.05±0.01
+   attention in contact stage 1 image 0.22±0.04 joint 0.41±0.02 torque 0.21±0.02 touch 0.16±0.01
+   attention in contact stage 2 image 0.18±0.01 joint 0.29±0.01 torque 0.25±0.02 touch 0.28±0.01
+   attention in contact stage 3 image 0.15±0.02 joint 0.52±0.04 torque 0.19±0.02 touch 0.14±0.02
+   dressing, robot: drop > 0.1 of the whole range 2 / 28
+
+== label4: frames per stage, held-out normal (net 0) [1383, 589, 1169, 181] | NMI with contact stages, 5 nets [0.95, 0.95, 0.94, 0.94, 0.94] | NMI between nets 0.97
+   order over the whole demo 0.974
+   left hold: nearest learned boundary, median 0.0 s, within 0.6 s 100% (random moment 11%)
+   right hold: nearest learned boundary, median 0.0 s, within 0.6 s 100% (random moment 11%)
+   release: nearest learned boundary, median 0.0 s, within 0.6 s 100% (random moment 11%)
+   attention in contact stage 0 image 0.59±0.07 joint 0.27±0.05 torque 0.12±0.03 touch 0.01±0.00
+   attention in contact stage 1 image 0.37±0.11 joint 0.18±0.05 torque 0.30±0.07 touch 0.15±0.08
+   attention in contact stage 2 image 0.32±0.04 joint 0.29±0.04 torque 0.23±0.04 touch 0.16±0.04
+   attention in contact stage 3 image 0.46±0.07 joint 0.29±0.09 torque 0.20±0.05 touch 0.05±0.02
+   dressing, robot: drop > 0.1 of the whole range 5 / 28
+
+                                                  signal robot firm robot miss 1st robot miss later retry firm retry miss normal firm  AUC robot  AUC retry
+0               order4: P does not rise after the close       0/62           0/26             4/58       4/53       2/10        0/44       0.51       0.57
+1    order4: the stage does not advance after the close       1/62           0/26             3/58       2/53       1/10        2/44       0.25       0.61
+2             predict4: P does not rise after the close       1/62           0/26             4/58       4/53       2/10        0/44       0.50       0.60
+3  predict4: the stage does not advance after the close       7/62           3/26             8/58       4/53       2/10        0/44       0.22       0.60
+4             predict6: P does not rise after the close       0/62           0/26             3/58       5/53       2/10        0/44       0.33       0.53
+5  predict6: the stage does not advance after the close       1/62           1/26             3/58       4/53       2/10        0/44       0.40       0.55
+6               label4: P does not rise after the close       0/62           0/26             1/58       5/53       2/10        0/44       0.14       0.48
+7    label4: the stage does not advance after the close       0/62           5/26            17/58       6/53       5/10        0/44       0.82       0.88
+8         expect: contact below the prediction, 0.4-2 s       2/62          24/26            58/58       7/53       9/10        0/44       0.99       0.96
+
+expect threshold 4.12 sigma; fires while both hands hold (3 frames):
+normal 14 of 22
+real 15 of 31
+robot firm expected log contact 2.67 [2.08-2.97] observed 3.28 [2.45-3.43]
+robot miss 1st expected log contact 2.26 [1.24-2.85] observed -0.49 [-0.67-0.65]
+robot miss later expected log contact 2.68 [2.00-3.03] observed -0.26 [-0.50-0.93]
+retry firm expected log contact 2.85 [2.16-3.11] observed 2.87 [1.78-3.28]
+retry miss expected log contact 2.70 [1.98-3.09] observed 0.20 [-1.07-1.74]
+normal firm expected log contact 2.78 [2.15-3.10] observed 2.88 [2.08-3.24]

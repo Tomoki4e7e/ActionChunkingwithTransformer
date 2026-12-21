@@ -1,0 +1,110 @@
+now        th 7.5
+    robot miss 1st 23/26
+    later 62/68
+    retry miss 9/11
+    held normal, without the first 0.6 s and last 1 s: fires 7/44
+    held normal: fires 8/44, frames 2.9%
+    held retry, without the first 0.6 s and last 1 s: fires 7/53
+    held retry: fires 11/59, frames 5.1%
+    held real, without the first 0.6 s and last 1 s: fires 9/74
+    held real: fires 14/78, frames 6.4%
+    normal demos firing anywhere 8/22
+now raw    th 1.9
+    robot miss 1st 26/26
+    later 65/68
+    retry miss 10/11
+    held normal, without the first 0.6 s and last 1 s: fires 9/44
+    held normal: fires 12/44, frames 4.1%
+    held retry, without the first 0.6 s and last 1 s: fires 3/53
+    held retry: fires 15/59, frames 2.7%
+    held real, without the first 0.6 s and last 1 s: fires 6/74
+    held real: fires 11/78, frames 4.2%
+    normal demos firing anywhere 12/22
+now+torque th 5.2
+    robot miss 1st 26/26
+    later 67/68
+    retry miss 11/11
+    held normal, without the first 0.6 s and last 1 s: fires 9/44
+    held normal: fires 12/44, frames 4.0%
+    held retry, without the first 0.6 s and last 1 s: fires 8/53
+    held retry: fires 12/59, frames 4.8%
+    held real, without the first 0.6 s and last 1 s: fires 12/74
+    held real: fires 16/78, frames 7.4%
+    normal demos firing anywhere 12/22
+now+torque raw th 1.2
+    robot miss 1st 26/26
+    later 67/68
+    retry miss 10/11
+    held normal, without the first 0.6 s and last 1 s: fires 10/44
+    held normal: fires 11/44, frames 4.4%
+    held retry, without the first 0.6 s and last 1 s: fires 5/53
+    held retry: fires 9/59, frames 3.7%
+    held real, without the first 0.6 s and last 1 s: fires 9/74
+    held real: fires 13/78, frames 6.6%
+    normal demos firing anywhere 12/22
+hist 1     th 4.4
+    robot miss 1st 25/26
+    later 67/68
+    retry miss 9/11
+    held normal, without the first 0.6 s and last 1 s: fires 9/44
+    held normal: fires 13/44, frames 3.8%
+    held retry, without the first 0.6 s and last 1 s: fires 4/53
+    held retry: fires 14/59, frames 4.0%
+    held real, without the first 0.6 s and last 1 s: fires 8/74
+    held real: fires 12/78, frames 5.7%
+    normal demos firing anywhere 13/22
+hist 1 raw th 1.4
+    robot miss 1st 26/26
+    later 65/68
+    retry miss 8/11
+    held normal, without the first 0.6 s and last 1 s: fires 8/44
+    held normal: fires 11/44, frames 3.2%
+    held retry, without the first 0.6 s and last 1 s: fires 2/53
+    held retry: fires 12/59, frames 2.1%
+    held real, without the first 0.6 s and last 1 s: fires 5/74
+    held real: fires 9/78, frames 3.6%
+    normal demos firing anywhere 12/22
+hist 2     th 4.6
+    robot miss 1st 25/26
+    later 68/68
+    retry miss 11/11
+    held normal, without the first 0.6 s and last 1 s: fires 9/44
+    held normal: fires 13/44, frames 4.4%
+    held retry, without the first 0.6 s and last 1 s: fires 8/53
+    held retry: fires 16/59, frames 5.4%
+    held real, without the first 0.6 s and last 1 s: fires 9/74
+    held real: fires 15/78, frames 6.5%
+    normal demos firing anywhere 13/22
+hist 2 raw th 1.5
+    robot miss 1st 26/26
+    later 66/68
+    retry miss 8/11
+    held normal, without the first 0.6 s and last 1 s: fires 9/44
+    held normal: fires 13/44, frames 4.0%
+    held retry, without the first 0.6 s and last 1 s: fires 2/53
+    held retry: fires 11/59, frames 2.2%
+    held real, without the first 0.6 s and last 1 s: fires 5/74
+    held real: fires 10/78, frames 3.5%
+    normal demos firing anywhere 14/22
+hist 2+torque th 4.2
+    robot miss 1st 26/26
+    later 68/68
+    retry miss 10/11
+    held normal, without the first 0.6 s and last 1 s: fires 10/44
+    held normal: fires 11/44, frames 3.5%
+    held retry, without the first 0.6 s and last 1 s: fires 4/53
+    held retry: fires 8/59, frames 3.6%
+    held real, without the first 0.6 s and last 1 s: fires 10/74
+    held real: fires 16/78, frames 6.2%
+    normal demos firing anywhere 11/22
+hist 2+torque raw th 1.1
+    robot miss 1st 26/26
+    later 67/68
+    retry miss 9/11
+    held normal, without the first 0.6 s and last 1 s: fires 9/44
+    held normal: fires 12/44, frames 4.2%
+    held retry, without the first 0.6 s and last 1 s: fires 3/53
+    held retry: fires 10/59, frames 2.2%
+    held real, without the first 0.6 s and last 1 s: fires 7/74
+    held real: fires 12/78, frames 5.8%
+    normal demos firing anywhere 13/22
