@@ -1,0 +1,71 @@
+samples train 5970 unseen 2130 regrasp human 254 robot 802 robot approach 1847
+== joints
+  unseen demos error px l1: 4.9 (stay 0.7) l3: 5.4 (stay 2.0) l5: 5.5 (stay 3.1) l10: 6.5 (stay 6.2) l20: 6.9 (stay 11.3) l30: 8.1 (stay 16.9)
+  (1) slope on shifted demos L l1: y 0.00 x 0.00; L l5: y 0.00 x 0.00; L l10: y 0.00 x 0.00; L l20: y 0.00 x 0.00; R l1: y 0.84 x 0.81; R l5: y 0.83 x 0.79; R l10: y 0.81 x 0.73; R l20: y 0.76 x 0.66;
+      leads <= 5: y (0.0, 0.0, 0.705435593922933) x (0.0, 0.0, 0.6262900829315186)
+  (2) robot first L lead <= 5, slope against the measured offset: y -0.04 [-0.06,-0.02] x -0.00 [-0.04,0.03] (n 424, runs 212, sd offset y 5.2 x 5.1); staged y -0.14 [-0.17,-0.11]
+  (2) robot first R lead <= 5, slope against the measured offset: y -0.04 [-0.10,0.02] x 0.23 [0.13,0.33] (n 406, runs 203, sd offset y 6.8 x 4.0); staged y 0.02 [-0.09,0.13]
+  (2) robot reopened L lead <= 5, slope against the measured offset: y -0.18 [-0.21,-0.13] x 0.21 [-0.01,0.33] (n 120, runs 24, sd offset y 10.3 x 8.4); staged y -
+  (2) robot reopened R lead <= 5, slope against the measured offset: y -0.15 [-0.50,0.24] x 0.22 [-0.01,0.49] (n 282, runs 47, sd offset y 7.8 x 4.8); staged y -
+  (3) human regrasps (13 hands, 12 runs, 254 frames): error 9.2 px; staying 9.2, missed place 10.4; nearer than staying -0.0 [-3.5,+3.6], than the missed place +1.2 [-3.2,+6.6], than joints +0.0 [+0.0,+0.0]; cos of the correction from the missed place +0.6 [+0.3,+0.8] (0.58)
+  (3) robot regrasps (21 hands, 20 runs, 802 frames): error 12.3 px; staying 23.1, missed place 10.4; nearer than staying +10.8 [+6.4,+15.2], than the missed place -2.0 [-5.7,+2.2], than joints +0.0 [+0.0,+0.0]; cos of the correction from the missed place +0.6 [+0.4,+0.7] (0.55)
+== crop
+  unseen demos error px l1: 3.9 (stay 0.7) l3: 3.7 (stay 2.0) l5: 4.0 (stay 3.1) l10: 5.8 (stay 6.2) l20: 5.1 (stay 11.3) l30: 6.1 (stay 16.9)
+  (1) slope on shifted demos L l1: y 0.92 x 0.93; L l5: y 0.93 x 0.88; L l10: y 0.91 x 0.92; L l20: y 0.97 x 0.92; R l1: y 0.88 x 0.72; R l5: y 0.87 x 0.78; R l10: y 0.93 x 0.83; R l20: y 0.91 x 0.80;
+      leads <= 5: y (0.90286652247111, 0.8632822036743164, 0.9257504165172575) x (0.8352406620979309, 0.7972824573516846, 0.8699177078902721)
+  (2) robot first L lead <= 5, slope against the measured offset: y 0.03 [-0.02,0.08] x 0.10 [-0.03,0.19] (n 424, runs 212, sd offset y 5.2 x 5.1); staged y 0.01 [-0.15,0.18]
+  (2) robot first R lead <= 5, slope against the measured offset: y 0.60 [0.52,0.68] x 0.43 [0.29,0.58] (n 406, runs 203, sd offset y 6.8 x 4.0); staged y 0.61 [0.49,0.75]
+  (2) robot reopened L lead <= 5, slope against the measured offset: y 0.85 [0.76,0.97] x 0.37 [0.21,0.68] (n 120, runs 24, sd offset y 10.3 x 8.4); staged y -
+  (2) robot reopened R lead <= 5, slope against the measured offset: y 0.52 [0.29,0.80] x 0.44 [0.33,0.61] (n 282, runs 47, sd offset y 7.8 x 4.8); staged y -
+  (3) human regrasps (13 hands, 12 runs, 254 frames): error 8.9 px; staying 9.2, missed place 10.4; nearer than staying +0.4 [-3.2,+3.5], than the missed place +1.6 [-2.6,+6.1], than joints +0.4 [-2.5,+3.0]; cos of the correction from the missed place +0.5 [+0.2,+0.7] (0.45)
+  (3) robot regrasps (21 hands, 20 runs, 802 frames): error 11.3 px; staying 23.1, missed place 10.4; nearer than staying +11.8 [+6.9,+16.1], than the missed place -1.0 [-4.4,+2.4], than joints +1.0 [-2.7,+4.8]; cos of the correction from the missed place +0.5 [+0.3,+0.7] (0.50)
+== crop+joints
+  unseen demos error px l1: 4.0 (stay 0.7) l3: 3.8 (stay 2.0) l5: 4.1 (stay 3.1) l10: 4.9 (stay 6.2) l20: 5.0 (stay 11.3) l30: 5.9 (stay 16.9)
+  (1) slope on shifted demos L l1: y 0.93 x 0.94; L l5: y 0.96 x 0.89; L l10: y 0.93 x 0.93; L l20: y 0.98 x 0.97; R l1: y 0.96 x 0.79; R l5: y 0.95 x 0.83; R l10: y 0.94 x 0.88; R l20: y 0.92 x 0.89;
+      leads <= 5: y (0.931267539660136, 0.9007612864176432, 0.9612024684747059) x (0.858558863401413, 0.8146088302135468, 0.8911884926259518)
+  (2) robot first L lead <= 5, slope against the measured offset: y 0.03 [-0.03,0.08] x 0.12 [-0.01,0.21] (n 424, runs 212, sd offset y 5.2 x 5.1); staged y 0.03 [-0.14,0.21]
+  (2) robot first R lead <= 5, slope against the measured offset: y 0.45 [0.39,0.51] x 0.45 [0.30,0.59] (n 406, runs 203, sd offset y 6.8 x 4.0); staged y 0.49 [0.39,0.59]
+  (2) robot reopened L lead <= 5, slope against the measured offset: y 0.60 [0.49,0.76] x 0.32 [0.17,0.64] (n 120, runs 24, sd offset y 10.3 x 8.4); staged y -
+  (2) robot reopened R lead <= 5, slope against the measured offset: y 0.37 [0.17,0.66] x 0.40 [0.22,0.64] (n 282, runs 47, sd offset y 7.8 x 4.8); staged y -
+  (3) human regrasps (13 hands, 12 runs, 254 frames): error 7.3 px; staying 9.2, missed place 10.4; nearer than staying +1.9 [-1.0,+4.9], than the missed place +3.1 [-0.8,+8.0], than joints +1.9 [-0.1,+3.8]; cos of the correction from the missed place +0.5 [+0.3,+0.7] (0.54)
+  (3) robot regrasps (21 hands, 20 runs, 802 frames): error 11.6 px; staying 23.1, missed place 10.4; nearer than staying +11.5 [+7.0,+15.7], than the missed place -1.2 [-4.6,+2.0], than joints +0.7 [-2.3,+4.2]; cos of the correction from the missed place +0.6 [+0.4,+0.7] (0.58)
+== crop, no shift aug
+  unseen demos error px l1: 3.2 (stay 0.7) l3: 3.0 (stay 2.0) l5: 3.7 (stay 3.1) l10: 5.1 (stay 6.2) l20: 5.0 (stay 11.3) l30: 6.2 (stay 16.9)
+  (1) slope on shifted demos L l1: y 0.14 x 0.38; L l5: y 0.15 x 0.33; L l10: y 0.17 x 0.45; L l20: y 0.21 x 0.55; R l1: y 0.09 x 0.24; R l5: y 0.13 x 0.25; R l10: y 0.17 x 0.36; R l20: y 0.24 x 0.53;
+      leads <= 5: y (0.1281181921561559, 0.11105161507924398, 0.1411570906639099) x (0.2841656059026718, 0.24500618129968643, 0.32694485783576965)
+  (2) robot first L lead <= 5, slope against the measured offset: y -0.04 [-0.08,-0.02] x 0.04 [-0.03,0.10] (n 424, runs 212, sd offset y 5.2 x 5.1); staged y 0.05 [-0.05,0.12]
+  (2) robot first R lead <= 5, slope against the measured offset: y 0.20 [0.16,0.26] x 0.29 [0.14,0.43] (n 406, runs 203, sd offset y 6.8 x 4.0); staged y 0.16 [0.08,0.25]
+  (2) robot reopened L lead <= 5, slope against the measured offset: y 0.24 [0.13,0.37] x 0.15 [-0.00,0.43] (n 120, runs 24, sd offset y 10.3 x 8.4); staged y -
+  (2) robot reopened R lead <= 5, slope against the measured offset: y 0.10 [0.05,0.17] x 0.30 [0.16,0.52] (n 282, runs 47, sd offset y 7.8 x 4.8); staged y -
+  (3) human regrasps (13 hands, 12 runs, 254 frames): error 6.5 px; staying 9.2, missed place 10.4; nearer than staying +2.7 [+0.8,+5.1], than the missed place +3.9 [+0.1,+8.7], than joints +2.7 [+0.7,+5.1]; cos of the correction from the missed place +0.6 [+0.4,+0.8] (0.59)
+  (3) robot regrasps (21 hands, 20 runs, 802 frames): error 11.3 px; staying 23.1, missed place 10.4; nearer than staying +11.9 [+8.1,+15.6], than the missed place -0.9 [-4.3,+2.5], than joints +1.1 [-0.9,+3.3]; cos of the correction from the missed place +0.5 [+0.3,+0.6] (0.47)
+== whole
+  unseen demos error px l1: 4.0 (stay 0.7) l3: 4.3 (stay 2.0) l5: 4.8 (stay 3.1) l10: 4.7 (stay 6.2) l20: 5.6 (stay 11.3) l30: 6.4 (stay 16.9)
+  (1) slope on shifted demos L l1: y 1.10 x 0.90; L l5: y 1.09 x 0.92; L l10: y 1.11 x 0.94; L l20: y 1.08 x 0.93; R l1: y 0.97 x 0.76; R l5: y 1.01 x 0.81; R l10: y 1.00 x 0.87; R l20: y 1.03 x 0.93;
+      leads <= 5: y (1.0367258787155151, 1.0055728753407795, 1.0671481291453044) x (0.8557133674621582, 0.7933605730533599, 0.8930503129959106)
+  (2) robot first L lead <= 5, slope against the measured offset: y 0.22 [0.13,0.30] x 0.17 [-0.06,0.34] (n 424, runs 212, sd offset y 5.2 x 5.1); staged y -0.10 [-0.27,0.09]
+  (2) robot first R lead <= 5, slope against the measured offset: y 0.27 [0.21,0.33] x 0.21 [0.10,0.31] (n 406, runs 203, sd offset y 6.8 x 4.0); staged y 0.36 [0.26,0.48]
+  (2) robot reopened L lead <= 5, slope against the measured offset: y -0.06 [-0.30,0.08] x 0.37 [0.26,0.59] (n 120, runs 24, sd offset y 10.3 x 8.4); staged y -
+  (2) robot reopened R lead <= 5, slope against the measured offset: y 0.30 [0.08,0.55] x 0.24 [-0.07,0.48] (n 282, runs 47, sd offset y 7.8 x 4.8); staged y -
+  (3) human regrasps (13 hands, 12 runs, 254 frames): error 6.9 px; staying 9.2, missed place 10.4; nearer than staying +2.3 [-0.2,+5.0], than the missed place +3.5 [-0.3,+7.8], than joints +2.3 [+0.4,+4.5]; cos of the correction from the missed place +0.6 [+0.3,+0.8] (0.57)
+  (3) robot regrasps (21 hands, 20 runs, 802 frames): error 22.9 px; staying 23.1, missed place 10.4; nearer than staying +0.3 [-3.0,+3.1], than the missed place -12.5 [-19.9,-5.1], than joints -10.5 [-17.2,-4.3]; cos of the correction from the missed place +0.4 [+0.2,+0.5] (0.37)
+== whole+joints
+  unseen demos error px l1: 3.9 (stay 0.7) l3: 4.5 (stay 2.0) l5: 4.4 (stay 3.1) l10: 5.0 (stay 6.2) l20: 5.8 (stay 11.3) l30: 6.2 (stay 16.9)
+  (1) slope on shifted demos L l1: y 1.09 x 0.91; L l5: y 1.08 x 0.91; L l10: y 1.11 x 0.97; L l20: y 1.05 x 0.92; R l1: y 0.97 x 0.82; R l5: y 1.00 x 0.87; R l10: y 0.99 x 0.94; R l20: y 1.02 x 0.98;
+      leads <= 5: y (1.0283143917719522, 1.0021997133890788, 1.0644227663675945) x (0.8737951517105103, 0.8268772959709167, 0.9144324064254761)
+  (2) robot first L lead <= 5, slope against the measured offset: y 0.27 [0.19,0.35] x 0.20 [-0.02,0.35] (n 424, runs 212, sd offset y 5.2 x 5.1); staged y -0.01 [-0.19,0.22]
+  (2) robot first R lead <= 5, slope against the measured offset: y 0.27 [0.20,0.32] x 0.19 [0.07,0.29] (n 406, runs 203, sd offset y 6.8 x 4.0); staged y 0.33 [0.25,0.44]
+  (2) robot reopened L lead <= 5, slope against the measured offset: y -0.01 [-0.29,0.12] x 0.40 [0.28,0.59] (n 120, runs 24, sd offset y 10.3 x 8.4); staged y -
+  (2) robot reopened R lead <= 5, slope against the measured offset: y 0.27 [0.09,0.47] x 0.21 [-0.06,0.46] (n 282, runs 47, sd offset y 7.8 x 4.8); staged y -
+  (3) human regrasps (13 hands, 12 runs, 254 frames): error 6.6 px; staying 9.2, missed place 10.4; nearer than staying +2.6 [+0.2,+5.4], than the missed place +3.8 [+0.1,+8.3], than joints +2.6 [+0.9,+4.6]; cos of the correction from the missed place +0.6 [+0.3,+0.8] (0.60)
+  (3) robot regrasps (21 hands, 20 runs, 802 frames): error 23.0 px; staying 23.1, missed place 10.4; nearer than staying +0.1 [-3.2,+3.1], than the missed place -12.6 [-20.1,-5.2], than joints -10.6 [-17.4,-4.4]; cos of the correction from the missed place +0.3 [+0.2,+0.5] (0.35)
+== whole, no shift aug
+  unseen demos error px l1: 2.0 (stay 0.7) l3: 2.8 (stay 2.0) l5: 3.8 (stay 3.1) l10: 4.5 (stay 6.2) l20: 5.4 (stay 11.3) l30: 7.6 (stay 16.9)
+  (1) slope on shifted demos L l1: y 0.12 x 0.17; L l5: y 0.10 x 0.17; L l10: y 0.15 x 0.21; L l20: y 0.18 x 0.24; R l1: y 0.03 x 0.03; R l5: y 0.05 x 0.12; R l10: y 0.10 x 0.29; R l20: y 0.13 x 0.35;
+      leads <= 5: y (0.0792036751906077, 0.06168395125617584, 0.09427473942438762) x (0.13301097601652145, 0.08837797483429313, 0.18302001059055328)
+  (2) robot first L lead <= 5, slope against the measured offset: y 0.00 [-0.02,0.03] x 0.03 [-0.09,0.11] (n 424, runs 212, sd offset y 5.2 x 5.1); staged y 0.00 [-0.06,0.06]
+  (2) robot first R lead <= 5, slope against the measured offset: y 0.11 [0.08,0.14] x 0.08 [-0.02,0.17] (n 406, runs 203, sd offset y 6.8 x 4.0); staged y 0.11 [0.07,0.15]
+  (2) robot reopened L lead <= 5, slope against the measured offset: y 0.07 [0.03,0.09] x 0.16 [0.05,0.39] (n 120, runs 24, sd offset y 10.3 x 8.4); staged y -
+  (2) robot reopened R lead <= 5, slope against the measured offset: y 0.05 [0.01,0.12] x 0.06 [-0.10,0.27] (n 282, runs 47, sd offset y 7.8 x 4.8); staged y -
+  (3) human regrasps (13 hands, 12 runs, 254 frames): error 6.3 px; staying 9.2, missed place 10.4; nearer than staying +2.9 [+1.2,+5.1], than the missed place +4.1 [+0.9,+8.5], than joints +2.9 [+0.4,+5.8]; cos of the correction from the missed place +0.7 [+0.5,+0.8] (0.65)
+  (3) robot regrasps (21 hands, 20 runs, 802 frames): error 23.5 px; staying 23.1, missed place 10.4; nearer than staying -0.4 [-4.1,+3.0], than the missed place -13.1 [-21.4,-4.9], than joints -11.2 [-18.8,-3.9]; cos of the correction from the missed place +0.3 [+0.1,+0.5] (0.31)

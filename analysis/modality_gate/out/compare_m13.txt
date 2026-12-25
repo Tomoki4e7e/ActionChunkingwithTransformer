@@ -1,0 +1,19 @@
+== torque-corrected rollout (image frozen at the close, perfect tracking)
+④         synthetic miss: opens 45/45, backs off 18, nearer 10 | firm: wrong opens 1/45, backs off 0 | discrimination 0.40 | real misses: opens 24/25, back 3, back & nearer 1, px 9.9->9.1 | other arm 7.1 deg, max jump 7.2 deg
+⑥         synthetic miss: opens 21/45, backs off 9, nearer 5 | firm: wrong opens 1/45, backs off 1 | discrimination 0.18 | real misses: opens 14/25, back 6, back & nearer 1, px 9.9->10.8 | other arm 8.4 deg, max jump 5.4 deg
+⑬         synthetic miss: opens 38/45, backs off 14, nearer 9 | firm: wrong opens 1/45, backs off 0 | discrimination 0.31 | real misses: opens 25/25, back 8, back & nearer 1, px 9.9->10.6 | other arm 8.4 deg, max jump 7.3 deg
+⑬+return  synthetic miss: opens 45/45, backs off 40, nearer 9 | firm: wrong opens 1/45, backs off 0 | discrimination 0.89 | real misses: opens 25/25, back 20, back & nearer 10, px 9.9->7.2 | other arm 8.3 deg, max jump 12.1 deg
+④+return  synthetic miss: opens 45/45, backs off 36, nearer 11 | firm: wrong opens 1/45, backs off 0 | discrimination 0.80 | real misses: opens 25/25, back 18, back & nearer 9, px 9.9->9.6 | other arm 7.2 deg, max jump 10.3 deg
+
+== held-out demos: arm error (deg) and gripper wrong rate by hands holding (0 / 1 / 2)
+④         arm 3.14 / 5.23 / 7.01 (test split two hands 7.01); grip wrong 0.037 / 0.104 / 0.104
+⑥         arm 3.18 / 4.30 / 5.76 (test split two hands 5.61); grip wrong 0.036 / 0.096 / 0.096
+⑬         arm 2.90 / 3.26 / 4.19 (test split two hands 4.00); grip wrong 0.035 / 0.098 / 0.096
+
+== right-arm following (reach gain) and plan after an empty close (held-out)
+④         demo_test 23 gain 1.20 [0.97, 1.56] | real 128 gain 0.71 [0.56, 0.85]
+          open after empty close: cos 0.28, err 5.54 deg; reach before first close: cos 0.44, err 3.44 deg
+⑥         demo_test 23 gain 1.43 [1.18, 1.78] | real 128 gain 0.99 [0.86, 1.10]
+          open after empty close: cos 0.29, err 4.82 deg; reach before first close: cos 0.41, err 3.28 deg
+⑬         demo_test 23 gain 1.32 [1.04, 1.72] | real 128 gain 1.07 [0.92, 1.20]
+          open after empty close: cos 0.24, err 3.85 deg; reach before first close: cos 0.41, err 2.82 deg

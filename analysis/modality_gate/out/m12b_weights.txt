@@ -1,0 +1,24 @@
+⑫b /home/airec/catkin_ws/src/inoue/ActionChunkingwithTransformer/log/sock_v4/off_nogeom_noattn_armweight/20261223_1148_49/policy_epoch_16000_seed_0.ckpt
+4524 held-out frames (every 3rd)
+L arm: eta2 0.3006, null 95 % 0.0626, p 0.000 -> PASS
+  mean weight by stage of the own hand (open / transition / firm / other):
+            image  joints  torque  ltouch  rtouch
+open        0.588   0.181   0.145   0.041   0.045
+transition  0.473   0.257   0.139   0.068   0.062
+firm        0.346   0.253   0.165   0.148   0.088
+other       0.456   0.288   0.156   0.028   0.071
+R arm: eta2 0.2414, null 95 % 0.0544, p 0.000 -> PASS
+  mean weight by stage of the own hand (open / transition / firm / other):
+            image  joints  torque  ltouch  rtouch
+open        0.525   0.221   0.143   0.069   0.042
+transition  0.394   0.262   0.167   0.100   0.077
+firm        0.323   0.251   0.207   0.111   0.109
+other       0.293   0.237   0.315   0.113   0.042
+swap test: Spearman over the 10 arm x modality pairs of mean weight vs mean effect 1.00; within pairs (weight sd > 0.05): image/L 0.37, image/R 0.40, joints/L 0.24, joints/R 0.26, torque/L 0.48, torque/R 0.27, ltouch/L 0.45, ltouch/R 0.43, rtouch/L 0.45, rtouch/R 0.38
+mean weight / effect:
+        weight_L  effect_L  weight_R  effect_R
+image      0.460     0.562     0.449     0.558
+joints     0.229     0.306     0.236     0.331
+torque     0.152     0.209     0.163     0.224
+ltouch     0.092     0.148     0.086     0.128
+rtouch     0.067     0.105     0.067     0.105

@@ -1,0 +1,42 @@
+split,ep,hand,t,state
+demo_eval,2026-12-03-08-28-54_sock_5cm,L,185,"holding, both hands (dressing)"
+demo_eval,2026-12-03-08-54-53_sock_5cm,L,269,"holding, both hands (dressing)"
+demo_eval,2026-12-03-09-07-25_sock_5cm,L,358,"holding, both hands (dressing)"
+demo_eval,2026-12-03-09-20-10_sock_5cm,L,253,"holding, both hands (dressing)"
+demo_eval,2026-12-03-09-30-59_sock_5cm,R,182,"holding, both hands (dressing)"
+demo_eval,2026-12-03-09-34-53_sock_5cm,R,259,"holding, both hands (dressing)"
+demo_eval,2026-12-03-09-55-03_sock_5cm,L,283,"holding, one hand"
+demo_eval,2026-12-03-11-24-21_sock_5cm,L,133,"holding, one hand"
+demo_eval,2026-12-03-11-24-21_sock_5cm,L,174,"holding, both hands (dressing)"
+demo_eval,2026-12-03-11-24-21_sock_5cm,L,406,"holding, both hands (dressing)"
+demo_eval,2026-12-03-12-07-45_sock_7.5cm,L,359,"holding, both hands (dressing)"
+demo_eval,2026-12-03-13-58-27_sock_10cm,L,284,"holding, both hands (dressing)"
+demo_test,2026-12-03-09-00-38_sock_5cm,R,388,"holding, both hands (dressing)"
+demo_test,2026-12-03-09-13-50_sock_5cm,R,216,"holding, both hands (dressing)"
+demo_test,2026-12-03-09-13-50_sock_5cm,R,255,"holding, both hands (dressing)"
+demo_test,2026-12-03-09-45-40_sock_5cm,R,132,after an empty close
+demo_test,2026-12-03-11-42-53_sock_5cm,R,188,after an empty close
+demo_test,2026-12-03-12-01-00_sock_7.5cm,R,140,"holding, both hands (dressing)"
+demo_test,2026-12-03-12-01-00_sock_7.5cm,R,214,"holding, both hands (dressing)"
+demo_test,2026-12-03-12-29-03_sock_7.5cm,L,417,after an empty close
+demo_test,2026-12-03-13-39-11_sock_10cm,L,123,"holding, one hand"
+demo_test,2026-12-03-13-39-11_sock_10cm,L,239,"holding, both hands (dressing)"
+demo_test,2026-12-03-13-55-40_sock_10cm,L,136,after an empty close
+demo_test,2026-12-04-03-57-33_sock_15cm,L,139,"holding, one hand"
+demo_test,2026-12-04-03-57-33_sock_15cm,L,164,"holding, both hands (dressing)"
+demo_test,2026-12-07-11-47-26_sock_12.5cm,R,256,"holding, both hands (dressing)"
+demo_test,2026-12-08-07-49-56_sock_5cm,L,236,"holding, both hands (dressing)"
+demo_test,2026-12-08-09-10-44_sock_7.5cm,L,234,"holding, both hands (dressing)"
+demo_test,2026-12-08-09-20-43_sock_7.5cm,L,245,"holding, both hands (dressing)"
+demo_test,2026-12-08-09-56-42_sock_10cm,R,246,"holding, both hands (dressing)"
+demo_test,2026-12-08-09-56-42_sock_10cm,R,325,"holding, both hands (dressing)"
+demo_test,2026-12-08-10-42-44_sock_12.5cm,L,340,"holding, both hands (dressing)"
+demo_test,2026-12-08-10-42-44_sock_12.5cm,R,185,"holding, both hands (dressing)"
+demo_test,2026-12-08-10-42-44_sock_12.5cm,R,273,"holding, both hands (dressing)"
+demo_train,2026-12-03-10-00-36_sock_5cm,R,152,"open, reaching"
+demo_train,2026-12-08-09-45-50_sock_7.5cm,R,260,"holding, both hands (dressing)"
+demo_train,2026-12-08-09-45-50_sock_7.5cm,R,279,"holding, both hands (dressing)"
+demo_train,2026-12-08-09-45-50_sock_7.5cm,R,307,after an empty close
+demo_train,2026-12-08-10-13-56_sock_10cm,L,379,after an empty close
+demo_train,2026-12-08-10-45-43_sock_12.5cm,R,350,"holding, one hand"
+demo_train,2026-12-08-11-27-37_sock_15cm,L,261,"holding, both hands (dressing)"

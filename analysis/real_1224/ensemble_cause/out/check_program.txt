@@ -1,0 +1,2 @@
+34690 steps, 50 runs. Without the option identical to rt_control_ACT_xela.py: True. Largest difference to the logged model output (rad / m): 4.9e-05. With K: grippers identical True, gripper-rule state identical True.
+command change per step on the recorded plans, deg, 99 % / 99.9 % / max: today: 1.48 / 3.01 / 5.48; 0.05: 1.21 / 2.03 / 3.01; 0.1: 1.30 / 2.43 / 3.75; 0.03: 1.20 / 1.98 / 2.67; 0.0: 1.36 / 2.47 / 4.52

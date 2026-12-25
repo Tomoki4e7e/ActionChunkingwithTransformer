@@ -1,0 +1,11 @@
+v5 imgleft=L e=0.00: train median 9.1 px, held-out median 9.8 px, 90 % 21.3 px
+v5 imgleft=L e=0.02: train median 9.4 px, held-out median 10.2 px, 90 % 22.0 px
+v5 imgleft=L e=0.04: train median 9.3 px, held-out median 10.0 px, 90 % 22.0 px
+v5 imgleft=L e=0.06: train median 10.1 px, held-out median 10.9 px, 90 % 22.4 px
+v5 imgleft=L e=0.08: train median 59.9 px, held-out median 58.4 px, 90 % 73.5 px
+v2 imgleft=L e=0.00: train median 11.1 px, held-out median 12.6 px, 90 % 23.7 px
+v2 imgleft=L e=0.02: train median 11.3 px, held-out median 13.0 px, 90 % 24.1 px
+v2 imgleft=L e=0.04: train median 11.4 px, held-out median 13.4 px, 90 % 24.6 px
+v2 imgleft=L e=0.06: train median 11.6 px, held-out median 13.7 px, 90 % 25.4 px
+v2 imgleft=L e=0.08: train median 11.7 px, held-out median 14.0 px, 90 % 26.1 px
+BEST (distortion model) v5 imgleft=L e=0.0: held-out median 9.8 px, 90 % 21.3; camera centre (torso_link_3) [ 0.24  -0.145  0.526]; fx fy cx cy k1 k2 [76.91, 94.26, 163.88, 92.93, -0.15, 0.01]

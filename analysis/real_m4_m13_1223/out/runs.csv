@@ -1,0 +1,41 @@
+run,model,cfg,pos,open_y,Lc,Rc,Lproj,Rproj,Rmax,near,med,acc,step_max,lag,n150,dtmax,steps,L1,R1,dressed,uncertain,note
+m4r2bin_normal_5cm_01,m4,r2,5,48,97,145,0.1362,0.3415,0.7072,5.74,8.811,0.114,3.343,0.9392,0,0.1458,518,firm,miss,no,,"right closes 9x empty in place, left keeps holding"
+m4r2bin_normal_5cm_02,m4,r2,5,57,97,165,0.1971,-0.2492,0.7792,7.222,10.48,0.09416,2.638,1.391,0,0.144,390,firm,shallow,no,,"right pulls to ~t230, slips (heel), opens at t245, then 2 empty closes in place"
+m4r2bin_normal_10cm_01,m4,r2,10,33,102,147,0.5233,0.6238,1.041,6.154,8.876,0.09373,1.607,0.961,0,0.1498,543,firm,miss,no,,"right closes 12x empty in place, left keeps holding"
+m4r2bin_normal_10cm_02,m4,r2,10,34,109,157,0.3572,0.8706,1.343,4.167,8.151,0.02469,2.417,0.8405,1,0.2113,578,firm,firm,yes,,
+m4r2bin_normal_5cm_03,m4,r2,5,51,97,145,0.02308,0.1367,1.163,5.326,7.986,0.03951,1.666,1.085,0,0.1464,529,firm,firm,yes,,
+m4r2bin_normal_5cm_04,m4,r2,5,52,103,155,-0.08025,0.3138,1.561,5.81,9.152,0.0703,3.488,1.152,0,0.1488,1200,firm,firm,yes,,"dressed at t260, then more motions until step 1200"
+m4r2bin_normal_15cm_01,m4,r2,15,21,115,156,0.771,1.034,1.399,4.35,7.616,0.05741,1.954,1.275,1,0.2128,420,firm,firm,yes,,
+m4bin_normal_10cm_01,m4,plain,10,34,108,167,0.5786,0.3875,1.399,3.818,8.527,0.0264,0.8761,0.949,1,0.1508,695,firm,firm,yes,,
+m4bin_normal_10cm_02,m4,plain,10,31,98,139,0.6634,0.7889,1.147,4.991,8.312,0.02536,0.8058,1.018,0,0.1445,461,firm,miss,no,,"right stays closed empty, arms stand still"
+m4bin_normal_10cm_03,m4,plain,10,30,118,153,0.7095,0.5826,1.366,3.942,8.467,0.02431,0.9753,1.065,0,0.1469,550,firm,miss,no,*,right stands at the edge without pulling; label from touch pattern (cos .94) and no motion of the edge
+m4bin_normal_10cm_04,m4,plain,10,32,115,-1,0.6975,,0.7587,,,0.02668,0.7181,2.702,0,0.145,274,firm,none,no,,"right waits open at the edge, never closes, stopped at step 274"
+m4bin_normal_10cm_05,m4,plain,10,31,115,150,0.7466,0.7568,0.9995,5.745,8.894,0.02772,0.6773,0.9828,1,0.2112,478,firm,miss,no,,right stays closed empty
+m4bin_normal_5cm_01,m4,plain,5,50,107,157,0.1957,0.06933,1.308,5.566,8.061,0.03916,1.47,1.17,0,0.1475,341,firm,firm,yes,,
+m4bin_normal_5cm_02,m4,plain,5,52,97,445,0.1665,-0.04134,0.1877,8.102,13.81,0.02699,0.6391,0.751,0,0.1441,562,shallow,none,no,,"left drags the sock off the foot; right closes only at t445, empty"
+m4bin_normal_5cm_03,m4,plain,5,51,99,155,0.05684,0.08492,1.063,5.522,8.12,0.03589,1.701,1.025,0,0.1444,385,firm,firm,yes,,
+m4bin_normal_15cm_01,m4,plain,15,22,132,172,0.8334,0.6498,1.488,6.059,8.103,0.05158,1.948,1.39,0,0.1498,490,firm,firm,yes,,
+m4bin_normal_15cm_02,m4,plain,15,22,206,243,0.9641,0.9295,1.321,4.709,7.009,0.03159,0.7862,1.013,1,0.2119,801,shallow,firm,part,*,"pulled up by t~420, left lost the sock, arms never release, stopped at 801"
+m13bin_normal_10cm_01,m13,plain,10,35,124,176,0.7734,0.5874,1.408,4.529,8.375,0.03911,1.703,0.9812,6,0.215,699,firm,firm,yes,,"dressed at t330, second round of motions afterwards"
+m13bin_normal_10cm_02,m13,plain,10,33,130,180,0.8606,0.6431,1.356,3.877,9.657,0.04484,2.126,0.9864,2,0.2118,392,firm,firm,yes,,
+m13bin_normal_5cm_01,m13,plain,5,52,114,175,0.1059,0.02047,1.279,5.247,9.995,0.02607,2.166,0.9533,9,0.2189,632,firm,firm,yes,,
+m13bin_normal_5cm_02,m13,plain,5,52,121,179,-0.03798,-0.002525,1.241,4.783,8.762,0.04175,1.97,1.079,0,0.1484,467,firm,firm,yes,*,"right touch rule says empty (cos .88, norm 17000) but the image shows both sides pulled up"
+m13bin_normal_15cm_01,m13,plain,15,21,168,220,1.153,1.19,1.494,5.022,7.411,0.03294,1.872,1.07,14,0.2131,1200,miss,firm,part,,right pulls alone
+m13bin_normal_15cm_02,m13,plain,15,21,176,224,1.027,1.165,1.529,3.934,7.343,0.03766,1.595,1.081,2,0.2125,508,firm,firm,yes,,
+m13bin_normal_15cm_03,m13,plain,15,22,172,226,1.103,1.106,1.441,4.755,7.264,0.03051,0.879,1.029,6,0.2773,350,miss,firm,part,,right pulls alone; stopped at 350 before release
+m13bin_normal_10cm_03,m13,plain,10,34,132,184,0.6248,0.6297,1.39,5.03,8.059,0.02797,1.706,0.9628,3,0.2131,746,firm,miss,part,,"left pulls alone, again in the second round"
+m13bin_normal_10cm_04,m13,plain,10,32,148,200,0.5769,0.6801,1.483,6.549,9.363,0.04514,2.235,1.029,2,0.212,398,firm,firm,yes,,
+m13bin_normal_5cm_03,m13,plain,5,56,149,207,0.1281,0.07396,1.092,4.356,9.317,0.02497,1.855,0.7869,4,0.2139,439,firm,firm,yes,,
+m13bin_normal_5cm_04,m13,plain,5,54,120,178,0.01605,0.04698,1.136,5.35,8.115,0.04244,2.433,1.251,6,0.2134,459,firm,firm,yes,,
+m13r2bin_normal_10cm_01,m13,r2,10,33,144,196,0.5316,0.6628,1.031,7.256,10.16,0.09266,4.532,0.9574,9,0.2139,833,miss,miss,part,,rounds 2 and 3: right pulls alone
+m13r2bin_normal_10cm_02,m13,r2,10,36,121,173,0.5135,0.4898,1.401,5.19,8.4,0.07759,3.953,1.096,8,0.2158,377,firm,firm,yes,,
+m13r2bin_normal_10cm_03,m13,r2,10,31,150,202,0.5245,0.7849,1.429,6.964,9.514,0.09704,5.134,1.046,8,0.213,1200,firm,miss,part,,left pulls alone
+m13r2bin_normal_15cm_01,m13,r2,15,23,186,231,1.115,1.057,1.379,4.983,7.72,0.1035,4.744,1.062,8,0.2122,1200,miss,miss,part,,"round 4: both hold and pull the edge out of view (t990), right slips at the end"
+m13r2bin_normal_15cm_02,m13,r2,15,21,160,208,1.055,1.105,1.511,3.602,7.467,0.04,1.513,1.034,2,0.2145,446,firm,firm,yes,,
+m13r2bin_normal_15cm_03,m13,r2,15,23,175,205,1.205,0.8367,1.437,3.935,8.071,0.02795,1.941,0.9964,7,0.2146,409,firm,firm,yes,,
+m13r2bin_normal_15cm_04,m13,r2,15,22,200,258,1.138,1.085,1.319,5.62,7.705,0.08043,4.733,1.072,23,0.2154,1200,miss,miss,no,,
+m13r2bin_normal_10cm_04,m13,r2,10,33,129,177,0.7156,0.2826,1.092,7.635,12.99,0.09599,5.332,1.053,21,0.2827,1200,miss,miss,part,,round 3: left pulls alone
+m13r2bin_normal_10cm_05,m13,r2,10,33,123,169,0.8435,0.6202,1.235,5.412,10.62,0.1085,4.278,1.152,5,0.2126,1200,miss,miss,no,,"13 closes, all empty"
+m13r2bin_normal_5cm_01,m13,r2,5,55,117,173,0.04412,-0.06714,1.267,4.628,8.618,0.05031,2.365,1.158,8,0.213,383,firm,firm,yes,,
+m13r2bin_normal_5cm_02,m13,r2,5,52,131,186,-0.1264,0.001417,1.06,5.067,9.646,0.1489,3.096,0.9904,2,3.403,416,shallow,firm,part,,"left slips at t~250, right pulls alone (3.4 s stall in this run)"
+m13r2bin_normal_5cm_03,m13,r2,5,51,133,188,-0.05588,0.04669,1.212,3.582,8.719,0.02993,1.879,1.149,1,0.2111,408,firm,firm,yes,,

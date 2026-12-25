@@ -1,0 +1,179 @@
+== m4 (/home/airec/catkin_ws/src/inoue/ActionChunkingwithTransformer/log/sock_v4/off_nogeom_noattn/20261222_0027_24/policy_epoch_16000_seed_0.ckpt)
+       ctrl  miss  real  roll_step95  roll_step_max  demo_wrong_open  demo_eps_wrong  open_while_held_%  close_lag_med  arm_err_two  step95  step_max    jerk95
+rule                                                                                                                                                           
+plain     0     0     0        0.436          8.366                0               0              0.153            0.0        6.390   1.006     3.277   111.046
+raw      32    45    25        1.886         14.680               11              10              1.648            0.0        5.875   2.603     9.422  3102.475
+new2     37    45    25        1.273         13.917                8               7              1.761            0.0        5.928   2.083     6.494  1017.057
+new5     29    40    25        0.870         12.486                3               3              1.091            0.0        6.008   1.732     5.352   466.384
+last3    38    45    25        1.463         14.245               12              11              1.931            0.0        5.924   2.277     7.355  1109.652
+last5    38    44    25        1.261         13.610                8               7              1.785            0.0        5.971   2.097     6.817   697.469
+ref       1    45    24        0.633          8.366               13              12              1.979            0.0        6.389   1.116     8.508   132.345
+demo itself: {'step95': 2.692, 'step_max': 17.622, 'jerk95': 3206.844}
+114 s, peak 4.11 GB
+== m13 (/home/airec/catkin_ws/src/inoue/ActionChunkingwithTransformer/log/sock_v4/off_nogeom_noattn_handsplit/20261223_0721_38/policy_epoch_16000_seed_0.ckpt)
+       ctrl  miss  real  roll_step95  roll_step_max  demo_wrong_open  demo_eps_wrong  open_while_held_%  close_lag_med  arm_err_two  step95  step_max    jerk95
+rule                                                                                                                                                           
+plain     0     0     0        0.578         12.070                0               0              0.000            0.0        4.105   0.962     2.868    92.867
+raw      31    45    25        2.401          8.619                4               4              0.848            0.0        2.113   2.281    10.809  2928.121
+new2     36    42    25        1.296          7.497                3               3              0.969            0.0        2.225   1.851     6.738   911.884
+new5     25    28    25        0.803          5.789                2               2              0.638            0.0        2.478   1.570     5.332   404.522
+last3    40    43    25        1.593          8.147                3               3              1.074            0.0        2.196   1.999     7.511   983.528
+last5    37    41    25        1.185          7.144                3               3              1.010            0.0        2.289   1.851     5.845   584.467
+ref       1    38    25        0.728         12.070                4               4              1.163            0.0        4.098   1.021     6.770   109.413
+demo itself: {'step95': 2.692, 'step_max': 17.622, 'jerk95': 3206.844}
+167 s, peak 4.31 GB
+== off16k (/home/airec/catkin_ws/src/inoue/ActionChunkingwithTransformer/log/sock_v4/rgb_full_aug_d2_geom_w10_backbone_p03_camgeom_tacaug_sceneshift_empty_both_offset/20261218_2350_54/policy_epoch_16000_seed_0.ckpt)
+       ctrl  miss  real  roll_step95  roll_step_max  demo_wrong_open  demo_eps_wrong  open_while_held_%  close_lag_med  arm_err_two  step95  step_max    jerk95
+rule                                                                                                                                                           
+plain     0     1     0        0.435          5.127                0               0              0.259            0.0        6.464   1.038     5.653   104.219
+raw      36    45    25        1.814         16.431               15              13              2.141            0.0        5.934   2.620    10.945  2861.330
+new2     37    42    25        1.153         14.458               11               9              2.044            0.0        5.990   2.098     6.927   921.241
+new5     27    39    24        0.792         13.974                5               4              1.268            0.0        6.063   1.735     5.653   421.524
+last3    38    44    25        1.317         15.038               15              13              2.472            0.0        5.988   2.255     7.745   981.721
+last5    37    41    25        1.119         14.908               10               8              1.963            0.0        6.036   2.096     6.447   622.393
+ref       1    45    24        0.710          5.695               15              13              2.876            0.0        6.469   1.146     8.726   132.399
+demo itself: {'step95': 2.692, 'step_max': 17.622, 'jerk95': 3206.844}
+120 s, peak 4.16 GB
+== selfclose m4
+mode   ctrl  miss  real  ctrl_closed  miss_closed  real_closed  own_close_med  open_step_med  step95  step_max
+rule                                                                                                          
+plain     0     1     0           45           45           25           -1.0           64.0    0.47      8.41
+raw       0     0     0            2            2            2           48.0            NaN    1.82     17.08
+new2      0    10     3           24           24           14           29.0           15.0    1.15     15.15
+new5      0    21     7           42           42           23           12.0           16.0    0.82     12.43
+last3     0     8     5           21           21           12           30.0           12.0    1.35     16.40
+last5     0    16     9           32           32           19           20.0           13.0    1.14     14.49
+ref       1    45    25           45           45           25           -1.0            4.0    0.62      8.41
+113 s
+== selfclose m13
+mode   ctrl  miss  real  ctrl_closed  miss_closed  real_closed  own_close_med  open_step_med  step95  step_max
+rule                                                                                                          
+plain     0     0     0           45           45           25           -3.0            NaN    0.62     10.77
+raw       0    21    12           41           41           22            7.0           28.0    2.54      9.09
+new2      0    10     5           44           44           22            6.0           35.0    1.42      7.85
+new5      0     2     4           44           44           25            6.0           14.5    0.92      7.01
+last3     0    13     9           44           44           23            6.0           39.5    1.66      8.93
+last5     0     8     6           44           44           24            6.0           23.0    1.29      7.60
+ref       5    33    23           45           45           25           -3.0            4.0    0.70     10.77
+169 s
+== selfclose off16k
+mode   ctrl  miss  real  ctrl_closed  miss_closed  real_closed  own_close_med  open_step_med  step95  step_max
+rule                                                                                                          
+plain     0     1     0           45           45           25           -2.0           47.0    0.43      3.45
+raw       0    23     7           26           26           11            7.0            5.0    1.89     16.15
+new2      0    32    11           40           40           20            8.0            9.0    1.24     14.85
+new5      1    34     9           42           42           21            6.0           16.0    0.84     12.12
+last3     0    32    11           38           38           20            9.0            7.0    1.44     15.61
+last5     1    38    13           42           42           21            7.0           10.5    1.19     14.92
+ref       1    45    24           45           45           25           -2.0            4.0    0.63      6.02
+115 s
+== B m4 (tau 13.323)
+       ctrl  miss  real  ctrl_closed  miss_closed  real_closed  own_close_med  step_max  demo_wrong_open  demo_trig_eps  demo_trig_steps  arm_err_two  step95  jerk95
+rule                                                                                                                                                                 
+plain     0     1     0           45           45           25           -1.0      8.41                0              0              0.0         6.39    1.01  111.05
+reset     3    36    20           44           44           24           -1.0      9.96                6             40           1265.0         6.43    1.46  328.38
+ref       1    45    25           45           45           25           -1.0      8.41               13              0              0.0         6.39    1.12  132.35
+156 s
+== B m13 (tau 13.281)
+       ctrl  miss  real  ctrl_closed  miss_closed  real_closed  own_close_med  step_max  demo_wrong_open  demo_trig_eps  demo_trig_steps  arm_err_two  step95  jerk95
+rule                                                                                                                                                                 
+plain     0     0     0           45           45           25           -3.0     10.77                0              0              0.0         4.11    0.96   92.87
+reset     9    21    17           45           45           25           -1.0     10.77                3             39           1321.0         3.77    1.30  284.34
+ref       5    33    23           45           45           25           -3.0     10.77                4              0              0.0         4.10    1.02  109.41
+219 s
+== B off16k (tau 13.918)
+       ctrl  miss  real  ctrl_closed  miss_closed  real_closed  own_close_med  step_max  demo_wrong_open  demo_trig_eps  demo_trig_steps  arm_err_two  step95  jerk95
+rule                                                                                                                                                                 
+plain     0     1     0           45           45           25           -2.0      3.45                0              0              0.0         6.46    1.04  104.22
+reset     1    36    19           43           43           24           -2.0     10.96                4             40           1355.0         6.47    1.45  341.47
+ref       1    45    24           45           45           25           -2.0      6.02               15              0              0.0         6.47    1.15  132.40
+164 s
+== M14 selfclose m4_mix touch=hold (columns ctrl/miss/real = opened; *_closed; *_open_early = opened < 15 steps after the own close; *_open_late >= 15)
+mode  ctrl  miss  real  ctrl_closed  miss_closed  real_closed  ctrl_open_early  miss_open_early  real_open_early  ctrl_open_late  miss_open_late  real_open_late  own_close_med  step_max
+rule                                                                                                                                                                                     
+mix      0     0     1            3            3            1                0                0                1               0               0               0           35.0      8.41
+unseen demos (open loop): wrong openings while held {'mix': 11}, two-hand arm error (command vs next state) {'mix': 6.39}
+66 s
+== M14 selfclose m4_mix touch=vary (columns ctrl/miss/real = opened; *_closed; *_open_early = opened < 15 steps after the own close; *_open_late >= 15)
+mode  ctrl  miss  real  ctrl_closed  miss_closed  real_closed  ctrl_open_early  miss_open_early  real_open_early  ctrl_open_late  miss_open_late  real_open_late  own_close_med  step_max
+rule                                                                                                                                                                                     
+mix      0     0     1            3            3            1                0                0                1               0               0               0           35.0      8.41
+42 s
+== M14 selfclose m13_mix touch=hold (columns ctrl/miss/real = opened; *_closed; *_open_early = opened < 15 steps after the own close; *_open_late >= 15)
+mode  ctrl  miss  real  ctrl_closed  miss_closed  real_closed  ctrl_open_early  miss_open_early  real_open_early  ctrl_open_late  miss_open_late  real_open_late  own_close_med  step_max
+rule                                                                                                                                                                                     
+mix      0    24    17           39           39           21                0                4                7               0              20              10            6.0     10.77
+unseen demos (open loop): wrong openings while held {'mix': 4}, two-hand arm error (command vs next state) {'mix': 4.11}
+88 s
+== M14 selfclose m13_mix touch=vary (columns ctrl/miss/real = opened; *_closed; *_open_early = opened < 15 steps after the own close; *_open_late >= 15)
+mode  ctrl  miss  real  ctrl_closed  miss_closed  real_closed  ctrl_open_early  miss_open_early  real_open_early  ctrl_open_late  miss_open_late  real_open_late  own_close_med  step_max
+rule                                                                                                                                                                                     
+mix      1    27    18           39           39           21                0               13                7               1              14              11            6.0     10.77
+59 s
+== M14 selfclose m14_intent touch=hold (columns ctrl/miss/real = opened; *_closed; *_open_early = opened < 15 steps after the own close; *_open_late >= 15)
+mode   ctrl  miss  real  ctrl_closed  miss_closed  real_closed  ctrl_open_early  miss_open_early  real_open_early  ctrl_open_late  miss_open_late  real_open_late  own_close_med  step_max
+rule                                                                                                                                                                                      
+raw       1    22    10           31           31           18                1               16                6               0               6               4           13.5     16.35
+plain     0     1     0           45           45           25                0                0                0               0               1               0           -4.0      7.05
+unseen demos (open loop): wrong openings while held {'plain': 0, 'raw': 16}, two-hand arm error (command vs next state) {'plain': 6.38, 'raw': 5.89}
+49 s
+== M14 selfclose m4 touch=hold (columns ctrl/miss/real = opened; *_closed; *_open_early = opened < 15 steps after the own close; *_open_late >= 15)
+mode  ctrl  miss  real  ctrl_closed  miss_closed  real_closed  ctrl_open_early  miss_open_early  real_open_early  ctrl_open_late  miss_open_late  real_open_late  own_close_med  step_max
+rule                                                                                                                                                                                     
+raw      0     0     0            2            2            2                0                0                0               0               0               0           48.0     17.08
+ref      1    45    25           45           45           25                1               42               20               0               3               5           -1.0      8.41
+unseen demos (open loop): wrong openings while held {'raw': 11, 'ref': 13}, two-hand arm error (command vs next state) {'raw': 5.87, 'ref': 6.39}
+48 s
+== M14 selfclose m14_intent touch=vary (columns ctrl/miss/real = opened; *_closed; *_open_early = opened < 15 steps after the own close; *_open_late >= 15)
+mode   ctrl  miss  real  ctrl_closed  miss_closed  real_closed  ctrl_open_early  miss_open_early  real_open_early  ctrl_open_late  miss_open_late  real_open_late  own_close_med  step_max
+rule                                                                                                                                                                                      
+raw       1    22    10           31           31           18                1               18                6               0               4               4           13.5     16.35
+plain     0     0     0           45           45           25                0                0                0               0               0               0           -4.0      7.05
+32 s
+== M14 selfclose m4 touch=vary (columns ctrl/miss/real = opened; *_closed; *_open_early = opened < 15 steps after the own close; *_open_late >= 15)
+mode  ctrl  miss  real  ctrl_closed  miss_closed  real_closed  ctrl_open_early  miss_open_early  real_open_early  ctrl_open_late  miss_open_late  real_open_late  own_close_med  step_max
+rule                                                                                                                                                                                     
+raw      0     0     0            2            2            2                0                0                0               0               0               0           48.0     17.08
+ref      3    45    25           45           45           25                1               41               20               2               4               5           -1.0      8.41
+32 s
+== M14 selfclose m14_mix touch=hold (columns ctrl/miss/real = opened; *_closed; *_open_early = opened < 15 steps after the own close; *_open_late >= 15)
+mode  ctrl  miss  real  ctrl_closed  miss_closed  real_closed  ctrl_open_early  miss_open_early  real_open_early  ctrl_open_late  miss_open_late  real_open_late  own_close_med  step_max
+rule                                                                                                                                                                                     
+mix      1    25    10           31           31           17                1               16                8               0               9               2            8.0      7.05
+unseen demos (open loop): wrong openings while held {'mix': 16}, two-hand arm error (command vs next state) {'mix': 6.38}
+49 s
+== M14 selfclose m14_mix touch=vary (columns ctrl/miss/real = opened; *_closed; *_open_early = opened < 15 steps after the own close; *_open_late >= 15)
+mode  ctrl  miss  real  ctrl_closed  miss_closed  real_closed  ctrl_open_early  miss_open_early  real_open_early  ctrl_open_late  miss_open_late  real_open_late  own_close_med  step_max
+rule                                                                                                                                                                                     
+mix      1    25    11           31           31           17                1               19                8               0               6               3            8.0      7.05
+26 s
+== M14 selfclose smoke touch=hold (columns ctrl/miss/real = opened; *_closed; *_open_early = opened < 15 steps after the own close; *_open_late >= 15)
+mode   ctrl  miss  real  ctrl_closed  miss_closed  real_closed  ctrl_open_early  miss_open_early  real_open_early  ctrl_open_late  miss_open_late  real_open_late  own_close_med  step_max
+rule                                                                                                                                                                                      
+raw       0     0     0            0            0            0                0                0                0               0               0               0            NaN      6.27
+plain     0     0     0            2            2            4                0                0                0               0               0               0           -5.5      6.39
+ref       1     2     4            2            2            4                1                2                4               0               0               0           -5.5      6.39
+unseen demos (open loop): wrong openings while held {'plain': 0, 'raw': 1, 'ref': 1}, two-hand arm error (command vs next state) {'plain': 6.92, 'raw': 6.75, 'ref': 6.92}
+23 s
+== M14 selfclose cputest touch=vary (columns ctrl/miss/real = opened; *_closed; *_open_early = opened < 15 steps after the own close; *_open_late >= 15)
+mode   ctrl  miss  real  ctrl_closed  miss_closed  real_closed  ctrl_open_early  miss_open_early  real_open_early  ctrl_open_late  miss_open_late  real_open_late  own_close_med  step_max
+rule                                                                                                                                                                                      
+raw       0     0     0            0            0            0                0                0                0               0               0               0            NaN      6.27
+plain     0     0     0            2            2            4                0                0                0               0               0               0           -5.5      6.39
+ref       1     2     4            2            2            4                1                2                4               0               0               0           -5.5      6.39
+169 s
+== M14 selfclose m15 touch=hold (columns ctrl/miss/real = opened; *_closed; *_open_early = opened < 15 steps after the own close; *_open_late >= 15)
+mode   ctrl  miss  real  ctrl_closed  miss_closed  real_closed  ctrl_open_early  miss_open_early  real_open_early  ctrl_open_late  miss_open_late  real_open_late  own_close_med  step_max
+rule                                                                                                                                                                                      
+raw       1    17     4           25           25            4                1               14                4               0               3               0           11.0     14.92
+plain     0     1     0           45           45           24                0                0                0               0               1               0           -2.0      7.27
+ref       2    45    24           45           45           24                2               39               20               0               6               4           -2.0      7.27
+unseen demos (open loop): wrong openings while held {'plain': 0, 'raw': 7, 'ref': 10}, two-hand arm error (command vs next state) {'plain': 6.41, 'raw': 5.94, 'ref': 6.41}
+61 s
+== M14 selfclose m15 touch=vary (columns ctrl/miss/real = opened; *_closed; *_open_early = opened < 15 steps after the own close; *_open_late >= 15)
+mode   ctrl  miss  real  ctrl_closed  miss_closed  real_closed  ctrl_open_early  miss_open_early  real_open_early  ctrl_open_late  miss_open_late  real_open_late  own_close_med  step_max
+rule                                                                                                                                                                                      
+raw       1    17     4           25           25            4                1               16                4               0               1               0           11.0     14.92
+plain     0     2     0           45           45           24                0                0                0               0               2               0           -2.0      7.27
+ref       4    44    24           45           45           24                2               36               20               2               8               4           -2.0      7.27
+42 s

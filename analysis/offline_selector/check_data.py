@@ -1,0 +1,11 @@
+from data import *
+import time; t=time.time(); eps=load(); fo=folds(eps); print(len(eps),'episodes',round(time.time()-t),'s; lag',(OUT/'lag.txt').read_text()[:400]); print('folds',dict(zip(*np.unique(fo,return_counts=True))))
+n=[e for e,f in zip(eps,fo) if f>=0]; print('natural runs',len(n),'steps',sum(e['T'] for e in n),'dressed',sum(e['dressed'] for e in n),'terminal',sum(e['R1'][2] for e in n)); c=pd.read_csv(AUD/'closes_all.csv'); 
+q=pd.DataFrame([dict(run=e['name'],**x,T=e['T']) for e in eps if e['real'] for x in e['closes']]); m=q.merge(c,on=['run','side','n'],suffixes=('','_a')); print('closes',len(q),'same as the audit',len(m),(m.label==m.label_a).mean(),(m.close==m.close_a).mean())
+for g,s in (('natural',[e for e in n]),('demo train',[e for e,f in zip(eps,fo) if f==-1])):
+    d=pd.DataFrame([dict(ret1=e['R1'][0][:e['R1'][1]+1].sum(),ret2=e['R2'][0][:e['R2'][1]+1].sum(),end=e['R1'][1]/e['T'],dressed=e['dressed']) for e in s]); print(g); print(d.groupby('dressed').describe().T.loc[lambda x:x.index.get_level_values(1).isin(['count','25%','50%','75%'])].round(2).to_string())
+r=q[~q.run.str.contains('miss[LR]')].sort_values(['run','side','n']); r['nx']=r.groupby(['run','side']).label.shift(-1); z=r[r.label.isin(['empty','none'])]; print('after a miss, natural runs, next close of that hand:',z.nx.fillna('no further close').value_counts().to_dict(),'| after a FIRST miss:',z[z.n==1].nx.fillna('no further close').value_counts().to_dict())
+de=lambda a:np.rad2deg(1)*0+a
+for g,s in (('robot',[e for e in n]),('demo',[e for e,f in zip(eps,fo) if f==-1])):
+    a=np.concatenate([e['act'][60:-10] for e in s]); k=np.concatenate([e['cand'][60:-10] for e in s]); print(g,'arm lead step 1 / 5 (deg, rms over 14 joints): logged',(5*np.sqrt((a[:,:14]**2).mean(1))).mean().round(2),(5*np.sqrt((a[:,28:42]**2).mean(1))).mean().round(2),'| candidates',dict(zip(NAMES,[( (5*np.sqrt((k[:,i,:14]**2).mean(1))).mean().round(2),(5*np.sqrt((k[:,i,28:42]**2).mean(1))).mean().round(2)) for i in range(6)])),'| distance candidate - logged',(5*np.sqrt(((k[...,:42]-a[:,None,:42])**2).mean(2))).mean(0).round(2))
+    o=np.concatenate([e['act'][60:-10,42:]!=0 for e in s]); print('  gripper targets equal to the logged',[(np.concatenate([e['cand'][60:-10,i,42:] for e in s])==np.concatenate([e['act'][60:-10,42:] for e in s])).mean().round(3) for i in range(6)])

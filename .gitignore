@@ -210,11 +210,28 @@ dataset/*
 log/*
 /output/
 
-# Generated analysis caches, features and predictions
-/analysis/slip_diagnosis/cache/
-/analysis/*/feat/*.npz
-/analysis/*/pred/*.npz
-/analysis/*/out/*.npz
-/analysis/learned_stage_progress/pilot/pred_learned/*.npz
-/analysis/multimodal_progress/feat.npz
-/analysis/multimodal_progress/pred.npz
+# Analysis: コード・文書・集計結果 (小さい csv/txt/png/json) は管理し、再生成できるものは除外する
+# キャッシュ・特徴量・予測・学習済み重み
+/analysis/**/cache/
+/analysis/**/*.npz
+/analysis/**/*.npy
+/analysis/**/*.pt
+!/analysis/slip_diagnosis/series.npz
+# データセットや実機ログから切り出した画像
+/analysis/**/*.jpg
+# 実行管理用のマーカー・ロック
+/analysis/**/*.done
+/analysis/**/*.lock
+/analysis/reaim_design/v2/out/m15_steps/
+# 手動バックアップ
+/analysis/**/backup/
+# フレーム・ステップ単位の大きな中間 csv (約 1MB 以上)
+/analysis/next_contact/out/**/held_out_frames.csv
+/analysis/real_1224/ensemble_cause/out/sim.csv
+/analysis/real_1224/ensemble_cause/out/steps.csv
+/analysis/real_1224/ensemble_cause/out/joint_loop.csv
+/analysis/real_1224/ensemble_cause/out/open_loop.csv
+/analysis/reaim_design/out/probe_*.csv
+/analysis/reaim_design/v2/out/act_m*.csv
+/analysis/**/oracle_demos.csv
+/analysis/offline_selector/out_v2/selfclose.csv

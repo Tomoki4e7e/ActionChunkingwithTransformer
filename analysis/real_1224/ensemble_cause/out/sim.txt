@@ -1,0 +1,32 @@
+START -> first right close: hand at the recorded close, minus the simulated "today" (mm; x up the leg, y sideways, z height), median | by position x | left x at the left close | rec minus sim today x +9.1
+  today   x +0.0 y +0.0 z +0.0 | 5cm +0.0 7.5cm +0.0 10cm +0.0 12.5cm +0.0 15cm +0.0 | left x +0.0, worst position +0.0 | jump 99.9% 1.08 max 2.59
+  K 0     x +0.3 y +0.2 z +0.1 | 5cm +1.0 7.5cm +0.9 10cm +1.1 12.5cm -1.1 15cm -0.7 | left x +0.7, worst position +1.3 | jump 99.9% 1.06 max 2.24
+  K 0.02  x +1.3 y +0.5 z +0.7 | 5cm +3.5 7.5cm +3.4 10cm +3.8 12.5cm -3.2 15cm -1.9 | left x +2.1, worst position +4.1 | jump 99.9% 1.03 max 1.69
+  K 0.03  x +2.0 y +0.5 z +1.0 | 5cm +4.9 7.5cm +4.7 10cm +5.2 12.5cm -4.1 15cm -2.3 | left x +2.9, worst position +5.5 | jump 99.9% 1.04 max 1.49
+  K 0.05  x +3.6 y +0.5 z +1.5 | 5cm +7.7 7.5cm +7.1 10cm +7.8 12.5cm -5.6 15cm -2.9 | left x +4.3, worst position +8.2 | jump 99.9% 1.06 max 1.30
+  K 0.07  x +5.2 y +0.1 z +2.1 | 5cm +9.7 7.5cm +9.7 10cm +10.0 12.5cm -6.8 15cm -3.7 | left x +5.8, worst position +10.7 | jump 99.9% 1.10 max 1.34
+  K 0.1   x +7.6 y -0.8 z +3.4 | 5cm +12.8 7.5cm +14.2 10cm +12.3 12.5cm -6.9 15cm -4.6 | left x +7.8, worst position +13.8 | jump 99.9% 1.22 max 1.56
+MISS, failed: rise at the reopening / at the next close, mm from the first miss; recorded +20.0 [+9.7,+29.6] / +19.2 [+10.6,+26.8]
+  today   +17.3 [+7.5,+26.6] / +20.3 [+12.0,+27.8]; highest +30.1 [+19.6,+39.6]; jump 99.9% 2.96 max 3.18
+  K 0     +15.3 [+6.4,+23.9] / +20.1 [+11.7,+27.5]; highest +28.3 [+18.1,+36.4]; jump 99.9% 2.39 max 2.52
+  K 0.02  +11.0 [+3.3,+17.9] / +19.6 [+11.1,+26.9]; highest +25.4 [+16.9,+32.3]; jump 99.9% 1.53 max 1.57
+  K 0.03  +8.9 [+1.8,+15.6] / +19.4 [+11.1,+26.7]; highest +24.2 [+15.9,+31.0]; jump 99.9% 1.23 max 1.23
+  K 0.05  +4.9 [-1.2,+10.4] / +19.1 [+10.8,+26.3]; highest +22.4 [+14.5,+28.9]; jump 99.9% 0.94 max 0.97
+  K 0.07  +1.5 [-3.9,+6.4] / +18.8 [+10.3,+26.3]; highest +21.3 [+13.8,+27.8]; jump 99.9% 0.96 max 0.99
+  K 0.1   -2.5 [-7.6,+1.9] / +18.7 [+9.8,+26.6]; highest +21.1 [+13.1,+28.1]; jump 99.9% 1.08 max 1.22
+MISS, regrasped: rise at the reopening / at the next close, mm from the first miss; recorded +8.3 [+4.7,+12.0] / -1.7 [-5.9,+2.7]
+  today   +3.6 [+0.3,+6.8] / -2.2 [-7.2,+3.2]; highest +14.7 [+10.9,+18.2]; jump 99.9% 2.68 max 2.88
+  K 0     +1.8 [-1.7,+5.4] / -2.2 [-7.2,+2.9]; highest +12.3 [+8.6,+15.9]; jump 99.9% 2.01 max 2.11
+  K 0.02  -1.9 [-6.5,+2.7] / -2.3 [-7.1,+2.8]; highest +9.2 [+5.6,+12.7]; jump 99.9% 1.13 max 1.13
+  K 0.03  -3.8 [-8.9,+1.3] / -2.5 [-7.4,+2.8]; highest +7.9 [+4.5,+11.6]; jump 99.9% 0.90 max 0.93
+  K 0.05  -7.6 [-13.9,-1.5] / -2.6 [-7.8,+2.9]; highest +6.7 [+3.5,+10.3]; jump 99.9% 0.74 max 0.74
+  K 0.07  -11.1 [-17.9,-4.4] / -2.4 [-7.8,+3.5]; highest +6.5 [+3.1,+10.3]; jump 99.9% 0.82 max 0.85
+  K 0.1   -15.5 [-23.4,-8.2] / -1.8 [-7.7,+4.7]; highest +7.0 [+3.4,+11.0]; jump 99.9% 1.11 max 1.15
+TRUE GRASP: up the leg within 2.5 s / 5 s, right hand; left hand 5 s; recorded +56.1 [+48.9,+63.3] / +87.4 [+74.7,+100.2]
+  today   +54.2 [+47.4,+61.1] / +97.7 [+83.3,+112.0]; left +106.1 [+93.9,+118.3]; by position 5cm +122 7.5cm +123 10cm +101 12.5cm +nan 15cm +52; jump 99.9% 1.58 max 2.55
+  K 0     +52.9 [+46.1,+59.7] / +97.1 [+82.8,+111.5]; left +105.5 [+93.2,+118.5]; by position 5cm +121 7.5cm +122 10cm +100 12.5cm +nan 15cm +52; jump 99.9% 1.51 max 2.01
+  K 0.02  +49.9 [+43.2,+56.9] / +95.9 [+81.7,+110.7]; left +104.4 [+91.7,+116.7]; by position 5cm +118 7.5cm +121 10cm +99 12.5cm +nan 15cm +52; jump 99.9% 1.41 max 1.49
+  K 0.03  +48.3 [+41.9,+55.2] / +95.3 [+80.9,+109.7]; left +103.8 [+91.0,+116.7]; by position 5cm +117 7.5cm +120 10cm +98 12.5cm +nan 15cm +52; jump 99.9% 1.41 max 1.44
+  K 0.05  +45.0 [+38.6,+51.9] / +94.3 [+79.5,+109.2]; left +102.6 [+89.5,+115.5]; by position 5cm +114 7.5cm +119 10cm +97 12.5cm +nan 15cm +53; jump 99.9% 1.45 max 1.49
+  K 0.07  +41.7 [+35.1,+48.8] / +93.4 [+78.6,+108.4]; left +101.6 [+87.8,+114.7]; by position 5cm +112 7.5cm +118 10cm +96 12.5cm +nan 15cm +53; jump 99.9% 1.50 max 1.56
+  K 0.1   +37.5 [+31.1,+44.8] / +92.4 [+78.1,+107.7]; left +100.5 [+86.7,+114.0]; by position 5cm +110 7.5cm +117 10cm +94 12.5cm +nan 15cm +53; jump 99.9% 1.64 max 1.66

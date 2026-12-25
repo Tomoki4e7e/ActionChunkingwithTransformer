@@ -22,6 +22,21 @@ from tactile_empty_pattern import checkpoint_pattern
 from aac_inference import AACInference, add_aac_options, resolve_aac
 
 
+def install_modality_split(policy, folder):
+    """Checkpoints trained by src/modality_split_act.py (⑬) carry modality_split.json: install the same split (the arm outputs
+    do not see the touch). Other checkpoints are left exactly as they are. ⑫b (modality_weight_act.py) is not supported here."""
+    if (folder / 'modality_weight.json').is_file():
+        raise ValueError(f'{folder}: a ⑫b checkpoint (modality_weight.json); this controller does not support it')
+    marker = folder / 'modality_split.json'
+    if not marker.is_file():
+        return None
+    from modality_split_act import install
+    split = json.loads(marker.read_text())['split']
+    install(policy.model, split)
+    print(f'modality split "{split}" installed from {marker}', flush=True)
+    return split
+
+
 JOINT_NAMES = (
     'left_arm/joint_1', 'left_arm/joint_2', 'left_arm/joint_3', 'left_arm/joint_4',
     'left_arm/joint_5', 'left_arm/joint_6', 'left_arm/joint_7',
@@ -425,6 +440,8 @@ class ChunkPolicy:
         self.model = ACTPolicy(dict(config, device=device, pretrained_backbone=False), model_argv=[])
         self.model.load_state_dict(torch.load(checkpoint, map_location='cpu', weights_only=True))
         self.model.eval()
+        # ⑬ (src/modality_split_act.py): read from the checkpoint folder, so the split is on exactly for checkpoints trained with it.
+        self.modality_split = install_modality_split(self.model, checkpoint.parent)
         with np.load(checkpoint.with_name('dataset_stats.npz')) as stats:
             self.qmean, self.qstd, self.amean, self.astd = [
                 vector(stats[key], 216, key)
@@ -783,7 +800,8 @@ def run_steps(rospy, args, policy, obs, commands):
     # Which checkpoint and options produced this run (read by prepare_online_eval.py).
     (args.output / 'run.json').write_text(json.dumps(
         {'started': datetime.now().isoformat(timespec='seconds'), 'controller': Path(__file__).name,
-         **{k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()}}, indent=2))
+         **{k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()},
+         **({'modality_split': policy.modality_split} if getattr(policy, 'modality_split', None) else {})}, indent=2))
     path = args.output / 'inference.csv'
     rate = rospy.Rate(args.control_freq)
     filters = StateFilter()

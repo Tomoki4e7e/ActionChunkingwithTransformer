@@ -1,0 +1,8 @@
+kind,miss_k10,real_k10,ctrl_k10,miss_k6_15,real_k6_15,ctrl_k6_15
+concat,0,2,0,0,1,0
+alone_ltouch,31,12,8,31,13,5
+alone_rtouch,14,19,19,14,18,18
+P,0,3,0,0,1,0
+Pw,0,3,0,0,1,0
+PP,0,2,0,0,1,0
+hand,0,3,0,0,1,0

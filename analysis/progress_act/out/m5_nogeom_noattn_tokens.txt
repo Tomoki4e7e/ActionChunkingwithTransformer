@@ -1,0 +1,81 @@
+== m5_nogeom_noattn_tokens rollout
+offset at a grasp in the demos (px) {'L': [35.0, -11.8], 'R': [-32.6, -15.5]}
+surprise threshold of the rewind (95 % of the train demos never cross it for 0.6 s) 4.396837091445921
+                   n  opened  back_ok  back  excursion  reclosed  shift  success  t_open  other_travel   jump  rewinds  err_px_at_miss  err_px_reclose  closer
+config mode side                                                                                                                                              
+hidden ctrl L     28      28        6 -0.13       2.72        28   2.69        6     4.0          6.05   2.43        0            6.11            5.54       6
+            R     17      10        2 -0.16       4.19        10   4.17        2     4.0         10.31   5.01        0            5.07           15.00       2
+       miss L     28      28        5 -0.28       3.09        28   3.05        5     4.0          5.32   1.74        0            6.11            5.85       7
+            R     17      17        9  0.44       3.72        17   3.29        9     4.0          7.53   4.60        0            5.07            8.59       4
+       real L     10      10        5 -0.10       3.46        10   3.42        5     4.0          5.49   1.50        0            7.61            7.41       4
+            R     15      15        6  0.12       5.34        15   5.49        6     4.0          7.40   3.43        0           14.21            7.55      11
+rewind ctrl L     28      26        6 -0.04       2.38        26   2.17        6     4.0          6.32   2.47        0            6.11            5.47       7
+            R     17       4        0 -0.77       4.02         4   3.76        0    -1.0         10.76   3.11        0            5.07           22.13       1
+       miss L     28      28        6 -0.30       3.03        28   3.11        6     4.0          5.55   3.65       12            6.11            6.61       5
+            R     17      17        9  0.44       3.74        17   3.05        9     4.0          7.72  14.82       17            5.07            8.51       4
+       real L     10      10        5 -0.08       3.14        10   3.21        5     4.0          6.35   1.54        3            7.61            7.55       3
+            R     15      15        6  0.13       4.88        15   5.06        6     4.0          7.56   7.20       15           14.21            7.95      11
+tokens ctrl L     28      26        6 -0.04       2.38        26   2.17        6     4.0          6.32   2.47        0            6.11            5.47       7
+            R     17       4        0 -0.77       4.02         4   3.76        0    -1.0         10.76   3.11        0            5.07           22.13       1
+       miss L     28      28        6 -0.30       3.10        28   3.16        6     4.0          5.56   1.46        0            6.11            6.80       5
+            R     17      17        9  0.44       3.74        17   3.07        9     4.0          7.72   4.68        0            5.07            8.17       4
+       real L     10      10        5 -0.08       3.14        10   3.21        5     4.0          6.35   1.48        0            7.61            7.55       3
+            R     15      15        6  0.13       4.71        15   4.89        6     4.0          7.89   3.54        0           14.21            8.26      11
+45 s
+rollout m5_nogeom_noattn_tokens peak 2.33 GB
+== m5_nogeom_noattn_tokens demos
+                arm_deg      grip_wrong     
+                   mean size       mean size
+split     hands                             
+demo_eval 0       3.271  296      0.036  296
+          1       4.379  137      0.065  137
+          2       6.433  230      0.120  230
+demo_test 0       3.261  805      0.033  805
+          1       5.060  433      0.113  433
+          2       5.821  702      0.082  702
+demos m5_nogeom_noattn_tokens peak 2.57 GB
+== m5_nogeom_noattn_tokens reach
+demo_test 23 gain 1.48 [1.20, 1.85] left reopens 0.0 % {5.0: -0.51, 7.5: 0.14, 10.0: 0.41, 12.5: 0.83, 15.0: 0.82}
+real 128 gain 0.98 [0.82, 1.13] left reopens 1.8 % {5.0: -0.11, 7.5: 0.29, 10.0: 0.59, 12.5: 0.72, 15.0: 0.9}
+reach m5_nogeom_noattn_tokens peak 2.46 GB
+== m5_nogeom_noattn_tokens inject
+                                                opens       arm_change_deg
+                                                 size  mean         median
+kind               hand change                                            
+demo, just grasped L    recorded                   40  0.01           0.00
+                        like a miss                40  0.01           0.42
+                        as expected                40  0.01           0.17
+                        progress 3 s earlier       40  0.01           0.33
+                        miss + progress earlier    40  0.01           0.55
+                        all hidden                 40  0.01           0.28
+demo, dressing     L    recorded                   40  0.01           0.00
+                        like a miss                40  0.01           0.54
+                        as expected                40  0.01           0.19
+                        progress 3 s earlier       40  0.01           0.29
+                        miss + progress earlier    40  0.01           0.81
+                        all hidden                 40  0.01           0.27
+demo, just grasped R    recorded                   40  0.05           0.00
+                        like a miss                40  0.05           0.19
+                        as expected                40  0.05           0.07
+                        progress 3 s earlier       40  0.06           0.39
+                        miss + progress earlier    40  0.06           0.64
+                        all hidden                 40  0.06           0.30
+demo, dressing     R    recorded                   40  0.02           0.00
+                        like a miss                40  0.02           0.17
+                        as expected                40  0.02           0.11
+                        progress 3 s earlier       40  0.03           0.25
+                        miss + progress earlier    40  0.03           0.42
+                        all hidden                 40  0.03           0.25
+robot, real miss   L    recorded                   10  0.12           0.00
+                        like a miss                10  0.12           0.12
+                        as expected                10  0.12           0.50
+                        progress 3 s earlier       10  0.12           0.32
+                        miss + progress earlier    10  0.12           0.33
+                        all hidden                 10  0.12           0.62
+                   R    recorded                   15  0.07           0.00
+                        like a miss                15  0.07           0.09
+                        as expected                15  0.07           0.20
+                        progress 3 s earlier       15  0.08           0.63
+                        miss + progress earlier    15  0.08           0.74
+                        all hidden                 15  0.08           0.30
+inject m5_nogeom_noattn_tokens peak 2.01 GB

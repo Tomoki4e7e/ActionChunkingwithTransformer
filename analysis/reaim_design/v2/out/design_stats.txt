@@ -1,0 +1,22 @@
+L free hand speed px/step, last 60 steps before the close: p25 0.66 p50 1.21 p75 1.97 p90 2.87 p95 3.53 p99 4.92 | mean over 10 steps p50 0.69 p75 1.00 p90 1.42 p95 1.72 p99 2.30 | joint deg/step p50 0.28 p90 0.66 p95 0.82 p99 1.15
+   closing motion: onset to 35 mm steps median 2.0 p90 2.1000000000000085, 35 to 25 mm 1.0; width at onset 50 mm
+   touch / own no-contact level by lead: 0:91.49 (p90 157.78) 1:41.74 (p90 78.88) 2:13.67 (p90 26.73) 3:27.29 (p90 43.58) 5:20.21 (p90 38.91) 8:3.06 (p90 7.80) 12:1.97 (p90 4.19) 20:1.51 (p90 1.96)
+   closing position spread px sd [8.0, 8.9]
+   shift (6, 0): joint change rms 2.1 max 3.5 deg; nearest demonstrated approach pose rms 2.1 deg, nearest closing pose 2.9; outside the demonstrated joint range 2%
+   shift (12, 0): joint change rms 4.3 max 7.0 deg; nearest demonstrated approach pose rms 3.0 deg, nearest closing pose 3.3; outside the demonstrated joint range 2%
+   shift (20, 0): joint change rms 7.1 max 11.6 deg; nearest demonstrated approach pose rms 3.7 deg, nearest closing pose 3.9; outside the demonstrated joint range 9%
+   shift (-20, 0): joint change rms 7.1 max 11.6 deg; nearest demonstrated approach pose rms 2.6 deg, nearest closing pose 3.9; outside the demonstrated joint range 16%
+   shift (0, 23): joint change rms 8.7 max 15.2 deg; nearest demonstrated approach pose rms 3.8 deg, nearest closing pose 4.4; outside the demonstrated joint range 31%
+   shift (0, -23): joint change rms 8.7 max 15.2 deg; nearest demonstrated approach pose rms 3.4 deg, nearest closing pose 4.6; outside the demonstrated joint range 12%
+   shift (20, 23): joint change rms 13.4 max 24.0 deg; nearest demonstrated approach pose rms 5.9 deg, nearest closing pose 6.1; outside the demonstrated joint range 42%
+R free hand speed px/step, last 60 steps before the close: p25 0.61 p50 1.30 p75 2.40 p90 3.66 p95 4.65 p99 7.21 | mean over 10 steps p50 0.92 p75 1.49 p90 2.06 p95 2.47 p99 3.22 | joint deg/step p50 0.27 p90 0.84 p95 1.12 p99 1.83
+   closing motion: onset to 35 mm steps median 2.0 p90 3.0, 35 to 25 mm 1.0; width at onset 50 mm
+   touch / own no-contact level by lead: 0:126.56 (p90 183.21) 1:62.75 (p90 95.55) 2:26.00 (p90 48.93) 3:39.96 (p90 64.77) 5:37.32 (p90 60.99) 8:6.69 (p90 19.90) 12:2.26 (p90 9.31) 20:1.50 (p90 2.40)
+   closing position spread px sd [7.6, 13.3]
+   shift (6, 0): joint change rms 1.2 max 1.9 deg; nearest demonstrated approach pose rms 1.0 deg, nearest closing pose 3.1; outside the demonstrated joint range 0%
+   shift (12, 0): joint change rms 2.4 max 3.7 deg; nearest demonstrated approach pose rms 1.4 deg, nearest closing pose 3.3; outside the demonstrated joint range 0%
+   shift (20, 0): joint change rms 4.0 max 6.2 deg; nearest demonstrated approach pose rms 2.0 deg, nearest closing pose 3.9; outside the demonstrated joint range 1%
+   shift (-20, 0): joint change rms 4.0 max 6.2 deg; nearest demonstrated approach pose rms 3.6 deg, nearest closing pose 3.7; outside the demonstrated joint range 3%
+   shift (0, 23): joint change rms 9.2 max 17.2 deg; nearest demonstrated approach pose rms 3.2 deg, nearest closing pose 3.7; outside the demonstrated joint range 18%
+   shift (0, -23): joint change rms 9.2 max 17.2 deg; nearest demonstrated approach pose rms 3.6 deg, nearest closing pose 4.2; outside the demonstrated joint range 9%
+   shift (20, 23): joint change rms 8.9 max 14.6 deg; nearest demonstrated approach pose rms 2.7 deg, nearest closing pose 4.6; outside the demonstrated joint range 13%

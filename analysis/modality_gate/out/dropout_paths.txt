@@ -1,0 +1,4 @@
+④: proprio_dropout=0.3, tactile_dropout=0.0; samples whose output is UNCHANGED by a joint/torque change: arm 0.32, gripper 0.32; by a touch change: arm 0.00, gripper 0.00
+⑭ (dry run ckpt): proprio_dropout=0.3, tactile_dropout=0.0; samples whose output is UNCHANGED by a joint/torque change: arm 0.32, gripper 0.32; by a touch change: arm 0.00, gripper 0.00
+⑬: proprio_dropout=0.3, tactile_dropout=0.0; samples whose output is UNCHANGED by a joint/torque change: arm 0.29, gripper 0.29; by a touch change: arm 1.00, gripper 0.00
+⑫b (④ weights + random arm branches; no ⑫b ckpt yet): proprio_dropout=0.3, tactile_dropout=0.0; samples whose output is UNCHANGED by a joint/torque change: arm 0.00, gripper 0.28; by a touch change: arm 0.00, gripper 0.00

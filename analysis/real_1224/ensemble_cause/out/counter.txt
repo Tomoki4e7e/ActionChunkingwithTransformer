@@ -1,0 +1,36 @@
+
+OPEN LOOP (command), failed: position at the first re-close / mean of all re-closes / last re-close (up to 200 steps), mm from the first miss; largest step deg (99 %)
+  actual                                        +11.7 [+2.4,+20.0] / +15.0 [+5.9,+23.1] / +17.7 [+8.1,+25.6]; change of the mean against "actual" +0.0 [+0.0,+0.0]; step 1.5
+  newest only                                   +12.4 [+3.9,+19.8] / +13.1 [+4.1,+21.7] / +15.5 [+5.2,+26.8]; change of the mean against "actual" -1.9 [-5.7,+3.5]; step 4.0
+  last 10                                       +10.2 [+1.8,+18.5] / +12.5 [+2.6,+21.4] / +16.1 [+5.7,+27.0]; change of the mean against "actual" -2.5 [-6.2,+1.8]; step 1.0
+  newest-heavy k=.1                             +12.2 [+3.3,+20.6] / +13.7 [+4.5,+21.9] / +16.4 [+6.2,+25.4]; change of the mean against "actual" -1.3 [-4.1,+1.7]; step 0.8
+  without plans from before the 1st close       +11.7 [+2.2,+19.8] / +15.0 [+6.2,+23.0] / +17.7 [+8.2,+25.3]; change of the mean against "actual" +0.0 [+0.0,+0.0]; step 1.4
+  without plans made while closed               +10.5 [+1.5,+18.8] / +13.6 [+5.0,+21.2] / +16.6 [+7.6,+23.8]; change of the mean against "actual" -1.4 [-2.1,-0.7]; step 2.2
+  without plans from before the current close   +12.4 [+4.1,+19.6] / +13.1 [+4.0,+21.6] / +15.5 [+5.2,+26.8]; change of the mean against "actual" -1.9 [-5.9,+3.4]; step 2.6
+
+OPEN LOOP (command), regrasped: position at the first re-close / mean of all re-closes / last re-close (up to 200 steps), mm from the first miss; largest step deg (99 %)
+  actual                                        -5.0 [-10.7,+0.7] / -0.1 [-7.3,+7.3] / +3.2 [-4.7,+11.6]; change of the mean against "actual" +0.0 [+0.0,+0.0]; step 1.7
+  newest only                                   -2.1 [-10.2,+6.4] / +2.6 [-6.3,+11.9] / +5.1 [-4.6,+15.3]; change of the mean against "actual" +2.7 [-2.6,+8.0]; step 4.2
+  last 10                                       -1.9 [-9.7,+6.6] / +2.2 [-6.1,+11.0] / +4.4 [-5.0,+13.9]; change of the mean against "actual" +2.3 [-4.3,+8.0]; step 1.4
+  newest-heavy k=.1                             -2.2 [-8.7,+4.8] / +1.8 [-5.8,+9.7] / +4.4 [-3.6,+13.1]; change of the mean against "actual" +1.9 [-2.6,+5.9]; step 0.9
+  without plans from before the 1st close       -5.0 [-10.5,+0.8] / -0.1 [-7.0,+7.0] / +3.2 [-5.1,+12.0]; change of the mean against "actual" +0.0 [+0.0,+0.0]; step 2.2
+  without plans made while closed               -7.3 [-12.3,-2.2] / -2.4 [-8.9,+4.6] / +0.8 [-7.0,+9.0]; change of the mean against "actual" -2.3 [-3.5,-1.3]; step 2.3
+  without plans from before the current close   -2.1 [-10.5,+6.6] / +2.6 [-6.5,+11.8] / +5.1 [-4.8,+15.5]; change of the mean against "actual" +2.7 [-2.7,+7.7]; step 5.1
+
+JOINT LOOP (hand), failed: position at the first re-close / mean of all re-closes / last re-close (up to 200 steps), mm from the first miss; largest step deg (99 %); recorded hand +19.2 [+11.0,+26.6] / +20.3 [+11.6,+28.2] / +21.5 [+13.1,+28.8]
+  actual                                        +18.4 [+8.9,+26.8] / +21.6 [+12.9,+29.5] / +24.1 [+15.2,+31.5]; change of the mean against "actual" +0.0 [+0.0,+0.0]; step 1.5
+  newest only                                   +17.7 [+10.4,+24.6] / +19.0 [+10.5,+27.7] / +21.3 [+10.4,+33.0]; change of the mean against "actual" -2.6 [-7.1,+2.7]; step 4.0
+  last 10                                       +16.7 [+7.3,+25.3] / +18.5 [+8.6,+27.6] / +21.5 [+11.1,+31.5]; change of the mean against "actual" -3.1 [-5.8,-0.4]; step 1.1
+  newest-heavy k=.1                             +19.2 [+10.0,+27.3] / +20.6 [+11.1,+28.8] / +23.0 [+12.9,+31.8]; change of the mean against "actual" -1.0 [-3.5,+1.3]; step 0.8
+  without plans from before the 1st close       +18.3 [+8.8,+26.6] / +21.6 [+12.8,+29.5] / +24.1 [+15.0,+32.2]; change of the mean against "actual" -0.0 [-0.0,+0.0]; step 1.5
+  without plans made while closed               +17.4 [+8.6,+25.2] / +20.3 [+12.1,+28.0] / +23.1 [+14.8,+30.3]; change of the mean against "actual" -1.3 [-2.1,-0.6]; step 2.3
+  without plans from before the current close   +18.3 [+9.1,+26.6] / +21.4 [+12.6,+29.3] / +23.8 [+14.8,+31.3]; change of the mean against "actual" -0.2 [-0.5,+0.0]; step 2.5
+
+JOINT LOOP (hand), regrasped: position at the first re-close / mean of all re-closes / last re-close (up to 200 steps), mm from the first miss; largest step deg (99 %); recorded hand -1.7 [-5.9,+2.8] / +2.2 [-4.5,+9.6] / +4.5 [-3.9,+13.5]
+  actual                                        +0.7 [-4.1,+5.6] / +5.6 [-0.8,+12.4] / +8.8 [+1.2,+17.0]; change of the mean against "actual" +0.0 [+0.0,+0.0]; step 1.7
+  newest only                                   +6.9 [-1.1,+14.9] / +10.5 [+1.8,+20.1] / +12.2 [+2.1,+23.0]; change of the mean against "actual" +4.9 [-2.2,+11.5]; step 4.1
+  last 10                                       +4.9 [-2.6,+13.0] / +8.9 [+1.1,+17.0] / +10.9 [+1.6,+20.0]; change of the mean against "actual" +3.3 [-3.3,+9.5]; step 1.4
+  newest-heavy k=.1                             +4.5 [-1.3,+10.8] / +8.5 [+1.8,+15.6] / +10.9 [+3.4,+19.5]; change of the mean against "actual" +2.9 [-1.9,+7.0]; step 1.0
+  without plans from before the 1st close       +0.1 [-4.9,+5.3] / +5.3 [-1.5,+12.2] / +8.6 [+0.5,+17.1]; change of the mean against "actual" -0.3 [-0.6,-0.1]; step 2.1
+  without plans made while closed               -0.8 [-5.4,+3.8] / +3.9 [-2.3,+10.1] / +6.9 [-0.2,+14.6]; change of the mean against "actual" -1.6 [-2.7,-0.7]; step 2.2
+  without plans from before the current close   +0.1 [-4.8,+5.2] / +5.1 [-1.5,+12.1] / +8.3 [+0.3,+17.0]; change of the mean against "actual" -0.5 [-0.8,-0.2]; step 4.9

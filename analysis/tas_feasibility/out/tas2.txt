@@ -1,0 +1,16 @@
+       some_open_20  share_steps_some_open  some_closed_at_close  newest_open
+label                                                                        
+empty          0.95                   0.88                  0.85         0.95
+grasp          0.68                   0.16                  1.00         0.05
+held out 10
+seed 0 epoch 115 val loss 2.545 (uniform 2.708); val cost picked 0.384 newest 0.389 ensemble 0.425 oracle 0.350; mean age 7.6; lead 2.56 vs ensemble 2.89
+seed 1 epoch 5 val loss 2.585 (uniform 2.708); val cost picked 0.399 newest 0.389 ensemble 0.425 oracle 0.350; mean age 8.9; lead 2.89 vs ensemble 2.89
+seed 2 epoch 107 val loss 2.568 (uniform 2.708); val cost picked 0.383 newest 0.389 ensemble 0.425 oracle 0.350; mean age 7.0; lead 2.39 vs ensemble 2.89
+               n  closed_in_time  close_median  opens20  opens  mean_age
+label seed                                                              
+empty 0     20.0            19.0           0.0      4.0   10.0      17.8
+      1     20.0            19.0           1.0      8.0   15.0      16.2
+      2     20.0            19.0           0.5     10.0   15.0      12.8
+grasp 0     59.0            59.0           1.0      1.0    1.0      14.7
+      1     59.0            58.0           2.0      5.0    5.0      14.8
+      2     59.0            59.0           0.0      1.0    1.0      12.9

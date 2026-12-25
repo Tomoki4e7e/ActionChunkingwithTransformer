@@ -1,0 +1,51 @@
+modality split installed: {"split": "hand", "blocked_tokens": [2], "arm_channels": [0, 1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14, 15]}
+== M14 selfclose m14_dryrun touch=hold (columns ctrl/miss/real = opened; *_closed; *_open_early = opened < 15 steps after the own close; *_open_late >= 15)
+mode   ctrl  miss  real  ctrl_closed  miss_closed  real_closed  ctrl_open_early  miss_open_early  real_open_early  ctrl_open_late  miss_open_late  real_open_late  own_close_med  step_max
+rule                                                                                                                                                                                      
+raw       0     0     0            1            1            4                0                0                0               0               0               0          -17.0     23.50
+plain     0     0     0            1            1            4                0                0                0               0               0               0          -17.0     23.58
+unseen demos (open loop): wrong openings while held {'plain': 0, 'raw': 0}, two-hand arm error (command vs next state) {'plain': 11.67, 'raw': 11.66}
+10 s
+
+modality split installed: {"split": "hand", "blocked_tokens": [2], "arm_channels": [0, 1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14, 15]}
+== M14 selfclose m13 touch=hold (columns ctrl/miss/real = opened; *_closed; *_open_early = opened < 15 steps after the own close; *_open_late >= 15)
+mode  ctrl  miss  real  ctrl_closed  miss_closed  real_closed  ctrl_open_early  miss_open_early  real_open_early  ctrl_open_late  miss_open_late  real_open_late  own_close_med  step_max
+rule                                                                                                                                                                                     
+raw      0     1     1            1            1            4                0                1                1               0               0               0           11.0      7.59
+ref      2     2     4            2            2            4                1                2                4               1               0               0           -2.5     10.77
+unseen demos (open loop): wrong openings while held {'raw': 0, 'ref': 0}, two-hand arm error (command vs next state) {'raw': 2.98, 'ref': 5.2}
+9 s
+
+modality split installed: {"split": "hand", "blocked_tokens": [2], "arm_channels": [0, 1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14, 15]}
+== M14 selfclose m14_dryrun touch=vary (columns ctrl/miss/real = opened; *_closed; *_open_early = opened < 15 steps after the own close; *_open_late >= 15)
+mode   ctrl  miss  real  ctrl_closed  miss_closed  real_closed  ctrl_open_early  miss_open_early  real_open_early  ctrl_open_late  miss_open_late  real_open_late  own_close_med  step_max
+rule                                                                                                                                                                                      
+raw       0     0     0            1            1            4                0                0                0               0               0               0          -17.0     23.50
+plain     0     0     0            1            1            4                0                0                0               0               0               0          -17.0     23.58
+7 s
+
+modality split installed: {"split": "hand", "blocked_tokens": [2], "arm_channels": [0, 1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14, 15]}
+== M14 selfclose m13 touch=vary (columns ctrl/miss/real = opened; *_closed; *_open_early = opened < 15 steps after the own close; *_open_late >= 15)
+mode  ctrl  miss  real  ctrl_closed  miss_closed  real_closed  ctrl_open_early  miss_open_early  real_open_early  ctrl_open_late  miss_open_late  real_open_late  own_close_med  step_max
+rule                                                                                                                                                                                     
+raw      0     1     2            1            1            4                0                1                1               0               0               1           11.0      7.59
+ref      2     2     4            2            2            4                1                2                4               1               0               0           -2.5     10.77
+8 s
+
+== demos
+modality split installed: {"split": "hand", "blocked_tokens": [2], "arm_channels": [0, 1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14, 15]}
+                arm_deg      grip_wrong     
+                   mean size       mean size
+split     hands                             
+demo_eval 0      10.753  296      0.428  296
+          1      10.773  137      0.156  137
+          2       9.414  230      0.489  230
+demo_test 0       9.841  805      0.427  805
+          1       9.399  433      0.231  433
+          2       8.944  702      0.490  702
+demos m14_dryrun peak 2.43 GB
+== reach
+modality split installed: {"split": "hand", "blocked_tokens": [2], "arm_channels": [0, 1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14, 15]}
+demo_test 23 gain 0.01 [0.01, 0.02] left reopens 0.0 % {5.0: 0.88, 7.5: 0.87, 10.0: 0.87, 12.5: 0.89, 15.0: 0.88}
+real 158 gain 0.02 [0.02, 0.02] left reopens 0.0 % {5.0: 0.88, 7.5: 0.88, 10.0: 0.88, 12.5: 0.89, 15.0: 0.9}
+reach m14_dryrun peak 2.07 GB

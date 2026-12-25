@@ -1,0 +1,33 @@
+(i) m4: planned width, mean of steps 0-4 (mm), median over closes; [share with step 0 > 35 mm]
+src           demo  robot_firm  robot_miss  demo >35  robot_firm >35  robot_miss >35
+var                                                                                 
+base           6.9        35.9        46.8      0.15            0.71            0.96
+width_open     4.8        21.7        42.1      0.08            0.49            0.84
+width_half     5.6        30.1        45.2      0.08            0.67            0.96
+width_closed   7.2        37.3        47.1      0.18            0.71            0.96
+image_c-10    11.1        40.1        47.6      0.22            0.78            0.96
+image_c+5      6.5        34.9        42.3      0.12            0.69            1.00
+touch_open    37.9        44.4        49.7      0.91            1.00            1.00
+touch_c+10    -1.4        -0.5        49.6      0.14            0.07            1.00
+arm_c-10       7.0        35.8        46.5      0.16            0.71            0.96
+n closes: {'demo': 80, 'robot_firm': 45, 'robot_miss': 25}  observed width at c (mm, median): {'demo': 3.1, 'robot_firm': 5.0, 'robot_miss': 5.0}
+(ii) at the close: nearest training-demo close pose (rms deg over 7 joints), image offset opening-gripper (px), steps from 45 mm to 10 mm, step (rel. to c) where the touch reaches half of its change at c+10
+                 nn_deg  off_x  off_y  close_steps  touch_half_at
+src        side                                                  
+demo       L        3.0   37.9   -9.5          3.0            1.0
+           R        3.2  -33.7  -13.1          3.0            1.0
+robot_firm L        2.6   34.7   -8.9          3.0            2.0
+           R        2.9  -35.5  -14.4          3.0            2.0
+robot_miss L        2.3   41.7  -12.1          3.0            2.0
+           R        2.5  -35.8  -29.2          3.0            2.0
+training demos:       off_x  off_y  close_steps
+side                           
+L      34.9  -11.8          3.0
+R     -32.6  -15.5          3.0
+(iii) training demos: width crossings of 25 mm; onset = last step before it where the width moved < 0.5 mm/step
+         n  clean  lead25_med  lead25_p10  lead25_p90  lead_end_med  start_mm_med
+kind                                                                             
+close  206    204         3.0         2.0         3.0           3.0          49.9
+open   207    207         3.0         2.0         3.0           3.0           0.0
+(lead_end: onset to 10 mm for closing, to 40 mm for opening)
+7 s

@@ -1,0 +1,7 @@
+('off_nogeom_noattn/20261222_0027_24/policy_epoch_16000_seed_0.ckpt', 'eval_m4bin_normal_10cm_05', 0.0010066932946970835)
+('0_backbone_p03_camgeom/20261212_0057_13/policy_epoch_16000_seed_0.ckpt', 'eval_camgeom16k_normal_12.5cm_02', 0.0005868624683810753)
+('aug_d2_geom_w10_backbone_p03_camgeom/20261212_0057_13/policy_last.ckpt', 'eval_camgeomlast_normal_12.5cm_02', 0.000771854472046736)
+('one_p03_camgeom_tacaug/20261213_1837_30/policy_epoch_12000_seed_0.ckpt', 'eval_tac12k_normal_12.5cm_01', 0.000973976325327679)
+('geom_w10_backbone_p03_camgeom_tacaug/20261213_1837_30/policy_last.ckpt', 'eval_taclast_normal_12.5cm_02', 0.0014397660791395188)
+('geom_tacaug_sceneshift/20261214_1751_06/policy_epoch_16000_seed_0.ckpt', 'eval_ss16kbin_base_policy_trial_12.5cm_06', 0.0014402821384506726)
+('hift_empty_both_offset/20261218_2350_54/policy_epoch_16000_seed_0.ckpt', 'eval_off16kbin_missR_5cm_01', 0.0006875726205067535)

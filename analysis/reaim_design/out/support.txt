@@ -1,0 +1,23 @@
+train demos 100, open-hand frames before a close 30088; range x 6.3 y 23.2 px, min_lead 10; eligible = that hand gets a ramped target (then applied with p .5)
+                 frames  eligible  dist_px  dist_p90   deg
+side b                                                    
+L    (0, 1]          41      0.00     0.79      1.30  0.20
+     (1, 5]         410      0.00     2.06      4.89  0.63
+     (5, 9]         404      0.00     3.94      8.10  1.27
+     (9, 10]        101      0.41     5.01     10.32  1.60
+     (10, 20]      1010      1.00     7.74     13.52  2.11
+     (20, 30]      1010      1.00    11.63     20.58  3.17
+     (30, 45]      1515      1.00    17.88     30.13  4.60
+     (45, 9999]    8228      1.00    36.44     53.95  9.74
+R    (0, 1]          44      0.00     0.92      2.16  0.20
+     (1, 5]         404      0.00     2.23      5.45  0.70
+     (5, 9]         404      0.00     5.29     10.47  1.35
+     (9, 10]        101      0.44     7.81     13.98  1.90
+     (10, 20]      1010      1.00    13.53     24.66  2.76
+     (20, 30]      1010      0.93    22.48     40.88  4.63
+     (30, 45]      1515      0.79    29.68     49.91  6.55
+     (45, 9999]   12881      0.96    37.18     52.23  9.88
+open hand 0-5 px from its next closing position: 1809 frames (6.0%), lead < 10 in 70%, shifted in training: 27%, |lateral| >= 4 px 117 frames in 67 demos
+open hand 5-10 px from its next closing position: 2050 frames (6.8%), lead < 10 in 18%, shifted in training: 80%, |lateral| >= 4 px 1714 frames in 100 demos
+open hand 10-20 px from its next closing position: 4470 frames (14.9%), lead < 10 in 2%, shifted in training: 97%, |lateral| >= 4 px 4425 frames in 100 demos
+open again after a non-firm close: 96 frames, 2 cases {('2026-12-03-11-35-27_sock_5cm', 'R'): {'n': 46, 'el': 0.8043478260869565}, ('2026-12-08-10-31-06_sock_10cm', 'L'): {'n': 50, 'el': 0.82}}

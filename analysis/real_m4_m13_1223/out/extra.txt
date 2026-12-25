@@ -1,0 +1,28 @@
+r2
+ first cycle reaches release m4 4 / 7 m13 12 / 12 p=0.0361
+ right first grasp | left holds m4 5 / 7 m13 6 / 7 p=1.0000
+ one-hand pull m4 0 / 7 m13 5 / 12 p=0.1060
+plain
+ first cycle reaches release m4 4 / 10 m13 10 / 11 p=0.0237
+ right first grasp | left holds m4 5 / 10 m13 8 / 9 p=0.1409
+ one-hand pull m4 1 / 10 m13 3 / 11 p=0.5865
+None
+ first cycle reaches release m4 8 / 17 m13 22 / 23 p=0.0007
+ right first grasp | left holds m4 10 / 17 m13 14 / 16 p=0.1175
+ one-hand pull m4 1 / 17 m13 8 / 23 p=0.0536
+L1        False       True       
+R1        False True  False True 
+pos model                        
+5   m13       0     0     0     7
+    m4        0     0     2     5
+10  m13       3     0     2     4
+    m4        0     0     5     2
+15  m13       2     2     0     3
+    m4        0     0     0     3
+right reach gain m4 0.80 m13 1.06 diff [-0.11, 0.52]
+5 {'m13': {'mean': 0.02, 'std': 0.05, 'count': 7}, 'm4': {'mean': 0.12, 'std': 0.21, 'count': 6}}
+10 {'m13': {'mean': 0.6, 'std': 0.14, 'count': 9}, 'm4': {'mean': 0.67, 'std': 0.17, 'count': 6}}
+15 {'m13': {'mean': 1.08, 'std': 0.12, 'count': 7}, 'm4': {'mean': 0.87, 'std': 0.2, 'count': 3}}
+m13r2bin_normal_5cm_02 gap at step 292 3.402908969001146     side  close  open                     seq
+151    L    131   358  GGGGGGGGGGeeeeeeeeeeee
+152    R    186   359        GGGGGGGGGGGGGGGG

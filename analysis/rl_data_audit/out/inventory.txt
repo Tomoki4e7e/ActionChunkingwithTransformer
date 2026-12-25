@@ -1,0 +1,51 @@
+287 dirs
+             n  zero  noexec  raw  ck contig  steps      dt50      dt95     dtmax  n300      cmd      pub        j6L
+date                                                                                                                
+2026-12-13  37     0       0    0  37     37  22200  0.071911  0.142062  0.153878   0.0  22200.0  22200.0   0.112873
+2026-12-14  31     0       0    0  31     31  18365  0.071888  0.142007  0.211586   0.0  18365.0  18365.0   0.188503
+2026-12-15  65     0       0    0  65     65  37974  0.071934  0.142054  0.214847   0.0  37974.0  37974.0  22.544743
+2026-12-16  61     0       0   61  61     61  35994  0.071932  0.141979  0.180808   0.0  35994.0  35994.0  24.252158
+2026-12-20  50     0       0   50  50     50  30384  0.072025  0.142026  0.204003   0.0  30384.0  30384.0  16.577388
+2026-12-23  43     1       3   41  43     41  24978  0.071934  0.142409  3.402909   1.0  24777.0  24777.0  19.342482
+          date                                   g                                                                                             ckpt    agg     w  adopt   gw  fade binary miss_reopen  aac  max_steps   n  stepmed  smin  smax        dur    ck
+0   2026-12-13              eval_camgeom16k_normal    rgb_full_aug_d2_geom_w10_backbone_p03_camgeom/20261212_0057_13/policy_epoch_16000_seed_0.ckpt   True  0.01      1  NaN   NaN    NaN         NaN  NaN        600  20    600.0   600   600  59.904513  True
+1   2026-12-13             eval_camgeomlast_normal                  rgb_full_aug_d2_geom_w10_backbone_p03_camgeom/20261212_0057_13/policy_last.ckpt   True  0.01      1  NaN   NaN    NaN         NaN  NaN        600  17    600.0   600   600  59.906854  True
+2   2026-12-14                  eval_tac12k_normal  ull_aug_d2_geom_w10_backbone_p03_camgeom_tacaug/20261213_1837_30/policy_epoch_12000_seed_0.ckpt   True  0.01      1  NaN   NaN    NaN         NaN  NaN        600  14    600.0   600   600  59.899008  True
+3   2026-12-14                 eval_taclast_normal  ull_aug_d2_geom_w10_backbone_p03_camgeom_tacaug/20261213_1837_30/policy_epoch_12000_seed_0.ckpt   True  0.01      1  NaN   NaN    NaN         NaN  NaN        600   1    365.0   365   365  36.394178  True
+4   2026-12-14                 eval_taclast_normal           rgb_full_aug_d2_geom_w10_backbone_p03_camgeom_tacaug/20261213_1837_30/policy_last.ckpt   True  0.01      1  NaN   NaN    NaN         NaN  NaN        600  16    600.0   600   600  59.903156  True
+5   2026-12-15                   eval_ss16k_normal  geom_w10_backbone_p03_camgeom_tacaug_sceneshift/20261214_1751_06/policy_epoch_16000_seed_0.ckpt   True  0.01      1  NaN   NaN    NaN         NaN  NaN        600  16    600.0   600   600  59.900149  True
+6   2026-12-15                eval_ss16kbin_normal  geom_w10_backbone_p03_camgeom_tacaug_sceneshift/20261214_1751_06/policy_epoch_16000_seed_0.ckpt   True  0.01      1  NaN   NaN   True         NaN  NaN        600   6    600.0   359   600  59.895355  True
+7   2026-12-15           eval_ss16kbin_normal_left  geom_w10_backbone_p03_camgeom_tacaug_sceneshift/20261214_1751_06/policy_epoch_16000_seed_0.ckpt   True  0.01      1  NaN   NaN   True         NaN  NaN        600   6    600.0   444   600  59.889692  True
+8   2026-12-15    eval_ss16kbin_weight-0.05_normal  geom_w10_backbone_p03_camgeom_tacaug_sceneshift/20261214_1751_06/policy_epoch_16000_seed_0.ckpt   True  0.01      1  NaN   NaN   True         NaN  NaN        600   9    600.0   379   600  59.884498  True
+9   2026-12-15              eval_ss16knobin_normal  geom_w10_backbone_p03_camgeom_tacaug_sceneshift/20261214_1751_06/policy_epoch_16000_seed_0.ckpt   True  0.01      1  NaN   NaN  False         NaN  NaN        600   6    600.0   600   600  59.889455  True
+10  2026-12-15  eval_ss16knobin_weight-0.05_normal  geom_w10_backbone_p03_camgeom_tacaug_sceneshift/20261214_1751_06/policy_epoch_16000_seed_0.ckpt   True -0.05      1  NaN   NaN  False         NaN  NaN        600   6    600.0   438   600  59.893127  True
+11  2026-12-15        eval_tac12k_joint_fix_normal  geom_w10_backbone_p03_camgeom_tacaug_sceneshift/20261214_1751_06/policy_epoch_16000_seed_0.ckpt   True  0.01      1  NaN   NaN    NaN         NaN  NaN        600  15    600.0   600   600  59.902940  True
+12  2026-12-15                  eval_tac12k_normal  geom_w10_backbone_p03_camgeom_tacaug_sceneshift/20261214_1751_06/policy_epoch_16000_seed_0.ckpt   True  0.01      1  NaN   NaN    NaN         NaN  NaN        600   1    600.0   600   600  59.898154  True
+13  2026-12-16     eval_ss16kbin_base_policy_trial  geom_w10_backbone_p03_camgeom_tacaug_sceneshift/20261214_1751_06/policy_epoch_16000_seed_0.ckpt   True  0.01      1  NaN   NaN   True       False  NaN        600  50    600.0   600   600  59.901906  True
+14  2026-12-16                eval_ss16kbin_normal  geom_w10_backbone_p03_camgeom_tacaug_sceneshift/20261214_1751_06/policy_epoch_16000_seed_0.ckpt   True  0.01      1  NaN   NaN   True       False  NaN        600  11    600.0   131   600  59.901766  True
+15  2026-12-20                eval_off16kbin_missL  p03_camgeom_tacaug_sceneshift_empty_both_offset/20261218_2350_54/policy_epoch_16000_seed_0.ckpt   True  0.01      1  NaN   NaN   True       False  NaN        600   9    600.0   600   600  59.903300  True
+16  2026-12-20                eval_off16kbin_missR  p03_camgeom_tacaug_sceneshift_empty_both_offset/20261218_2350_54/policy_epoch_16000_seed_0.ckpt   True  0.01      1  NaN   NaN   True       False  NaN        600  10    600.0   600   600  59.900726  True
+17  2026-12-20               eval_off16kbin_normal  p03_camgeom_tacaug_sceneshift_empty_both_offset/20261218_2350_54/policy_epoch_16000_seed_0.ckpt   True  0.01      1  NaN   NaN   True       False  NaN        600  17    600.0   427   600  59.895447  True
+18  2026-12-20              eval_off16kg1bin_missL  p03_camgeom_tacaug_sceneshift_empty_both_offset/20261218_2350_54/policy_epoch_16000_seed_0.ckpt   True  0.01      1  1.0   NaN   True       False  NaN        600   2    555.5   540   571  55.407995  True
+19  2026-12-20              eval_off16kr1bin_missL  p03_camgeom_tacaug_sceneshift_empty_both_offset/20261218_2350_54/policy_epoch_16000_seed_0.ckpt   True  0.01      1  1.0   NaN   True       False  NaN        600   3    600.0   600   600  59.894771  True
+20  2026-12-20              eval_off16kr2bin_missL  p03_camgeom_tacaug_sceneshift_empty_both_offset/20261218_2350_54/policy_epoch_16000_seed_0.ckpt   True  0.01      1  1.0  10.0   True       False  NaN        600   4    600.0   600   600  59.910322  True
+21  2026-12-20              eval_off16kr2bin_missL  p03_camgeom_tacaug_sceneshift_empty_both_offset/20261218_2350_54/policy_epoch_16000_seed_0.ckpt   True  0.01      1  1.0  10.0   True       False  NaN       1200   5    642.0   305  1200  64.058946  True
+22  2026-12-23     act_xela_20261223_035616_443313                      off_nogeom_noattn_handsplit/20261223_0721_38/policy_epoch_16000_seed_0.ckpt  False  0.01      1  NaN  10.0  False       False  NaN        190   1    178.0   178   178  17.733792  True
+23  2026-12-23     act_xela_20261223_035753_601662                      off_nogeom_noattn_handsplit/20261223_0721_38/policy_epoch_16000_seed_0.ckpt  False  0.01      1  NaN  10.0  False       False  NaN        190   1      0.0     0     0        NaN  True
+24  2026-12-23                    dry_m13bin_check                      off_nogeom_noattn_handsplit/20261223_0721_38/policy_epoch_16000_seed_0.ckpt   True  0.01      1  1.0  10.0   True       False  NaN        100   1     23.0    23    23   2.257934  True
+25  2026-12-23                  eval_m13bin_normal                      off_nogeom_noattn_handsplit/20261223_0721_38/policy_epoch_16000_seed_0.ckpt   True  0.01      1  NaN  10.0   True       False  NaN       1200  11    467.0   350  1200  46.887819  True
+26  2026-12-23                eval_m13r2bin_normal                      off_nogeom_noattn_handsplit/20261223_0721_38/policy_epoch_16000_seed_0.ckpt   True  0.01      1  1.0  10.0   True       False  NaN       1200  12    639.5   377  1200  65.685288  True
+27  2026-12-23                   eval_m4bin_normal                                off_nogeom_noattn/20261222_0027_24/policy_epoch_16000_seed_0.ckpt   True  0.01      1  NaN  10.0   True       False  NaN       1200  10    484.0   274   801  48.291464  True
+28  2026-12-23                 eval_m4r2bin_normal                                off_nogeom_noattn/20261222_0027_24/policy_epoch_16000_seed_0.ckpt   True  0.01      1  1.0  10.0   True       False  NaN       1200   7    529.0   390  1200  52.787700  True
+                                run  execute  steps  images  n300     dtmax  nan  published
+0   act_xela_20261223_035616_443313    False    178       0   0.0  0.146379  0.0        0.0
+1   act_xela_20261223_035753_601662    False      0       0   NaN       NaN  NaN        NaN
+2          dry_m13bin_check_10cm_01    False     23      23   0.0  0.142836  0.0        0.0
+61      eval_m13r2bin_normal_5cm_02     True    416     416   1.0  3.402909  0.0      416.0
+size
+(320, 240)    285
+Name: count, dtype: int64 other
+    287
+Name: count, dtype: int64 cmd_cols
+18.0    286
+Name: count, dtype: int64

@@ -1,0 +1,22 @@
+L firm offset [-17.6  13.9]
+R firm offset [20.1 17. ]
+opening found at close-5: 414 / 415  frame 0: 415
+                     err              errx               erry               movx               movy           
+                  median  std count median   std count median   std count median   std count median  std count
+side staged label                                                                                             
+L    False  empty    5.0  4.1    19   -0.2   4.5    19   -0.9   5.2    19    1.0   3.1    19   -0.0  1.1    19
+            grasp    5.0  3.4   138    0.0   3.7   138    0.0   5.2   138    3.0   4.8   138   -0.1  1.1   138
+            light    5.2  1.0     5    3.8   1.3     5    1.5   3.5     5    1.0   5.4     5   -0.1  0.9     5
+            none     5.7  1.8    19    0.1   4.4    19    2.3   4.4    19    0.0   4.0    19   -0.2  0.6    19
+     True   empty   14.2  9.3     9  -12.2  10.0     9    1.0   5.2     9   11.0  11.6     9   -0.1  0.7     9
+            grasp    6.1  3.1    22   -3.3   3.8    22    0.7   3.7    22    1.0   3.9    22   -0.3  0.7    22
+R    False  empty    5.3  3.1    36    0.2   3.6    36   -2.1   5.2    36    0.5   4.5    36   -0.3  1.2    36
+            grasp    4.7  3.3   111    0.0   3.8   111    0.0   5.1   111    2.0   4.4   111   -0.4  2.1   111
+            light    1.9  2.0     6   -0.6   3.0     6    0.1   2.0     6   -0.5   3.6     6   -1.1  1.5     6
+            none     5.1  3.7    25    2.2   4.2    25   -2.3   3.2    25    0.0   2.4    25   -0.2  1.4    25
+     True   empty   19.8  9.2    14   -1.2   3.7    14   18.9  11.0    14    1.5   3.8    14  -17.5  9.5    14
+            grasp    7.2  3.4    10   -2.2   5.0    10    5.7   2.8    10    2.5   3.9    10   -0.3  1.1    10
+binary runs L n miss 18 firm 120 AUC of distance (miss farther) 0.51
+binary runs R n miss 32 firm 103 AUC of distance (miss farther) 0.55
+all L n miss 38 firm 138 AUC of distance (miss farther) 0.53
+all R n miss 61 firm 111 AUC of distance (miss farther) 0.54

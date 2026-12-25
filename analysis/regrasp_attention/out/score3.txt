@@ -1,0 +1,144 @@
+          map     kind   model        ph   n  runs  open_d  open_fix  open_in  open_lift   own_d  own_fix  own_in  own_lift  other_d  other_fix  other_in  other_lift  near_lift  near_area
+0     encoder     demo  guided  approach  60    15   54.29     26.82     0.12       2.58   45.63    31.43    0.18      2.83    89.46      67.37      0.12        2.59       2.57       0.07
+1    attn-arm     demo  guided  approach  60    15   50.28     50.88     0.18       2.96   72.47    64.35    0.35      4.26    28.69      43.99      0.38        5.28       3.93       0.07
+2     occ-arm     demo  guided  approach  30    15   35.36     16.94     0.47       3.13   42.43    30.14    0.03      3.59    67.73      57.52      0.13        2.09       2.99       0.07
+3    occ-grip     demo  guided  approach  30    15   52.91     30.25     0.17       2.77   36.08    29.11    0.23      3.46    85.74      74.44      0.07        1.90       2.72       0.07
+4     encoder     demo  guided    last1s  30    15   42.32     26.65     0.10       2.70   46.56    47.56    0.27      2.71    61.46      56.89      0.10        2.73       2.65       0.07
+5    attn-arm     demo  guided    last1s  30    15   45.97     36.59     0.20       4.18   56.99    53.00    0.27      4.66    31.03      36.22      0.40        5.78       4.75       0.07
+6     occ-arm     demo  guided    last1s  30    15   21.48     17.07     0.57       3.66   31.62    27.77    0.33      3.72    61.32      55.29      0.07        1.98       3.37       0.07
+7    occ-grip     demo  guided    last1s  30    15   35.98     21.27     0.30       3.18   32.95    15.83    0.37      3.83    72.52      72.10      0.00        2.11       3.16       0.07
+8     encoder     demo     m13  approach  60    15   42.52     13.38     0.35       2.99   62.82    34.82    0.13      2.20    86.66      69.72      0.07        2.29       2.62       0.07
+9    attn-arm     demo     m13  approach  60    15  174.17    152.75     0.02       0.61  184.39   156.38    0.00      0.62   166.45     138.12      0.00        0.52       0.63       0.07
+10  attn-grip     demo     m13  approach  60    15  203.93    149.41     0.07       0.35  192.82   154.22    0.03      0.27   177.76     133.30      0.00        0.33       0.37       0.07
+11    occ-arm     demo     m13  approach  30    15   32.64     28.96     0.40       2.95   38.88    25.05    0.27      3.57    71.30      80.58      0.00        2.30       3.22       0.07
+12   occ-grip     demo     m13  approach  30    15   50.68     36.38     0.17       2.91   37.20    20.91    0.10      3.74   106.84      93.62      0.03        1.77       2.88       0.07
+13    encoder     demo     m13    last1s  30    15   36.14     23.35     0.30       3.01   52.15    24.19    0.07      2.81    89.09      74.89      0.03        2.10       2.68       0.07
+14   attn-arm     demo     m13    last1s  30    15  211.61    169.22     0.00       0.26  194.93   163.80    0.00      0.23   202.78     162.41      0.00        0.33       0.27       0.07
+15  attn-grip     demo     m13    last1s  30    15  179.76    153.15     0.00       0.23  174.64   144.34    0.00      0.21   153.95     144.30      0.00        0.23       0.25       0.07
+16    occ-arm     demo     m13    last1s  30    15   36.15     24.90     0.47       2.98   35.94    23.02    0.10      2.72    71.02      66.70      0.03        2.29       2.79       0.07
+17   occ-grip     demo     m13    last1s  30    15   33.80     16.64     0.37       2.90   36.10    24.69    0.20      3.38    67.69      44.89      0.03        2.37       3.00       0.07
+18    encoder     demo      m4  approach  60    15   51.15     39.65     0.27       2.24   54.97    36.50    0.15      2.34    97.60      93.11      0.05        1.86       2.11       0.07
+19   attn-arm     demo      m4  approach  60    15  184.34    143.95     0.00       0.45  184.42   132.88    0.00      0.48   196.37     156.83      0.00        0.60       0.49       0.07
+20    occ-arm     demo      m4  approach  30    15   32.04     25.46     0.43       2.82   32.67    16.83    0.23      3.55    70.92      70.07      0.07        2.16       2.96       0.07
+21   occ-grip     demo      m4  approach  30    15   52.17     47.79     0.13       2.39   35.68    23.45    0.27      4.05   105.33     101.15      0.07        1.35       2.97       0.07
+22    encoder     demo      m4    last1s  30    15   45.27     31.57     0.27       2.36   38.99    31.46    0.20      2.63    86.38      77.20      0.00        1.78       2.22       0.07
+23   attn-arm     demo      m4    last1s  30    15  114.04     68.31     0.03       1.22  132.63    82.79    0.00      1.17   100.52      94.53      0.00        1.30       1.26       0.07
+24    occ-arm     demo      m4    last1s  30    15   29.20     19.21     0.37       2.64   35.16    24.47    0.23      3.03    60.95      53.24      0.10        2.15       2.86       0.07
+25   occ-grip     demo      m4    last1s  30    15   37.15     21.16     0.33       2.46   46.27    15.99    0.23      3.01    84.00      67.36      0.03        1.93       2.56       0.07
+26    encoder     miss  guided  approach   6     3   67.78     54.48     0.00       2.56   38.73    32.04    0.00      2.50    96.87     100.75      0.00        2.61       2.61       0.07
+27   attn-arm     miss  guided  approach   6     3   28.13     27.44     0.25       4.20   17.67    19.11    0.67      6.02    62.19      60.33      0.00        4.20       4.53       0.07
+28    occ-arm     miss  guided  approach   3     3   49.43     20.69     0.00       2.50   25.69    26.84    0.00      3.52    90.93      62.37      0.00        4.04       2.92       0.06
+29   occ-grip     miss  guided  approach   3     3   34.65     57.99     0.00       2.78   25.69    34.62    0.33      4.83    90.93      93.12      0.00        2.32       3.26       0.06
+30    encoder     miss  guided    last1s   9     3   29.79     33.52     0.33       3.12   29.49    29.62    0.33      2.98    68.75      63.87      0.00        2.62       2.96       0.06
+31   attn-arm     miss  guided    last1s   9     3   31.18     19.35     0.00       5.01   19.78    11.03    0.67      6.87    61.49      53.54      0.11        4.79       5.22       0.06
+32    occ-arm     miss  guided    last1s   3     3   23.50     23.77     0.50       3.96   35.57    27.62    0.33      3.40    60.57      45.87      0.00        3.54       3.76       0.06
+33   occ-grip     miss  guided    last1s   3     3   30.71     14.66     0.50       2.97   37.54    18.46    0.33      3.33    37.75      61.49      0.00        2.95       2.79       0.06
+34    encoder     miss     m13  approach  26     8   46.71     16.55     0.23       2.63   71.11    31.80    0.12      2.48   111.96      37.95      0.08        2.57       2.49       0.07
+35   attn-arm     miss     m13  approach  26     8  189.85    190.03     0.00       0.57  183.21   166.46    0.00      0.52   192.53     188.31      0.00        0.57       0.61       0.07
+36  attn-grip     miss     m13  approach  26     8  195.65    156.92     0.04       0.51  179.72   144.20    0.00      0.53   200.65     151.51      0.00        0.61       0.60       0.07
+37    occ-arm     miss     m13  approach  13     8   25.21      9.84     0.38       3.82   34.86    29.99    0.23      4.08    65.40      49.20      0.08        2.45       3.79       0.07
+38   occ-grip     miss     m13  approach  13     8   48.27     27.71     0.15       2.88   31.09    15.84    0.38      4.13    93.31      73.69      0.00        1.87       2.84       0.07
+39    encoder     miss     m13    last1s  39     8   49.43     71.60     0.26       2.40   58.18    59.25    0.10      2.67   133.08     122.99      0.10        1.61       2.26       0.06
+40   attn-arm     miss     m13    last1s  39     8  211.00    198.19     0.03       0.23  197.55   174.33    0.00      0.21   196.81     198.64      0.00        0.18       0.24       0.06
+41  attn-grip     miss     m13    last1s  39     8  204.01    178.68     0.03       0.31  188.16   159.96    0.00      0.23   208.77     181.70      0.00        0.32       0.39       0.06
+42    occ-arm     miss     m13    last1s  13     8   28.05     28.22     0.31       2.83   62.12    67.30    0.15      3.09    44.93      45.18      0.15        2.59       3.03       0.06
+43   occ-grip     miss     m13    last1s  13     8   28.05     19.73     0.08       2.69   13.06    13.63    0.62      3.81    62.29      57.80      0.08        2.48       2.95       0.06
+44    encoder     miss      m4  approach   6     3   96.14     15.45     0.25       2.00   94.86    40.58    0.00      1.30    53.39      52.17      0.17        2.41       1.95       0.07
+45   attn-arm     miss      m4  approach   6     3  154.92    115.19     0.00       0.73  160.44    78.28    0.17      0.63   142.42      96.98      0.00        0.67       0.73       0.07
+46    occ-arm     miss      m4  approach   3     3   49.43     26.99     0.00       2.22   25.69    14.92    0.00      4.47    90.93      63.55      0.00        1.39       2.95       0.06
+47   occ-grip     miss      m4  approach   3     3   34.65     41.44     0.00       2.28   25.69    23.00    0.33      5.34    90.93      82.70      0.00        1.41       3.20       0.06
+48    encoder     miss      m4    last1s   9     3  163.79     46.76     0.00       1.99  139.05    52.34    0.00      2.02   182.34      98.77      0.00        1.98       2.00       0.06
+49   attn-arm     miss      m4    last1s   9     3  110.50     76.26     0.00       1.40  154.46   104.13    0.00      1.32   103.01      52.56      0.00        1.42       1.39       0.06
+50    occ-arm     miss      m4    last1s   3     3   18.75      9.36     1.00       2.57   50.38    15.15    0.00      3.05    11.00      41.85      0.67        3.05       2.67       0.06
+51   occ-grip     miss      m4    last1s   3     3  107.49     78.12     0.00       2.33   37.54    75.81    0.00      5.62    97.00     138.66      0.00        1.78       2.43       0.06
+52    encoder  success  guided  approach  48     8   59.09     14.52     0.10       2.41   50.42    28.95    0.08      2.59    87.00      74.70      0.08        2.49       2.54       0.07
+53   attn-arm  success  guided  approach  48     8   52.57     39.36     0.23       3.56   85.99    68.87    0.29      3.88    20.67      31.55      0.54        5.58       4.36       0.07
+54    occ-arm  success  guided  approach  17     8   14.85     12.49     0.53       4.66   41.28    27.63    0.24      3.27    62.66      48.72      0.06        2.13       4.13       0.07
+55   occ-grip  success  guided  approach  17     8   45.18     36.73     0.24       2.96   33.43    21.41    0.00      4.27    93.44      88.67      0.00        1.80       3.48       0.07
+56    encoder  success  guided      hold  48     8   26.11     22.45     0.35       2.67   41.79    38.14    0.23      2.67    41.79      38.14      0.23        2.67       2.67       0.05
+57   attn-arm  success  guided      hold  48     8   34.39     28.13     0.26       5.65   38.04    48.29    0.15      5.77    38.04      48.29      0.15        5.77       5.50       0.05
+58    encoder  success  guided    last1s  48     8   30.96     10.87     0.21       2.76   39.75    30.80    0.40      3.09    69.77      53.64      0.10        2.44       2.70       0.07
+59   attn-arm  success  guided    last1s  48     8   28.67     20.79     0.38       4.92   28.30    35.08    0.40      5.66    54.20      43.49      0.29        5.14       4.97       0.07
+60    occ-arm  success  guided    last1s  16     8   11.83     10.74     0.62       4.01   31.31    32.44    0.31      3.68    60.57      43.56      0.00        3.04       3.74       0.07
+61   occ-grip  success  guided    last1s  16     8   24.89     21.59     0.50       3.30   18.21    22.14    0.56      4.37    71.75      68.97      0.06        2.33       3.23       0.07
+62    encoder  success  guided   release  16     8   74.63     12.61     0.14       2.81   61.37    38.18    0.12      2.61    58.22      64.44      0.12        2.65       2.76       0.04
+63   attn-arm  success  guided   release  16     8   62.42     23.48     0.29       8.23   58.11    65.41    0.31      7.39    56.02      58.12      0.31        7.41       7.98       0.04
+64    encoder  success     m13  approach  78    13   41.67     36.47     0.15       2.81   58.48    48.65    0.14      2.48    91.22      72.56      0.04        2.23       2.49       0.07
+65   attn-arm  success     m13  approach  78    13  163.51    126.54     0.06       0.62  179.90   128.44    0.00      0.53   146.96     116.87      0.00        0.57       0.61       0.07
+66  attn-grip  success     m13  approach  78    13  201.21    159.56     0.06       0.39  189.67   157.91    0.05      0.50   188.64     148.39      0.00        0.24       0.53       0.07
+67    occ-arm  success     m13  approach  27    13   25.68     15.00     0.41       3.32   38.77    28.87    0.26      4.08    62.88      55.54      0.11        2.23       3.27       0.07
+68   occ-grip  success     m13  approach  27    13   42.38     32.46     0.11       2.50   30.90    24.40    0.19      4.21    94.24      82.81      0.00        2.64       2.89       0.07
+69    encoder  success     m13      hold  78    13  169.53     97.83     0.22       3.06  158.38   104.94    0.12      2.62   158.38     104.94      0.12        2.62       2.94       0.05
+70   attn-arm  success     m13      hold  78    13  204.36    128.93     0.14       1.23  206.25   135.18    0.05      1.22   206.25     135.18      0.05        1.22       1.20       0.05
+71  attn-grip  success     m13      hold  78    13  163.60    119.16     0.08       1.29  170.45   127.47    0.01      1.46   170.45     127.47      0.01        1.46       1.28       0.05
+72    encoder  success     m13    last1s  78    13   42.73     50.04     0.12       3.03   55.04    40.66    0.06      2.92   119.22     102.40      0.06        1.74       2.65       0.06
+73   attn-arm  success     m13    last1s  78    13  190.72    150.97     0.00       0.24  185.71   138.71    0.00      0.16   199.65     152.22      0.00        0.32       0.26       0.06
+74  attn-grip  success     m13    last1s  78    13  182.92    135.94     0.01       0.30  179.92   123.74    0.00      0.20   186.67     140.26      0.01        0.46       0.40       0.06
+75    occ-arm  success     m13    last1s  26    13   36.97     22.22     0.15       2.65   68.34    44.74    0.04      2.68    63.43      35.45      0.12        2.32       2.73       0.06
+76   occ-grip  success     m13    last1s  26    13   44.32     20.09     0.31       2.68   57.23    42.92    0.23      2.89    59.08      43.38      0.12        2.43       2.67       0.06
+77    encoder  success     m13   release  26    13   88.49     82.00     0.00       2.20  112.57   115.20    0.04       NaN   111.04     116.51      0.04         NaN       2.04       0.03
+78   attn-arm  success     m13   release  26    13  199.43    168.06     0.00       0.11  246.16   207.13    0.00       NaN   241.40     208.14      0.00         NaN       0.11       0.03
+79  attn-grip  success     m13   release  26    13  208.17    191.25     0.00       0.15  250.26   231.58    0.00       NaN   251.38     225.36      0.00         NaN       0.15       0.03
+80    encoder  success      m4  approach  48     8   48.55     31.66     0.27       2.30   64.46    53.88    0.04      2.04    90.37      72.17      0.08        1.65       2.09       0.07
+81   attn-arm  success      m4  approach  48     8  126.10    126.85     0.00       0.48  139.53   113.82    0.00      0.65   171.00     150.71      0.00        0.57       0.57       0.07
+82    occ-arm  success      m4  approach  17     8   49.19     44.24     0.18       2.71   33.43    46.21    0.18      3.41    88.73      80.29      0.18        2.76       3.22       0.07
+83   occ-grip  success      m4  approach  17     8   44.10     36.22     0.29       2.87   35.65    26.81    0.00      4.42    92.81      96.76      0.00        1.89       3.19       0.07
+84    encoder  success      m4      hold  48     8   36.65     26.34     0.35       2.44   59.05    39.42    0.15      2.33    59.05      39.42      0.15        2.33       2.36       0.05
+85   attn-arm  success      m4      hold  48     8   69.72     44.67     0.00       1.97   91.25    52.86    0.00      1.97    91.25      52.86      0.00        1.97       1.96       0.05
+86    encoder  success      m4    last1s  48     8   26.77     37.43     0.50       2.48   35.40    39.54    0.31      2.83    92.63      96.91      0.00        1.54       2.22       0.07
+87   attn-arm  success      m4    last1s  48     8  108.92     54.51     0.00       1.15  107.44    57.64    0.00      1.18    83.47      56.34      0.02        1.39       1.18       0.07
+88    occ-arm  success      m4    last1s  16     8   42.16     27.18     0.25       2.33   60.53    60.28    0.12      2.16    48.15      16.11      0.19        2.22       2.42       0.07
+89   occ-grip  success      m4    last1s  16     8   45.04     18.29     0.25       2.79   47.71    16.28    0.38      3.74    94.30      56.76      0.12        2.42       2.89       0.07
+90    encoder  success      m4   release  16     8   54.24     54.06     0.14       2.97   86.37    81.53    0.12      2.24    81.41      87.96      0.00        2.40       2.37       0.04
+91   attn-arm  success      m4   release  16     8  243.91    239.48     0.00       0.14  260.32   251.49    0.00      0.34   248.50     254.32      0.00        0.39       0.37       0.04
+
+correlation over all success frames approach+last1s of peak vs target; within-run change
+m4 encoder open within-run corr peak x 0.31 y -0.37 centroid x 0.28 y -0.65
+m4 encoder own within-run corr peak x -0.22 y -0.14 centroid x -0.27 y -0.01
+m4 attn-arm open within-run corr peak x 0.46 y 0.49 centroid x 0.36 y 0.62
+m4 attn-arm own within-run corr peak x 0.16 y -0.11 centroid x 0.52 y 0.03
+m13 encoder open within-run corr peak x -0.28 y 0.01 centroid x -0.26 y -0.09
+m13 encoder own within-run corr peak x -0.48 y 0.01 centroid x -0.36 y 0.01
+m13 attn-arm open within-run corr peak x 0.01 y -0.12 centroid x 0.20 y -0.15
+m13 attn-arm own within-run corr peak x -0.10 y -0.08 centroid x 0.43 y -0.11
+guided encoder open within-run corr peak x 0.19 y 0.09 centroid x 0.02 y -0.54
+guided encoder own within-run corr peak x 0.30 y 0.45 centroid x -0.10 y 0.19
+guided attn-arm open within-run corr peak x -0.26 y -0.21 centroid x -0.25 y 0.09
+guided attn-arm own within-run corr peak x -0.08 y -0.08 centroid x -0.01 y 0.36
+
+best of 8 heads: chosen on half the runs, tested on the other half (share of peaks within 24 px minus fixed point share)
+m4 open head 5 in24 test 0.22 fixed cell 0.76 all heads [0.   0.04 0.   0.   0.05 0.22 0.06 0.  ]
+m4 own head 5 in24 test 0.06 fixed cell 0.57 all heads [0.   0.   0.   0.   0.   0.06 0.03 0.  ]
+m13 open head 7 in24 test 0.13 fixed cell 0.65 all heads [0.   0.   0.06 0.02 0.   0.02 0.09 0.14]
+m13 own head 7 in24 test 0.04 fixed cell 0.49 all heads [0.   0.   0.   0.01 0.   0.   0.   0.04]
+guided open head 6 in24 test 0.36 fixed cell 0.74 all heads [0.32 0.35 0.01 0.   0.2  0.31 0.41 0.07]
+guided own head 4 in24 test 0.35 fixed cell 0.52 all heads [0.34 0.31 0.09 0.03 0.39 0.3  0.31 0.18]
+
+occlusion effect by target (median px of hand / mm of gripper), cells with >30% cover vs rest
+demo guided L 30 hand: open 4.1 own 2.3 other 1.3 elsewhere median 0.1 max 2.2 | gripper mm: 1.91 1.22 1.15 0.09 2.35
+demo guided R 30 hand: open 2.9 own 2.2 other 1.7 elsewhere median 0.2 max 2.1 | gripper mm: 0.93 1.21 0.43 0.05 0.88
+demo m13 L 30 hand: open 5.5 own 2.7 other 2.6 elsewhere median 0.2 max 3.3 | gripper mm: 1.91 1.40 1.12 0.10 2.48
+demo m13 R 30 hand: open 2.6 own 2.4 other 1.6 elsewhere median 0.3 max 2.6 | gripper mm: 1.17 1.13 0.51 0.08 1.03
+demo m4 L 30 hand: open 3.0 own 2.2 other 1.4 elsewhere median 0.2 max 1.7 | gripper mm: 1.79 1.40 0.75 0.07 2.13
+demo m4 R 30 hand: open 1.8 own 1.7 other 1.2 elsewhere median 0.2 max 1.6 | gripper mm: 1.15 1.20 0.34 0.06 0.84
+miss guided R 6 hand: open 2.4 own 3.6 other 2.7 elsewhere median 0.2 max 1.6 | gripper mm: 0.81 0.55 0.50 0.06 0.53
+miss m13 L 12 hand: open 8.8 own 5.0 other 3.3 elsewhere median 0.3 max 3.6 | gripper mm: 1.29 1.38 1.04 0.11 1.37
+miss m13 R 14 hand: open 2.5 own 2.4 other 2.2 elsewhere median 0.3 max 2.2 | gripper mm: 1.18 1.13 0.82 0.10 0.81
+miss m4 R 6 hand: open 2.9 own 2.7 other 2.7 elsewhere median 0.2 max 1.8 | gripper mm: 1.05 1.07 0.28 0.04 0.68
+success guided L 16 hand: open 5.2 own 4.4 other 1.6 elsewhere median 0.2 max 2.2 | gripper mm: 1.67 1.45 0.67 0.05 0.96
+success guided R 17 hand: open 2.4 own 2.3 other 1.7 elsewhere median 0.1 max 1.4 | gripper mm: 0.69 0.67 0.34 0.04 0.57
+success m13 L 26 hand: open 5.3 own 3.5 other 3.0 elsewhere median 0.3 max 3.5 | gripper mm: 1.61 1.61 1.00 0.12 1.82
+success m13 R 27 hand: open 3.0 own 2.5 other 2.2 elsewhere median 0.3 max 2.5 | gripper mm: 0.83 0.76 0.67 0.08 0.70
+success m4 L 16 hand: open 2.8 own 1.9 other 3.3 elsewhere median 0.2 max 2.3 | gripper mm: 1.60 1.27 0.55 0.05 0.70
+success m4 R 17 hand: open 1.5 own 1.5 other 0.5 elsewhere median 0.1 max 1.1 | gripper mm: 0.52 0.69 0.25 0.04 0.51
+
+success vs first miss, same offsets (AUC of near lift / opening lift, m13)
+m4 encoder R success 8 median 2.25 miss 2 2.05 AUC 0.75
+m4 attn R success 8 median 1.28 miss 2 1.24 AUC 0.62
+m4 occ R success 8 median 2.35 miss 2 2.39 AUC 0.38
+m13 encoder L success 13 median 2.87 miss 6 2.53 AUC 0.71
+m13 encoder R success 13 median 3.42 miss 7 2.37 AUC 0.60
+m13 attn L success 13 median 0.52 miss 6 0.56 AUC 0.47
+m13 attn R success 13 median 0.21 miss 7 0.22 AUC 0.37
+m13 occ L success 13 median 3.26 miss 6 5.02 AUC 0.21
+m13 occ R success 13 median 2.54 miss 7 2.97 AUC 0.41

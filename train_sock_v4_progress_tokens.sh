@@ -22,7 +22,7 @@ args=(
     --tactile_aug p=0.8,gain=1:1,taxel_sd=0,offset_scale=1.5 --scene_shift default
     --tactile_empty_pattern log/tactile_empty_pattern/both.npz
 )
-script=src/imitate_episodes.py
+script=${SCRIPT:-src/imitate_episodes.py}
 if [[ $tokens != none ]]; then script=src/train_progress_tokens.py; args+=(--residual_tactile "$tokens"); fi
 export PROGRESS_TOKEN_DROP=${PROGRESS_TOKEN_DROP:-0.3} MPLBACKEND=Agg OMP_NUM_THREADS=4 MKL_NUM_THREADS=4
 echo "$(date '+%F %T') start ($epochs epochs)"

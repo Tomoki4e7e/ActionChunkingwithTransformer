@@ -1,0 +1,71 @@
+== arm motion on 40 unseen demos (12-23 17:14); deg; frames = frames per arm; ratio = planned/recorded path length; cos over moving frames (recorded ≥ 1 deg at the horizon); along < 0 = behind the recorded path
+              frames  arm_err  hold_still  ratio_pooled  ratio_med  cos_med  moving  along_abs  along    off
+model  stage                                                                                                
+off16k pre      1026    3.057       2.304         1.298      1.321    0.513    1990      1.849 -1.293  2.803
+       one       570    5.260       2.225         2.244      2.276    0.278    1064      2.527 -1.387  5.256
+       two       932    7.083       3.860         1.777      1.880    0.366    1860      4.109 -2.298  6.663
+       after      75    3.508       2.396         1.597      1.720    0.554     124      1.900 -1.141  3.472
+m4     pre      1026    3.120       2.304         1.272      1.318    0.484    1990      1.971 -1.447  2.786
+       one       570    5.229       2.225         2.222      2.204    0.257    1064      2.481 -1.497  5.229
+       two       932    7.007       3.860         1.770      1.853    0.369    1860      4.020 -2.173  6.586
+       after      75    3.444       2.396         1.498      1.445    0.510     124      2.050 -1.359  3.288
+m13    pre      1026    2.868       2.304         1.159      1.170    0.505    1990      1.907 -1.454  2.510
+       one       570    3.255       2.225         1.390      1.376    0.438    1064      1.960 -1.459  2.996
+       two       932    4.190       3.860         1.128      1.155    0.614    1860      3.092 -2.131  3.499
+       after      75    3.305       2.396         1.360      1.282    0.494     124      2.118 -1.459  2.945
+-- holding arm, demos: wrong stop = planned 20-step change < 1 deg while recorded ≥ 2 deg (rate over demo_moves); demo_stop_rate = recorded < 1 deg
+        holding_frames  demo_moves  wrong_stops  wrong_stop_rate  demo_stop_rate
+model                                                                           
+off16k          2434.0      1944.0          0.0            0.000           0.076
+m4              2434.0      1944.0          0.0            0.000           0.076
+m13             2434.0      1944.0          6.0            0.003           0.076
+-- 58 firm real grasps (12-23), k = 6..60: planned 20-step change of that arm < 1 deg
+        frames  closes  stop_rate  plan20_med
+model                                        
+off16k   406.0    58.0      0.000       4.756
+m4       406.0    58.0      0.007       4.690
+m13      406.0    58.0      0.044       3.276
+-- stop rate by k
+k         6     10    15    20    30    45    60
+model                                           
+off16k  0.00  0.00  0.00  0.00  0.00  0.00  0.00
+m4      0.00  0.00  0.00  0.00  0.00  0.00  0.05
+m13     0.07  0.03  0.05  0.05  0.07  0.03  0.00
+== arm motion on 40 unseen demos (12-23 21:03); deg; frames = frames per arm; ratio = planned/recorded path length; cos over moving frames (recorded ≥ 1 deg at the horizon); along < 0 = behind the recorded path
+             frames  arm_err  hold_still  ratio_pooled  ratio_med  cos_med  moving  along_abs  along    off
+model stage                                                                                                
+m12b  pre      1026    3.487       2.304         1.373      1.496    0.418    1990      2.116 -1.573  3.155
+      one       570    4.409       2.225         1.982      1.888    0.436    1064      2.069 -1.073  4.422
+      two       932    5.399       3.860         1.403      1.442    0.482    1860      3.480 -2.128  4.832
+      after      75    3.952       2.396         1.695      1.732    0.419     124      2.298 -1.461  3.780
+-- holding arm, demos: wrong stop = planned 20-step change < 1 deg while recorded ≥ 2 deg (rate over demo_moves); demo_stop_rate = recorded < 1 deg
+       holding_frames  demo_moves  wrong_stops  wrong_stop_rate  demo_stop_rate
+model                                                                          
+m12b           2434.0      1944.0          0.0              0.0           0.076
+-- 58 firm real grasps (12-23), k = 6..60: planned 20-step change of that arm < 1 deg
+       frames  closes  stop_rate  plan20_med
+model                                       
+m12b    406.0    58.0      0.025         3.5
+-- stop rate by k
+k        6    10    15    20    30   45   60
+model                                       
+m12b   0.02  0.0  0.03  0.09  0.03  0.0  0.0
+== arm motion on 40 unseen demos (12-24 00:40); deg; frames = frames per arm; ratio = planned/recorded path length; cos over moving frames (recorded ≥ 1 deg at the horizon); along < 0 = behind the recorded path
+             frames  arm_err  hold_still  ratio_pooled  ratio_med  cos_med  moving  along_abs  along    off
+model stage                                                                                                
+m14   pre      1026    3.131       2.304         1.278      1.350    0.492    1990      1.961 -1.424  2.808
+      one       570    5.359       2.225         2.258      2.274    0.250    1064      2.564 -1.525  5.335
+      two       932    6.988       3.860         1.764      1.864    0.367    1860      4.021 -2.240  6.589
+      after      75    3.550       2.396         1.549      1.547    0.528     124      2.072 -1.331  3.387
+-- holding arm, demos: wrong stop = planned 20-step change < 1 deg while recorded ≥ 2 deg (rate over demo_moves); demo_stop_rate = recorded < 1 deg
+       holding_frames  demo_moves  wrong_stops  wrong_stop_rate  demo_stop_rate
+model                                                                          
+m14            2434.0      1944.0          0.0              0.0           0.076
+-- 58 firm real grasps (12-23), k = 6..60: planned 20-step change of that arm < 1 deg
+       frames  closes  stop_rate  plan20_med
+model                                       
+m14     406.0    58.0        0.0       4.713
+-- stop rate by k
+k       6    10   15   20   30   45   60
+model                                   
+m14    0.0  0.0  0.0  0.0  0.0  0.0  0.0

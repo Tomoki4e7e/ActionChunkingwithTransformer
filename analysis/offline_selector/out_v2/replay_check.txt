@@ -1,0 +1,2 @@
+eval_m4bin_normal_10cm_02 same choice, min / mean over 98 rules 1.0 1.0 worst LOS|0|1|0
+eval_m13r2bin_normal_10cm_03 same choice, min / mean over 98 rules 1.0 1.0 worst LOS|0|1|0

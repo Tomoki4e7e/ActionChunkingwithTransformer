@@ -1,0 +1,3 @@
+robot misses n 67: best plan >= 3 px nearer 30, expected for a target in a random direction 18.5
+only misses with err0 >= 3 px (n 59): 30 vs chance 18.5
+demo regrasps (joints): best plan nearer to the human pose than staying 7/18, plans before the hand opens 5/14, by >= 30 % 4 and 3; episodes 12

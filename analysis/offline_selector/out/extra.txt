@@ -1,0 +1,4 @@
+all misses 257 opened again 163 closed again 135 next close = grasp 21 any later grasp 34 | runs 102 dressed 21
+first misses 99 opened again 63 closed again 58 next close = grasp 13 any later grasp 20 | runs 74 dressed 2
+time closed on nothing before opening, steps 10/50/90 % [ 10.   54.  184.8]
+④ plain runs: max difference avg candidate vs executed command (deg) 0.0019602643

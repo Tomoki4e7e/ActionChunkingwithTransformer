@@ -1,0 +1,14 @@
+(i) m13: planned width, mean of steps 0-4 (mm), median over closes; [share with step 0 > 35 mm]
+src           demo  robot_firm  robot_miss  demo >35  robot_firm >35  robot_miss >35
+var                                                                                 
+base           9.2        30.2        43.4      0.16            0.76            0.96
+width_open     5.4        18.0        38.8      0.09            0.40            0.88
+width_half     6.7        24.5        42.7      0.11            0.60            0.96
+width_closed   9.9        32.0        43.7      0.18            0.80            1.00
+image_c-10    16.6        34.4        45.7      0.29            0.87            1.00
+image_c+5      8.5        22.3        34.0      0.12            0.31            0.72
+touch_open    31.1        39.8        49.1      0.81            0.96            1.00
+touch_c+10    -0.2         3.4        49.3      0.14            0.04            1.00
+arm_c-10       9.4        30.6        43.3      0.16            0.76            0.96
+n closes: {'demo': 80, 'robot_firm': 45, 'robot_miss': 25}  observed width at c (mm, median): {'demo': 3.1, 'robot_firm': 5.0, 'robot_miss': 5.0}
+7 s

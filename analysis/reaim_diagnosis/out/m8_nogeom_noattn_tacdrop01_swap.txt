@@ -1,0 +1,16 @@
+                                n  opens  back_if_open  back_ge_03
+side label variant                                                
+L    empty recorded            10    0.0           NaN         0.0
+           touch of the other  10    0.0           NaN         0.0
+           image of the other  10    0.0           NaN         0.0
+     grasp recorded            38    0.0           NaN         0.0
+           touch of the other  38    0.0           NaN         0.0
+           image of the other  38    0.0           NaN         0.0
+R    grasp recorded            24    0.0           NaN         0.0
+           touch of the other  24    0.0           NaN         0.0
+           image of the other  24    0.0           NaN         0.0
+     empty recorded            16    0.0           NaN         0.0
+           touch of the other  16    0.0           NaN         0.0
+           image of the other  16    0.0           NaN         0.0
+back = largest planned move toward the pose 1.5 s before the close (1 = all the way) AFTER the planned opening, one plan 0.6 s after the close; back_ge_03 = share of all plans that open and move back >= 0.3
+swap peak 1.65 GB

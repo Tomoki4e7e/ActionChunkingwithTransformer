@@ -1,0 +1,14 @@
+seed 0: arm 4.009 deg, transition bal. acc. 0.690
+seed 1: arm 3.980 deg, transition bal. acc. 0.675
+seed 2: arm 3.986 deg, transition bal. acc. 0.678
+L_arm: eta2 0.212, null95 0.057
+R_arm: eta2 0.189, null95 0.065
+L_grip: eta2 0.182, null95 0.036
+R_grip: eta2 0.082, null95 0.018
+seeds 0-1: median r 0.905 (20 pairs)
+seeds 0-2: median r 0.903 (20 pairs)
+seeds 1-2: median r 0.906 (20 pairs)
+L_arm mean weights image 0.46 joints 0.14 torque 0.15 ltouch 0.14 rtouch 0.11
+R_arm mean weights image 0.47 joints 0.15 torque 0.13 ltouch 0.13 rtouch 0.11
+L_grip mean weights image 0.37 joints 0.20 torque 0.17 ltouch 0.16 rtouch 0.11
+R_grip mean weights image 0.29 joints 0.17 torque 0.18 ltouch 0.22 rtouch 0.13

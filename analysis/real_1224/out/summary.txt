@@ -1,0 +1,32 @@
+dressed all 33/50 (66% [51%, 79%]) | without the 2 stalled 31/48 (65% [49%, 78%]) | low-confidence dressed as not 31
+5.0 6/10 (60% [26%, 88%]) {'dressed': 6, 'left_only': 2, 'fail': 1, 'both_held': 1} first miss L 1 R 3
+7.5 9/10 (90% [55%, 100%]) {'dressed': 9, 'left_only': 1} first miss L 0 R 1
+10.0 6/10 (60% [26%, 88%]) {'dressed': 6, 'left_only': 3, 'both_held': 1} first miss L 0 R 6
+12.5 5/10 (50% [19%, 81%]) {'dressed': 5, 'left_only': 3, 'both_held': 1, 'fail': 1} first miss L 3 R 10
+15.0 7/10 (70% [35%, 93%]) {'dressed': 7, 'left_only': 2, 'both_held': 1} first miss L 0 R 1
+first L miss 4/50 (8% [2%, 19%]) dressed after it 2/4 (50% [7%, 93%]) | no miss 31/46 (67% [52%, 80%])
+first R miss 21/50 (42% [28%, 57%]) dressed after it 9/21 (43% [22%, 66%]) | no miss 24/29 (83% [64%, 94%])
+any first miss: dressed 9/21 (43% [22%, 66%]) none: 24/29 (83% [64%, 94%])
+first misses reopened 24/25 (96% [80%, 100%]) delay {'min': 9.0, '50%': 13.0, 'max': 65.0}
+all empty closes (>= 60 steps left) reopened 262 / 265 within 20 233
+after a first miss, L : a hold >= 60 steps later in the run 2/4 close number of it (negative = never, closes made) [2, 7, -28, -8]
+  re-closes 58 grasp held>=60 7 grasp any 8
+after a first miss, R : a hold >= 60 steps later in the run 12/21 close number of it (negative = never, closes made) [2, -27, -18, 12, 9, -24, 3, -6, 9, 10, 2, 3, 2, -10, 18, 14, -24, -1, 2, -3, -3]
+  re-closes 230 grasp held>=60 14 grasp any 21
+L first firm n 46 measured 46 offset err median 3.8 px, >12 px 1, dx -0.4 dy -2.2
+L first miss n 4 measured 4 offset err median 2.7 px, >12 px 0, dx -0.2 dy -2.6
+L later miss n 50 measured 45 offset err median 5.5 px, >12 px 6, dx 0.9 dy 2.0
+L later firm n 7 measured 7 offset err median 3.3 px, >12 px 0, dx 0.5 dy 3.1
+R first firm n 27 measured 27 offset err median 6.2 px, >12 px 2, dx -2.5 dy 1.7
+R first miss n 21 measured 20 offset err median 2.8 px, >12 px 1, dx 0.5 dy -1.1
+R later miss n 207 measured 204 offset err median 8.4 px, >12 px 53, dx 3.9 dy -4.5
+R later firm n 14 measured 14 offset err median 3.9 px, >12 px 1, dx 0.6 dy 0.1
+first right close by position: dx,dy,hand x,hand y,opening y
+       ex   ey     hx    hy  openy
+pos                               
+5.0  -4.6 -5.2  176.1  61.2   51.7
+7.5  -4.4  3.6  172.1  59.3   39.8
+10.0 -1.2  2.4  171.2  49.3   28.4
+12.5  0.9 -1.4  175.0  39.0   23.0
+15.0  2.4 -2.0  175.6  35.3   20.6
+order within position {'1-5': '19/25 (76% [55%, 91%])', '6-10': '14/25 (56% [35%, 76%])'}

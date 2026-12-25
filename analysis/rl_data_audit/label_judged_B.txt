@@ -1,0 +1,82 @@
+B01|dressed|high|
+B02|dressed|high|
+B03|dressed|high|
+B04|right_only|high|edge rises a little on the right late
+B05|right_only|high|edge raised slightly on the right at the end
+B06|dressed|high|
+B07|fail|high|
+B08|fail|high|stops early, hands never arrive
+B09|fail|high|
+B10|left_only|low|left pulls, right leaves early, edge ends high with folds
+B11|dressed|high|
+B12|fail|high|
+B13|dressed|high|
+B14|left_only|high|
+B15|fail|high|
+B16|both_held|high|both hold, no pull
+B17|left_only|high|sock pulled off the foot
+B18|left_only|high|
+B19|dressed|high|
+B20|left_only|high|
+B21|dressed|high|
+B22|fail|high|edge static
+B23|both_held|low|both hold, edge near the picture top, never released
+B24|right_only|high|slight raise then slip
+B25|left_only|high|
+B26|fail|high|
+B27|dressed|high|
+B28|both_held|high|pulled up, sprang back below the heel
+B29|dressed|high|
+B30|both_held|high|static
+B31|both_held|high|static
+B32|fail|high|
+B33|right_only|high|
+B34|fail|high|
+B35|left_only|high|slips back
+B36|dressed|high|
+B37|right_only|high|
+B38|dressed|high|
+B39|dressed|high|
+B40|left_only|low|left pulls, right hand away from the sock, edge ends high
+B41|right_only|high|
+B42|dressed|low|edge beyond the picture top, springs back slanted
+B43|dressed|high|
+B44|fail|high|static
+B45|dressed|high|
+B46|both_held|high|static
+B47|dressed|high|
+B48|left_only|high|sock pulled off the foot
+B49|left_only|high|slips back
+B50|dressed|high|
+B51|unclear|low|both hold with the edge at the picture top, never released
+B52|dressed|high|
+B53|fail|high|static
+B54|left_only|high|sock pulled off the foot
+B55|dressed|high|
+B56|left_only|high|
+B57|right_only|low|left alone pulls first, right alone in the second round; never together
+B58|fail|high|almost static
+B59|dressed|high|
+B60|fail|high|
+B61|fail|high|
+B62|dressed|low|both pull the edge beyond the picture top, never released
+B63|dressed|high|
+B64|right_only|high|
+B65|dressed|low|edge beyond the top, springs back to about 20 px
+B66|fail|high|static
+B67|fail|high|
+B68|dressed|high|
+B69|left_only|high|
+B70|fail|high|
+B71|dressed|high|
+B72|right_only|high|
+B73|dressed|high|
+B74|dressed|high|
+B75|fail|high|
+B76|left_only|high|
+B77|dressed|high|
+B78|fail|high|static
+B79|dressed|high|
+B80|left_only|high|
+B81|dressed|high|
+B82|dressed|low|edge beyond the top, springs back to about 13 px

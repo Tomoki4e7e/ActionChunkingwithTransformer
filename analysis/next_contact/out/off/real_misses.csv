@@ -1,0 +1,79 @@
+run,side,predictor,cos,move,need
+eval_off16kbin_missL_10cm_01,L,image+pose,-0.6719,8.524,5.641
+eval_off16kbin_missL_10cm_01,L,pose only,-0.4547,4.838,5.641
+eval_off16kbin_missL_10cm_01,L,④ plan end,0.8514,6.469,5.641
+eval_off16kbin_missL_10cm_02,L,image+pose,-0.4852,10.73,7.553
+eval_off16kbin_missL_10cm_02,L,pose only,-0.4315,4.423,7.553
+eval_off16kbin_missL_10cm_02,L,④ plan end,0.1527,4.652,7.553
+eval_off16kbin_missL_10cm_02,R,image+pose,-0.8379,14.88,7.925
+eval_off16kbin_missL_10cm_02,R,pose only,-0.5693,10.15,7.925
+eval_off16kbin_missL_10cm_02,R,④ plan end,-0.2935,22.06,7.925
+eval_off16kbin_missL_10cm_03,L,image+pose,0.9912,11.62,1.278
+eval_off16kbin_missL_10cm_03,L,pose only,0.631,5.633,1.278
+eval_off16kbin_missL_10cm_03,L,④ plan end,-0.915,10.59,1.278
+eval_off16kbin_missL_5cm_01,L,image+pose,-0.9765,13.56,13.33
+eval_off16kbin_missL_5cm_01,L,pose only,-0.9878,8.528,13.33
+eval_off16kbin_missL_5cm_01,L,④ plan end,0.0495,21.76,13.33
+eval_off16kbin_missL_5cm_02,R,image+pose,-0.9908,12.35,11.23
+eval_off16kbin_missL_5cm_02,R,pose only,-0.998,18.48,11.23
+eval_off16kbin_missL_5cm_02,R,④ plan end,0.006685,24.03,11.23
+eval_off16kbin_missL_5cm_03,L,image+pose,-0.9916,10.61,14.1
+eval_off16kbin_missL_5cm_03,L,pose only,-0.965,8.337,14.1
+eval_off16kbin_missL_5cm_03,L,④ plan end,0.5654,11.09,14.1
+eval_off16kbin_missL_7.5cm_01,L,image+pose,-0.769,14.27,7.823
+eval_off16kbin_missL_7.5cm_01,L,pose only,-0.3051,9.639,7.823
+eval_off16kbin_missL_7.5cm_01,L,④ plan end,-0.4177,12.77,7.823
+eval_off16kbin_missL_7.5cm_03,L,image+pose,-0.8166,9.156,9.941
+eval_off16kbin_missL_7.5cm_03,L,pose only,-0.9992,6.731,9.941
+eval_off16kbin_missL_7.5cm_03,L,④ plan end,0.5628,13.89,9.941
+eval_off16kbin_missR_10cm_01,R,image+pose,-0.6365,14.17,20.36
+eval_off16kbin_missR_10cm_01,R,pose only,-0.07838,13.76,20.36
+eval_off16kbin_missR_10cm_01,R,④ plan end,-0.9972,32.14,20.36
+eval_off16kbin_missR_10cm_02,R,image+pose,-0.5821,12,14.53
+eval_off16kbin_missR_10cm_02,R,pose only,-0.2793,12.52,14.53
+eval_off16kbin_missR_10cm_02,R,④ plan end,-0.9939,28.32,14.53
+eval_off16kbin_missR_10cm_03,R,image+pose,-0.04173,10.6,17.13
+eval_off16kbin_missR_10cm_03,R,pose only,0.175,7.717,17.13
+eval_off16kbin_missR_10cm_03,R,④ plan end,-0.9716,15.76,17.13
+eval_off16kbin_missR_5cm_01,R,image+pose,0.1066,11.14,12.25
+eval_off16kbin_missR_5cm_01,R,pose only,-0.04336,9.947,12.25
+eval_off16kbin_missR_5cm_01,R,④ plan end,-0.9725,19.44,12.25
+eval_off16kbin_missR_5cm_02,R,image+pose,0.07581,8.187,15.9
+eval_off16kbin_missR_5cm_02,R,pose only,0.05064,12.36,15.9
+eval_off16kbin_missR_5cm_02,R,④ plan end,-0.9791,22.93,15.9
+eval_off16kbin_missR_5cm_04,R,image+pose,0.2572,9.77,14.21
+eval_off16kbin_missR_5cm_04,R,pose only,0.8052,11.53,14.21
+eval_off16kbin_missR_5cm_04,R,④ plan end,-0.9999,22.31,14.21
+eval_off16kbin_missR_7.5cm_01,R,image+pose,-0.5668,11.64,22.84
+eval_off16kbin_missR_7.5cm_01,R,pose only,-0.312,12.77,22.84
+eval_off16kbin_missR_7.5cm_01,R,④ plan end,-0.9449,37.52,22.84
+eval_off16kbin_missR_7.5cm_02,R,image+pose,-0.5051,9.42,22.52
+eval_off16kbin_missR_7.5cm_02,R,pose only,-0.1963,12.33,22.52
+eval_off16kbin_missR_7.5cm_02,R,④ plan end,-0.9831,42.83,22.52
+eval_off16kbin_missR_7.5cm_03,R,image+pose,-0.5377,10.28,25.02
+eval_off16kbin_missR_7.5cm_03,R,pose only,-0.04765,9.06,25.02
+eval_off16kbin_missR_7.5cm_03,R,④ plan end,-0.9997,24.58,25.02
+eval_off16kbin_normal_12.5cm_03,R,image+pose,-0.9524,9.278,9.349
+eval_off16kbin_normal_12.5cm_03,R,pose only,-0.8929,7.693,9.349
+eval_off16kbin_normal_12.5cm_03,R,④ plan end,-0.8098,13.32,9.349
+eval_off16kbin_normal_15cm_03,R,image+pose,-0.9292,9.878,3.663
+eval_off16kbin_normal_15cm_03,R,pose only,-0.8203,5.746,3.663
+eval_off16kbin_normal_15cm_03,R,④ plan end,-0.5637,6.008,3.663
+eval_off16kbin_normal_15cm_04,L,image+pose,0.9699,9.639,7.415
+eval_off16kbin_normal_15cm_04,L,pose only,0.9874,8.937,7.415
+eval_off16kbin_normal_15cm_04,L,④ plan end,-0.8747,6.796,7.415
+eval_off16kr1bin_missL_10cm_02,R,image+pose,-0.9186,7.751,3.816
+eval_off16kr1bin_missL_10cm_02,R,pose only,-0.4821,7.625,3.816
+eval_off16kr1bin_missL_10cm_02,R,④ plan end,-0.577,21.26,3.816
+eval_off16kr1bin_missL_10cm_03,L,image+pose,-0.4296,7.657,6.533
+eval_off16kr1bin_missL_10cm_03,L,pose only,-0.757,5.504,6.533
+eval_off16kr1bin_missL_10cm_03,L,④ plan end,-0.3063,4.451,6.533
+eval_off16kr2bin_missL_10cm_01,R,image+pose,-0.877,10.35,3.257
+eval_off16kr2bin_missL_10cm_01,R,pose only,-0.9656,8.514,3.257
+eval_off16kr2bin_missL_10cm_01,R,④ plan end,0.8072,17.94,3.257
+eval_off16kr2bin_missL_10cm_02,L,image+pose,-0.4592,7.779,7.667
+eval_off16kr2bin_missL_10cm_02,L,pose only,-0.7209,5.184,7.667
+eval_off16kr2bin_missL_10cm_02,L,④ plan end,-0.2452,3.542,7.667
+eval_off16kr2bin_missL_10cm_04,R,image+pose,-0.2785,7.337,4.665
+eval_off16kr2bin_missL_10cm_04,R,pose only,0.2157,7.403,4.665
+eval_off16kr2bin_missL_10cm_04,R,④ plan end,-0.9958,24.04,4.665

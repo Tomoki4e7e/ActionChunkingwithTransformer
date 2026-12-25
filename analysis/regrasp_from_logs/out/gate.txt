@@ -1,0 +1,26 @@
+                                         run   pos    new  reopen  close  open         dx   n  steps
+0               eval_m13r2bin_normal_10cm_01  10.0  False     444    642   764  32.904694   3    198
+1               eval_m13r2bin_normal_15cm_01  15.0  False     758    938  1006  10.246830   4    180
+2            eval_m4r2bin_m4r2_trial_10cm_02  10.0   True     178    203   353   1.429345   2     25
+3            eval_m4r2bin_m4r2_trial_10cm_08  10.0   True     616    644   837  19.516542  12     28
+4            eval_m4r2bin_m4r2_trial_10cm_09  10.0   True     460    488   644  28.189156   9     28
+5          eval_m4r2bin_m4r2_trial_12.5cm_01  12.5   True     250    269   502 -10.060280   3     19
+6          eval_m4r2bin_m4r2_trial_12.5cm_03  12.5   True     539    654  1200  -2.180151   9    115
+7          eval_m4r2bin_m4r2_trial_12.5cm_04  12.5   True     744    780  1060  -3.940376  10     36
+8          eval_m4r2bin_m4r2_trial_12.5cm_05  12.5   True     180    205   288  -8.456058   2     25
+9          eval_m4r2bin_m4r2_trial_12.5cm_06  12.5   True     215    250   499 -13.050262   3     35
+10         eval_m4r2bin_m4r2_trial_12.5cm_07  12.5   True     329    397   562 -10.236190   2     68
+11         eval_m4r2bin_m4r2_trial_12.5cm_09  12.5   True     757    789   947  21.670285  18     32
+12            eval_m4r2bin_m4r2_trial_5cm_04   5.0   True     170    193   425   2.354893   2     23
+13            eval_off16kr2bin_missL_15cm_01  15.0  False    1034   1057  1178   5.896526  18     23
+14   eval_ss16kbin_base_policy_trial_10cm_04  10.0  False     331    483   600  14.052150   2    152
+15   eval_ss16kbin_base_policy_trial_10cm_08  10.0  False     344    530   600  32.464120   2    186
+16  eval_ss16kbin_base_policy_trial_7.5cm_07   7.5  False     331    552   600  49.072156   2    221
+17  eval_ss16kbin_weight-0.05_normal_15cm_03  15.0  False     330    484   600  12.908456   2    154
+18    eval_tac12k_joint_fix_normal_12.5cm_03  12.5  False     371    547   600  17.142843   2    176
+G1 right trials 19 (12-24 11, earlier 8); after holding out 5: 14 (need 15)
+G2 positions {12.5: 8, 10.0: 6, 15.0: 3, 5.0: 1, 7.5: 1}
+G3 re-close at most 5 mm further than the first miss: 8/19 = 0.42 (need .60); 12-24 8/11, earlier 0/8
+G4 successful: plan minus record along the leg, mm: -9.2 [-12.8, -5.8] n=19; last 3 plans -8.6 [-14.6, -2.8] n=19; sideways -2.1 [-7.3, +2.8] n=19; height -1.9 [-6.0, +1.6] n=19
+G4 failed: plan minus record along the leg, mm: -16.4 [-21.4, -11.9] n=28; last 3 plans -14.8 [-20.0, -9.8] n=28; sideways +3.4 [-3.8, +8.9] n=28; height -5.6 [-10.1, -1.6] n=28
+(positive = the recorded close is further BACK than the plan)

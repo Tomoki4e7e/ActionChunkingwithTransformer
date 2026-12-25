@@ -1,0 +1,3 @@
+tas0 (n, closed, opens, opens<=20, median open step) {'ctrl': (45, 36, 1, 1, 11.0), 'miss': (45, 36, 16, 3, 40.0), 'real': (25, 18, 5, 5, 10.0)} close median 8.0 p90 29.89999999999999 step max 18.4
+tas1 (n, closed, opens, opens<=20, median open step) {'ctrl': (45, 27, 1, 0, 89.0), 'miss': (45, 27, 17, 11, 13.0), 'real': (25, 10, 1, 0, 41.0)} close median 11.0 p90 44.900000000000006 step max 15.6
+tas2 (n, closed, opens, opens<=20, median open step) {'ctrl': (45, 34, 1, 1, 5.0), 'miss': (45, 34, 20, 6, 57.0), 'real': (25, 19, 12, 6, 17.5)} close median 7.0 p90 31.50000000000003 step max 22.1

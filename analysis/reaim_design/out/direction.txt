@@ -1,0 +1,42 @@
+pairs robot firm 21 (20 runs), robot empty again 104, human 18 (12 demos)
+                    dx    dy   size   deg  hidden   wait
+src   ok    side                                        
+human True  L     1.51 -1.32   3.87  2.92    1.26   61.5
+            R     0.63 -8.12  15.22  6.74    0.62   31.0
+robot False L     4.99 -5.54  12.17  6.21    1.08   99.5
+            R    -0.10 -0.70   3.56  2.57    0.92   30.5
+      True  L     6.08 -2.35   9.33  4.79    0.97  109.0
+            R    -2.00 -3.00   8.66  5.12    0.89  152.0
+-- robot firm, n 21, runs 20, by hand {'R': 13, 'L': 8}: image move px; error no move 13.1
+   mean move by hand {'L': [6.8, -3.5], 'R': [-1.5, -4.8]}
+   offset     cos +0.63 (mean move only +0.51); beyond the mean +0.33, permutation p 0.040; error 10.4 vs mean move 12.9 px
+   touch      cos +0.38 (mean move only +0.51); beyond the mean +0.19, permutation p 0.157; error 14.1 vs mean move 12.9 px
+   joints     cos +0.27 (mean move only +0.51); beyond the mean -0.09, permutation p 0.672; error 16.2 vs mean move 12.9 px
+   image feat cos +0.47 (mean move only +0.51); beyond the mean +0.15, permutation p 0.273; error 14.3 vs mean move 12.9 px
+   all        cos +0.46 (mean move only +0.51); beyond the mean +0.16, permutation p 0.256; error 14.1 vs mean move 12.9 px
+-- human, n 18, runs 12, by hand {'R': 10, 'L': 8}: image move px; error no move 17.7
+   mean move by hand {'L': [5.5, 1.4], 'R': [0.6, -9.7]}
+   offset     cos -0.03 (mean move only +0.06); beyond the mean +0.37, permutation p 0.032; error 18.2 vs mean move 17.6 px
+   touch      cos -0.14 (mean move only +0.06); beyond the mean -0.10, permutation p 0.681; error 20.0 vs mean move 17.6 px
+   joints     cos +0.33 (mean move only +0.06); beyond the mean +0.54, permutation p 0.007; error 18.4 vs mean move 17.6 px
+   image feat cos -0.01 (mean move only +0.06); beyond the mean +0.10, permutation p 0.339; error 18.9 vs mean move 17.6 px
+   all        cos -0.00 (mean move only +0.06); beyond the mean -0.06, permutation p 0.648; error 18.9 vs mean move 17.6 px
+-- pooled, n 39, runs 32, by hand {'R': 23, 'L': 16}: image move px; error no move 15.4
+   mean move by hand {'L': [6.1, -1.0], 'R': [-0.6, -6.9]}
+   offset     cos +0.35 (mean move only +0.37); beyond the mean +0.01, permutation p 0.493; error 14.5 vs mean move 14.6 px
+   touch      cos +0.31 (mean move only +0.37); beyond the mean -0.04, permutation p 0.586; error 16.1 vs mean move 14.6 px
+   joints     cos +0.31 (mean move only +0.37); beyond the mean +0.11, permutation p 0.250; error 16.0 vs mean move 14.6 px
+   image feat cos +0.36 (mean move only +0.37); beyond the mean +0.11, permutation p 0.246; error 15.9 vs mean move 14.6 px
+   all        cos +0.28 (mean move only +0.37); beyond the mean +0.03, permutation p 0.435; error 16.3 vs mean move 14.6 px
+-- natural robot misses: next close firm vs empty again
+   L all: firm 8 empty 26 runs 20 | AUC size 0.45 [0.27,0.65], deg 0.39 [0.15,0.61], hidden 0.38 [0.12,0.67], inward 0.54 [0.28,0.76], dy 0.55 [0.33,0.85], toward 0.53 [0.31,0.79], wait 0.47 [0.21,0.76]
+   L n=1: firm 6 empty 12 runs 18 | AUC size 0.25 [0.06,0.50], deg 0.08 [0.00,0.27], hidden 0.33 [0.00,0.66], inward 0.43 [0.18,0.74], dy 0.81 [0.60,1.00], toward 0.65 [0.37,0.88], wait 0.42 [0.05,0.78]
+   R all: firm 13 empty 78 runs 40 | AUC size 0.72 [0.57,0.85], deg 0.72 [0.53,0.88], hidden 0.50 [0.31,0.68], inward 0.61 [0.43,0.76], dy 0.39 [0.18,0.59], toward 0.47 [0.28,0.65], wait 0.70 [0.48,0.86]
+   R n=1: firm 7 empty 31 runs 38 | AUC size 0.75 [0.57,0.88], deg 0.82 [0.67,0.93], hidden 0.22 [0.07,0.37], inward 0.60 [0.39,0.84], dy 0.32 [0.11,0.66], toward 0.44 [0.23,0.66], wait 0.87 [0.73,0.97]
+   LR all: firm 21 empty 104 runs 50 | AUC size 0.65 [0.53,0.78], deg 0.64 [0.50,0.77], hidden 0.48 [0.32,0.63], inward 0.62 [0.48,0.74], dy 0.43 [0.28,0.57], toward 0.48 [0.35,0.63], wait 0.63 [0.47,0.78]
+   LR n=1: firm 13 empty 43 runs 48 | AUC size 0.55 [0.38,0.72], deg 0.53 [0.36,0.68], hidden 0.30 [0.14,0.48], inward 0.60 [0.42,0.76], dy 0.48 [0.32,0.66], toward 0.53 [0.37,0.68], wait 0.68 [0.48,0.86]
+-- share of first misses with a clearly large image offset
+   natural L: limit 12.1 px, 3/38 (no opening found 0), median 5.5 vs firm 5.0
+   natural R: limit 12.2 px, 5/61 (no opening found 1), median 5.3 vs firm 4.7
+   staged L: limit 12.1 px, 5/9 (no opening found 0), median 14.2 vs firm 5.0
+   staged R: limit 12.2 px, 9/14 (no opening found 0), median 19.8 vs firm 4.7

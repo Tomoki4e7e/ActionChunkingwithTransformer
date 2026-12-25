@@ -1,0 +1,51 @@
+run,human,note
+5cm_01,△,right grasp failed; never tried to regrasp
+5cm_02,★,
+5cm_03,★,gripper did not close for some reason
+5cm_04,★,regrasped when the right grasp position was off
+5cm_05,★,
+5cm_06,×,
+5cm_07,△,right had grasped but let go by mistake; then failed to regrasp
+5cm_08,★,
+5cm_09,◎,could not pass the heel
+5cm_10,★,
+7.5cm_1,★,
+7.5cm_2,★,
+7.5cm_3,△,
+7.5cm_4,★,
+7.5cm_5,★,
+7.5cm_6,★,
+7.5cm_7,★,
+7.5cm_8,★,
+7.5cm_9,★,
+7.5cm_10,★,
+10cm_01,◎,could not pass the heel
+10cm_02,★,regrasped when right was off
+10cm_03,★,
+10cm_04,△,right off; empty grasp; tried to regrasp but could not correct position
+10cm_05,★,
+10cm_06,★,
+10cm_07,△,right off; empty grasp; tried to regrasp but could not correct position
+10cm_08,★,right empty grasp; recovered after trial and error
+10cm_09,★,
+10cm_10,△,right off; empty grasp; tried to regrasp but could not correct position
+12.5cm_01,★,left had too little cloth and regrasped; right also grasped once; then regrasp in the order left then right
+12.5cm_02,△,
+12.5cm_03,★,right first off; regrasp position did not match; then released left once and regrasped left then right
+12.5cm_04,★,basically the same as 03 with longer trial and error
+12.5cm_05,★,
+12.5cm_06,★,
+12.5cm_07,★,
+12.5cm_08,×,
+12.5cm_09,★,too little cloth in right but just passed the heel
+12.5cm_10,△,right hand grabs the mannequin's skin badly
+15cm_01,★,
+15cm_02,★,
+15cm_03,★,
+15cm_04,★,
+15cm_05,★,
+15cm_06,★,
+15cm_07,◎,
+15cm_08,△,
+15cm_09,△,
+15cm_10,★,

@@ -1,0 +1,11 @@
+joint loop, failed, actual: hand at the first reopening +20.3 [+10.4,+29.9] (recorded +20.0 [+9.6,+29.6])
+joint loop, failed, newest only: hand at the first reopening +7.1 [-9.1,+20.7] (recorded +20.0 [+10.1,+29.9])
+joint loop, failed, last 10: hand at the first reopening -4.7 [-14.1,+3.2] (recorded +20.0 [+10.1,+29.5])
+joint loop, failed, k=.1: hand at the first reopening +3.2 [-5.9,+11.3] (recorded +20.0 [+9.7,+29.4])
+joint loop, regrasped, actual: hand at the first reopening +9.7 [+6.8,+12.6] (recorded +8.3 [+4.5,+12.1])
+joint loop, regrasped, newest only: hand at the first reopening -10.3 [-20.0,-1.4] (recorded +8.3 [+4.5,+12.2])
+joint loop, regrasped, last 10: hand at the first reopening -24.0 [-31.9,-16.5] (recorded +8.3 [+4.7,+12.2])
+joint loop, regrasped, k=.1: hand at the first reopening -11.8 [-18.1,-5.8] (recorded +8.3 [+4.6,+12.2])
+first cycle, closed, net by origin of the plans (own path + entering/leaving): failed: before the close +21.7 [+13.7,+29.7], while closed -1.8 [-3.9,+0.8], runs with before-close share > half 8/8; regrasped: before the close +16.5 [+12.8,+20.0], while closed -4.7 [-6.5,-3.4], runs with before-close share > half 11/11
+first closed phase length steps median: {'failed': 17.5, 'regrasped': 10.0}; net rise of the first cycle: failed +19.2 [+10.8,+26.8]; regrasped -1.7 [-6.1,+2.7]
+corr of first closed length with rise while closed 0.82

@@ -1,0 +1,83 @@
+A. difference to the average in a 30-step block, 10 plain runs, every start offset
+                blocks  raw deg med  raw 95%  run deg med  run 95%  cut share  tip mm med  tip mm 95%  tip mm max  opens %  closes %
+phase cand                                                                                                                          
+reach newest       695         5.19     9.72          2.0      2.0       0.94       14.28       22.76       27.67    55.68      0.00
+      age1_4       695         4.77     9.51          2.0      2.0       0.90       13.19       21.47       31.89    55.68      0.00
+      age5_14      695         3.62     8.04          2.0      2.0       0.74       10.11       18.93       27.53    20.00     16.98
+      age15_29     695         2.88     4.02          2.0      2.0       0.35        9.43       16.78       18.75     4.03     12.95
+      age30_49     695         2.35     5.45          2.0      2.0       0.39        6.90       14.89       19.02    16.83     25.47
+miss  newest       976         9.97    12.41          2.0      2.0       1.00       22.72       28.91       30.09    72.95      2.87
+      age1_4       976         9.37    11.07          2.0      2.0       1.00       23.50       29.17       30.24    69.57      0.00
+      age5_14      976         7.86     9.16          2.0      2.0       0.99       21.54       28.35       29.36    42.73      0.00
+      age15_29     976         2.99     7.24          2.0      2.0       0.46       11.16       18.07       24.38     6.05      1.13
+      age30_49     976         4.95     6.46          2.0      2.0       0.92       16.01       26.25       28.15     0.00      5.43
+hold  newest      2126         8.35    16.36          2.0      2.0       0.99       17.23       29.14       42.85    36.83      5.55
+      age1_4      2126         7.95    11.16          2.0      2.0       0.98       16.81       27.95       43.61    19.33      5.97
+      age5_14     2126         6.90    10.28          2.0      2.0       0.91       16.18       27.01       32.45     7.86      6.07
+      age15_29    2126         4.00     6.75          2.0      2.0       0.70       12.98       20.84       27.13    14.68      5.32
+      age30_49    2126         3.99     7.16          2.0      2.0       0.73       13.64       21.61       26.71    17.17     20.70
+free  newest       450         5.30     8.02          2.0      2.0       0.68       10.48       24.67       30.52     0.00      0.00
+      age1_4       450         4.63     7.63          2.0      2.0       0.66        9.62       23.59       30.77     0.00      0.00
+      age5_14      450         3.85     7.61          2.0      2.0       0.60        9.06       20.70       28.40     0.00      1.11
+      age15_29     450         3.65     6.10          2.0      2.0       0.52        8.28       17.32       22.33     0.00      0.00
+      age30_49     450         2.33     5.64          2.0      2.0       0.36        7.05       15.28       18.01     0.00      0.00
+
+share of hold blocks in which a holding hand is opened >= 3 steps, %
+cand   newest  age1_4  age5_14  age15_29  age30_49
+two                                               
+False    42.0    12.5      1.0       0.0       0.3
+True      2.7     2.6      0.3      20.6      27.5
+
+share of miss blocks in which the empty hand is opened >= 3 steps, %, by steps since the close
+cand   newest  age1_4  age5_14  age15_29  age30_49
+since                                             
+0-9      72.5    72.5     47.5      22.5       0.0
+10-29    60.6    60.6     27.3       0.0       0.0
+30-99    66.7    66.7     24.3       0.0       0.0
+100+     64.8    68.8     48.5       7.4       0.0
+blocks (start steps): run    eval_m4bin_normal_10cm_02  eval_m4bin_normal_10cm_03  eval_m4bin_normal_10cm_05  eval_m4bin_normal_5cm_02
+since                                                                                                           
+0-9                         10.0                       10.0                       10.0                      10.0
+10-29                       20.0                       20.0                       20.0                       6.0
+30-99                       70.0                       70.0                       70.0                       NaN
+100+                       193.0                      268.0                      199.0                       NaN
+
+B. per 10 runs as long as the recorded ones (10 plain runs, mean 504 steps)
+                                               expected in 10 runs  in 60 runs
+                                varied blocks                 42.5       254.8
+         .. arm differs >= 1 deg in one joint                 42.1       252.5
+                         .. a gripper differs                 12.6        75.9
+                       varied blocks in reach                  7.0        41.7
+                       .. a hand closes early                  0.8         4.6
+                   varied blocks after a miss                  9.8        58.6
+        .. started 0-29 steps after the close                  1.1         6.4
+                  .. the empty hand is opened                  3.5        21.2
+.. opened, started 0-29 steps after the close                  0.4         2.2
+          .. opened for at least 7 / 15 steps                  2.8        16.9
+                      varied blocks in a hold                 21.3       127.6
+                  .. a holding hand is opened                  3.0        18.2
+first misses in the 10 plain runs: 4  all 17 ④ runs: 6
+
+chance per run that a varied block opens a holding hand (upper value: the hold would end there, later blocks then do not count)
+run
+eval_m4bin_normal_10cm_01    0.08
+eval_m4bin_normal_10cm_02    0.00
+eval_m4bin_normal_10cm_03    0.00
+eval_m4bin_normal_10cm_04    0.00
+eval_m4bin_normal_10cm_05    0.01
+eval_m4bin_normal_15cm_01    0.01
+eval_m4bin_normal_15cm_02    0.66
+eval_m4bin_normal_5cm_01     0.11
+eval_m4bin_normal_5cm_02     0.63
+eval_m4bin_normal_5cm_03     0.08 
+mean 0.16
+
+chance per miss run that at least one varied block opens the empty hand
+                           mean  size     P
+run                                        
+eval_m4bin_normal_10cm_02  0.48  1465  0.78
+eval_m4bin_normal_10cm_03  0.10  1840  0.32
+eval_m4bin_normal_10cm_05  0.56  1495  0.84
+eval_m4bin_normal_5cm_02   0.45    80  0.07
+
+(for comparison) runs with the gripper rule: miss blocks 252 opened % by candidate {'newest': 100.0, 'age1_4': 100.0, 'age5_14': 91.0, 'age15_29': 4.0, 'age30_49': 0.0}

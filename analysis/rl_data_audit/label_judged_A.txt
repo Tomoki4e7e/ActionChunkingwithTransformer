@@ -1,0 +1,30 @@
+A01|dressed|high|
+A02|left_only|high|right loses the edge, left pulls alone
+A03|left_only|high|edge hardly moves
+A04|left_only|high|left pulls alone
+A05|left_only|low|second round raises the edge a little more, right leaves early
+A06|left_only|high|left pulls alone
+A07|fail|high|edge never moves
+A08|dressed|high|
+A09|left_only|high|left pulls alone
+A10|right_only|high|right pulls the sock off the foot
+A11|dressed|high|
+A12|dressed|low|edge springs back to just below the picture top
+A13|right_only|high|right pulls alone
+A14|dressed|high|
+A15|right_only|high|right pulls alone
+A16|dressed|high|
+A17|right_only|high|right pulls alone
+A18|right_only|low|edge rises mostly on the right
+A19|right_only|high|right pulls alone twice
+A20|fail|high|edge never moves
+A21|dressed|high|
+A22|dressed|high|
+A23|dressed|high|
+A24|right_only|high|right pulls alone, no release
+A25|dressed|high|
+A26|dressed|high|
+A27|dressed|high|
+A28|dressed|high|
+A29|dressed|high|
+A30|dressed|high|

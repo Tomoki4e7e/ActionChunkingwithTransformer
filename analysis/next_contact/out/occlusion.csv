@@ -1,0 +1,86 @@
+split,ep,side,kind,t,garment_px,share_near_gripper
+test,2026-12-03-09-00-38_sock_5cm,L,ordinary reach,121,2247,0.06587
+test,2026-12-03-09-00-38_sock_5cm,R,after a miss,396,3138,0.03091
+test,2026-12-03-09-00-38_sock_5cm,R,after a miss,415,2910,0.1003
+test,2026-12-03-09-03-58_sock_5cm,L,ordinary reach,88,2563,0.05267
+test,2026-12-03-09-03-58_sock_5cm,R,ordinary reach,151,2707,0.1393
+test,2026-12-03-09-13-50_sock_5cm,L,ordinary reach,109,2584,0.02438
+test,2026-12-03-09-13-50_sock_5cm,R,after a miss,259,3279,0.0125
+test,2026-12-03-09-23-37_sock_5cm,L,ordinary reach,100,2454,0.06561
+test,2026-12-03-09-23-37_sock_5cm,R,ordinary reach,172,2751,0.09124
+test,2026-12-03-09-26-58_sock_5cm,L,ordinary reach,112,2460,0.07967
+test,2026-12-03-09-26-58_sock_5cm,R,ordinary reach,213,2642,0.06927
+test,2026-12-03-09-45-40_sock_5cm,L,ordinary reach,96,2472,0.03924
+test,2026-12-03-09-45-40_sock_5cm,R,after a miss,135,2531,0.03635
+test,2026-12-03-09-48-46_sock_5cm,L,ordinary reach,94,2569,0.02413
+test,2026-12-03-09-48-46_sock_5cm,R,ordinary reach,159,2993,0.1136
+test,2026-12-03-09-57-33_sock_5cm,L,ordinary reach,104,2409,0.009548
+test,2026-12-03-09-57-33_sock_5cm,R,ordinary reach,161,2577,0.07645
+test,2026-12-03-11-42-53_sock_5cm,L,ordinary reach,106,2205,0.009524
+test,2026-12-03-11-42-53_sock_5cm,R,after a miss,200,2799,0.04252
+test,2026-12-08-07-49-56_sock_5cm,L,ordinary reach,124,2307,0.06762
+test,2026-12-08-07-49-56_sock_5cm,R,ordinary reach,173,2563,0.08389
+test,2026-12-03-12-01-00_sock_7.5cm,L,ordinary reach,80,3310,0.05257
+test,2026-12-03-12-01-00_sock_7.5cm,R,after a miss,253,3276,0.03419
+test,2026-12-03-12-16-33_sock_7.5cm,L,after a miss,159,3127,0.063
+test,2026-12-03-12-16-33_sock_7.5cm,L,after a miss,162,3105,0.06216
+test,2026-12-03-12-16-33_sock_7.5cm,R,after a miss,287,3206,0.1042
+test,2026-12-03-12-26-08_sock_7.5cm,L,ordinary reach,76,3220,0.04752
+test,2026-12-03-12-26-08_sock_7.5cm,R,ordinary reach,110,3222,0.06238
+test,2026-12-03-12-29-03_sock_7.5cm,L,after a miss,323,2941,0.03026
+test,2026-12-03-12-29-03_sock_7.5cm,L,after a miss,368,2767,0.1218
+test,2026-12-03-12-29-03_sock_7.5cm,R,ordinary reach,196,3209,0.03771
+test,2026-12-08-09-10-44_sock_7.5cm,L,ordinary reach,87,3246,0.03882
+test,2026-12-08-09-10-44_sock_7.5cm,R,ordinary reach,121,3214,0.06129
+test,2026-12-08-09-20-43_sock_7.5cm,L,ordinary reach,92,3238,0.0491
+test,2026-12-08-09-20-43_sock_7.5cm,R,ordinary reach,117,3362,0.03421
+test,2026-12-03-13-35-41_sock_10cm,L,ordinary reach,108,3854,0.05682
+test,2026-12-03-13-35-41_sock_10cm,R,ordinary reach,165,3724,0.08298
+test,2026-12-03-13-39-11_sock_10cm,L,after a miss,146,3867,0.1171
+test,2026-12-03-13-39-11_sock_10cm,R,ordinary reach,151,4076,0.09691
+test,2026-12-03-13-55-40_sock_10cm,L,after a miss,154,3603,0.0008326
+test,2026-12-03-13-55-40_sock_10cm,R,ordinary reach,256,3755,0.07403
+test,2026-12-08-09-56-42_sock_10cm,L,ordinary reach,97,3092,0.04431
+test,2026-12-08-09-56-42_sock_10cm,R,ordinary reach,206,2999,0.07903
+test,2026-12-08-10-20-28_sock_10cm,L,ordinary reach,124,3251,0.05752
+test,2026-12-08-10-20-28_sock_10cm,R,ordinary reach,154,3340,0.06347
+test,2026-12-07-11-47-26_sock_12.5cm,L,ordinary reach,152,3297,0.05641
+test,2026-12-07-11-47-26_sock_12.5cm,R,ordinary reach,184,3433,0.07894
+test,2026-12-07-12-29-10_sock_12.5cm,L,ordinary reach,139,3652,0.04189
+test,2026-12-07-12-29-10_sock_12.5cm,R,ordinary reach,182,3750,0.0584
+test,2026-12-07-12-31-55_sock_12.5cm,L,ordinary reach,130,3529,0.05781
+test,2026-12-07-12-31-55_sock_12.5cm,R,ordinary reach,167,3651,0.07313
+test,2026-12-08-10-42-44_sock_12.5cm,L,ordinary reach,117,3374,0.04861
+test,2026-12-08-10-42-44_sock_12.5cm,R,ordinary reach,160,3565,0.07798
+test,2026-12-04-03-50-37_sock_15cm,L,ordinary reach,145,3293,0.05952
+test,2026-12-04-03-50-37_sock_15cm,R,after a miss,202,3359,0.03185
+test,2026-12-04-03-50-37_sock_15cm,R,after a miss,377,3160,0.01297
+test,2026-12-04-03-50-37_sock_15cm,R,after a miss,383,3205,0.01154
+test,2026-12-04-03-57-33_sock_15cm,L,after a miss,205,3424,0.01869
+test,2026-12-04-03-57-33_sock_15cm,R,ordinary reach,145,3473,0.06565
+test,2026-12-04-04-14-01_sock_15cm,L,ordinary reach,131,3683,0.04752
+test,2026-12-04-04-14-01_sock_15cm,R,ordinary reach,168,3676,0.08651
+test,2026-12-04-04-43-14_sock_15cm,L,ordinary reach,117,3687,0.05479
+test,2026-12-04-04-43-14_sock_15cm,R,ordinary reach,146,3640,0.0717
+eval,2026-12-03-08-28-54_sock_5cm,L,ordinary reach,69,2792,0.004298
+eval,2026-12-03-08-28-54_sock_5cm,R,ordinary reach,120,2955,0.07783
+eval,2026-12-03-08-54-53_sock_5cm,L,ordinary reach,128,2774,0.06417
+eval,2026-12-03-08-54-53_sock_5cm,R,ordinary reach,199,2945,0.09338
+eval,2026-12-03-09-07-25_sock_5cm,L,ordinary reach,120,2168,0.06458
+eval,2026-12-03-09-07-25_sock_5cm,R,ordinary reach,199,1959,0.1184
+eval,2026-12-03-09-20-10_sock_5cm,L,ordinary reach,103,2799,0.05216
+eval,2026-12-03-09-20-10_sock_5cm,R,ordinary reach,199,3057,0.08276
+eval,2026-12-03-09-30-59_sock_5cm,L,ordinary reach,77,2416,0.04098
+eval,2026-12-03-09-30-59_sock_5cm,R,ordinary reach,126,2505,0.1381
+eval,2026-12-03-09-34-53_sock_5cm,L,ordinary reach,98,2548,0.02904
+eval,2026-12-03-09-34-53_sock_5cm,R,ordinary reach,200,2744,0.04155
+eval,2026-12-03-09-55-03_sock_5cm,L,ordinary reach,90,2575,0.05476
+eval,2026-12-03-09-55-03_sock_5cm,R,ordinary reach,135,2840,0.1426
+eval,2026-12-03-11-24-21_sock_5cm,L,after a miss,186,3712,0.01697
+eval,2026-12-03-11-24-21_sock_5cm,R,ordinary reach,133,2849,0.03861
+eval,2026-12-03-12-04-36_sock_7.5cm,L,ordinary reach,103,3706,0.05424
+eval,2026-12-03-12-04-36_sock_7.5cm,R,ordinary reach,129,3570,0.06471
+eval,2026-12-03-12-07-45_sock_7.5cm,L,ordinary reach,166,3056,0.03894
+eval,2026-12-03-12-07-45_sock_7.5cm,R,ordinary reach,180,3184,0.03926
+eval,2026-12-03-13-58-27_sock_10cm,L,ordinary reach,145,3561,0.04802
+eval,2026-12-03-13-58-27_sock_10cm,R,ordinary reach,182,3484,0.08123

@@ -1,0 +1,27 @@
+==== no shift
+G1 unseen demos L: x rigid <=12: 0.31 [0.27,0.37] (20: 0.16); x swing <=12: 0.23 [0.20,0.27] (20: 0.10); y <=12: 0.14 [0.12,0.17] (23: 0.12)
+G1 unseen demos R: x rigid <=12: 0.24 [0.21,0.29] (20: 0.22); x swing <=12: 0.23 [0.20,0.29] (20: 0.23); y <=12: 0.12 [0.09,0.13] (23: 0.10)
+G2a robot frames edited L: x rigid <=12: 0.21 [0.17,0.27] (20: 0.18); x swing <=12: 0.14 [0.11,0.19] (20: 0.09); y <=12: 0.11 [0.09,0.14] (23: 0.11)
+G2a robot frames edited R: x rigid <=12: 0.53 [0.48,0.58] (20: 0.47); x swing <=12: 0.49 [0.46,0.52] (20: 0.38); y <=12: 0.16 [0.12,0.18] (23: 0.09)
+G2b moved socks, within run: L x 0.26 [0.04,0.45] (n 21), R y 0.05 [-0.69,0.96] (n 10)
+   L staged leads<=5 position-aware: y 0.05 [-0.12,0.16] x 0.21 [0.09,0.27]; G2c natural leads 20-30: y 0.38 [0.28,0.48] x 0.50 [0.41,0.60]
+   R staged leads<=5 position-aware: y 0.17 [0.08,0.26] x 0.53 [0.14,0.86]; G2c natural leads 20-30: y 0.54 [0.48,0.62] x 0.80 [0.73,0.86]
+G3 unshifted error px, leads <= 5: L 3.00 R 3.50
+==== v1
+G1 unseen demos L: x rigid <=12: 0.87 [0.82,0.91] (20: 0.58); x swing <=12: 0.66 [0.63,0.70] (20: 0.42); y <=12: 0.92 [0.88,0.95] (23: 0.89)
+G1 unseen demos R: x rigid <=12: 0.75 [0.72,0.80] (20: 0.66); x swing <=12: 0.62 [0.57,0.67] (20: 0.55); y <=12: 0.88 [0.83,0.91] (23: 0.84)
+G2a robot frames edited L: x rigid <=12: 0.77 [0.74,0.81] (20: 0.53); x swing <=12: 0.55 [0.52,0.59] (20: 0.33); y <=12: 0.89 [0.85,0.92] (23: 0.84)
+G2a robot frames edited R: x rigid <=12: 0.90 [0.87,0.93] (20: 0.75); x swing <=12: 0.70 [0.65,0.73] (20: 0.56); y <=12: 0.98 [0.95,1.02] (23: 0.86)
+G2b moved socks, within run: L x 0.35 [0.15,0.55] (n 21), R y 0.70 [-0.49,0.96] (n 10)
+   L staged leads<=5 position-aware: y -0.11 [-0.41,0.24] x 0.39 [0.22,0.49]; G2c natural leads 20-30: y 0.72 [0.61,0.83] x 0.48 [0.39,0.57]
+   R staged leads<=5 position-aware: y 0.62 [0.50,0.76] x 0.64 [0.27,1.05]; G2c natural leads 20-30: y 0.74 [0.65,0.81] x 0.82 [0.75,0.87]
+G3 unshifted error px, leads <= 5: L 3.67 R 4.11; minus no shift, paired: L 0.77 [0.14,1.17] R 0.55 [-0.02,1.29]
+==== v2
+G1 unseen demos L: x rigid <=12: 0.93 [0.90,0.96] (20: 0.84); x swing <=12: 0.98 [0.94,1.02] (20: 0.85); y <=12: 0.91 [0.85,0.95] (23: 0.88)
+G1 unseen demos R: x rigid <=12: 0.80 [0.76,0.85] (20: 0.81); x swing <=12: 0.84 [0.80,0.89] (20: 0.82); y <=12: 0.90 [0.87,0.93] (23: 0.81)
+G2a robot frames edited L: x rigid <=12: 0.89 [0.84,0.91] (20: 0.83); x swing <=12: 0.92 [0.89,0.94] (20: 0.77); y <=12: 0.93 [0.89,0.97] (23: 0.84)
+G2a robot frames edited R: x rigid <=12: 0.89 [0.86,0.93] (20: 0.95); x swing <=12: 0.91 [0.86,0.95] (20: 0.90); y <=12: 0.96 [0.94,0.98] (23: 0.80)
+G2b moved socks, within run: L x 0.57 [0.33,0.79] (n 21), R y 0.51 [-1.04,0.75] (n 10)
+   L staged leads<=5 position-aware: y -0.01 [-0.32,0.30] x 0.55 [0.33,0.67]; G2c natural leads 20-30: y 0.71 [0.61,0.81] x 0.49 [0.42,0.58]
+   R staged leads<=5 position-aware: y 0.53 [0.43,0.65] x 0.90 [0.48,1.32]; G2c natural leads 20-30: y 0.75 [0.67,0.82] x 0.90 [0.83,0.96]
+G3 unshifted error px, leads <= 5: L 3.91 R 4.50; minus no shift, paired: L 0.92 [0.31,1.58] R 0.75 [0.35,1.25]

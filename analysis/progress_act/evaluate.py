@@ -4,7 +4,7 @@
   inject <tag>    recorded frames, only the surprise (or progress) channels are changed: does the plan react to the token itself?
   demos <tag>     error of the plan against the demonstrations of the eval + test splits, by phase
   reach <tag>     right-arm reach after a firm left grasp (src/reach_set_eval.py scenes)
-tag: off | <checkpoint path>  -> out/<name>_<mode>.csv"""
+tag: off | <checkpoint path> [name]  -> out/<name>_<mode>.csv"""
 import resource, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -49,6 +49,9 @@ class Policy:
         self.stats = {k: v.astype(np.float32) for k, v in np.load(Path(ckpt).with_name('dataset_stats.npz')).items() if k != 'example_qpos'}
         self.enc = load_encoder(Path(ckpt).parent / 'residual_tactile') if self.config.get('residual_tactile_dim') else None
         self.backbone = self.model.model.backbones[0]
+        info = torch.load(Path(ckpt).parent / 'residual_tactile/nets.pt', weights_only=False) if self.enc else {}
+        self.feat = WORK / info.get('feat', 'feat')        # image features of the frozen policy the token networks were fitted on
+        self.source = None if info.get('ckpt', 'OFF16K') == 'OFF16K' else info['ckpt']
 
     def qpos(self, states, tokens):
         q = (self.pattern.apply(np.asarray(states, np.float64)).astype(np.float32) - self.stats['qpos_mean']) / self.stats['qpos_std']
@@ -98,7 +101,7 @@ def rollout(p, name):
         with ThreadPoolExecutor(4) as pool:
             for run, side, c, mode in todo[a:a + 8]:
                 e = next(real_episodes(str(ROOT / 'output/online' / f'eval_{run}'))); ts = range(max(0, c - 49), c + 1)
-                data.append(dict(run=run, side=side, c=c, mode=mode, S=e['S'].astype(np.float64), ts=ts, img=list(pool.map(e['img'], ts)), feat=dict(np.load(WORK / 'feat' / f"real__eval_{run}.npz"))))
+                data.append(dict(run=run, side=side, c=c, mode=mode, S=e['S'].astype(np.float64), ts=ts, img=list(pool.map(e['img'], ts)), feat=dict(np.load(p.feat / f"real__eval_{run}.npz")), geom=np.load(WORK / 'feat' / f"real__eval_{run}.npz")['geom']))
         net, rolls = p.model.model, []
         for i, d in enumerate(data):
             S, c = d['S'], d['c']; tok = None if p.enc is None else p.enc(d['feat'])[0]
@@ -130,7 +133,7 @@ def rollout(p, name):
         net.backbones[0] = p.backbone
         for r in rolls:
             d, side = r['d'], r['d']['side']; S, c, s = d['S'], d['c'], ARM[side]; cmd, g = np.stack(r['cmd']), np.stack(r['g']); ev = events(g[:, COL[side]], cmd[:, s], S[c, s], S[c - 15, s]); o = 'R' if side == 'L' else 'L'; far = [events(g[:, COL[side]], cmd[:, s], S[c, s], S[max(0, c - n), s])['back'] for n in (30,)]
-            miss = d['feat']['geom'][c, 4 + 2 * COL[side]:6 + 2 * COL[side]] * PX - goal[side]; end = cmd[ev['reclose'], s] if ev['reclose'] >= 0 else cmd[-1, s]; moved = pixel(side, end) - pixel(side, S[c, s])
+            miss = d['geom'][c, 4 + 2 * COL[side]:6 + 2 * COL[side]] * PX - goal[side]; end = cmd[ev['reclose'], s] if ev['reclose'] >= 0 else cmd[-1, s]; moved = pixel(side, end) - pixel(side, S[c, s])
             rows.append(dict(policy=name, off_x=miss[0], off_y=miss[1], move_x=moved[0], move_y=moved[1], err0=np.hypot(*miss), err1=np.hypot(*(miss - moved)), config=r['q'], run=d['run'], side=side, mode=d['mode'], **ev, back3=far[0], z_max=float(np.max(np.stack(r['z'])[:30, COL[side]])) if r['z'] else np.nan, other_travel=np.rad2deg(np.sqrt(((cmd[-1, ARM[o]] - S[c, ARM[o]]) ** 2).mean())), jump=np.rad2deg(np.abs(np.diff(cmd[:, s], axis=0)).max()), rewinds=int(r['back'] >= 0)))
     d = pd.DataFrame(rows); d.to_csv(HERE / f'out/{name}_rollout.csv', index=False, float_format='%.4g')
     t = d.assign(opened=d.open >= 0, reclosed=d.reclose >= 0, back_ok=d.back >= .3, nearer=d.err1 < d.err0 - 2).groupby(['config', 'mode', 'side']).agg(n=('run', 'size'), opened=('opened', 'sum'), back_ok=('back_ok', 'sum'), back=('back', 'median'), excursion=('excursion', 'median'), reclosed=('reclosed', 'sum'), shift=('shift', 'median'), success=('success', 'sum'), t_open=('open', 'median'), other_travel=('other_travel', 'median'), jump=('jump', 'max'), rewinds=('rewinds', 'sum'), err_px_at_miss=('err0', 'median'), err_px_reclose=('err1', 'median'), closer=('nearer', 'sum'))
@@ -139,19 +142,19 @@ def rollout(p, name):
 
 def threshold(p):
     folds = torch.load(Path(p.config['ckpt_dir']) / 'residual_tactile/nets.pt', weights_only=False)['folds']; run = lambda x: np.min(np.lib.stride_tricks.sliding_window_view(x, 6), 1).max()
-    return float(np.quantile([max(run(z[:, h]) for h in (0, 1)) for k, f in folds.items() for z in [p.enc(dict(np.load(WORK / 'feat' / f'{k}.npz')), f)[1]]], .95))
+    return float(np.quantile([max(run(z[:, h]) for h in (0, 1)) for k, f in folds.items() for z in [p.enc(dict(np.load(p.feat / f'{k}.npz')), f)[1]]], .95))
 
 
-def demo_set(splits=('test', 'eval')):
+def demo_set(p, splits=('test', 'eval')):
     sys.path.insert(0, str(ROOT / 'analysis/progress_encoder')); from segment import holds
     for sp in splits:
         for e in demo_episodes(DATA, sp):
-            f = dict(np.load(WORK / 'feat' / f"{e['src']}__{e['name']}.npz")); yield e, f, holds(dict(joint=f['joint'], touch=f['touch'].astype(np.float32), t=np.arange(len(f['joint']))))
+            f = dict(np.load(p.feat / f"{e['src']}__{e['name']}.npz")); yield e, f, holds(dict(joint=f['joint'], touch=f['touch'].astype(np.float32), t=np.arange(len(f['joint']))))
 
 
 def demos(p, name):
     rows = []
-    for e, f, h in demo_set():
+    for e, f, h in demo_set(p):
         S = e['S']; ts = np.arange(0, len(S) - 15, 5); c = p(S[ts], [e['img'](int(t)) for t in ts], None if p.enc is None else p.enc(f)[0][ts]); n = h[ts].sum(1)
         for j, t in enumerate(ts):
             m = min(30, len(S) - 1 - t); err = np.abs(c[j, :m] - S[t + 1:t + 1 + m, :18]); rows.append(dict(policy=name, split=e['src'], ep=e['name'], t=t, hands=n[j], arm_deg=np.rad2deg(err[:, [*range(7), *range(9, 16)]].mean()), grip_wrong=float(((c[j, :m][:, [7, 16]] < .025) != (S[t + 1:t + 1 + m][:, [7, 16]] < .025)).mean())))
@@ -170,7 +173,7 @@ def inject(p, name):
         for v, t2 in (('recorded', tok[ts]), ('like a miss', miss(tok[ts], h)), ('as expected', calm(tok[ts], h)), ('progress 3 s earlier', late(tok[ts], h, src)), ('miss + progress earlier', late(miss(tok[ts], h), h, src)), ('all hidden', tok[ts] * 0)):
             c = ref if v == 'recorded' else p(S[ts], im, t2); go = ref[:, 20, s] - ref[:, 0, s]
             rows.append(dict(policy=name, kind=kind, ep=ep, hand='LR'[h], change=v, opens=float((c[:, :15, 7 + 9 * h].max(1) > .035).mean()), arm_change_deg=float(np.rad2deg(np.sqrt(((c[:, :20, s] - ref[:, :20, s]) ** 2).mean())))))
-    for e, f, hold in demo_set():
+    for e, f, hold in demo_set(p):
         tok = p.enc(f)[0]
         for h in (0, 1):
             on = np.flatnonzero(hold[:, h]); two = np.flatnonzero(hold.all(1))
@@ -178,7 +181,7 @@ def inject(p, name):
             if len(two) > 30: add('demo, dressing', e['name'], h, e['S'], e['img'], tok, two[10:-10:15], tok[max(0, two[0] - 25)])
     for run, side, c, mode in R.scenes():
         if mode != 'real': continue
-        e = next(real_episodes(str(ROOT / 'output/online' / f'eval_{run}'))); tok = p.enc(dict(np.load(WORK / 'feat' / f'real__eval_{run}.npz')))[0]; add('robot, real miss', run, COL[side], e['S'], e['img'], tok, np.arange(c + 6, c + 16, 3), tok[max(0, c - 30)])
+        e = next(real_episodes(str(ROOT / 'output/online' / f'eval_{run}'))); tok = p.enc(dict(np.load(p.feat / f'real__eval_{run}.npz')))[0]; add('robot, real miss', run, COL[side], e['S'], e['img'], tok, np.arange(c + 6, c + 16, 3), tok[max(0, c - 30)])
     d = pd.DataFrame(rows); d.to_csv(HERE / f'out/{name}_inject.csv', index=False, float_format='%.4g'); print(d.groupby(['kind', 'hand', 'change'], sort=False)[['opens', 'arm_change_deg']].agg({'opens': ['size', 'mean'], 'arm_change_deg': 'median'}).round(2).to_string())
 
 
@@ -188,10 +191,10 @@ def reach(p, name):
     for s in scenes:
         tok = None
         if p.enc is not None:
-            f = WORK / 'feat' / f"{s['src']}__{s['name']}.npz"
+            f = p.feat / f"{s['src']}__{s['name']}.npz"
             if f.is_file(): f = dict(np.load(f))
             else:
-                reader = reader or ImageReader(); last = s['ts'][-1] + 1; parts = [reader([np.array(s['img'](t)) for t in range(b, min(b + 64, last))]) for b in range(0, last, 64)]; f = features(s['S'][:last], *(np.concatenate(q) for q in zip(*parts)))
+                reader = reader or ImageReader(p.source); last = s['ts'][-1] + 1; parts = [reader([np.array(s['img'](t)) for t in range(b, min(b + 64, last))]) for b in range(0, last, 64)]; f = features(s['S'][:last], *(np.concatenate(q) for q in zip(*parts)))
             tok = p.enc(f)[0][s['ts']]
         c = p(np.stack([s['S'][t] for t in s['ts']]), [s['img'](t) for t in s['ts']], tok); near = c[np.arange(len(c)), c[..., 16].argmin(1)][:, RIGHT_ARM]; rows.append(dict(policy=name, src=s['src'], name=s['name'], pos=s['pos'], score=float(np.median(proj(np.rad2deg(near)))), L_reopen=float((c[..., 7].max(1) > .035).mean())))
     d = pd.DataFrame(rows); d.to_csv(HERE / f'out/{name}_reach.csv', index=False, float_format='%.4g')
@@ -199,5 +202,5 @@ def reach(p, name):
 
 
 if __name__ == '__main__':
-    torch.set_num_threads(3); (HERE / 'out').mkdir(exist_ok=True); mode, tag = sys.argv[1:3]; ck = CKPT if tag == 'off' else Path(tag).resolve(); name = 'off' if tag == 'off' else ck.stem.split('_seed')[0].replace('policy_', '')
+    torch.set_num_threads(3); (HERE / 'out').mkdir(exist_ok=True); mode, tag = sys.argv[1:3]; ck = CKPT if tag == 'off' else Path(tag).resolve(); name = 'off' if tag == 'off' else sys.argv[3]
     globals()[mode](Policy(ck), name); print(mode, name, 'peak', round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2**20, 2), 'GB')

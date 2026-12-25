@@ -1,0 +1,10 @@
+(a) demo: opening centre by position 5: x140 y55 width 37; 7.5: x141 y43 width 34; 10: x141 y31 width 28; 12.5: x139 y25 width 28; 15: x137 y21 width 28; slope -3.44 px/cm = 2.9 mm/px (if the label cm is distance along the leg); by step 5-7.5: 2.1 7.5-10: 2.0 10-12.5: 4.7 12.5-15: 5.3
+(a) robot: opening centre by position 5: x136 y48 width 36; 7.5: x137 y40 width 33; 10: x139 y28 width 27; 12.5: x134 y22 width 29; 15: x136 y18 width 27; slope -3.10 px/cm = 3.2 mm/px (if the label cm is distance along the leg); by step 5-7.5: 3.0 7.5-10: 2.2 10-12.5: 3.6 12.5-15: 7.6
+(c) L: inner gap of the open gripper 7.0 px [6, 9] (n 58); if 50 mm: 7.14 mm/px
+(c) R: inner gap of the open gripper 8.0 px [7, 10] (n 61); if 50 mm: 6.25 mm/px
+(b) L: image-plane scale (px = M X) lateral 7.57, vertical 4.29 mm/px (residual [6.  5.2] px); real hand path per px incl. depth, lateral 2.24, vertical 2.87; last 12 steps, travelled mm per px median 3.2
+    joint map K used by the augmentation: lateral 2.4 mm/px at 6 px, 2.6 at 12 px
+    joint map K used by the augmentation: vertical 2.6 mm/px at 6 px, 2.7 at 12 px
+(b) R: image-plane scale (px = M X) lateral 2.43, vertical 1.98 mm/px (residual [3.6 3. ] px); real hand path per px incl. depth, lateral 2.08, vertical 2.74; last 12 steps, travelled mm per px median 2.3
+    joint map K used by the augmentation: lateral 2.1 mm/px at 6 px, 2.1 at 12 px
+    joint map K used by the augmentation: vertical 2.9 mm/px at 6 px, 2.9 at 12 px

@@ -1,0 +1,41 @@
+== A1 unshifted, unseen demos: closing position error px (own closing step) and planned closing step - demo
+L leads (1, 5, 10): ④ 4.77 ⑮ 5.00, difference median 0.31 [-0.43,1.15] mean 0.39 [-0.29,1.06]; closing later than the demo (steps, median, closing plans) ④ +2 ⑮ +3; plans without a close ④ 0.0% ⑮ 0.0% (n 108)
+L leads (20, 30): ④ 6.17 ⑮ 6.09, difference median -0.09 [-0.75,0.63] mean -0.00 [-0.82,0.79]; closing later than the demo (steps, median, closing plans) ④ +7 ⑮ +7; plans without a close ④ 6.9% ⑮ 11.1% (n 72)
+L leads (45,): ④ 6.32 ⑮ 6.63, difference median -0.19 [-1.13,0.58] mean -0.34 [-1.03,0.33]; closing later than the demo (steps, median, closing plans) ④ -10 ⑮ -3; plans without a close ④ 55.6% ⑮ 41.7% (n 36)
+R leads (1, 5, 10): ④ 8.92 ⑮ 9.66, difference median 0.86 [-2.27,2.38] mean -0.22 [-2.26,1.78]; closing later than the demo (steps, median, closing plans) ④ +2 ⑮ +2; plans without a close ④ 0.0% ⑮ 0.0% (n 105)
+R leads (20, 30): ④ 8.67 ⑮ 9.52, difference median 0.07 [-2.74,3.61] mean 0.20 [-1.87,2.15]; closing later than the demo (steps, median, closing plans) ④ -1 ⑮ -2; plans without a close ④ 4.3% ⑮ 1.4% (n 70)
+R leads (45,): ④ 10.49 ⑮ 10.39, difference median -0.30 [-2.79,2.02] mean -0.27 [-2.05,1.46]; closing later than the demo (steps, median, closing plans) ④ -10 ⑮ -10; plans without a close ④ 37.1% ⑮ 37.1% (n 35)
+== A2 slopes, median over cases [95 %]; own closing step
+demo first L vertical: l45 0.68>0.68 l30 0.76>0.78 l20 0.77>0.72 l10 0.65>0.67 l5 0.51>0.63 l1 0.43>0.62 | leads<=10 ④ 0.52 [0.49,0.56] ⑮ 0.64 [0.60,0.71] difference 0.10 [0.08,0.14] (cases 108)
+demo first L lateral rigid <=12: l45 0.05>0.53 l30 0.11>0.68 l20 0.12>0.73 l10 0.13>0.66 l5 0.11>0.57 l1 0.09>0.62 | leads<=10 ④ 0.11 [0.10,0.13] ⑮ 0.63 [0.57,0.69] difference 0.53 [0.47,0.59] (cases 108)
+demo first L lateral swing <=12: l45 0.03>0.54 l30 0.08>0.70 l20 0.09>0.75 l10 0.11>0.69 l5 0.09>0.60 l1 0.08>0.67 | leads<=10 ④ 0.09 [0.07,0.11] ⑮ 0.66 [0.61,0.71] difference 0.58 [0.54,0.64] (cases 108)
+demo first L lateral 20: l45 0.02>0.53 l30 0.06>0.67 l20 0.06>0.70 l10 0.06>0.64 l5 0.04>0.64 l1 0.04>0.65 | leads<=10 ④ 0.04 [0.04,0.06] ⑮ 0.65 [0.61,0.70] difference 0.59 [0.56,0.64] (cases 108)
+demo first R vertical: l45 0.98>0.95 l30 1.08>1.09 l20 1.02>1.02 l10 0.92>0.94 l5 0.81>0.88 l1 0.68>0.89 | leads<=10 ④ 0.82 [0.79,0.86] ⑮ 0.90 [0.85,0.97] difference 0.08 [0.04,0.14] (cases 105)
+demo first R lateral rigid <=12: l45 0.08>0.82 l30 0.10>0.94 l20 0.16>0.92 l10 0.15>0.86 l5 0.11>0.77 l1 0.08>0.72 | leads<=10 ④ 0.12 [0.10,0.15] ⑮ 0.79 [0.74,0.84] difference 0.65 [0.61,0.70] (cases 105)
+demo first R lateral swing <=12: l45 0.10>0.83 l30 0.12>0.97 l20 0.16>0.94 l10 0.15>0.90 l5 0.12>0.77 l1 0.09>0.71 | leads<=10 ④ 0.12 [0.09,0.15] ⑮ 0.81 [0.76,0.87] difference 0.67 [0.63,0.73] (cases 105)
+demo first R lateral 20: l45 0.05>0.80 l30 0.11>0.97 l20 0.14>0.94 l10 0.13>0.94 l5 0.09>0.90 l1 0.08>0.83 | leads<=10 ④ 0.10 [0.08,0.12] ⑮ 0.88 [0.82,0.94] difference 0.77 [0.72,0.82] (cases 105)
+demo reopened L vertical: l45 0.57>0.66 l30 0.62>0.73 l20 0.63>0.67 l10 0.57>0.55 l5 0.44>0.44 l1 0.37>0.45 | leads<=10 ④ 0.48 [0.35,0.62] ⑮ 0.46 [0.28,0.66] difference 0.06 [-0.07,0.12] (cases 17)
+demo reopened L lateral rigid <=12: l45 0.03>0.57 l30 0.07>0.69 l20 0.05>0.60 l10 0.08>0.52 l5 0.04>0.39 l1 0.03>0.45 | leads<=10 ④ 0.05 [0.02,0.10] ⑮ 0.44 [0.29,0.69] difference 0.40 [0.29,0.55] (cases 17)
+demo reopened L lateral swing <=12: l45 0.03>0.59 l30 0.08>0.73 l20 0.05>0.63 l10 0.07>0.64 l5 0.04>0.52 l1 0.03>0.53 | leads<=10 ④ 0.05 [0.02,0.09] ⑮ 0.56 [0.44,0.71] difference 0.53 [0.43,0.62] (cases 17)
+demo reopened L lateral 20: l45 0.02>0.62 l30 0.04>0.68 l20 0.04>0.63 l10 0.03>0.62 l5 0.02>0.61 l1 0.02>0.69 | leads<=10 ④ 0.02 [-0.01,0.04] ⑮ 0.64 [0.44,0.81] difference 0.58 [0.45,0.81] (cases 17)
+demo reopened R vertical: l45 0.88>0.85 l30 1.00>0.98 l20 0.90>0.85 l10 0.82>0.85 l5 0.64>0.77 l1 0.55>0.80 | leads<=10 ④ 0.72 [0.60,0.81] ⑮ 0.80 [0.73,0.83] difference 0.16 [0.07,0.24] (cases 20)
+demo reopened R lateral rigid <=12: l45 0.12>0.68 l30 0.16>0.97 l20 0.16>0.85 l10 0.12>0.80 l5 0.12>0.62 l1 0.08>0.51 | leads<=10 ④ 0.11 [0.08,0.13] ⑮ 0.65 [0.48,0.80] difference 0.57 [0.40,0.67] (cases 20)
+demo reopened R lateral swing <=12: l45 0.12>0.74 l30 0.19>1.01 l20 0.17>0.88 l10 0.15>0.79 l5 0.12>0.60 l1 0.09>0.55 | leads<=10 ④ 0.12 [0.08,0.14] ⑮ 0.66 [0.50,0.84] difference 0.54 [0.39,0.62] (cases 20)
+demo reopened R lateral 20: l45 0.14>0.86 l30 0.19>1.01 l20 0.16>0.88 l10 0.10>0.80 l5 0.10>0.71 l1 0.06>0.67 | leads<=10 ④ 0.09 [0.06,0.11] ⑮ 0.71 [0.57,0.87] difference 0.61 [0.51,0.73] (cases 20)
+robot first L vertical: l20 0.93>0.95 l10 0.78>0.85 l5 0.69>0.82 l1 0.62>0.77 | leads<=10 ④ 0.70 [0.65,0.74] ⑮ 0.82 [0.75,0.88] difference 0.10 [0.08,0.13] (cases 156)
+robot first L lateral rigid <=12: l20 0.13>0.86 l10 0.09>0.76 l5 0.07>0.66 l1 0.08>0.60 | leads<=10 ④ 0.08 [0.06,0.10] ⑮ 0.68 [0.60,0.74] difference 0.57 [0.50,0.62] (cases 156)
+robot first L lateral swing <=12: l20 0.10>0.99 l10 0.08>0.87 l5 0.05>0.83 l1 0.06>0.78 | leads<=10 ④ 0.07 [0.05,0.08] ⑮ 0.84 [0.78,0.90] difference 0.76 [0.71,0.80] (cases 156)
+robot first L lateral 20: l20 0.06>0.83 l10 0.04>0.78 l5 0.03>0.78 l1 0.03>0.77 | leads<=10 ④ 0.03 [0.02,0.04] ⑮ 0.78 [0.72,0.84] difference 0.75 [0.70,0.81] (cases 156)
+robot first R vertical: l20 0.97>1.12 l10 0.89>1.14 l5 0.83>1.16 l1 0.78>1.13 | leads<=10 ④ 0.83 [0.78,0.88] ⑮ 1.14 [1.08,1.20] difference 0.29 [0.24,0.34] (cases 156)
+robot first R lateral rigid <=12: l20 0.16>0.78 l10 0.12>0.77 l5 0.12>0.73 l1 0.11>0.72 | leads<=10 ④ 0.12 [0.10,0.14] ⑮ 0.74 [0.69,0.78] difference 0.62 [0.56,0.67] (cases 156)
+robot first R lateral swing <=12: l20 0.18>0.85 l10 0.14>0.89 l5 0.11>0.81 l1 0.10>0.78 | leads<=10 ④ 0.12 [0.10,0.14] ⑮ 0.82 [0.78,0.87] difference 0.71 [0.67,0.76] (cases 156)
+robot first R lateral 20: l20 0.15>0.89 l10 0.10>0.90 l5 0.09>0.83 l1 0.08>0.85 | leads<=10 ④ 0.09 [0.07,0.11] ⑮ 0.86 [0.80,0.91] difference 0.76 [0.71,0.82] (cases 156)
+== at the recorded closing step instead (as ../slope.py), demos first, leads <= 10
+L m4: y 0.37 [0.35,0.40] x 0.07 [0.05,0.08]; m15: y 0.37 [0.35,0.39] x 0.45 [0.41,0.48];
+R m4: y 0.67 [0.64,0.71] x 0.13 [0.10,0.15]; m15: y 0.68 [0.64,0.71] x 0.64 [0.60,0.68];
+== does the plan close before it has arrived? shifted demos, leads <= 10: planned close at step (median) and first-step motion px
+m4: |d| 0: step 8 none 0% first step 6.47 px; |d| 6: step 8 none 0% first step 6.33 px; |d| 8: step 9 none 0% first step 6.80 px; |d| 12: step 9 none 0% first step 6.46 px; |d| 16: step 9 none 0% first step 8.50 px; |d| 20: step 9 none 0% first step 6.87 px;
+m15: |d| 0: step 8 none 0% first step 6.07 px; |d| 6: step 9 none 0% first step 6.76 px; |d| 8: step 10 none 0% first step 6.86 px; |d| 12: step 12 none 0% first step 9.04 px; |d| 16: step 14 none 0% first step 8.97 px; |d| 20: step 14 none 0% first step 11.10 px;
+== A3 really moved socks, within-run change of the planned closing position per px of the opening
+m4: L lateral -0.07 [-0.25,0.04] (n 21) R vertical 0.10 [-1.82,0.88] (n 10)
+m15: L lateral 0.37 [0.01,0.62] (n 21) R vertical 0.00 [-0.20,1.37] (n 10)

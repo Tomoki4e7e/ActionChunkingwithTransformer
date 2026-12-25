@@ -1,0 +1,2 @@
+1+2 15 samples: images, observation, padding, arm/torque/tactile targets identical to the unpatched dataset; gripper targets only 0 / 0.05 (finger half): True; samples whose gripper targets differ from the observed widths: 13
+3 training demos: 206 closings, 207 openings; onset leads the 25 mm crossing by median 3 steps (min 1, max 3); intent and observed width (25 mm) disagree on 1080 of 67118 steps (1.61 %)

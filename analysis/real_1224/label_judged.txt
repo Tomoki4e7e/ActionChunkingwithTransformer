@@ -1,0 +1,50 @@
+C01|left_only|high|right closes again and again beside the opening
+C02|left_only|high|
+C03|dressed|high|
+C04|both_held|low|right lifts its side for a short time, loses it, left alone at the end
+C05|dressed|high|
+C06|dressed|high|
+C07|left_only|high|
+C08|dressed|high|
+C09|dressed|high|
+C10|dressed|low|late second cycle, edge at the top border at the end, never clearly beyond it
+C11|left_only|high|
+C12|dressed|high|
+C13|left_only|high|
+C14|dressed|high|
+C15|dressed|high|held at the top for a long time, then released
+C16|both_held|high|both hold, stuck at the heel until the end
+C17|dressed|high|
+C18|dressed|high|
+C19|fail|high|left hand pulls the sock off the foot
+C20|left_only|high|
+C21|dressed|high|
+C22|left_only|low|
+C23|dressed|high|
+C24|dressed|high|late, after many right closes
+C25|both_held|high|both hold, stuck, right slips
+C26|dressed|high|
+C27|left_only|high|
+C28|dressed|high|
+C29|dressed|high|late
+C30|dressed|high|
+C31|dressed|high|
+C32|dressed|high|
+C33|dressed|high|late, after many closes
+C34|dressed|high|late, after many right closes
+C35|dressed|high|
+C36|both_held|high|both hold, stuck at the heel until the end
+C37|dressed|high|
+C38|dressed|high|
+C39|fail|high|no hand moves the sock
+C40|dressed|high|
+C41|dressed|high|
+C42|dressed|high|
+C43|left_only|high|
+C44|left_only|high|
+C45|dressed|high|late second cycle; not released at the end
+C46|left_only|high|
+C47|dressed|high|
+C48|dressed|high|
+C49|dressed|high|
+C50|dressed|low|edge beyond the top but both hands never let go

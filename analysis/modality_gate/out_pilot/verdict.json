@@ -1,0 +1,14 @@
+{
+ "P": {
+  "c1": true,
+  "c2": true,
+  "c3": false,
+  "c4": false
+ },
+ "G": {
+  "c1": true,
+  "c2": true,
+  "c3": false,
+  "c4": true
+ }
+}

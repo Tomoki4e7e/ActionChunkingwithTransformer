@@ -1,0 +1,39 @@
+== rollout log/sock_v4/off_nogeom_noattn_handsplit/20261223_0721_38/policy_epoch_16000_seed_0.ckpt m13_hand_split
+modality split installed: {"split": "hand", "blocked_tokens": [2], "arm_channels": [0, 1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14, 15]}
+RETURN miss detection: ⑤ surprise > 4.3968 for 6 steps (expected 4.396837)
+              n  triggered  opened  back_ok  reclosed  nearer  err_px_at_miss  err_px_reclose  other_travel   jump
+config mode                                                                                                       
+plain  ctrl  45          0       1        0         1       6            5.33           10.85          8.27   1.17
+       miss  45          0      38       14        36       9            5.33            7.45          8.41   7.31
+       real  25          0      25        8        24       7            9.94           10.59         10.12   3.87
+return ctrl  45          0       1        0         1       6            5.33           10.85          8.27   1.17
+       miss  45         40      45       40        43       9            5.33            8.14          8.04  10.49
+       real  25         21      25       20        24      12            9.94            7.18          9.06  12.07
+40 s
+rollout m13_hand_split peak 2.3 GB
+== demos log/sock_v4/off_nogeom_noattn_handsplit/20261223_0721_38/policy_epoch_16000_seed_0.ckpt m13_hand_split
+modality split installed: {"split": "hand", "blocked_tokens": [2], "arm_channels": [0, 1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14, 15]}
+                arm_deg      grip_wrong     
+                   mean size       mean size
+split     hands                             
+demo_eval 0       2.921  296      0.037  296
+          1       2.785  137      0.062  137
+          2       4.766  230      0.126  230
+demo_test 0       2.889  805      0.034  805
+          1       3.404  433      0.109  433
+          2       4.001  702      0.086  702
+demos m13_hand_split peak 2.44 GB
+== reach log/sock_v4/off_nogeom_noattn_handsplit/20261223_0721_38/policy_epoch_16000_seed_0.ckpt m13_hand_split
+modality split installed: {"split": "hand", "blocked_tokens": [2], "arm_channels": [0, 1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14, 15]}
+demo_test 23 gain 1.32 [1.04, 1.72] left reopens 1.2 % {5.0: -0.17, 7.5: 0.36, 10.0: 0.79, 12.5: 1.11, 15.0: 0.92}
+real 128 gain 1.07 [0.92, 1.20] left reopens 4.0 % {5.0: 0.19, 7.5: 0.38, 10.0: 0.88, 12.5: 1.07, 15.0: 1.18}
+reach m13_hand_split peak 2.02 GB
+== regrasp log/sock_v4/off_nogeom_noattn_handsplit/20261223_0721_38/policy_epoch_16000_seed_0.ckpt m13_hand_split
+modality split installed: {"split": "hand", "blocked_tokens": [2], "arm_channels": [0, 1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14, 15]}
+                                   frames  episodes  err_deg  actual_deg  planned_deg  gripper_ok  moving   cos  gain  px_cos
+kind                     held_out                                                                                            
+open after empty close   held-out     227        11     3.85        3.47         5.34        0.93     225  0.31  0.44    0.73
+                         train         45         2     0.82        3.33         3.20        1.00      45  0.93  0.93    0.97
+reach before first close held-out     205        23     2.82        3.67         4.36        1.00     202  0.53  0.62    0.91
+                         train        405        41     0.94        4.05         4.09        1.00     405  0.97  0.99    0.98
+regrasp m13_hand_split peak 2.2 GB

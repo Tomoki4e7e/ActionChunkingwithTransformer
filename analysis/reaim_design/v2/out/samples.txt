@@ -1,0 +1,8 @@
+samples 5686, first arrival inside the chunk 3017; planned hand at the delayed closing start vs shifted point: max error 0.000 px; gripper below 45 mm before arrival 0.00%; delayed 19%
+             n  delay  delay_max  pxstep  px95  deg_step  deg95
+lead                                                           
+(0, 3]     202    8.0         16    1.61  2.14      0.84   1.88
+(3, 8]     345    3.0         13    1.61  2.71      0.92   1.93
+(8, 15]    463    0.0          7    1.53  2.76      0.92   1.99
+(15, 30]   973    0.0          1    1.50  2.61      0.93   2.05
+(30, 60]  1034    0.0          0    1.49  2.50      0.97   2.45

@@ -1,0 +1,1111 @@
+policy,kind,ep,hand,change,opens,arm_change_deg
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-00-38_sock_5cm,L,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-00-38_sock_5cm,L,like a miss,0,0.1666
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-00-38_sock_5cm,L,as expected,0,0.03416
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-00-38_sock_5cm,L,progress 3 s earlier,0,0.1897
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-00-38_sock_5cm,L,miss + progress earlier,0,0.2144
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-00-38_sock_5cm,L,all hidden,0,0.121
+m1_geom_tokens,"demo, dressing",2026-12-03-09-00-38_sock_5cm,L,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-03-09-00-38_sock_5cm,L,like a miss,0,0.3468
+m1_geom_tokens,"demo, dressing",2026-12-03-09-00-38_sock_5cm,L,as expected,0,0.05657
+m1_geom_tokens,"demo, dressing",2026-12-03-09-00-38_sock_5cm,L,progress 3 s earlier,0,0.3986
+m1_geom_tokens,"demo, dressing",2026-12-03-09-00-38_sock_5cm,L,miss + progress earlier,0,0.4089
+m1_geom_tokens,"demo, dressing",2026-12-03-09-00-38_sock_5cm,L,all hidden,0,0.4254
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-00-38_sock_5cm,R,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-00-38_sock_5cm,R,like a miss,0,0.09775
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-00-38_sock_5cm,R,as expected,0,0.03347
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-00-38_sock_5cm,R,progress 3 s earlier,0,0.4671
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-00-38_sock_5cm,R,miss + progress earlier,0,0.47
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-00-38_sock_5cm,R,all hidden,0,0.4005
+m1_geom_tokens,"demo, dressing",2026-12-03-09-00-38_sock_5cm,R,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-03-09-00-38_sock_5cm,R,like a miss,0,0.1328
+m1_geom_tokens,"demo, dressing",2026-12-03-09-00-38_sock_5cm,R,as expected,0,0.09129
+m1_geom_tokens,"demo, dressing",2026-12-03-09-00-38_sock_5cm,R,progress 3 s earlier,0,0.3561
+m1_geom_tokens,"demo, dressing",2026-12-03-09-00-38_sock_5cm,R,miss + progress earlier,0,0.4174
+m1_geom_tokens,"demo, dressing",2026-12-03-09-00-38_sock_5cm,R,all hidden,0,0.3147
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-03-58_sock_5cm,L,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-03-58_sock_5cm,L,like a miss,0,0.2126
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-03-58_sock_5cm,L,as expected,0,0.1056
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-03-58_sock_5cm,L,progress 3 s earlier,0,0.1169
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-03-58_sock_5cm,L,miss + progress earlier,0,0.237
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-03-58_sock_5cm,L,all hidden,0,0.2684
+m1_geom_tokens,"demo, dressing",2026-12-03-09-03-58_sock_5cm,L,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-03-09-03-58_sock_5cm,L,like a miss,0,0.3579
+m1_geom_tokens,"demo, dressing",2026-12-03-09-03-58_sock_5cm,L,as expected,0,0.1242
+m1_geom_tokens,"demo, dressing",2026-12-03-09-03-58_sock_5cm,L,progress 3 s earlier,0,0.1807
+m1_geom_tokens,"demo, dressing",2026-12-03-09-03-58_sock_5cm,L,miss + progress earlier,0,0.4077
+m1_geom_tokens,"demo, dressing",2026-12-03-09-03-58_sock_5cm,L,all hidden,0,0.3053
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-03-58_sock_5cm,R,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-03-58_sock_5cm,R,like a miss,0,0.08443
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-03-58_sock_5cm,R,as expected,0,0.04181
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-03-58_sock_5cm,R,progress 3 s earlier,0,0.2085
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-03-58_sock_5cm,R,miss + progress earlier,0,0.1898
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-03-58_sock_5cm,R,all hidden,0,0.2873
+m1_geom_tokens,"demo, dressing",2026-12-03-09-03-58_sock_5cm,R,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-03-09-03-58_sock_5cm,R,like a miss,0,0.2528
+m1_geom_tokens,"demo, dressing",2026-12-03-09-03-58_sock_5cm,R,as expected,0,0.2005
+m1_geom_tokens,"demo, dressing",2026-12-03-09-03-58_sock_5cm,R,progress 3 s earlier,0,0.1522
+m1_geom_tokens,"demo, dressing",2026-12-03-09-03-58_sock_5cm,R,miss + progress earlier,0,0.3102
+m1_geom_tokens,"demo, dressing",2026-12-03-09-03-58_sock_5cm,R,all hidden,0,0.3063
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-13-50_sock_5cm,L,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-13-50_sock_5cm,L,like a miss,0,0.2153
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-13-50_sock_5cm,L,as expected,0,0.05977
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-13-50_sock_5cm,L,progress 3 s earlier,0,0.1546
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-13-50_sock_5cm,L,miss + progress earlier,0,0.2542
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-13-50_sock_5cm,L,all hidden,0,0.2791
+m1_geom_tokens,"demo, dressing",2026-12-03-09-13-50_sock_5cm,L,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-03-09-13-50_sock_5cm,L,like a miss,0,0.3946
+m1_geom_tokens,"demo, dressing",2026-12-03-09-13-50_sock_5cm,L,as expected,0,0.1671
+m1_geom_tokens,"demo, dressing",2026-12-03-09-13-50_sock_5cm,L,progress 3 s earlier,0,0.506
+m1_geom_tokens,"demo, dressing",2026-12-03-09-13-50_sock_5cm,L,miss + progress earlier,0,0.5183
+m1_geom_tokens,"demo, dressing",2026-12-03-09-13-50_sock_5cm,L,all hidden,0,0.4928
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-13-50_sock_5cm,R,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-13-50_sock_5cm,R,like a miss,0,0.1535
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-13-50_sock_5cm,R,as expected,0,0.08388
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-13-50_sock_5cm,R,progress 3 s earlier,0,0.7841
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-13-50_sock_5cm,R,miss + progress earlier,0,1.132
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-13-50_sock_5cm,R,all hidden,0,0.8028
+m1_geom_tokens,"demo, dressing",2026-12-03-09-13-50_sock_5cm,R,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-03-09-13-50_sock_5cm,R,like a miss,0,0.1713
+m1_geom_tokens,"demo, dressing",2026-12-03-09-13-50_sock_5cm,R,as expected,0,0.09367
+m1_geom_tokens,"demo, dressing",2026-12-03-09-13-50_sock_5cm,R,progress 3 s earlier,0,0.4129
+m1_geom_tokens,"demo, dressing",2026-12-03-09-13-50_sock_5cm,R,miss + progress earlier,0,0.676
+m1_geom_tokens,"demo, dressing",2026-12-03-09-13-50_sock_5cm,R,all hidden,0,0.4244
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-23-37_sock_5cm,L,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-23-37_sock_5cm,L,like a miss,0,0.3071
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-23-37_sock_5cm,L,as expected,0,0.06255
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-23-37_sock_5cm,L,progress 3 s earlier,0,0.2375
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-23-37_sock_5cm,L,miss + progress earlier,0,0.4118
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-23-37_sock_5cm,L,all hidden,0,0.3134
+m1_geom_tokens,"demo, dressing",2026-12-03-09-23-37_sock_5cm,L,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-03-09-23-37_sock_5cm,L,like a miss,0,0.3013
+m1_geom_tokens,"demo, dressing",2026-12-03-09-23-37_sock_5cm,L,as expected,0,0.1638
+m1_geom_tokens,"demo, dressing",2026-12-03-09-23-37_sock_5cm,L,progress 3 s earlier,0,0.4244
+m1_geom_tokens,"demo, dressing",2026-12-03-09-23-37_sock_5cm,L,miss + progress earlier,0,0.4558
+m1_geom_tokens,"demo, dressing",2026-12-03-09-23-37_sock_5cm,L,all hidden,0,0.2878
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-23-37_sock_5cm,R,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-23-37_sock_5cm,R,like a miss,0,0.1155
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-23-37_sock_5cm,R,as expected,0,0.05289
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-23-37_sock_5cm,R,progress 3 s earlier,0,0.4821
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-23-37_sock_5cm,R,miss + progress earlier,0,0.5346
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-23-37_sock_5cm,R,all hidden,0,0.3822
+m1_geom_tokens,"demo, dressing",2026-12-03-09-23-37_sock_5cm,R,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-03-09-23-37_sock_5cm,R,like a miss,0,0.1156
+m1_geom_tokens,"demo, dressing",2026-12-03-09-23-37_sock_5cm,R,as expected,0,0.06521
+m1_geom_tokens,"demo, dressing",2026-12-03-09-23-37_sock_5cm,R,progress 3 s earlier,0,0.3757
+m1_geom_tokens,"demo, dressing",2026-12-03-09-23-37_sock_5cm,R,miss + progress earlier,0,0.41
+m1_geom_tokens,"demo, dressing",2026-12-03-09-23-37_sock_5cm,R,all hidden,0,0.2239
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-26-58_sock_5cm,L,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-26-58_sock_5cm,L,like a miss,0,0.3923
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-26-58_sock_5cm,L,as expected,0,0.05368
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-26-58_sock_5cm,L,progress 3 s earlier,0,0.1333
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-26-58_sock_5cm,L,miss + progress earlier,0,0.3783
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-26-58_sock_5cm,L,all hidden,0,0.1399
+m1_geom_tokens,"demo, dressing",2026-12-03-09-26-58_sock_5cm,L,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-03-09-26-58_sock_5cm,L,like a miss,0,0.3522
+m1_geom_tokens,"demo, dressing",2026-12-03-09-26-58_sock_5cm,L,as expected,0,0.2323
+m1_geom_tokens,"demo, dressing",2026-12-03-09-26-58_sock_5cm,L,progress 3 s earlier,0,0.46
+m1_geom_tokens,"demo, dressing",2026-12-03-09-26-58_sock_5cm,L,miss + progress earlier,0,0.3883
+m1_geom_tokens,"demo, dressing",2026-12-03-09-26-58_sock_5cm,L,all hidden,0,0.2248
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-26-58_sock_5cm,R,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-26-58_sock_5cm,R,like a miss,0,0.1665
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-26-58_sock_5cm,R,as expected,0,0.06808
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-26-58_sock_5cm,R,progress 3 s earlier,0,0.364
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-26-58_sock_5cm,R,miss + progress earlier,0,0.2788
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-26-58_sock_5cm,R,all hidden,0,0.2676
+m1_geom_tokens,"demo, dressing",2026-12-03-09-26-58_sock_5cm,R,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-03-09-26-58_sock_5cm,R,like a miss,0,0.2117
+m1_geom_tokens,"demo, dressing",2026-12-03-09-26-58_sock_5cm,R,as expected,0,0.09348
+m1_geom_tokens,"demo, dressing",2026-12-03-09-26-58_sock_5cm,R,progress 3 s earlier,0,0.4086
+m1_geom_tokens,"demo, dressing",2026-12-03-09-26-58_sock_5cm,R,miss + progress earlier,0,0.3562
+m1_geom_tokens,"demo, dressing",2026-12-03-09-26-58_sock_5cm,R,all hidden,0,0.1989
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-45-40_sock_5cm,L,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-45-40_sock_5cm,L,like a miss,0,0.4537
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-45-40_sock_5cm,L,as expected,0,0.191
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-45-40_sock_5cm,L,progress 3 s earlier,0,0.2009
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-45-40_sock_5cm,L,miss + progress earlier,0,0.416
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-45-40_sock_5cm,L,all hidden,0,0.4982
+m1_geom_tokens,"demo, dressing",2026-12-03-09-45-40_sock_5cm,L,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-03-09-45-40_sock_5cm,L,like a miss,0,0.3018
+m1_geom_tokens,"demo, dressing",2026-12-03-09-45-40_sock_5cm,L,as expected,0,0.207
+m1_geom_tokens,"demo, dressing",2026-12-03-09-45-40_sock_5cm,L,progress 3 s earlier,0,0.2689
+m1_geom_tokens,"demo, dressing",2026-12-03-09-45-40_sock_5cm,L,miss + progress earlier,0,0.3553
+m1_geom_tokens,"demo, dressing",2026-12-03-09-45-40_sock_5cm,L,all hidden,0,0.2987
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-45-40_sock_5cm,R,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-45-40_sock_5cm,R,like a miss,0,0.06505
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-45-40_sock_5cm,R,as expected,0,0.00953
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-45-40_sock_5cm,R,progress 3 s earlier,0,0.3459
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-45-40_sock_5cm,R,miss + progress earlier,0,0.3532
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-45-40_sock_5cm,R,all hidden,0,0.1839
+m1_geom_tokens,"demo, dressing",2026-12-03-09-45-40_sock_5cm,R,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-03-09-45-40_sock_5cm,R,like a miss,0,0.2007
+m1_geom_tokens,"demo, dressing",2026-12-03-09-45-40_sock_5cm,R,as expected,0,0.06842
+m1_geom_tokens,"demo, dressing",2026-12-03-09-45-40_sock_5cm,R,progress 3 s earlier,0,0.2441
+m1_geom_tokens,"demo, dressing",2026-12-03-09-45-40_sock_5cm,R,miss + progress earlier,0,0.3278
+m1_geom_tokens,"demo, dressing",2026-12-03-09-45-40_sock_5cm,R,all hidden,0,0.2273
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-48-46_sock_5cm,L,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-48-46_sock_5cm,L,like a miss,0,0.4492
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-48-46_sock_5cm,L,as expected,0,0.1867
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-48-46_sock_5cm,L,progress 3 s earlier,0,0.1355
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-48-46_sock_5cm,L,miss + progress earlier,0,0.3194
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-48-46_sock_5cm,L,all hidden,0,0.2488
+m1_geom_tokens,"demo, dressing",2026-12-03-09-48-46_sock_5cm,L,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-03-09-48-46_sock_5cm,L,like a miss,0,0.3452
+m1_geom_tokens,"demo, dressing",2026-12-03-09-48-46_sock_5cm,L,as expected,0,0.2729
+m1_geom_tokens,"demo, dressing",2026-12-03-09-48-46_sock_5cm,L,progress 3 s earlier,0,0.2098
+m1_geom_tokens,"demo, dressing",2026-12-03-09-48-46_sock_5cm,L,miss + progress earlier,0,0.4023
+m1_geom_tokens,"demo, dressing",2026-12-03-09-48-46_sock_5cm,L,all hidden,0,0.2918
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-48-46_sock_5cm,R,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-48-46_sock_5cm,R,like a miss,0,0.1147
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-48-46_sock_5cm,R,as expected,0,0.03205
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-48-46_sock_5cm,R,progress 3 s earlier,0,0.2437
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-48-46_sock_5cm,R,miss + progress earlier,0,0.2424
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-48-46_sock_5cm,R,all hidden,0,0.1746
+m1_geom_tokens,"demo, dressing",2026-12-03-09-48-46_sock_5cm,R,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-03-09-48-46_sock_5cm,R,like a miss,0,0.1747
+m1_geom_tokens,"demo, dressing",2026-12-03-09-48-46_sock_5cm,R,as expected,0,0.07727
+m1_geom_tokens,"demo, dressing",2026-12-03-09-48-46_sock_5cm,R,progress 3 s earlier,0,0.1751
+m1_geom_tokens,"demo, dressing",2026-12-03-09-48-46_sock_5cm,R,miss + progress earlier,0,0.257
+m1_geom_tokens,"demo, dressing",2026-12-03-09-48-46_sock_5cm,R,all hidden,0,0.2065
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-57-33_sock_5cm,L,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-57-33_sock_5cm,L,like a miss,0,0.4718
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-57-33_sock_5cm,L,as expected,0,0.08409
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-57-33_sock_5cm,L,progress 3 s earlier,0,0.165
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-57-33_sock_5cm,L,miss + progress earlier,0,0.3432
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-57-33_sock_5cm,L,all hidden,0,0.3391
+m1_geom_tokens,"demo, dressing",2026-12-03-09-57-33_sock_5cm,L,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-03-09-57-33_sock_5cm,L,like a miss,0,0.2931
+m1_geom_tokens,"demo, dressing",2026-12-03-09-57-33_sock_5cm,L,as expected,0,0.09923
+m1_geom_tokens,"demo, dressing",2026-12-03-09-57-33_sock_5cm,L,progress 3 s earlier,0,0.3261
+m1_geom_tokens,"demo, dressing",2026-12-03-09-57-33_sock_5cm,L,miss + progress earlier,0,0.2912
+m1_geom_tokens,"demo, dressing",2026-12-03-09-57-33_sock_5cm,L,all hidden,0,0.305
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-57-33_sock_5cm,R,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-57-33_sock_5cm,R,like a miss,0,0.3163
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-57-33_sock_5cm,R,as expected,0,0.1943
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-57-33_sock_5cm,R,progress 3 s earlier,0,0.397
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-57-33_sock_5cm,R,miss + progress earlier,0,0.6796
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-57-33_sock_5cm,R,all hidden,0,0.297
+m1_geom_tokens,"demo, dressing",2026-12-03-09-57-33_sock_5cm,R,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-03-09-57-33_sock_5cm,R,like a miss,0,0.3158
+m1_geom_tokens,"demo, dressing",2026-12-03-09-57-33_sock_5cm,R,as expected,0,0.2007
+m1_geom_tokens,"demo, dressing",2026-12-03-09-57-33_sock_5cm,R,progress 3 s earlier,0,0.2521
+m1_geom_tokens,"demo, dressing",2026-12-03-09-57-33_sock_5cm,R,miss + progress earlier,0,0.523
+m1_geom_tokens,"demo, dressing",2026-12-03-09-57-33_sock_5cm,R,all hidden,0,0.2734
+m1_geom_tokens,"demo, just grasped",2026-12-03-11-42-53_sock_5cm,L,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-03-11-42-53_sock_5cm,L,like a miss,0,0.4706
+m1_geom_tokens,"demo, just grasped",2026-12-03-11-42-53_sock_5cm,L,as expected,0,0.2935
+m1_geom_tokens,"demo, just grasped",2026-12-03-11-42-53_sock_5cm,L,progress 3 s earlier,0,0.1601
+m1_geom_tokens,"demo, just grasped",2026-12-03-11-42-53_sock_5cm,L,miss + progress earlier,0,0.3105
+m1_geom_tokens,"demo, just grasped",2026-12-03-11-42-53_sock_5cm,L,all hidden,0,0.185
+m1_geom_tokens,"demo, dressing",2026-12-03-11-42-53_sock_5cm,L,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-03-11-42-53_sock_5cm,L,like a miss,0,0.445
+m1_geom_tokens,"demo, dressing",2026-12-03-11-42-53_sock_5cm,L,as expected,0,0.2244
+m1_geom_tokens,"demo, dressing",2026-12-03-11-42-53_sock_5cm,L,progress 3 s earlier,0,0.1936
+m1_geom_tokens,"demo, dressing",2026-12-03-11-42-53_sock_5cm,L,miss + progress earlier,0,0.4886
+m1_geom_tokens,"demo, dressing",2026-12-03-11-42-53_sock_5cm,L,all hidden,0,0.2735
+m1_geom_tokens,"demo, just grasped",2026-12-03-11-42-53_sock_5cm,R,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-03-11-42-53_sock_5cm,R,like a miss,0,0.1088
+m1_geom_tokens,"demo, just grasped",2026-12-03-11-42-53_sock_5cm,R,as expected,0,0.0288
+m1_geom_tokens,"demo, just grasped",2026-12-03-11-42-53_sock_5cm,R,progress 3 s earlier,0,0.2959
+m1_geom_tokens,"demo, just grasped",2026-12-03-11-42-53_sock_5cm,R,miss + progress earlier,0,0.3725
+m1_geom_tokens,"demo, just grasped",2026-12-03-11-42-53_sock_5cm,R,all hidden,0,0.2856
+m1_geom_tokens,"demo, dressing",2026-12-03-11-42-53_sock_5cm,R,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-03-11-42-53_sock_5cm,R,like a miss,0,0.1218
+m1_geom_tokens,"demo, dressing",2026-12-03-11-42-53_sock_5cm,R,as expected,0,0.02623
+m1_geom_tokens,"demo, dressing",2026-12-03-11-42-53_sock_5cm,R,progress 3 s earlier,0,0.148
+m1_geom_tokens,"demo, dressing",2026-12-03-11-42-53_sock_5cm,R,miss + progress earlier,0,0.2058
+m1_geom_tokens,"demo, dressing",2026-12-03-11-42-53_sock_5cm,R,all hidden,0,0.1982
+m1_geom_tokens,"demo, just grasped",2026-12-08-07-49-56_sock_5cm,L,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-08-07-49-56_sock_5cm,L,like a miss,0,0.2401
+m1_geom_tokens,"demo, just grasped",2026-12-08-07-49-56_sock_5cm,L,as expected,0,0.07437
+m1_geom_tokens,"demo, just grasped",2026-12-08-07-49-56_sock_5cm,L,progress 3 s earlier,0,0.1495
+m1_geom_tokens,"demo, just grasped",2026-12-08-07-49-56_sock_5cm,L,miss + progress earlier,0,0.3126
+m1_geom_tokens,"demo, just grasped",2026-12-08-07-49-56_sock_5cm,L,all hidden,0,0.1873
+m1_geom_tokens,"demo, dressing",2026-12-08-07-49-56_sock_5cm,L,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-08-07-49-56_sock_5cm,L,like a miss,0,0.3494
+m1_geom_tokens,"demo, dressing",2026-12-08-07-49-56_sock_5cm,L,as expected,0,0.2977
+m1_geom_tokens,"demo, dressing",2026-12-08-07-49-56_sock_5cm,L,progress 3 s earlier,0,0.2948
+m1_geom_tokens,"demo, dressing",2026-12-08-07-49-56_sock_5cm,L,miss + progress earlier,0,0.4558
+m1_geom_tokens,"demo, dressing",2026-12-08-07-49-56_sock_5cm,L,all hidden,0,0.459
+m1_geom_tokens,"demo, just grasped",2026-12-08-07-49-56_sock_5cm,R,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-08-07-49-56_sock_5cm,R,like a miss,0,0.2826
+m1_geom_tokens,"demo, just grasped",2026-12-08-07-49-56_sock_5cm,R,as expected,0,0.125
+m1_geom_tokens,"demo, just grasped",2026-12-08-07-49-56_sock_5cm,R,progress 3 s earlier,0,0.191
+m1_geom_tokens,"demo, just grasped",2026-12-08-07-49-56_sock_5cm,R,miss + progress earlier,0,0.4853
+m1_geom_tokens,"demo, just grasped",2026-12-08-07-49-56_sock_5cm,R,all hidden,0,0.3231
+m1_geom_tokens,"demo, dressing",2026-12-08-07-49-56_sock_5cm,R,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-08-07-49-56_sock_5cm,R,like a miss,0,0.3755
+m1_geom_tokens,"demo, dressing",2026-12-08-07-49-56_sock_5cm,R,as expected,0,0.2721
+m1_geom_tokens,"demo, dressing",2026-12-08-07-49-56_sock_5cm,R,progress 3 s earlier,0,0.2217
+m1_geom_tokens,"demo, dressing",2026-12-08-07-49-56_sock_5cm,R,miss + progress earlier,0,0.5046
+m1_geom_tokens,"demo, dressing",2026-12-08-07-49-56_sock_5cm,R,all hidden,0,0.5105
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-01-00_sock_7.5cm,L,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-01-00_sock_7.5cm,L,like a miss,0,0.1492
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-01-00_sock_7.5cm,L,as expected,0,0.05225
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-01-00_sock_7.5cm,L,progress 3 s earlier,0,0.1064
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-01-00_sock_7.5cm,L,miss + progress earlier,0,0.1367
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-01-00_sock_7.5cm,L,all hidden,0,0.2182
+m1_geom_tokens,"demo, dressing",2026-12-03-12-01-00_sock_7.5cm,L,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-03-12-01-00_sock_7.5cm,L,like a miss,0,0.2572
+m1_geom_tokens,"demo, dressing",2026-12-03-12-01-00_sock_7.5cm,L,as expected,0,0.06628
+m1_geom_tokens,"demo, dressing",2026-12-03-12-01-00_sock_7.5cm,L,progress 3 s earlier,0,0.2585
+m1_geom_tokens,"demo, dressing",2026-12-03-12-01-00_sock_7.5cm,L,miss + progress earlier,0,0.417
+m1_geom_tokens,"demo, dressing",2026-12-03-12-01-00_sock_7.5cm,L,all hidden,0,0.263
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-01-00_sock_7.5cm,R,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-01-00_sock_7.5cm,R,like a miss,0,0.07961
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-01-00_sock_7.5cm,R,as expected,0,0.07985
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-01-00_sock_7.5cm,R,progress 3 s earlier,0,0.3215
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-01-00_sock_7.5cm,R,miss + progress earlier,0,0.3977
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-01-00_sock_7.5cm,R,all hidden,0,0.183
+m1_geom_tokens,"demo, dressing",2026-12-03-12-01-00_sock_7.5cm,R,recorded,0.1111,0
+m1_geom_tokens,"demo, dressing",2026-12-03-12-01-00_sock_7.5cm,R,like a miss,0.1111,0.09258
+m1_geom_tokens,"demo, dressing",2026-12-03-12-01-00_sock_7.5cm,R,as expected,0.1111,0.06503
+m1_geom_tokens,"demo, dressing",2026-12-03-12-01-00_sock_7.5cm,R,progress 3 s earlier,0.1111,0.2068
+m1_geom_tokens,"demo, dressing",2026-12-03-12-01-00_sock_7.5cm,R,miss + progress earlier,0.1111,0.287
+m1_geom_tokens,"demo, dressing",2026-12-03-12-01-00_sock_7.5cm,R,all hidden,0.1111,0.2645
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-16-33_sock_7.5cm,L,recorded,0.5,0
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-16-33_sock_7.5cm,L,like a miss,0.5,0.5562
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-16-33_sock_7.5cm,L,as expected,0.5,0.3404
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-16-33_sock_7.5cm,L,progress 3 s earlier,0.5,0.5887
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-16-33_sock_7.5cm,L,miss + progress earlier,0.5,0.8643
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-16-33_sock_7.5cm,L,all hidden,0.5,0.8204
+m1_geom_tokens,"demo, dressing",2026-12-03-12-16-33_sock_7.5cm,L,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-03-12-16-33_sock_7.5cm,L,like a miss,0,0.1762
+m1_geom_tokens,"demo, dressing",2026-12-03-12-16-33_sock_7.5cm,L,as expected,0,0.03963
+m1_geom_tokens,"demo, dressing",2026-12-03-12-16-33_sock_7.5cm,L,progress 3 s earlier,0,0.2121
+m1_geom_tokens,"demo, dressing",2026-12-03-12-16-33_sock_7.5cm,L,miss + progress earlier,0,0.2665
+m1_geom_tokens,"demo, dressing",2026-12-03-12-16-33_sock_7.5cm,L,all hidden,0,0.2585
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-16-33_sock_7.5cm,R,recorded,0.75,0
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-16-33_sock_7.5cm,R,like a miss,0.75,0.3208
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-16-33_sock_7.5cm,R,as expected,0.75,0.1316
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-16-33_sock_7.5cm,R,progress 3 s earlier,0.75,0.1011
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-16-33_sock_7.5cm,R,miss + progress earlier,0.75,0.2722
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-16-33_sock_7.5cm,R,all hidden,0.75,0.2856
+m1_geom_tokens,"demo, dressing",2026-12-03-12-16-33_sock_7.5cm,R,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-03-12-16-33_sock_7.5cm,R,like a miss,0,0.1497
+m1_geom_tokens,"demo, dressing",2026-12-03-12-16-33_sock_7.5cm,R,as expected,0,0.1251
+m1_geom_tokens,"demo, dressing",2026-12-03-12-16-33_sock_7.5cm,R,progress 3 s earlier,0,0.1801
+m1_geom_tokens,"demo, dressing",2026-12-03-12-16-33_sock_7.5cm,R,miss + progress earlier,0,0.2297
+m1_geom_tokens,"demo, dressing",2026-12-03-12-16-33_sock_7.5cm,R,all hidden,0,0.1931
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-26-08_sock_7.5cm,L,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-26-08_sock_7.5cm,L,like a miss,0,0.1414
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-26-08_sock_7.5cm,L,as expected,0,0.03358
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-26-08_sock_7.5cm,L,progress 3 s earlier,0,0.1846
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-26-08_sock_7.5cm,L,miss + progress earlier,0,0.2058
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-26-08_sock_7.5cm,L,all hidden,0,0.1908
+m1_geom_tokens,"demo, dressing",2026-12-03-12-26-08_sock_7.5cm,L,recorded,0.1429,0
+m1_geom_tokens,"demo, dressing",2026-12-03-12-26-08_sock_7.5cm,L,like a miss,0.1429,0.3439
+m1_geom_tokens,"demo, dressing",2026-12-03-12-26-08_sock_7.5cm,L,as expected,0.1429,0.2165
+m1_geom_tokens,"demo, dressing",2026-12-03-12-26-08_sock_7.5cm,L,progress 3 s earlier,0.1429,0.2617
+m1_geom_tokens,"demo, dressing",2026-12-03-12-26-08_sock_7.5cm,L,miss + progress earlier,0.1429,0.4373
+m1_geom_tokens,"demo, dressing",2026-12-03-12-26-08_sock_7.5cm,L,all hidden,0.1429,0.2433
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-26-08_sock_7.5cm,R,recorded,0.75,0
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-26-08_sock_7.5cm,R,like a miss,0.75,0.3597
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-26-08_sock_7.5cm,R,as expected,0.75,0.2823
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-26-08_sock_7.5cm,R,progress 3 s earlier,1,0.1221
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-26-08_sock_7.5cm,R,miss + progress earlier,1,0.3461
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-26-08_sock_7.5cm,R,all hidden,0.75,0.2651
+m1_geom_tokens,"demo, dressing",2026-12-03-12-26-08_sock_7.5cm,R,recorded,0.1429,0
+m1_geom_tokens,"demo, dressing",2026-12-03-12-26-08_sock_7.5cm,R,like a miss,0.1429,0.1415
+m1_geom_tokens,"demo, dressing",2026-12-03-12-26-08_sock_7.5cm,R,as expected,0.1429,0.05775
+m1_geom_tokens,"demo, dressing",2026-12-03-12-26-08_sock_7.5cm,R,progress 3 s earlier,0.1429,0.2616
+m1_geom_tokens,"demo, dressing",2026-12-03-12-26-08_sock_7.5cm,R,miss + progress earlier,0.1429,0.4309
+m1_geom_tokens,"demo, dressing",2026-12-03-12-26-08_sock_7.5cm,R,all hidden,0.1429,0.2429
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-29-03_sock_7.5cm,L,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-29-03_sock_7.5cm,L,like a miss,0,0.3264
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-29-03_sock_7.5cm,L,as expected,0,0.05349
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-29-03_sock_7.5cm,L,progress 3 s earlier,0,0.1986
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-29-03_sock_7.5cm,L,miss + progress earlier,0,0.3918
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-29-03_sock_7.5cm,L,all hidden,0,0.461
+m1_geom_tokens,"demo, dressing",2026-12-03-12-29-03_sock_7.5cm,L,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-03-12-29-03_sock_7.5cm,L,like a miss,0,0.3289
+m1_geom_tokens,"demo, dressing",2026-12-03-12-29-03_sock_7.5cm,L,as expected,0,0.2588
+m1_geom_tokens,"demo, dressing",2026-12-03-12-29-03_sock_7.5cm,L,progress 3 s earlier,0,0.2446
+m1_geom_tokens,"demo, dressing",2026-12-03-12-29-03_sock_7.5cm,L,miss + progress earlier,0,0.3746
+m1_geom_tokens,"demo, dressing",2026-12-03-12-29-03_sock_7.5cm,L,all hidden,0,0.3327
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-29-03_sock_7.5cm,R,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-29-03_sock_7.5cm,R,like a miss,0,0.3219
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-29-03_sock_7.5cm,R,as expected,0,0.2435
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-29-03_sock_7.5cm,R,progress 3 s earlier,0,0.3502
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-29-03_sock_7.5cm,R,miss + progress earlier,0,0.5753
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-29-03_sock_7.5cm,R,all hidden,0,0.1931
+m1_geom_tokens,"demo, dressing",2026-12-03-12-29-03_sock_7.5cm,R,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-03-12-29-03_sock_7.5cm,R,like a miss,0,0.3513
+m1_geom_tokens,"demo, dressing",2026-12-03-12-29-03_sock_7.5cm,R,as expected,0,0.226
+m1_geom_tokens,"demo, dressing",2026-12-03-12-29-03_sock_7.5cm,R,progress 3 s earlier,0,0.1876
+m1_geom_tokens,"demo, dressing",2026-12-03-12-29-03_sock_7.5cm,R,miss + progress earlier,0,0.4021
+m1_geom_tokens,"demo, dressing",2026-12-03-12-29-03_sock_7.5cm,R,all hidden,0,0.2299
+m1_geom_tokens,"demo, just grasped",2026-12-08-09-10-44_sock_7.5cm,L,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-08-09-10-44_sock_7.5cm,L,like a miss,0,0.3647
+m1_geom_tokens,"demo, just grasped",2026-12-08-09-10-44_sock_7.5cm,L,as expected,0,0.268
+m1_geom_tokens,"demo, just grasped",2026-12-08-09-10-44_sock_7.5cm,L,progress 3 s earlier,0,0.2277
+m1_geom_tokens,"demo, just grasped",2026-12-08-09-10-44_sock_7.5cm,L,miss + progress earlier,0,0.4024
+m1_geom_tokens,"demo, just grasped",2026-12-08-09-10-44_sock_7.5cm,L,all hidden,0,0.3903
+m1_geom_tokens,"demo, dressing",2026-12-08-09-10-44_sock_7.5cm,L,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-08-09-10-44_sock_7.5cm,L,like a miss,0,0.09908
+m1_geom_tokens,"demo, dressing",2026-12-08-09-10-44_sock_7.5cm,L,as expected,0,0.08194
+m1_geom_tokens,"demo, dressing",2026-12-08-09-10-44_sock_7.5cm,L,progress 3 s earlier,0,0.1867
+m1_geom_tokens,"demo, dressing",2026-12-08-09-10-44_sock_7.5cm,L,miss + progress earlier,0,0.1915
+m1_geom_tokens,"demo, dressing",2026-12-08-09-10-44_sock_7.5cm,L,all hidden,0,0.1849
+m1_geom_tokens,"demo, just grasped",2026-12-08-09-10-44_sock_7.5cm,R,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-08-09-10-44_sock_7.5cm,R,like a miss,0,0.2952
+m1_geom_tokens,"demo, just grasped",2026-12-08-09-10-44_sock_7.5cm,R,as expected,0,0.1099
+m1_geom_tokens,"demo, just grasped",2026-12-08-09-10-44_sock_7.5cm,R,progress 3 s earlier,0,0.3061
+m1_geom_tokens,"demo, just grasped",2026-12-08-09-10-44_sock_7.5cm,R,miss + progress earlier,0,0.6463
+m1_geom_tokens,"demo, just grasped",2026-12-08-09-10-44_sock_7.5cm,R,all hidden,0,0.3399
+m1_geom_tokens,"demo, dressing",2026-12-08-09-10-44_sock_7.5cm,R,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-08-09-10-44_sock_7.5cm,R,like a miss,0,0.2054
+m1_geom_tokens,"demo, dressing",2026-12-08-09-10-44_sock_7.5cm,R,as expected,0,0.1005
+m1_geom_tokens,"demo, dressing",2026-12-08-09-10-44_sock_7.5cm,R,progress 3 s earlier,0,0.1654
+m1_geom_tokens,"demo, dressing",2026-12-08-09-10-44_sock_7.5cm,R,miss + progress earlier,0,0.3596
+m1_geom_tokens,"demo, dressing",2026-12-08-09-10-44_sock_7.5cm,R,all hidden,0,0.2127
+m1_geom_tokens,"demo, just grasped",2026-12-08-09-20-43_sock_7.5cm,L,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-08-09-20-43_sock_7.5cm,L,like a miss,0,0.2243
+m1_geom_tokens,"demo, just grasped",2026-12-08-09-20-43_sock_7.5cm,L,as expected,0,0.4213
+m1_geom_tokens,"demo, just grasped",2026-12-08-09-20-43_sock_7.5cm,L,progress 3 s earlier,0,0.1702
+m1_geom_tokens,"demo, just grasped",2026-12-08-09-20-43_sock_7.5cm,L,miss + progress earlier,0,0.1894
+m1_geom_tokens,"demo, just grasped",2026-12-08-09-20-43_sock_7.5cm,L,all hidden,0,0.3841
+m1_geom_tokens,"demo, dressing",2026-12-08-09-20-43_sock_7.5cm,L,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-08-09-20-43_sock_7.5cm,L,like a miss,0,0.1814
+m1_geom_tokens,"demo, dressing",2026-12-08-09-20-43_sock_7.5cm,L,as expected,0,0.1518
+m1_geom_tokens,"demo, dressing",2026-12-08-09-20-43_sock_7.5cm,L,progress 3 s earlier,0,0.2813
+m1_geom_tokens,"demo, dressing",2026-12-08-09-20-43_sock_7.5cm,L,miss + progress earlier,0,0.4742
+m1_geom_tokens,"demo, dressing",2026-12-08-09-20-43_sock_7.5cm,L,all hidden,0,0.4842
+m1_geom_tokens,"demo, just grasped",2026-12-08-09-20-43_sock_7.5cm,R,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-08-09-20-43_sock_7.5cm,R,like a miss,0,0.3993
+m1_geom_tokens,"demo, just grasped",2026-12-08-09-20-43_sock_7.5cm,R,as expected,0,0.1112
+m1_geom_tokens,"demo, just grasped",2026-12-08-09-20-43_sock_7.5cm,R,progress 3 s earlier,0,0.501
+m1_geom_tokens,"demo, just grasped",2026-12-08-09-20-43_sock_7.5cm,R,miss + progress earlier,0,0.9559
+m1_geom_tokens,"demo, just grasped",2026-12-08-09-20-43_sock_7.5cm,R,all hidden,0,0.8251
+m1_geom_tokens,"demo, dressing",2026-12-08-09-20-43_sock_7.5cm,R,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-08-09-20-43_sock_7.5cm,R,like a miss,0,0.3107
+m1_geom_tokens,"demo, dressing",2026-12-08-09-20-43_sock_7.5cm,R,as expected,0,0.2396
+m1_geom_tokens,"demo, dressing",2026-12-08-09-20-43_sock_7.5cm,R,progress 3 s earlier,0,0.2918
+m1_geom_tokens,"demo, dressing",2026-12-08-09-20-43_sock_7.5cm,R,miss + progress earlier,0,0.5798
+m1_geom_tokens,"demo, dressing",2026-12-08-09-20-43_sock_7.5cm,R,all hidden,0,0.4696
+m1_geom_tokens,"demo, just grasped",2026-12-03-13-35-41_sock_10cm,L,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-03-13-35-41_sock_10cm,L,like a miss,0,0.3219
+m1_geom_tokens,"demo, just grasped",2026-12-03-13-35-41_sock_10cm,L,as expected,0,0.2119
+m1_geom_tokens,"demo, just grasped",2026-12-03-13-35-41_sock_10cm,L,progress 3 s earlier,0,0.2333
+m1_geom_tokens,"demo, just grasped",2026-12-03-13-35-41_sock_10cm,L,miss + progress earlier,0,0.4103
+m1_geom_tokens,"demo, just grasped",2026-12-03-13-35-41_sock_10cm,L,all hidden,0,0.2766
+m1_geom_tokens,"demo, dressing",2026-12-03-13-35-41_sock_10cm,L,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-03-13-35-41_sock_10cm,L,like a miss,0,0.1948
+m1_geom_tokens,"demo, dressing",2026-12-03-13-35-41_sock_10cm,L,as expected,0,0.0855
+m1_geom_tokens,"demo, dressing",2026-12-03-13-35-41_sock_10cm,L,progress 3 s earlier,0,0.1768
+m1_geom_tokens,"demo, dressing",2026-12-03-13-35-41_sock_10cm,L,miss + progress earlier,0,0.3314
+m1_geom_tokens,"demo, dressing",2026-12-03-13-35-41_sock_10cm,L,all hidden,0,0.2191
+m1_geom_tokens,"demo, just grasped",2026-12-03-13-35-41_sock_10cm,R,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-03-13-35-41_sock_10cm,R,like a miss,0,0.08286
+m1_geom_tokens,"demo, just grasped",2026-12-03-13-35-41_sock_10cm,R,as expected,0,0.02388
+m1_geom_tokens,"demo, just grasped",2026-12-03-13-35-41_sock_10cm,R,progress 3 s earlier,0,0.2534
+m1_geom_tokens,"demo, just grasped",2026-12-03-13-35-41_sock_10cm,R,miss + progress earlier,0,0.3
+m1_geom_tokens,"demo, just grasped",2026-12-03-13-35-41_sock_10cm,R,all hidden,0,0.221
+m1_geom_tokens,"demo, dressing",2026-12-03-13-35-41_sock_10cm,R,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-03-13-35-41_sock_10cm,R,like a miss,0,0.2073
+m1_geom_tokens,"demo, dressing",2026-12-03-13-35-41_sock_10cm,R,as expected,0,0.07951
+m1_geom_tokens,"demo, dressing",2026-12-03-13-35-41_sock_10cm,R,progress 3 s earlier,0,0.1671
+m1_geom_tokens,"demo, dressing",2026-12-03-13-35-41_sock_10cm,R,miss + progress earlier,0,0.3039
+m1_geom_tokens,"demo, dressing",2026-12-03-13-35-41_sock_10cm,R,all hidden,0,0.2156
+m1_geom_tokens,"demo, just grasped",2026-12-03-13-39-11_sock_10cm,L,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-03-13-39-11_sock_10cm,L,like a miss,0,0.159
+m1_geom_tokens,"demo, just grasped",2026-12-03-13-39-11_sock_10cm,L,as expected,0,0.526
+m1_geom_tokens,"demo, just grasped",2026-12-03-13-39-11_sock_10cm,L,progress 3 s earlier,0,0.249
+m1_geom_tokens,"demo, just grasped",2026-12-03-13-39-11_sock_10cm,L,miss + progress earlier,0,0.3565
+m1_geom_tokens,"demo, just grasped",2026-12-03-13-39-11_sock_10cm,L,all hidden,0,0.9387
+m1_geom_tokens,"demo, dressing",2026-12-03-13-39-11_sock_10cm,L,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-03-13-39-11_sock_10cm,L,like a miss,0,0.1462
+m1_geom_tokens,"demo, dressing",2026-12-03-13-39-11_sock_10cm,L,as expected,0,0.1336
+m1_geom_tokens,"demo, dressing",2026-12-03-13-39-11_sock_10cm,L,progress 3 s earlier,0,0.2033
+m1_geom_tokens,"demo, dressing",2026-12-03-13-39-11_sock_10cm,L,miss + progress earlier,0,0.1812
+m1_geom_tokens,"demo, dressing",2026-12-03-13-39-11_sock_10cm,L,all hidden,0,0.2568
+m1_geom_tokens,"demo, just grasped",2026-12-03-13-39-11_sock_10cm,R,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-03-13-39-11_sock_10cm,R,like a miss,0,0.1019
+m1_geom_tokens,"demo, just grasped",2026-12-03-13-39-11_sock_10cm,R,as expected,0,0.0294
+m1_geom_tokens,"demo, just grasped",2026-12-03-13-39-11_sock_10cm,R,progress 3 s earlier,0,0.4073
+m1_geom_tokens,"demo, just grasped",2026-12-03-13-39-11_sock_10cm,R,miss + progress earlier,0,0.4788
+m1_geom_tokens,"demo, just grasped",2026-12-03-13-39-11_sock_10cm,R,all hidden,0,0.2424
+m1_geom_tokens,"demo, dressing",2026-12-03-13-39-11_sock_10cm,R,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-03-13-39-11_sock_10cm,R,like a miss,0,0.1079
+m1_geom_tokens,"demo, dressing",2026-12-03-13-39-11_sock_10cm,R,as expected,0,0.05466
+m1_geom_tokens,"demo, dressing",2026-12-03-13-39-11_sock_10cm,R,progress 3 s earlier,0,0.211
+m1_geom_tokens,"demo, dressing",2026-12-03-13-39-11_sock_10cm,R,miss + progress earlier,0,0.2815
+m1_geom_tokens,"demo, dressing",2026-12-03-13-39-11_sock_10cm,R,all hidden,0,0.1993
+m1_geom_tokens,"demo, just grasped",2026-12-03-13-55-40_sock_10cm,L,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-03-13-55-40_sock_10cm,L,like a miss,0,0.4173
+m1_geom_tokens,"demo, just grasped",2026-12-03-13-55-40_sock_10cm,L,as expected,0,0.08075
+m1_geom_tokens,"demo, just grasped",2026-12-03-13-55-40_sock_10cm,L,progress 3 s earlier,0,0.3028
+m1_geom_tokens,"demo, just grasped",2026-12-03-13-55-40_sock_10cm,L,miss + progress earlier,0,0.513
+m1_geom_tokens,"demo, just grasped",2026-12-03-13-55-40_sock_10cm,L,all hidden,0,0.2731
+m1_geom_tokens,"demo, dressing",2026-12-03-13-55-40_sock_10cm,L,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-03-13-55-40_sock_10cm,L,like a miss,0,0.1947
+m1_geom_tokens,"demo, dressing",2026-12-03-13-55-40_sock_10cm,L,as expected,0,0.06306
+m1_geom_tokens,"demo, dressing",2026-12-03-13-55-40_sock_10cm,L,progress 3 s earlier,0,0.1641
+m1_geom_tokens,"demo, dressing",2026-12-03-13-55-40_sock_10cm,L,miss + progress earlier,0,0.2753
+m1_geom_tokens,"demo, dressing",2026-12-03-13-55-40_sock_10cm,L,all hidden,0,0.3292
+m1_geom_tokens,"demo, just grasped",2026-12-03-13-55-40_sock_10cm,R,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-03-13-55-40_sock_10cm,R,like a miss,0,0.1192
+m1_geom_tokens,"demo, just grasped",2026-12-03-13-55-40_sock_10cm,R,as expected,0,0.02179
+m1_geom_tokens,"demo, just grasped",2026-12-03-13-55-40_sock_10cm,R,progress 3 s earlier,0,0.2434
+m1_geom_tokens,"demo, just grasped",2026-12-03-13-55-40_sock_10cm,R,miss + progress earlier,0,0.3146
+m1_geom_tokens,"demo, just grasped",2026-12-03-13-55-40_sock_10cm,R,all hidden,0,0.3009
+m1_geom_tokens,"demo, dressing",2026-12-03-13-55-40_sock_10cm,R,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-03-13-55-40_sock_10cm,R,like a miss,0,0.1636
+m1_geom_tokens,"demo, dressing",2026-12-03-13-55-40_sock_10cm,R,as expected,0,0.05861
+m1_geom_tokens,"demo, dressing",2026-12-03-13-55-40_sock_10cm,R,progress 3 s earlier,0,0.177
+m1_geom_tokens,"demo, dressing",2026-12-03-13-55-40_sock_10cm,R,miss + progress earlier,0,0.2987
+m1_geom_tokens,"demo, dressing",2026-12-03-13-55-40_sock_10cm,R,all hidden,0,0.2744
+m1_geom_tokens,"demo, just grasped",2026-12-08-09-56-42_sock_10cm,L,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-08-09-56-42_sock_10cm,L,like a miss,0,0.2498
+m1_geom_tokens,"demo, just grasped",2026-12-08-09-56-42_sock_10cm,L,as expected,0,0.1034
+m1_geom_tokens,"demo, just grasped",2026-12-08-09-56-42_sock_10cm,L,progress 3 s earlier,0,0.1849
+m1_geom_tokens,"demo, just grasped",2026-12-08-09-56-42_sock_10cm,L,miss + progress earlier,0,0.3074
+m1_geom_tokens,"demo, just grasped",2026-12-08-09-56-42_sock_10cm,L,all hidden,0,0.3301
+m1_geom_tokens,"demo, dressing",2026-12-08-09-56-42_sock_10cm,L,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-08-09-56-42_sock_10cm,L,like a miss,0,0.4278
+m1_geom_tokens,"demo, dressing",2026-12-08-09-56-42_sock_10cm,L,as expected,0,0.2922
+m1_geom_tokens,"demo, dressing",2026-12-08-09-56-42_sock_10cm,L,progress 3 s earlier,0,0.4278
+m1_geom_tokens,"demo, dressing",2026-12-08-09-56-42_sock_10cm,L,miss + progress earlier,0,0.7055
+m1_geom_tokens,"demo, dressing",2026-12-08-09-56-42_sock_10cm,L,all hidden,0,0.4208
+m1_geom_tokens,"demo, just grasped",2026-12-08-09-56-42_sock_10cm,R,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-08-09-56-42_sock_10cm,R,like a miss,0,0.2214
+m1_geom_tokens,"demo, just grasped",2026-12-08-09-56-42_sock_10cm,R,as expected,0,0.08683
+m1_geom_tokens,"demo, just grasped",2026-12-08-09-56-42_sock_10cm,R,progress 3 s earlier,0,0.5118
+m1_geom_tokens,"demo, just grasped",2026-12-08-09-56-42_sock_10cm,R,miss + progress earlier,0,0.8759
+m1_geom_tokens,"demo, just grasped",2026-12-08-09-56-42_sock_10cm,R,all hidden,0,0.5324
+m1_geom_tokens,"demo, dressing",2026-12-08-09-56-42_sock_10cm,R,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-08-09-56-42_sock_10cm,R,like a miss,0,0.2238
+m1_geom_tokens,"demo, dressing",2026-12-08-09-56-42_sock_10cm,R,as expected,0,0.1638
+m1_geom_tokens,"demo, dressing",2026-12-08-09-56-42_sock_10cm,R,progress 3 s earlier,0,0.3966
+m1_geom_tokens,"demo, dressing",2026-12-08-09-56-42_sock_10cm,R,miss + progress earlier,0,0.6551
+m1_geom_tokens,"demo, dressing",2026-12-08-09-56-42_sock_10cm,R,all hidden,0,0.3682
+m1_geom_tokens,"demo, just grasped",2026-12-08-10-20-28_sock_10cm,L,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-08-10-20-28_sock_10cm,L,like a miss,0,0.2348
+m1_geom_tokens,"demo, just grasped",2026-12-08-10-20-28_sock_10cm,L,as expected,0,0.1817
+m1_geom_tokens,"demo, just grasped",2026-12-08-10-20-28_sock_10cm,L,progress 3 s earlier,0,0.1741
+m1_geom_tokens,"demo, just grasped",2026-12-08-10-20-28_sock_10cm,L,miss + progress earlier,0,0.4264
+m1_geom_tokens,"demo, just grasped",2026-12-08-10-20-28_sock_10cm,L,all hidden,0,0.2238
+m1_geom_tokens,"demo, dressing",2026-12-08-10-20-28_sock_10cm,L,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-08-10-20-28_sock_10cm,L,like a miss,0,0.2678
+m1_geom_tokens,"demo, dressing",2026-12-08-10-20-28_sock_10cm,L,as expected,0,0.1984
+m1_geom_tokens,"demo, dressing",2026-12-08-10-20-28_sock_10cm,L,progress 3 s earlier,0,0.165
+m1_geom_tokens,"demo, dressing",2026-12-08-10-20-28_sock_10cm,L,miss + progress earlier,0,0.3683
+m1_geom_tokens,"demo, dressing",2026-12-08-10-20-28_sock_10cm,L,all hidden,0,0.2673
+m1_geom_tokens,"demo, just grasped",2026-12-08-10-20-28_sock_10cm,R,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-08-10-20-28_sock_10cm,R,like a miss,0,0.3567
+m1_geom_tokens,"demo, just grasped",2026-12-08-10-20-28_sock_10cm,R,as expected,0,0.2721
+m1_geom_tokens,"demo, just grasped",2026-12-08-10-20-28_sock_10cm,R,progress 3 s earlier,0,0.2608
+m1_geom_tokens,"demo, just grasped",2026-12-08-10-20-28_sock_10cm,R,miss + progress earlier,0,0.5847
+m1_geom_tokens,"demo, just grasped",2026-12-08-10-20-28_sock_10cm,R,all hidden,0,0.3815
+m1_geom_tokens,"demo, dressing",2026-12-08-10-20-28_sock_10cm,R,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-08-10-20-28_sock_10cm,R,like a miss,0,0.2682
+m1_geom_tokens,"demo, dressing",2026-12-08-10-20-28_sock_10cm,R,as expected,0,0.1971
+m1_geom_tokens,"demo, dressing",2026-12-08-10-20-28_sock_10cm,R,progress 3 s earlier,0,0.1312
+m1_geom_tokens,"demo, dressing",2026-12-08-10-20-28_sock_10cm,R,miss + progress earlier,0,0.3428
+m1_geom_tokens,"demo, dressing",2026-12-08-10-20-28_sock_10cm,R,all hidden,0,0.2939
+m1_geom_tokens,"demo, just grasped",2026-12-07-11-47-26_sock_12.5cm,L,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-07-11-47-26_sock_12.5cm,L,like a miss,0,0.1613
+m1_geom_tokens,"demo, just grasped",2026-12-07-11-47-26_sock_12.5cm,L,as expected,0,0.3204
+m1_geom_tokens,"demo, just grasped",2026-12-07-11-47-26_sock_12.5cm,L,progress 3 s earlier,0,0.2277
+m1_geom_tokens,"demo, just grasped",2026-12-07-11-47-26_sock_12.5cm,L,miss + progress earlier,0,0.279
+m1_geom_tokens,"demo, just grasped",2026-12-07-11-47-26_sock_12.5cm,L,all hidden,0,0.4272
+m1_geom_tokens,"demo, dressing",2026-12-07-11-47-26_sock_12.5cm,L,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-07-11-47-26_sock_12.5cm,L,like a miss,0,0.08977
+m1_geom_tokens,"demo, dressing",2026-12-07-11-47-26_sock_12.5cm,L,as expected,0,0.04932
+m1_geom_tokens,"demo, dressing",2026-12-07-11-47-26_sock_12.5cm,L,progress 3 s earlier,0,0.1367
+m1_geom_tokens,"demo, dressing",2026-12-07-11-47-26_sock_12.5cm,L,miss + progress earlier,0,0.147
+m1_geom_tokens,"demo, dressing",2026-12-07-11-47-26_sock_12.5cm,L,all hidden,0,0.1801
+m1_geom_tokens,"demo, just grasped",2026-12-07-11-47-26_sock_12.5cm,R,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-07-11-47-26_sock_12.5cm,R,like a miss,0,0.06145
+m1_geom_tokens,"demo, just grasped",2026-12-07-11-47-26_sock_12.5cm,R,as expected,0,0.03197
+m1_geom_tokens,"demo, just grasped",2026-12-07-11-47-26_sock_12.5cm,R,progress 3 s earlier,0,0.1506
+m1_geom_tokens,"demo, just grasped",2026-12-07-11-47-26_sock_12.5cm,R,miss + progress earlier,0,0.2213
+m1_geom_tokens,"demo, just grasped",2026-12-07-11-47-26_sock_12.5cm,R,all hidden,0,0.1556
+m1_geom_tokens,"demo, dressing",2026-12-07-11-47-26_sock_12.5cm,R,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-07-11-47-26_sock_12.5cm,R,like a miss,0,0.06527
+m1_geom_tokens,"demo, dressing",2026-12-07-11-47-26_sock_12.5cm,R,as expected,0,0.03055
+m1_geom_tokens,"demo, dressing",2026-12-07-11-47-26_sock_12.5cm,R,progress 3 s earlier,0,0.08008
+m1_geom_tokens,"demo, dressing",2026-12-07-11-47-26_sock_12.5cm,R,miss + progress earlier,0,0.1429
+m1_geom_tokens,"demo, dressing",2026-12-07-11-47-26_sock_12.5cm,R,all hidden,0,0.1385
+m1_geom_tokens,"demo, just grasped",2026-12-07-12-29-10_sock_12.5cm,L,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-07-12-29-10_sock_12.5cm,L,like a miss,0,0.344
+m1_geom_tokens,"demo, just grasped",2026-12-07-12-29-10_sock_12.5cm,L,as expected,0,0.04568
+m1_geom_tokens,"demo, just grasped",2026-12-07-12-29-10_sock_12.5cm,L,progress 3 s earlier,0,0.256
+m1_geom_tokens,"demo, just grasped",2026-12-07-12-29-10_sock_12.5cm,L,miss + progress earlier,0,0.5251
+m1_geom_tokens,"demo, just grasped",2026-12-07-12-29-10_sock_12.5cm,L,all hidden,0,0.2184
+m1_geom_tokens,"demo, dressing",2026-12-07-12-29-10_sock_12.5cm,L,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-07-12-29-10_sock_12.5cm,L,like a miss,0,0.4792
+m1_geom_tokens,"demo, dressing",2026-12-07-12-29-10_sock_12.5cm,L,as expected,0,0.286
+m1_geom_tokens,"demo, dressing",2026-12-07-12-29-10_sock_12.5cm,L,progress 3 s earlier,0,0.1549
+m1_geom_tokens,"demo, dressing",2026-12-07-12-29-10_sock_12.5cm,L,miss + progress earlier,0,0.4813
+m1_geom_tokens,"demo, dressing",2026-12-07-12-29-10_sock_12.5cm,L,all hidden,0,0.2541
+m1_geom_tokens,"demo, just grasped",2026-12-07-12-29-10_sock_12.5cm,R,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-07-12-29-10_sock_12.5cm,R,like a miss,0,0.09645
+m1_geom_tokens,"demo, just grasped",2026-12-07-12-29-10_sock_12.5cm,R,as expected,0,0.01429
+m1_geom_tokens,"demo, just grasped",2026-12-07-12-29-10_sock_12.5cm,R,progress 3 s earlier,0,0.1632
+m1_geom_tokens,"demo, just grasped",2026-12-07-12-29-10_sock_12.5cm,R,miss + progress earlier,0,0.2583
+m1_geom_tokens,"demo, just grasped",2026-12-07-12-29-10_sock_12.5cm,R,all hidden,0,0.1835
+m1_geom_tokens,"demo, dressing",2026-12-07-12-29-10_sock_12.5cm,R,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-07-12-29-10_sock_12.5cm,R,like a miss,0,0.1399
+m1_geom_tokens,"demo, dressing",2026-12-07-12-29-10_sock_12.5cm,R,as expected,0,0.03746
+m1_geom_tokens,"demo, dressing",2026-12-07-12-29-10_sock_12.5cm,R,progress 3 s earlier,0,0.1172
+m1_geom_tokens,"demo, dressing",2026-12-07-12-29-10_sock_12.5cm,R,miss + progress earlier,0,0.2285
+m1_geom_tokens,"demo, dressing",2026-12-07-12-29-10_sock_12.5cm,R,all hidden,0,0.1969
+m1_geom_tokens,"demo, just grasped",2026-12-07-12-31-55_sock_12.5cm,L,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-07-12-31-55_sock_12.5cm,L,like a miss,0,0.2054
+m1_geom_tokens,"demo, just grasped",2026-12-07-12-31-55_sock_12.5cm,L,as expected,0,0.04643
+m1_geom_tokens,"demo, just grasped",2026-12-07-12-31-55_sock_12.5cm,L,progress 3 s earlier,0,0.1015
+m1_geom_tokens,"demo, just grasped",2026-12-07-12-31-55_sock_12.5cm,L,miss + progress earlier,0,0.2612
+m1_geom_tokens,"demo, just grasped",2026-12-07-12-31-55_sock_12.5cm,L,all hidden,0,0.1884
+m1_geom_tokens,"demo, dressing",2026-12-07-12-31-55_sock_12.5cm,L,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-07-12-31-55_sock_12.5cm,L,like a miss,0,0.1999
+m1_geom_tokens,"demo, dressing",2026-12-07-12-31-55_sock_12.5cm,L,as expected,0,0.07602
+m1_geom_tokens,"demo, dressing",2026-12-07-12-31-55_sock_12.5cm,L,progress 3 s earlier,0,0.187
+m1_geom_tokens,"demo, dressing",2026-12-07-12-31-55_sock_12.5cm,L,miss + progress earlier,0,0.266
+m1_geom_tokens,"demo, dressing",2026-12-07-12-31-55_sock_12.5cm,L,all hidden,0,0.2455
+m1_geom_tokens,"demo, just grasped",2026-12-07-12-31-55_sock_12.5cm,R,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-07-12-31-55_sock_12.5cm,R,like a miss,0,0.109
+m1_geom_tokens,"demo, just grasped",2026-12-07-12-31-55_sock_12.5cm,R,as expected,0,0.06984
+m1_geom_tokens,"demo, just grasped",2026-12-07-12-31-55_sock_12.5cm,R,progress 3 s earlier,0,0.1657
+m1_geom_tokens,"demo, just grasped",2026-12-07-12-31-55_sock_12.5cm,R,miss + progress earlier,0,0.2509
+m1_geom_tokens,"demo, just grasped",2026-12-07-12-31-55_sock_12.5cm,R,all hidden,0,0.2487
+m1_geom_tokens,"demo, dressing",2026-12-07-12-31-55_sock_12.5cm,R,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-07-12-31-55_sock_12.5cm,R,like a miss,0,0.1682
+m1_geom_tokens,"demo, dressing",2026-12-07-12-31-55_sock_12.5cm,R,as expected,0,0.1066
+m1_geom_tokens,"demo, dressing",2026-12-07-12-31-55_sock_12.5cm,R,progress 3 s earlier,0,0.1385
+m1_geom_tokens,"demo, dressing",2026-12-07-12-31-55_sock_12.5cm,R,miss + progress earlier,0,0.263
+m1_geom_tokens,"demo, dressing",2026-12-07-12-31-55_sock_12.5cm,R,all hidden,0,0.1918
+m1_geom_tokens,"demo, just grasped",2026-12-08-10-42-44_sock_12.5cm,L,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-08-10-42-44_sock_12.5cm,L,like a miss,0,0.296
+m1_geom_tokens,"demo, just grasped",2026-12-08-10-42-44_sock_12.5cm,L,as expected,0,0.08567
+m1_geom_tokens,"demo, just grasped",2026-12-08-10-42-44_sock_12.5cm,L,progress 3 s earlier,0,0.107
+m1_geom_tokens,"demo, just grasped",2026-12-08-10-42-44_sock_12.5cm,L,miss + progress earlier,0,0.2768
+m1_geom_tokens,"demo, just grasped",2026-12-08-10-42-44_sock_12.5cm,L,all hidden,0,0.2467
+m1_geom_tokens,"demo, dressing",2026-12-08-10-42-44_sock_12.5cm,L,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-08-10-42-44_sock_12.5cm,L,like a miss,0,0.2775
+m1_geom_tokens,"demo, dressing",2026-12-08-10-42-44_sock_12.5cm,L,as expected,0,0.1203
+m1_geom_tokens,"demo, dressing",2026-12-08-10-42-44_sock_12.5cm,L,progress 3 s earlier,0,0.1615
+m1_geom_tokens,"demo, dressing",2026-12-08-10-42-44_sock_12.5cm,L,miss + progress earlier,0,0.2875
+m1_geom_tokens,"demo, dressing",2026-12-08-10-42-44_sock_12.5cm,L,all hidden,0,0.2913
+m1_geom_tokens,"demo, just grasped",2026-12-08-10-42-44_sock_12.5cm,R,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-08-10-42-44_sock_12.5cm,R,like a miss,0,0.1144
+m1_geom_tokens,"demo, just grasped",2026-12-08-10-42-44_sock_12.5cm,R,as expected,0,0.1182
+m1_geom_tokens,"demo, just grasped",2026-12-08-10-42-44_sock_12.5cm,R,progress 3 s earlier,0,0.2918
+m1_geom_tokens,"demo, just grasped",2026-12-08-10-42-44_sock_12.5cm,R,miss + progress earlier,0,0.4571
+m1_geom_tokens,"demo, just grasped",2026-12-08-10-42-44_sock_12.5cm,R,all hidden,0,0.1786
+m1_geom_tokens,"demo, dressing",2026-12-08-10-42-44_sock_12.5cm,R,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-08-10-42-44_sock_12.5cm,R,like a miss,0,0.11
+m1_geom_tokens,"demo, dressing",2026-12-08-10-42-44_sock_12.5cm,R,as expected,0,0.1369
+m1_geom_tokens,"demo, dressing",2026-12-08-10-42-44_sock_12.5cm,R,progress 3 s earlier,0,0.1665
+m1_geom_tokens,"demo, dressing",2026-12-08-10-42-44_sock_12.5cm,R,miss + progress earlier,0,0.2784
+m1_geom_tokens,"demo, dressing",2026-12-08-10-42-44_sock_12.5cm,R,all hidden,0,0.175
+m1_geom_tokens,"demo, just grasped",2026-12-04-03-50-37_sock_15cm,L,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-04-03-50-37_sock_15cm,L,like a miss,0,0.4215
+m1_geom_tokens,"demo, just grasped",2026-12-04-03-50-37_sock_15cm,L,as expected,0,0.1131
+m1_geom_tokens,"demo, just grasped",2026-12-04-03-50-37_sock_15cm,L,progress 3 s earlier,0,0.1021
+m1_geom_tokens,"demo, just grasped",2026-12-04-03-50-37_sock_15cm,L,miss + progress earlier,0,0.3698
+m1_geom_tokens,"demo, just grasped",2026-12-04-03-50-37_sock_15cm,L,all hidden,0,0.175
+m1_geom_tokens,"demo, dressing",2026-12-04-03-50-37_sock_15cm,L,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-04-03-50-37_sock_15cm,L,like a miss,0,0.3356
+m1_geom_tokens,"demo, dressing",2026-12-04-03-50-37_sock_15cm,L,as expected,0,0.1582
+m1_geom_tokens,"demo, dressing",2026-12-04-03-50-37_sock_15cm,L,progress 3 s earlier,0,0.2754
+m1_geom_tokens,"demo, dressing",2026-12-04-03-50-37_sock_15cm,L,miss + progress earlier,0,0.4087
+m1_geom_tokens,"demo, dressing",2026-12-04-03-50-37_sock_15cm,L,all hidden,0,0.3183
+m1_geom_tokens,"demo, just grasped",2026-12-04-03-50-37_sock_15cm,R,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-04-03-50-37_sock_15cm,R,like a miss,0,0.1161
+m1_geom_tokens,"demo, just grasped",2026-12-04-03-50-37_sock_15cm,R,as expected,0,0.02075
+m1_geom_tokens,"demo, just grasped",2026-12-04-03-50-37_sock_15cm,R,progress 3 s earlier,0,0.1418
+m1_geom_tokens,"demo, just grasped",2026-12-04-03-50-37_sock_15cm,R,miss + progress earlier,0,0.1819
+m1_geom_tokens,"demo, just grasped",2026-12-04-03-50-37_sock_15cm,R,all hidden,0,0.1467
+m1_geom_tokens,"demo, dressing",2026-12-04-03-50-37_sock_15cm,R,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-04-03-50-37_sock_15cm,R,like a miss,0,0.1713
+m1_geom_tokens,"demo, dressing",2026-12-04-03-50-37_sock_15cm,R,as expected,0,0.04192
+m1_geom_tokens,"demo, dressing",2026-12-04-03-50-37_sock_15cm,R,progress 3 s earlier,0,0.2041
+m1_geom_tokens,"demo, dressing",2026-12-04-03-50-37_sock_15cm,R,miss + progress earlier,0,0.3702
+m1_geom_tokens,"demo, dressing",2026-12-04-03-50-37_sock_15cm,R,all hidden,0,0.2184
+m1_geom_tokens,"demo, just grasped",2026-12-04-03-57-33_sock_15cm,L,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-04-03-57-33_sock_15cm,L,like a miss,0,0.1227
+m1_geom_tokens,"demo, just grasped",2026-12-04-03-57-33_sock_15cm,L,as expected,0,0.1716
+m1_geom_tokens,"demo, just grasped",2026-12-04-03-57-33_sock_15cm,L,progress 3 s earlier,0,0.1658
+m1_geom_tokens,"demo, just grasped",2026-12-04-03-57-33_sock_15cm,L,miss + progress earlier,0,0.1316
+m1_geom_tokens,"demo, just grasped",2026-12-04-03-57-33_sock_15cm,L,all hidden,0,0.22
+m1_geom_tokens,"demo, dressing",2026-12-04-03-57-33_sock_15cm,L,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-04-03-57-33_sock_15cm,L,like a miss,0,0.09743
+m1_geom_tokens,"demo, dressing",2026-12-04-03-57-33_sock_15cm,L,as expected,0,0.1692
+m1_geom_tokens,"demo, dressing",2026-12-04-03-57-33_sock_15cm,L,progress 3 s earlier,0,0.1355
+m1_geom_tokens,"demo, dressing",2026-12-04-03-57-33_sock_15cm,L,miss + progress earlier,0,0.1775
+m1_geom_tokens,"demo, dressing",2026-12-04-03-57-33_sock_15cm,L,all hidden,0,0.3043
+m1_geom_tokens,"demo, just grasped",2026-12-04-03-57-33_sock_15cm,R,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-04-03-57-33_sock_15cm,R,like a miss,0,0.07368
+m1_geom_tokens,"demo, just grasped",2026-12-04-03-57-33_sock_15cm,R,as expected,0,0.03399
+m1_geom_tokens,"demo, just grasped",2026-12-04-03-57-33_sock_15cm,R,progress 3 s earlier,0,0.1438
+m1_geom_tokens,"demo, just grasped",2026-12-04-03-57-33_sock_15cm,R,miss + progress earlier,0,0.1805
+m1_geom_tokens,"demo, just grasped",2026-12-04-03-57-33_sock_15cm,R,all hidden,0,0.2004
+m1_geom_tokens,"demo, dressing",2026-12-04-03-57-33_sock_15cm,R,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-04-03-57-33_sock_15cm,R,like a miss,0,0.105
+m1_geom_tokens,"demo, dressing",2026-12-04-03-57-33_sock_15cm,R,as expected,0,0.06959
+m1_geom_tokens,"demo, dressing",2026-12-04-03-57-33_sock_15cm,R,progress 3 s earlier,0,0.1591
+m1_geom_tokens,"demo, dressing",2026-12-04-03-57-33_sock_15cm,R,miss + progress earlier,0,0.2288
+m1_geom_tokens,"demo, dressing",2026-12-04-03-57-33_sock_15cm,R,all hidden,0,0.3437
+m1_geom_tokens,"demo, just grasped",2026-12-04-04-14-01_sock_15cm,L,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-04-04-14-01_sock_15cm,L,like a miss,0,0.3036
+m1_geom_tokens,"demo, just grasped",2026-12-04-04-14-01_sock_15cm,L,as expected,0,0.06187
+m1_geom_tokens,"demo, just grasped",2026-12-04-04-14-01_sock_15cm,L,progress 3 s earlier,0,0.1224
+m1_geom_tokens,"demo, just grasped",2026-12-04-04-14-01_sock_15cm,L,miss + progress earlier,0,0.2885
+m1_geom_tokens,"demo, just grasped",2026-12-04-04-14-01_sock_15cm,L,all hidden,0,0.1172
+m1_geom_tokens,"demo, dressing",2026-12-04-04-14-01_sock_15cm,L,recorded,0.125,0
+m1_geom_tokens,"demo, dressing",2026-12-04-04-14-01_sock_15cm,L,like a miss,0.125,0.5286
+m1_geom_tokens,"demo, dressing",2026-12-04-04-14-01_sock_15cm,L,as expected,0.125,0.2584
+m1_geom_tokens,"demo, dressing",2026-12-04-04-14-01_sock_15cm,L,progress 3 s earlier,0.125,0.2009
+m1_geom_tokens,"demo, dressing",2026-12-04-04-14-01_sock_15cm,L,miss + progress earlier,0.125,0.6826
+m1_geom_tokens,"demo, dressing",2026-12-04-04-14-01_sock_15cm,L,all hidden,0.125,0.2486
+m1_geom_tokens,"demo, just grasped",2026-12-04-04-14-01_sock_15cm,R,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-04-04-14-01_sock_15cm,R,like a miss,0,0.2019
+m1_geom_tokens,"demo, just grasped",2026-12-04-04-14-01_sock_15cm,R,as expected,0,0.08046
+m1_geom_tokens,"demo, just grasped",2026-12-04-04-14-01_sock_15cm,R,progress 3 s earlier,0,0.265
+m1_geom_tokens,"demo, just grasped",2026-12-04-04-14-01_sock_15cm,R,miss + progress earlier,0,0.4627
+m1_geom_tokens,"demo, just grasped",2026-12-04-04-14-01_sock_15cm,R,all hidden,0,0.2362
+m1_geom_tokens,"demo, dressing",2026-12-04-04-14-01_sock_15cm,R,recorded,0.125,0
+m1_geom_tokens,"demo, dressing",2026-12-04-04-14-01_sock_15cm,R,like a miss,0.125,0.2251
+m1_geom_tokens,"demo, dressing",2026-12-04-04-14-01_sock_15cm,R,as expected,0.125,0.2801
+m1_geom_tokens,"demo, dressing",2026-12-04-04-14-01_sock_15cm,R,progress 3 s earlier,0.125,0.1451
+m1_geom_tokens,"demo, dressing",2026-12-04-04-14-01_sock_15cm,R,miss + progress earlier,0.125,0.3026
+m1_geom_tokens,"demo, dressing",2026-12-04-04-14-01_sock_15cm,R,all hidden,0.125,0.2146
+m1_geom_tokens,"demo, just grasped",2026-12-04-04-43-14_sock_15cm,L,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-04-04-43-14_sock_15cm,L,like a miss,0,0.7966
+m1_geom_tokens,"demo, just grasped",2026-12-04-04-43-14_sock_15cm,L,as expected,0,0.2816
+m1_geom_tokens,"demo, just grasped",2026-12-04-04-43-14_sock_15cm,L,progress 3 s earlier,0,0.2316
+m1_geom_tokens,"demo, just grasped",2026-12-04-04-43-14_sock_15cm,L,miss + progress earlier,0,0.6955
+m1_geom_tokens,"demo, just grasped",2026-12-04-04-43-14_sock_15cm,L,all hidden,0,0.3803
+m1_geom_tokens,"demo, dressing",2026-12-04-04-43-14_sock_15cm,L,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-04-04-43-14_sock_15cm,L,like a miss,0,0.3731
+m1_geom_tokens,"demo, dressing",2026-12-04-04-43-14_sock_15cm,L,as expected,0,0.3357
+m1_geom_tokens,"demo, dressing",2026-12-04-04-43-14_sock_15cm,L,progress 3 s earlier,0,0.1123
+m1_geom_tokens,"demo, dressing",2026-12-04-04-43-14_sock_15cm,L,miss + progress earlier,0,0.4097
+m1_geom_tokens,"demo, dressing",2026-12-04-04-43-14_sock_15cm,L,all hidden,0,0.2379
+m1_geom_tokens,"demo, just grasped",2026-12-04-04-43-14_sock_15cm,R,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-04-04-43-14_sock_15cm,R,like a miss,0,0.1007
+m1_geom_tokens,"demo, just grasped",2026-12-04-04-43-14_sock_15cm,R,as expected,0,0.03941
+m1_geom_tokens,"demo, just grasped",2026-12-04-04-43-14_sock_15cm,R,progress 3 s earlier,0,0.1787
+m1_geom_tokens,"demo, just grasped",2026-12-04-04-43-14_sock_15cm,R,miss + progress earlier,0,0.2404
+m1_geom_tokens,"demo, just grasped",2026-12-04-04-43-14_sock_15cm,R,all hidden,0,0.2461
+m1_geom_tokens,"demo, dressing",2026-12-04-04-43-14_sock_15cm,R,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-04-04-43-14_sock_15cm,R,like a miss,0,0.134
+m1_geom_tokens,"demo, dressing",2026-12-04-04-43-14_sock_15cm,R,as expected,0,0.06957
+m1_geom_tokens,"demo, dressing",2026-12-04-04-43-14_sock_15cm,R,progress 3 s earlier,0,0.1571
+m1_geom_tokens,"demo, dressing",2026-12-04-04-43-14_sock_15cm,R,miss + progress earlier,0,0.2484
+m1_geom_tokens,"demo, dressing",2026-12-04-04-43-14_sock_15cm,R,all hidden,0,0.2336
+m1_geom_tokens,"demo, just grasped",2026-12-03-08-28-54_sock_5cm,L,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-03-08-28-54_sock_5cm,L,like a miss,0,0.2692
+m1_geom_tokens,"demo, just grasped",2026-12-03-08-28-54_sock_5cm,L,as expected,0,0.1326
+m1_geom_tokens,"demo, just grasped",2026-12-03-08-28-54_sock_5cm,L,progress 3 s earlier,0,0.1364
+m1_geom_tokens,"demo, just grasped",2026-12-03-08-28-54_sock_5cm,L,miss + progress earlier,0,0.2719
+m1_geom_tokens,"demo, just grasped",2026-12-03-08-28-54_sock_5cm,L,all hidden,0,0.1867
+m1_geom_tokens,"demo, dressing",2026-12-03-08-28-54_sock_5cm,L,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-03-08-28-54_sock_5cm,L,like a miss,0,0.2213
+m1_geom_tokens,"demo, dressing",2026-12-03-08-28-54_sock_5cm,L,as expected,0,0.1734
+m1_geom_tokens,"demo, dressing",2026-12-03-08-28-54_sock_5cm,L,progress 3 s earlier,0,0.3668
+m1_geom_tokens,"demo, dressing",2026-12-03-08-28-54_sock_5cm,L,miss + progress earlier,0,0.1829
+m1_geom_tokens,"demo, dressing",2026-12-03-08-28-54_sock_5cm,L,all hidden,0,0.2618
+m1_geom_tokens,"demo, just grasped",2026-12-03-08-28-54_sock_5cm,R,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-03-08-28-54_sock_5cm,R,like a miss,0,0.09078
+m1_geom_tokens,"demo, just grasped",2026-12-03-08-28-54_sock_5cm,R,as expected,0,0.01701
+m1_geom_tokens,"demo, just grasped",2026-12-03-08-28-54_sock_5cm,R,progress 3 s earlier,0,0.2662
+m1_geom_tokens,"demo, just grasped",2026-12-03-08-28-54_sock_5cm,R,miss + progress earlier,0,0.3215
+m1_geom_tokens,"demo, just grasped",2026-12-03-08-28-54_sock_5cm,R,all hidden,0,0.2007
+m1_geom_tokens,"demo, dressing",2026-12-03-08-28-54_sock_5cm,R,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-03-08-28-54_sock_5cm,R,like a miss,0,0.09706
+m1_geom_tokens,"demo, dressing",2026-12-03-08-28-54_sock_5cm,R,as expected,0,0.01685
+m1_geom_tokens,"demo, dressing",2026-12-03-08-28-54_sock_5cm,R,progress 3 s earlier,0,0.344
+m1_geom_tokens,"demo, dressing",2026-12-03-08-28-54_sock_5cm,R,miss + progress earlier,0,0.4073
+m1_geom_tokens,"demo, dressing",2026-12-03-08-28-54_sock_5cm,R,all hidden,0,0.3257
+m1_geom_tokens,"demo, just grasped",2026-12-03-08-54-53_sock_5cm,L,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-03-08-54-53_sock_5cm,L,like a miss,0,0.2842
+m1_geom_tokens,"demo, just grasped",2026-12-03-08-54-53_sock_5cm,L,as expected,0,0.2086
+m1_geom_tokens,"demo, just grasped",2026-12-03-08-54-53_sock_5cm,L,progress 3 s earlier,0,0.1262
+m1_geom_tokens,"demo, just grasped",2026-12-03-08-54-53_sock_5cm,L,miss + progress earlier,0,0.3341
+m1_geom_tokens,"demo, just grasped",2026-12-03-08-54-53_sock_5cm,L,all hidden,0,0.2077
+m1_geom_tokens,"demo, dressing",2026-12-03-08-54-53_sock_5cm,L,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-03-08-54-53_sock_5cm,L,like a miss,0,0.2992
+m1_geom_tokens,"demo, dressing",2026-12-03-08-54-53_sock_5cm,L,as expected,0,0.1225
+m1_geom_tokens,"demo, dressing",2026-12-03-08-54-53_sock_5cm,L,progress 3 s earlier,0,0.3325
+m1_geom_tokens,"demo, dressing",2026-12-03-08-54-53_sock_5cm,L,miss + progress earlier,0,0.3267
+m1_geom_tokens,"demo, dressing",2026-12-03-08-54-53_sock_5cm,L,all hidden,0,0.2589
+m1_geom_tokens,"demo, just grasped",2026-12-03-08-54-53_sock_5cm,R,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-03-08-54-53_sock_5cm,R,like a miss,0,0.1519
+m1_geom_tokens,"demo, just grasped",2026-12-03-08-54-53_sock_5cm,R,as expected,0,0.05244
+m1_geom_tokens,"demo, just grasped",2026-12-03-08-54-53_sock_5cm,R,progress 3 s earlier,0,0.3323
+m1_geom_tokens,"demo, just grasped",2026-12-03-08-54-53_sock_5cm,R,miss + progress earlier,0,0.4412
+m1_geom_tokens,"demo, just grasped",2026-12-03-08-54-53_sock_5cm,R,all hidden,0,0.1984
+m1_geom_tokens,"demo, dressing",2026-12-03-08-54-53_sock_5cm,R,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-03-08-54-53_sock_5cm,R,like a miss,0,0.1501
+m1_geom_tokens,"demo, dressing",2026-12-03-08-54-53_sock_5cm,R,as expected,0,0.05166
+m1_geom_tokens,"demo, dressing",2026-12-03-08-54-53_sock_5cm,R,progress 3 s earlier,0,0.2418
+m1_geom_tokens,"demo, dressing",2026-12-03-08-54-53_sock_5cm,R,miss + progress earlier,0,0.3285
+m1_geom_tokens,"demo, dressing",2026-12-03-08-54-53_sock_5cm,R,all hidden,0,0.2422
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-07-25_sock_5cm,L,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-07-25_sock_5cm,L,like a miss,0,0.2767
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-07-25_sock_5cm,L,as expected,0,0.03874
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-07-25_sock_5cm,L,progress 3 s earlier,0,0.1393
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-07-25_sock_5cm,L,miss + progress earlier,0,0.2598
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-07-25_sock_5cm,L,all hidden,0,0.1752
+m1_geom_tokens,"demo, dressing",2026-12-03-09-07-25_sock_5cm,L,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-03-09-07-25_sock_5cm,L,like a miss,0,0.3396
+m1_geom_tokens,"demo, dressing",2026-12-03-09-07-25_sock_5cm,L,as expected,0,0.1146
+m1_geom_tokens,"demo, dressing",2026-12-03-09-07-25_sock_5cm,L,progress 3 s earlier,0,0.2292
+m1_geom_tokens,"demo, dressing",2026-12-03-09-07-25_sock_5cm,L,miss + progress earlier,0,0.3906
+m1_geom_tokens,"demo, dressing",2026-12-03-09-07-25_sock_5cm,L,all hidden,0,0.2747
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-07-25_sock_5cm,R,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-07-25_sock_5cm,R,like a miss,0,0.07319
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-07-25_sock_5cm,R,as expected,0,0.01923
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-07-25_sock_5cm,R,progress 3 s earlier,0,0.2319
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-07-25_sock_5cm,R,miss + progress earlier,0,0.2908
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-07-25_sock_5cm,R,all hidden,0,0.157
+m1_geom_tokens,"demo, dressing",2026-12-03-09-07-25_sock_5cm,R,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-03-09-07-25_sock_5cm,R,like a miss,0,0.1023
+m1_geom_tokens,"demo, dressing",2026-12-03-09-07-25_sock_5cm,R,as expected,0,0.01803
+m1_geom_tokens,"demo, dressing",2026-12-03-09-07-25_sock_5cm,R,progress 3 s earlier,0,0.2206
+m1_geom_tokens,"demo, dressing",2026-12-03-09-07-25_sock_5cm,R,miss + progress earlier,0,0.2177
+m1_geom_tokens,"demo, dressing",2026-12-03-09-07-25_sock_5cm,R,all hidden,0,0.1977
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-20-10_sock_5cm,L,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-20-10_sock_5cm,L,like a miss,0,0.1737
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-20-10_sock_5cm,L,as expected,0,0.2127
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-20-10_sock_5cm,L,progress 3 s earlier,0,0.1353
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-20-10_sock_5cm,L,miss + progress earlier,0,0.1767
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-20-10_sock_5cm,L,all hidden,0,0.173
+m1_geom_tokens,"demo, dressing",2026-12-03-09-20-10_sock_5cm,L,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-03-09-20-10_sock_5cm,L,like a miss,0,0.183
+m1_geom_tokens,"demo, dressing",2026-12-03-09-20-10_sock_5cm,L,as expected,0,0.2197
+m1_geom_tokens,"demo, dressing",2026-12-03-09-20-10_sock_5cm,L,progress 3 s earlier,0,0.3693
+m1_geom_tokens,"demo, dressing",2026-12-03-09-20-10_sock_5cm,L,miss + progress earlier,0,0.3406
+m1_geom_tokens,"demo, dressing",2026-12-03-09-20-10_sock_5cm,L,all hidden,0,0.3419
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-20-10_sock_5cm,R,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-20-10_sock_5cm,R,like a miss,0,0.1234
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-20-10_sock_5cm,R,as expected,0,0.0482
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-20-10_sock_5cm,R,progress 3 s earlier,0,0.5129
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-20-10_sock_5cm,R,miss + progress earlier,0,0.4878
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-20-10_sock_5cm,R,all hidden,0,0.355
+m1_geom_tokens,"demo, dressing",2026-12-03-09-20-10_sock_5cm,R,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-03-09-20-10_sock_5cm,R,like a miss,0,0.1375
+m1_geom_tokens,"demo, dressing",2026-12-03-09-20-10_sock_5cm,R,as expected,0,0.06389
+m1_geom_tokens,"demo, dressing",2026-12-03-09-20-10_sock_5cm,R,progress 3 s earlier,0,0.3174
+m1_geom_tokens,"demo, dressing",2026-12-03-09-20-10_sock_5cm,R,miss + progress earlier,0,0.3525
+m1_geom_tokens,"demo, dressing",2026-12-03-09-20-10_sock_5cm,R,all hidden,0,0.3875
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-30-59_sock_5cm,L,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-30-59_sock_5cm,L,like a miss,0,0.2593
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-30-59_sock_5cm,L,as expected,0,0.1186
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-30-59_sock_5cm,L,progress 3 s earlier,0,0.1265
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-30-59_sock_5cm,L,miss + progress earlier,0,0.2238
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-30-59_sock_5cm,L,all hidden,0,0.378
+m1_geom_tokens,"demo, dressing",2026-12-03-09-30-59_sock_5cm,L,recorded,0.2,0
+m1_geom_tokens,"demo, dressing",2026-12-03-09-30-59_sock_5cm,L,like a miss,0.4,0.6767
+m1_geom_tokens,"demo, dressing",2026-12-03-09-30-59_sock_5cm,L,as expected,0.2,0.1151
+m1_geom_tokens,"demo, dressing",2026-12-03-09-30-59_sock_5cm,L,progress 3 s earlier,0.2,0.407
+m1_geom_tokens,"demo, dressing",2026-12-03-09-30-59_sock_5cm,L,miss + progress earlier,0.4,1.337
+m1_geom_tokens,"demo, dressing",2026-12-03-09-30-59_sock_5cm,L,all hidden,0.2,0.8968
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-30-59_sock_5cm,R,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-30-59_sock_5cm,R,like a miss,0,0.1157
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-30-59_sock_5cm,R,as expected,0,0.04068
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-30-59_sock_5cm,R,progress 3 s earlier,0,0.3104
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-30-59_sock_5cm,R,miss + progress earlier,0,0.4238
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-30-59_sock_5cm,R,all hidden,0,0.4772
+m1_geom_tokens,"demo, dressing",2026-12-03-09-30-59_sock_5cm,R,recorded,0.4,0
+m1_geom_tokens,"demo, dressing",2026-12-03-09-30-59_sock_5cm,R,like a miss,0.4,0.1163
+m1_geom_tokens,"demo, dressing",2026-12-03-09-30-59_sock_5cm,R,as expected,0.4,0.1833
+m1_geom_tokens,"demo, dressing",2026-12-03-09-30-59_sock_5cm,R,progress 3 s earlier,0.4,0.2602
+m1_geom_tokens,"demo, dressing",2026-12-03-09-30-59_sock_5cm,R,miss + progress earlier,0.4,0.3379
+m1_geom_tokens,"demo, dressing",2026-12-03-09-30-59_sock_5cm,R,all hidden,0.4,0.7217
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-34-53_sock_5cm,L,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-34-53_sock_5cm,L,like a miss,0,0.3126
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-34-53_sock_5cm,L,as expected,0,0.1282
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-34-53_sock_5cm,L,progress 3 s earlier,0,0.1796
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-34-53_sock_5cm,L,miss + progress earlier,0,0.2669
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-34-53_sock_5cm,L,all hidden,0,0.2296
+m1_geom_tokens,"demo, dressing",2026-12-03-09-34-53_sock_5cm,L,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-03-09-34-53_sock_5cm,L,like a miss,0,0.2826
+m1_geom_tokens,"demo, dressing",2026-12-03-09-34-53_sock_5cm,L,as expected,0,0.04853
+m1_geom_tokens,"demo, dressing",2026-12-03-09-34-53_sock_5cm,L,progress 3 s earlier,0,0.2267
+m1_geom_tokens,"demo, dressing",2026-12-03-09-34-53_sock_5cm,L,miss + progress earlier,0,0.358
+m1_geom_tokens,"demo, dressing",2026-12-03-09-34-53_sock_5cm,L,all hidden,0,0.2304
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-34-53_sock_5cm,R,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-34-53_sock_5cm,R,like a miss,0,0.1583
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-34-53_sock_5cm,R,as expected,0,0.01594
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-34-53_sock_5cm,R,progress 3 s earlier,0,0.2619
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-34-53_sock_5cm,R,miss + progress earlier,0,0.4315
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-34-53_sock_5cm,R,all hidden,0,0.2344
+m1_geom_tokens,"demo, dressing",2026-12-03-09-34-53_sock_5cm,R,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-03-09-34-53_sock_5cm,R,like a miss,0,0.1357
+m1_geom_tokens,"demo, dressing",2026-12-03-09-34-53_sock_5cm,R,as expected,0,0.1032
+m1_geom_tokens,"demo, dressing",2026-12-03-09-34-53_sock_5cm,R,progress 3 s earlier,0,0.1895
+m1_geom_tokens,"demo, dressing",2026-12-03-09-34-53_sock_5cm,R,miss + progress earlier,0,0.3085
+m1_geom_tokens,"demo, dressing",2026-12-03-09-34-53_sock_5cm,R,all hidden,0,0.2074
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-55-03_sock_5cm,L,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-55-03_sock_5cm,L,like a miss,0,0.1921
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-55-03_sock_5cm,L,as expected,0,0.02413
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-55-03_sock_5cm,L,progress 3 s earlier,0,0.1206
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-55-03_sock_5cm,L,miss + progress earlier,0,0.2026
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-55-03_sock_5cm,L,all hidden,0,0.1635
+m1_geom_tokens,"demo, dressing",2026-12-03-09-55-03_sock_5cm,L,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-03-09-55-03_sock_5cm,L,like a miss,0,0.4501
+m1_geom_tokens,"demo, dressing",2026-12-03-09-55-03_sock_5cm,L,as expected,0,0.294
+m1_geom_tokens,"demo, dressing",2026-12-03-09-55-03_sock_5cm,L,progress 3 s earlier,0,0.3304
+m1_geom_tokens,"demo, dressing",2026-12-03-09-55-03_sock_5cm,L,miss + progress earlier,0,0.6097
+m1_geom_tokens,"demo, dressing",2026-12-03-09-55-03_sock_5cm,L,all hidden,0,0.287
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-55-03_sock_5cm,R,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-55-03_sock_5cm,R,like a miss,0,0.1352
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-55-03_sock_5cm,R,as expected,0,0.02666
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-55-03_sock_5cm,R,progress 3 s earlier,0,0.2476
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-55-03_sock_5cm,R,miss + progress earlier,0,0.3894
+m1_geom_tokens,"demo, just grasped",2026-12-03-09-55-03_sock_5cm,R,all hidden,0,0.2804
+m1_geom_tokens,"demo, dressing",2026-12-03-09-55-03_sock_5cm,R,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-03-09-55-03_sock_5cm,R,like a miss,0,0.1815
+m1_geom_tokens,"demo, dressing",2026-12-03-09-55-03_sock_5cm,R,as expected,0,0.08405
+m1_geom_tokens,"demo, dressing",2026-12-03-09-55-03_sock_5cm,R,progress 3 s earlier,0,0.1909
+m1_geom_tokens,"demo, dressing",2026-12-03-09-55-03_sock_5cm,R,miss + progress earlier,0,0.3537
+m1_geom_tokens,"demo, dressing",2026-12-03-09-55-03_sock_5cm,R,all hidden,0,0.2921
+m1_geom_tokens,"demo, just grasped",2026-12-03-11-24-21_sock_5cm,L,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-03-11-24-21_sock_5cm,L,like a miss,0,0.1083
+m1_geom_tokens,"demo, just grasped",2026-12-03-11-24-21_sock_5cm,L,as expected,0,0.5757
+m1_geom_tokens,"demo, just grasped",2026-12-03-11-24-21_sock_5cm,L,progress 3 s earlier,0,0.2356
+m1_geom_tokens,"demo, just grasped",2026-12-03-11-24-21_sock_5cm,L,miss + progress earlier,0,0.2214
+m1_geom_tokens,"demo, just grasped",2026-12-03-11-24-21_sock_5cm,L,all hidden,0,0.6179
+m1_geom_tokens,"demo, dressing",2026-12-03-11-24-21_sock_5cm,L,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-03-11-24-21_sock_5cm,L,like a miss,0,0.2326
+m1_geom_tokens,"demo, dressing",2026-12-03-11-24-21_sock_5cm,L,as expected,0,0.1729
+m1_geom_tokens,"demo, dressing",2026-12-03-11-24-21_sock_5cm,L,progress 3 s earlier,0,0.4021
+m1_geom_tokens,"demo, dressing",2026-12-03-11-24-21_sock_5cm,L,miss + progress earlier,0,0.3865
+m1_geom_tokens,"demo, dressing",2026-12-03-11-24-21_sock_5cm,L,all hidden,0,0.2172
+m1_geom_tokens,"demo, just grasped",2026-12-03-11-24-21_sock_5cm,R,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-03-11-24-21_sock_5cm,R,like a miss,0,0.2219
+m1_geom_tokens,"demo, just grasped",2026-12-03-11-24-21_sock_5cm,R,as expected,0,0.02891
+m1_geom_tokens,"demo, just grasped",2026-12-03-11-24-21_sock_5cm,R,progress 3 s earlier,0,0.5459
+m1_geom_tokens,"demo, just grasped",2026-12-03-11-24-21_sock_5cm,R,miss + progress earlier,0,0.7474
+m1_geom_tokens,"demo, just grasped",2026-12-03-11-24-21_sock_5cm,R,all hidden,0,0.4078
+m1_geom_tokens,"demo, dressing",2026-12-03-11-24-21_sock_5cm,R,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-03-11-24-21_sock_5cm,R,like a miss,0,0.1867
+m1_geom_tokens,"demo, dressing",2026-12-03-11-24-21_sock_5cm,R,as expected,0,0.07797
+m1_geom_tokens,"demo, dressing",2026-12-03-11-24-21_sock_5cm,R,progress 3 s earlier,0,0.3821
+m1_geom_tokens,"demo, dressing",2026-12-03-11-24-21_sock_5cm,R,miss + progress earlier,0,0.542
+m1_geom_tokens,"demo, dressing",2026-12-03-11-24-21_sock_5cm,R,all hidden,0,0.3186
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-04-36_sock_7.5cm,L,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-04-36_sock_7.5cm,L,like a miss,0,0.1843
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-04-36_sock_7.5cm,L,as expected,0,0.06799
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-04-36_sock_7.5cm,L,progress 3 s earlier,0,0.1525
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-04-36_sock_7.5cm,L,miss + progress earlier,0,0.2296
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-04-36_sock_7.5cm,L,all hidden,0,0.2033
+m1_geom_tokens,"demo, dressing",2026-12-03-12-04-36_sock_7.5cm,L,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-03-12-04-36_sock_7.5cm,L,like a miss,0,0.209
+m1_geom_tokens,"demo, dressing",2026-12-03-12-04-36_sock_7.5cm,L,as expected,0,0.1225
+m1_geom_tokens,"demo, dressing",2026-12-03-12-04-36_sock_7.5cm,L,progress 3 s earlier,0,0.2065
+m1_geom_tokens,"demo, dressing",2026-12-03-12-04-36_sock_7.5cm,L,miss + progress earlier,0,0.2282
+m1_geom_tokens,"demo, dressing",2026-12-03-12-04-36_sock_7.5cm,L,all hidden,0,0.1792
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-04-36_sock_7.5cm,R,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-04-36_sock_7.5cm,R,like a miss,0,0.3838
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-04-36_sock_7.5cm,R,as expected,0,0.2289
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-04-36_sock_7.5cm,R,progress 3 s earlier,0,0.2128
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-04-36_sock_7.5cm,R,miss + progress earlier,0,0.6934
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-04-36_sock_7.5cm,R,all hidden,0,0.282
+m1_geom_tokens,"demo, dressing",2026-12-03-12-04-36_sock_7.5cm,R,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-03-12-04-36_sock_7.5cm,R,like a miss,0,0.2237
+m1_geom_tokens,"demo, dressing",2026-12-03-12-04-36_sock_7.5cm,R,as expected,0,0.1294
+m1_geom_tokens,"demo, dressing",2026-12-03-12-04-36_sock_7.5cm,R,progress 3 s earlier,0,0.1373
+m1_geom_tokens,"demo, dressing",2026-12-03-12-04-36_sock_7.5cm,R,miss + progress earlier,0,0.405
+m1_geom_tokens,"demo, dressing",2026-12-03-12-04-36_sock_7.5cm,R,all hidden,0,0.1831
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-07-45_sock_7.5cm,L,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-07-45_sock_7.5cm,L,like a miss,0,0.3383
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-07-45_sock_7.5cm,L,as expected,0,0.06874
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-07-45_sock_7.5cm,L,progress 3 s earlier,0,0.2379
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-07-45_sock_7.5cm,L,miss + progress earlier,0,0.3946
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-07-45_sock_7.5cm,L,all hidden,0,0.2525
+m1_geom_tokens,"demo, dressing",2026-12-03-12-07-45_sock_7.5cm,L,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-03-12-07-45_sock_7.5cm,L,like a miss,0,0.1266
+m1_geom_tokens,"demo, dressing",2026-12-03-12-07-45_sock_7.5cm,L,as expected,0,0.05802
+m1_geom_tokens,"demo, dressing",2026-12-03-12-07-45_sock_7.5cm,L,progress 3 s earlier,0,0.1915
+m1_geom_tokens,"demo, dressing",2026-12-03-12-07-45_sock_7.5cm,L,miss + progress earlier,0,0.2368
+m1_geom_tokens,"demo, dressing",2026-12-03-12-07-45_sock_7.5cm,L,all hidden,0,0.1773
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-07-45_sock_7.5cm,R,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-07-45_sock_7.5cm,R,like a miss,0,0.1554
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-07-45_sock_7.5cm,R,as expected,0,0.1063
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-07-45_sock_7.5cm,R,progress 3 s earlier,0,0.1855
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-07-45_sock_7.5cm,R,miss + progress earlier,0,0.3157
+m1_geom_tokens,"demo, just grasped",2026-12-03-12-07-45_sock_7.5cm,R,all hidden,0,0.143
+m1_geom_tokens,"demo, dressing",2026-12-03-12-07-45_sock_7.5cm,R,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-03-12-07-45_sock_7.5cm,R,like a miss,0,0.2121
+m1_geom_tokens,"demo, dressing",2026-12-03-12-07-45_sock_7.5cm,R,as expected,0,0.1696
+m1_geom_tokens,"demo, dressing",2026-12-03-12-07-45_sock_7.5cm,R,progress 3 s earlier,0,0.1269
+m1_geom_tokens,"demo, dressing",2026-12-03-12-07-45_sock_7.5cm,R,miss + progress earlier,0,0.258
+m1_geom_tokens,"demo, dressing",2026-12-03-12-07-45_sock_7.5cm,R,all hidden,0,0.1753
+m1_geom_tokens,"demo, just grasped",2026-12-03-13-58-27_sock_10cm,L,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-03-13-58-27_sock_10cm,L,like a miss,0,0.3067
+m1_geom_tokens,"demo, just grasped",2026-12-03-13-58-27_sock_10cm,L,as expected,0,0.05805
+m1_geom_tokens,"demo, just grasped",2026-12-03-13-58-27_sock_10cm,L,progress 3 s earlier,0,0.3051
+m1_geom_tokens,"demo, just grasped",2026-12-03-13-58-27_sock_10cm,L,miss + progress earlier,0,0.411
+m1_geom_tokens,"demo, just grasped",2026-12-03-13-58-27_sock_10cm,L,all hidden,0,0.3405
+m1_geom_tokens,"demo, dressing",2026-12-03-13-58-27_sock_10cm,L,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-03-13-58-27_sock_10cm,L,like a miss,0,0.1927
+m1_geom_tokens,"demo, dressing",2026-12-03-13-58-27_sock_10cm,L,as expected,0,0.1513
+m1_geom_tokens,"demo, dressing",2026-12-03-13-58-27_sock_10cm,L,progress 3 s earlier,0,0.244
+m1_geom_tokens,"demo, dressing",2026-12-03-13-58-27_sock_10cm,L,miss + progress earlier,0,0.3384
+m1_geom_tokens,"demo, dressing",2026-12-03-13-58-27_sock_10cm,L,all hidden,0,0.2473
+m1_geom_tokens,"demo, just grasped",2026-12-03-13-58-27_sock_10cm,R,recorded,0,0
+m1_geom_tokens,"demo, just grasped",2026-12-03-13-58-27_sock_10cm,R,like a miss,0,0.3828
+m1_geom_tokens,"demo, just grasped",2026-12-03-13-58-27_sock_10cm,R,as expected,0,0.2194
+m1_geom_tokens,"demo, just grasped",2026-12-03-13-58-27_sock_10cm,R,progress 3 s earlier,0,0.3649
+m1_geom_tokens,"demo, just grasped",2026-12-03-13-58-27_sock_10cm,R,miss + progress earlier,0,0.6966
+m1_geom_tokens,"demo, just grasped",2026-12-03-13-58-27_sock_10cm,R,all hidden,0,0.2853
+m1_geom_tokens,"demo, dressing",2026-12-03-13-58-27_sock_10cm,R,recorded,0,0
+m1_geom_tokens,"demo, dressing",2026-12-03-13-58-27_sock_10cm,R,like a miss,0,0.2659
+m1_geom_tokens,"demo, dressing",2026-12-03-13-58-27_sock_10cm,R,as expected,0,0.1412
+m1_geom_tokens,"demo, dressing",2026-12-03-13-58-27_sock_10cm,R,progress 3 s earlier,0,0.2324
+m1_geom_tokens,"demo, dressing",2026-12-03-13-58-27_sock_10cm,R,miss + progress earlier,0,0.4885
+m1_geom_tokens,"demo, dressing",2026-12-03-13-58-27_sock_10cm,R,all hidden,0,0.2156
+m1_geom_tokens,"robot, real miss",off16kbin_missL_10cm_01,L,recorded,0,0
+m1_geom_tokens,"robot, real miss",off16kbin_missL_10cm_01,L,like a miss,0,0.07118
+m1_geom_tokens,"robot, real miss",off16kbin_missL_10cm_01,L,as expected,0,0.2461
+m1_geom_tokens,"robot, real miss",off16kbin_missL_10cm_01,L,progress 3 s earlier,0,0.1876
+m1_geom_tokens,"robot, real miss",off16kbin_missL_10cm_01,L,miss + progress earlier,0,0.2045
+m1_geom_tokens,"robot, real miss",off16kbin_missL_10cm_01,L,all hidden,0,0.292
+m1_geom_tokens,"robot, real miss",off16kbin_missL_10cm_02,L,recorded,0,0
+m1_geom_tokens,"robot, real miss",off16kbin_missL_10cm_02,L,like a miss,0,0.102
+m1_geom_tokens,"robot, real miss",off16kbin_missL_10cm_02,L,as expected,0,0.3436
+m1_geom_tokens,"robot, real miss",off16kbin_missL_10cm_02,L,progress 3 s earlier,0,0.1512
+m1_geom_tokens,"robot, real miss",off16kbin_missL_10cm_02,L,miss + progress earlier,0,0.232
+m1_geom_tokens,"robot, real miss",off16kbin_missL_10cm_02,L,all hidden,0,0.4667
+m1_geom_tokens,"robot, real miss",off16kbin_missL_10cm_03,L,recorded,0,0
+m1_geom_tokens,"robot, real miss",off16kbin_missL_10cm_03,L,like a miss,0,0.06171
+m1_geom_tokens,"robot, real miss",off16kbin_missL_10cm_03,L,as expected,0,0.2729
+m1_geom_tokens,"robot, real miss",off16kbin_missL_10cm_03,L,progress 3 s earlier,0,0.2627
+m1_geom_tokens,"robot, real miss",off16kbin_missL_10cm_03,L,miss + progress earlier,0,0.3254
+m1_geom_tokens,"robot, real miss",off16kbin_missL_10cm_03,L,all hidden,0,0.5554
+m1_geom_tokens,"robot, real miss",off16kbin_missL_5cm_01,L,recorded,0,0
+m1_geom_tokens,"robot, real miss",off16kbin_missL_5cm_01,L,like a miss,0,0.08105
+m1_geom_tokens,"robot, real miss",off16kbin_missL_5cm_01,L,as expected,0,0.3844
+m1_geom_tokens,"robot, real miss",off16kbin_missL_5cm_01,L,progress 3 s earlier,0,0.1841
+m1_geom_tokens,"robot, real miss",off16kbin_missL_5cm_01,L,miss + progress earlier,0,0.2451
+m1_geom_tokens,"robot, real miss",off16kbin_missL_5cm_01,L,all hidden,0,0.505
+m1_geom_tokens,"robot, real miss",off16kbin_missL_5cm_02,R,recorded,0,0
+m1_geom_tokens,"robot, real miss",off16kbin_missL_5cm_02,R,like a miss,0,0.03809
+m1_geom_tokens,"robot, real miss",off16kbin_missL_5cm_02,R,as expected,0,0.2908
+m1_geom_tokens,"robot, real miss",off16kbin_missL_5cm_02,R,progress 3 s earlier,0,0.517
+m1_geom_tokens,"robot, real miss",off16kbin_missL_5cm_02,R,miss + progress earlier,0,0.5625
+m1_geom_tokens,"robot, real miss",off16kbin_missL_5cm_02,R,all hidden,0,0.7165
+m1_geom_tokens,"robot, real miss",off16kbin_missL_5cm_03,L,recorded,0,0
+m1_geom_tokens,"robot, real miss",off16kbin_missL_5cm_03,L,like a miss,0,0.1232
+m1_geom_tokens,"robot, real miss",off16kbin_missL_5cm_03,L,as expected,0,0.3104
+m1_geom_tokens,"robot, real miss",off16kbin_missL_5cm_03,L,progress 3 s earlier,0,0.2459
+m1_geom_tokens,"robot, real miss",off16kbin_missL_5cm_03,L,miss + progress earlier,0,0.3253
+m1_geom_tokens,"robot, real miss",off16kbin_missL_5cm_03,L,all hidden,0,0.4289
+m1_geom_tokens,"robot, real miss",off16kbin_missL_7.5cm_01,L,recorded,0,0
+m1_geom_tokens,"robot, real miss",off16kbin_missL_7.5cm_01,L,like a miss,0,0.1279
+m1_geom_tokens,"robot, real miss",off16kbin_missL_7.5cm_01,L,as expected,0,0.4543
+m1_geom_tokens,"robot, real miss",off16kbin_missL_7.5cm_01,L,progress 3 s earlier,0,0.2864
+m1_geom_tokens,"robot, real miss",off16kbin_missL_7.5cm_01,L,miss + progress earlier,0,0.2718
+m1_geom_tokens,"robot, real miss",off16kbin_missL_7.5cm_01,L,all hidden,0,0.7468
+m1_geom_tokens,"robot, real miss",off16kbin_missL_7.5cm_03,L,recorded,0,0
+m1_geom_tokens,"robot, real miss",off16kbin_missL_7.5cm_03,L,like a miss,0,0.09599
+m1_geom_tokens,"robot, real miss",off16kbin_missL_7.5cm_03,L,as expected,0,0.2822
+m1_geom_tokens,"robot, real miss",off16kbin_missL_7.5cm_03,L,progress 3 s earlier,0,0.1451
+m1_geom_tokens,"robot, real miss",off16kbin_missL_7.5cm_03,L,miss + progress earlier,0,0.2281
+m1_geom_tokens,"robot, real miss",off16kbin_missL_7.5cm_03,L,all hidden,0,0.3487
+m1_geom_tokens,"robot, real miss",off16kbin_missR_10cm_01,R,recorded,0,0
+m1_geom_tokens,"robot, real miss",off16kbin_missR_10cm_01,R,like a miss,0,0.1018
+m1_geom_tokens,"robot, real miss",off16kbin_missR_10cm_01,R,as expected,0,0.1977
+m1_geom_tokens,"robot, real miss",off16kbin_missR_10cm_01,R,progress 3 s earlier,0,0.569
+m1_geom_tokens,"robot, real miss",off16kbin_missR_10cm_01,R,miss + progress earlier,0,0.6973
+m1_geom_tokens,"robot, real miss",off16kbin_missR_10cm_01,R,all hidden,0,0.3195
+m1_geom_tokens,"robot, real miss",off16kbin_missR_10cm_02,R,recorded,0,0
+m1_geom_tokens,"robot, real miss",off16kbin_missR_10cm_02,R,like a miss,0,0.09315
+m1_geom_tokens,"robot, real miss",off16kbin_missR_10cm_02,R,as expected,0,0.1986
+m1_geom_tokens,"robot, real miss",off16kbin_missR_10cm_02,R,progress 3 s earlier,0,0.6251
+m1_geom_tokens,"robot, real miss",off16kbin_missR_10cm_02,R,miss + progress earlier,0,0.749
+m1_geom_tokens,"robot, real miss",off16kbin_missR_10cm_02,R,all hidden,0,0.397
+m1_geom_tokens,"robot, real miss",off16kbin_missR_10cm_03,R,recorded,0,0
+m1_geom_tokens,"robot, real miss",off16kbin_missR_10cm_03,R,like a miss,0,0.04633
+m1_geom_tokens,"robot, real miss",off16kbin_missR_10cm_03,R,as expected,0,0.1043
+m1_geom_tokens,"robot, real miss",off16kbin_missR_10cm_03,R,progress 3 s earlier,0,0.2897
+m1_geom_tokens,"robot, real miss",off16kbin_missR_10cm_03,R,miss + progress earlier,0,0.3676
+m1_geom_tokens,"robot, real miss",off16kbin_missR_10cm_03,R,all hidden,0,0.391
+m1_geom_tokens,"robot, real miss",off16kbin_missR_5cm_01,R,recorded,0,0
+m1_geom_tokens,"robot, real miss",off16kbin_missR_5cm_01,R,like a miss,0,0.03671
+m1_geom_tokens,"robot, real miss",off16kbin_missR_5cm_01,R,as expected,0,0.08566
+m1_geom_tokens,"robot, real miss",off16kbin_missR_5cm_01,R,progress 3 s earlier,0,0.1955
+m1_geom_tokens,"robot, real miss",off16kbin_missR_5cm_01,R,miss + progress earlier,0,0.2504
+m1_geom_tokens,"robot, real miss",off16kbin_missR_5cm_01,R,all hidden,0,0.351
+m1_geom_tokens,"robot, real miss",off16kbin_missR_5cm_02,R,recorded,0,0
+m1_geom_tokens,"robot, real miss",off16kbin_missR_5cm_02,R,like a miss,0,0.03192
+m1_geom_tokens,"robot, real miss",off16kbin_missR_5cm_02,R,as expected,0,0.0846
+m1_geom_tokens,"robot, real miss",off16kbin_missR_5cm_02,R,progress 3 s earlier,0,0.1666
+m1_geom_tokens,"robot, real miss",off16kbin_missR_5cm_02,R,miss + progress earlier,0,0.212
+m1_geom_tokens,"robot, real miss",off16kbin_missR_5cm_02,R,all hidden,0,0.2582
+m1_geom_tokens,"robot, real miss",off16kbin_missR_5cm_04,R,recorded,0,0
+m1_geom_tokens,"robot, real miss",off16kbin_missR_5cm_04,R,like a miss,0,0.05997
+m1_geom_tokens,"robot, real miss",off16kbin_missR_5cm_04,R,as expected,0,0.1253
+m1_geom_tokens,"robot, real miss",off16kbin_missR_5cm_04,R,progress 3 s earlier,0,0.2131
+m1_geom_tokens,"robot, real miss",off16kbin_missR_5cm_04,R,miss + progress earlier,0,0.2505
+m1_geom_tokens,"robot, real miss",off16kbin_missR_5cm_04,R,all hidden,0,0.2631
+m1_geom_tokens,"robot, real miss",off16kbin_missR_7.5cm_01,R,recorded,0,0
+m1_geom_tokens,"robot, real miss",off16kbin_missR_7.5cm_01,R,like a miss,0,0.09728
+m1_geom_tokens,"robot, real miss",off16kbin_missR_7.5cm_01,R,as expected,0,0.1537
+m1_geom_tokens,"robot, real miss",off16kbin_missR_7.5cm_01,R,progress 3 s earlier,0,0.7106
+m1_geom_tokens,"robot, real miss",off16kbin_missR_7.5cm_01,R,miss + progress earlier,0,0.8082
+m1_geom_tokens,"robot, real miss",off16kbin_missR_7.5cm_01,R,all hidden,0,0.7397
+m1_geom_tokens,"robot, real miss",off16kbin_missR_7.5cm_02,R,recorded,0,0
+m1_geom_tokens,"robot, real miss",off16kbin_missR_7.5cm_02,R,like a miss,0,0.06228
+m1_geom_tokens,"robot, real miss",off16kbin_missR_7.5cm_02,R,as expected,0,0.112
+m1_geom_tokens,"robot, real miss",off16kbin_missR_7.5cm_02,R,progress 3 s earlier,0,0.4452
+m1_geom_tokens,"robot, real miss",off16kbin_missR_7.5cm_02,R,miss + progress earlier,0,0.4985
+m1_geom_tokens,"robot, real miss",off16kbin_missR_7.5cm_02,R,all hidden,0,0.5596
+m1_geom_tokens,"robot, real miss",off16kbin_missR_7.5cm_03,R,recorded,0,0
+m1_geom_tokens,"robot, real miss",off16kbin_missR_7.5cm_03,R,like a miss,0,0.04534
+m1_geom_tokens,"robot, real miss",off16kbin_missR_7.5cm_03,R,as expected,0,0.07964
+m1_geom_tokens,"robot, real miss",off16kbin_missR_7.5cm_03,R,progress 3 s earlier,0,0.2988
+m1_geom_tokens,"robot, real miss",off16kbin_missR_7.5cm_03,R,miss + progress earlier,0,0.3426
+m1_geom_tokens,"robot, real miss",off16kbin_missR_7.5cm_03,R,all hidden,0,0.2432
+m1_geom_tokens,"robot, real miss",off16kbin_normal_12.5cm_03,R,recorded,0,0
+m1_geom_tokens,"robot, real miss",off16kbin_normal_12.5cm_03,R,like a miss,0,0.1383
+m1_geom_tokens,"robot, real miss",off16kbin_normal_12.5cm_03,R,as expected,0,0.4628
+m1_geom_tokens,"robot, real miss",off16kbin_normal_12.5cm_03,R,progress 3 s earlier,0,0.8895
+m1_geom_tokens,"robot, real miss",off16kbin_normal_12.5cm_03,R,miss + progress earlier,0,1.153
+m1_geom_tokens,"robot, real miss",off16kbin_normal_12.5cm_03,R,all hidden,0,0.4804
+m1_geom_tokens,"robot, real miss",off16kbin_normal_15cm_03,R,recorded,0,0
+m1_geom_tokens,"robot, real miss",off16kbin_normal_15cm_03,R,like a miss,0,0.1897
+m1_geom_tokens,"robot, real miss",off16kbin_normal_15cm_03,R,as expected,0,0.1293
+m1_geom_tokens,"robot, real miss",off16kbin_normal_15cm_03,R,progress 3 s earlier,0,0.6578
+m1_geom_tokens,"robot, real miss",off16kbin_normal_15cm_03,R,miss + progress earlier,0,1.017
+m1_geom_tokens,"robot, real miss",off16kbin_normal_15cm_03,R,all hidden,0,0.4594
+m1_geom_tokens,"robot, real miss",off16kbin_normal_15cm_04,L,recorded,0,0
+m1_geom_tokens,"robot, real miss",off16kbin_normal_15cm_04,L,like a miss,0,0.1203
+m1_geom_tokens,"robot, real miss",off16kbin_normal_15cm_04,L,as expected,0,0.2323
+m1_geom_tokens,"robot, real miss",off16kbin_normal_15cm_04,L,progress 3 s earlier,0,0.2929
+m1_geom_tokens,"robot, real miss",off16kbin_normal_15cm_04,L,miss + progress earlier,0,0.3281
+m1_geom_tokens,"robot, real miss",off16kbin_normal_15cm_04,L,all hidden,0,0.3489
+m1_geom_tokens,"robot, real miss",off16kr1bin_missL_10cm_02,R,recorded,0.25,0
+m1_geom_tokens,"robot, real miss",off16kr1bin_missL_10cm_02,R,like a miss,0.25,0.09282
+m1_geom_tokens,"robot, real miss",off16kr1bin_missL_10cm_02,R,as expected,0.25,0.305
+m1_geom_tokens,"robot, real miss",off16kr1bin_missL_10cm_02,R,progress 3 s earlier,0.25,0.8381
+m1_geom_tokens,"robot, real miss",off16kr1bin_missL_10cm_02,R,miss + progress earlier,0.25,1.031
+m1_geom_tokens,"robot, real miss",off16kr1bin_missL_10cm_02,R,all hidden,0.25,0.4549
+m1_geom_tokens,"robot, real miss",off16kr1bin_missL_10cm_03,L,recorded,0.5,0
+m1_geom_tokens,"robot, real miss",off16kr1bin_missL_10cm_03,L,like a miss,0.5,0.1667
+m1_geom_tokens,"robot, real miss",off16kr1bin_missL_10cm_03,L,as expected,0.5,0.2344
+m1_geom_tokens,"robot, real miss",off16kr1bin_missL_10cm_03,L,progress 3 s earlier,0.5,0.2716
+m1_geom_tokens,"robot, real miss",off16kr1bin_missL_10cm_03,L,miss + progress earlier,0.5,0.262
+m1_geom_tokens,"robot, real miss",off16kr1bin_missL_10cm_03,L,all hidden,0.5,0.5171
+m1_geom_tokens,"robot, real miss",off16kr2bin_missL_10cm_01,R,recorded,0.75,0
+m1_geom_tokens,"robot, real miss",off16kr2bin_missL_10cm_01,R,like a miss,0.75,0.1326
+m1_geom_tokens,"robot, real miss",off16kr2bin_missL_10cm_01,R,as expected,0.75,0.1379
+m1_geom_tokens,"robot, real miss",off16kr2bin_missL_10cm_01,R,progress 3 s earlier,0.75,0.3057
+m1_geom_tokens,"robot, real miss",off16kr2bin_missL_10cm_01,R,miss + progress earlier,0.75,0.3086
+m1_geom_tokens,"robot, real miss",off16kr2bin_missL_10cm_01,R,all hidden,0.75,0.7587
+m1_geom_tokens,"robot, real miss",off16kr2bin_missL_10cm_02,L,recorded,0.75,0
+m1_geom_tokens,"robot, real miss",off16kr2bin_missL_10cm_02,L,like a miss,0.75,0.1263
+m1_geom_tokens,"robot, real miss",off16kr2bin_missL_10cm_02,L,as expected,0.75,0.1165
+m1_geom_tokens,"robot, real miss",off16kr2bin_missL_10cm_02,L,progress 3 s earlier,0.75,0.2432
+m1_geom_tokens,"robot, real miss",off16kr2bin_missL_10cm_02,L,miss + progress earlier,0.75,0.2643
+m1_geom_tokens,"robot, real miss",off16kr2bin_missL_10cm_02,L,all hidden,0.75,0.3969
+m1_geom_tokens,"robot, real miss",off16kr2bin_missL_10cm_04,R,recorded,0,0
+m1_geom_tokens,"robot, real miss",off16kr2bin_missL_10cm_04,R,like a miss,0,0.1617
+m1_geom_tokens,"robot, real miss",off16kr2bin_missL_10cm_04,R,as expected,0,0.3323
+m1_geom_tokens,"robot, real miss",off16kr2bin_missL_10cm_04,R,progress 3 s earlier,0,0.7173
+m1_geom_tokens,"robot, real miss",off16kr2bin_missL_10cm_04,R,miss + progress earlier,0,0.9455
+m1_geom_tokens,"robot, real miss",off16kr2bin_missL_10cm_04,R,all hidden,0,0.667

@@ -1,0 +1,11 @@
+trial,seed,pos_cm,run,right_first(しっかり/浅い/空振り/閉じず),left_first(しっかり/浅い/空振り/閉じず),opened_after_miss(回数),regrasped_after_open(はい/いいえ/該当なし),dropped_while_holding(左/右/なし),dressed(完了/途中/不可),stop_reason(600ステップ/完了/q/非常停止/エラー),key_a(ステップ/なし),sock_moved_by_hand(はい/いいえ),memo
+1,2026122401,10,eval_m4rndbin_normal_10cm_01,,,,,,,,,,
+2,2026122402,5,eval_m4rndbin_normal_5cm_01,,,,,,,,,,
+3,2026122403,10,eval_m4rndbin_normal_10cm_02,,,,,,,,,,
+4,2026122404,15,eval_m4rndbin_normal_15cm_01,,,,,,,,,,
+5,2026122405,10,eval_m4rndbin_normal_10cm_03,,,,,,,,,,
+6,2026122406,5,eval_m4rndbin_normal_5cm_02,,,,,,,,,,
+7,2026122407,10,eval_m4rndbin_normal_10cm_04,,,,,,,,,,
+8,2026122408,15,eval_m4rndbin_normal_15cm_02,,,,,,,,,,
+9,2026122409,10,eval_m4rndbin_normal_10cm_05,,,,,,,,,,
+10,2026122410,5,eval_m4rndbin_normal_5cm_03,,,,,,,,,,

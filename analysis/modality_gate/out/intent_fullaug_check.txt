@@ -1,0 +1,1 @@
+12 samples, all of ④'s augmentations on: every item identical except the gripper targets: True; samples whose gripper targets changed: 10; items per sample: 4

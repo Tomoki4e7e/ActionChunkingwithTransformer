@@ -1,0 +1,6 @@
+statistics equal to ④: True
+unshifted sample identical with old / near module (60 draws, all augmentations on): True
+config p 0.5 range (20.0, 23.179018020629883) swing 0.5
+1500 draws: shifted 367, near closing 32, delayed 42; all finite True
+near closing, median: recorded touch change 509 counts, after replacement 570 (offset augmentation included); input vs first touch target differs by 0.0
+8 ms / sample

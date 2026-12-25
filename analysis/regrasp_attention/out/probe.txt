@@ -1,0 +1,46 @@
+m4 image unseen demos              n  395 median err   3.2px  corr x 0.75 y 0.98  const 18.4 bias [-0.1 -1. ]
+m4 joints unseen demos             n  395 median err   9.7px  corr x 0.41 y 0.80  const 18.4 bias [-0.4 -5.4]
+m4 image robot all                 n   62 median err   5.3px  corr x 0.84 y 0.57  const 12.5 bias [ 3.4 -8.7]
+m4 joints robot all                n   62 median err   8.5px  corr x 0.73 y 0.54  const 12.5 bias [ 2.8 -8.4]
+m4 image robot first-ok            n   32 median err   3.5px  corr x 0.74 y 0.98  const 12.0 bias [ 3.2 -0.7]
+m4 joints robot first-ok           n   32 median err   7.6px  corr x 0.48 y 0.94  const 12.0 bias [ 1.9 -1. ]
+m4 image robot before-miss         n   12 median err   7.7px  corr x 0.90 y 0.61  const 18.2 bias [  3.9 -16.4]
+m4 joints robot before-miss        n   12 median err   9.1px  corr x 0.79 y 0.56  const 18.2 bias [  3.1 -15.7]
+m4 image robot after-miss C+D      n   18 median err   9.4px  corr x 0.86 y 0.77  const 18.9 bias [  3.6 -17.9]
+m4 joints robot after-miss C+D     n   18 median err   9.2px  corr x 0.83 y 0.70  const 18.9 bias [  4.4 -16.8]
+m4 image after-miss, no dropped-sock run n   15 median err   8.3px  corr x 0.88 y 0.26  const 12.1 bias [  3.2 -12.5]
+m4 joints after-miss, no dropped-sock run n   15 median err   8.8px  corr x 0.92 y -0.07  const 12.1 bias [  4.3 -11.5]
+m4 image phase A                   n   10 median err   5.8px  corr x 0.93 y 0.16  const 12.7 bias [  3.4 -10.9]
+m4 image phase C                   n    5 median err   8.3px  corr x 0.88 y 0.22  const 12.0 bias [  2.9 -12.6]
+m4 image phase D                   n   10 median err   8.5px  corr x 0.88 y 0.28  const 12.4 bias [  3.3 -12.4]
+                         ex    ey   err     y
+run                                          
+m4bin_normal_5cm_02     5.9 -44.3  44.7  86.0
+m4r2bin_normal_10cm_01  2.9  -2.8   3.9  28.0
+m4r2bin_normal_5cm_01   1.3  -8.4   9.1  40.1
+m4r2bin_normal_5cm_02   8.0 -37.7  38.8  64.3
+m13 image unseen demos             n  395 median err   3.4px  corr x 0.81 y 0.98  const 18.4 bias [ 0.  -1.1]
+m13 joints unseen demos            n  395 median err   9.7px  corr x 0.41 y 0.80  const 18.4 bias [-0.4 -5.4]
+m13 image robot all                n  176 median err   5.6px  corr x 0.60 y 0.85  const 9.8 bias [ 1.6 -1.7]
+m13 joints robot all               n  176 median err   9.5px  corr x 0.59 y 0.66  const 9.8 bias [0.5 1.8]
+m13 image robot first-ok           n   52 median err   3.8px  corr x 0.92 y 0.97  const 13.8 bias [ 1.5 -2.4]
+m13 joints robot first-ok          n   52 median err   8.2px  corr x 0.40 y 0.96  const 13.8 bias [ 1.5 -3.3]
+m13 image robot before-miss        n   50 median err   4.8px  corr x 0.66 y 0.71  const 7.5 bias [0.7 0. ]
+m13 joints robot before-miss       n   50 median err   6.7px  corr x 0.67 y 0.66  const 7.5 bias [0.8 5.3]
+m13 image robot after-miss C+D     n   74 median err   7.3px  corr x 0.35 y 0.34  const 8.8 bias [ 2.2 -2.4]
+m13 joints robot after-miss C+D    n   74 median err  12.0px  corr x 0.48 y 0.28  const 8.8 bias [-0.5  2.9]
+m13 image after-miss, no dropped-sock run n   74 median err   7.3px  corr x 0.35 y 0.34  const 8.8 bias [ 2.2 -2.4]
+m13 joints after-miss, no dropped-sock run n   74 median err  12.0px  corr x 0.48 y 0.28  const 8.8 bias [-0.5  2.9]
+m13 image phase A                  n   50 median err   4.8px  corr x 0.66 y 0.71  const 7.5 bias [0.7 0. ]
+m13 image phase C                  n   24 median err  13.4px  corr x 0.50 y 0.19  const 8.7 bias [  6.1 -10.5]
+m13 image phase D                  n   50 median err   6.6px  corr x 0.36 y 0.69  const 8.3 bias [0.3 1.4]
+                          ex   ey  err     y
+run                                         
+m13bin_normal_10cm_03    0.9 -0.7  2.3  23.4
+m13bin_normal_15cm_01   -2.9  6.9  8.8  15.8
+m13r2bin_normal_10cm_01  3.1 -2.1  6.6  30.0
+m13r2bin_normal_10cm_03  1.5 -0.2  3.9  17.4
+m13r2bin_normal_10cm_04  6.5  1.1  7.2  25.0
+m13r2bin_normal_10cm_05  1.5 -5.2  7.7  29.0
+m13r2bin_normal_15cm_01  3.4 -2.9  5.6  20.1
+m13r2bin_normal_15cm_04  2.2 -0.7  6.1  18.9

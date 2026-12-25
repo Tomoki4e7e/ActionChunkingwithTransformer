@@ -1,0 +1,89 @@
+== natural first L: runs 181, offset sd y 5.3 x 3.6
+   ④                    y 0.14 [0.07,0.21]  x -0.27 [-0.41,-0.12]
+   joints               y -0.03 [-0.05,-0.00]  x 0.00 [-0.07,0.08]
+   crop                 y 0.04 [-0.01,0.08]  x -0.13 [-0.25,-0.01]
+   crop+joints          y 0.03 [-0.04,0.09]  x -0.10 [-0.21,-0.00]
+   crop, no shift aug   y -0.05 [-0.09,-0.02]  x -0.08 [-0.14,-0.00]
+   whole                y 0.27 [0.19,0.35]  x -0.18 [-0.36,0.00]
+   whole+joints         y 0.31 [0.23,0.39]  x -0.14 [-0.32,0.04]
+   whole, no shift aug  y 0.00 [-0.02,0.03]  x -0.11 [-0.24,0.02]
+== natural first R: runs 178, offset sd y 4.5 x 3.8
+   ④                    y 0.21 [0.04,0.38]  x -0.11 [-0.39,0.18]
+   joints               y 0.12 [0.01,0.21]  x 0.22 [0.09,0.34]
+   crop                 y 0.55 [0.43,0.66]  x 0.49 [0.33,0.64]
+   crop+joints          y 0.45 [0.34,0.54]  x 0.53 [0.38,0.68]
+   crop, no shift aug   y 0.25 [0.20,0.30]  x 0.32 [0.14,0.48]
+   whole                y 0.20 [0.10,0.30]  x 0.23 [0.11,0.35]
+   whole+joints         y 0.19 [0.10,0.28]  x 0.18 [0.06,0.30]
+   whole, no shift aug  y 0.12 [0.07,0.18]  x 0.05 [-0.06,0.15]
+== staged first L: runs 31, offset sd y 4.5 x 7.4
+   ④                    y 0.24 [0.16,0.34]  x -0.14 [-0.32,-0.01]
+   joints               y -0.14 [-0.17,-0.11]  x -0.00 [-0.06,0.04]
+   crop                 y 0.01 [-0.15,0.18]  x 0.34 [0.21,0.41]
+   crop+joints          y 0.03 [-0.14,0.21]  x 0.36 [0.22,0.45]
+   crop, no shift aug   y 0.05 [-0.05,0.12]  x 0.18 [0.08,0.22]
+   whole                y -0.10 [-0.28,0.10]  x 0.52 [0.15,0.68]
+   whole+joints         y -0.01 [-0.19,0.22]  x 0.51 [0.14,0.65]
+   whole, no shift aug  y 0.00 [-0.06,0.06]  x 0.20 [0.06,0.29]
+== staged first R: runs 24, offset sd y 10.1 x 4.2
+   ④                    y 0.32 [0.17,0.49]  x -0.51 [-0.88,-0.22]
+   joints               y 0.02 [-0.10,0.13]  x 0.38 [0.08,0.71]
+   crop                 y 0.61 [0.48,0.76]  x 0.43 [0.03,0.93]
+   crop+joints          y 0.49 [0.38,0.60]  x 0.33 [-0.14,0.83]
+   crop, no shift aug   y 0.16 [0.08,0.25]  x 0.42 [0.03,0.91]
+   whole                y 0.36 [0.26,0.48]  x 0.36 [0.04,0.70]
+   whole+joints         y 0.33 [0.24,0.44]  x 0.35 [0.03,0.69]
+   whole, no shift aug  y 0.11 [0.07,0.15]  x 0.36 [0.02,0.71]
+== natural reopened L: runs 19, offset sd y 9.3 x 7.5
+   ④                    y 0.32 [0.20,0.67]  x 0.14 [-0.16,0.51]
+   joints               y -0.16 [-0.20,-0.07]  x 0.01 [-0.17,0.16]
+   crop                 y 0.80 [0.73,1.00]  x 0.75 [0.45,0.94]
+   crop+joints          y 0.56 [0.44,0.94]  x 0.71 [0.37,0.89]
+   crop, no shift aug   y 0.14 [0.06,0.37]  x 0.39 [0.12,0.60]
+   whole                y 0.01 [-0.42,0.22]  x 0.53 [0.24,0.80]
+   whole+joints         y 0.06 [-0.47,0.29]  x 0.50 [0.23,0.76]
+   whole, no shift aug  y 0.07 [-0.00,0.11]  x 0.40 [0.17,0.61]
+== natural reopened R: runs 40, offset sd y 8.2 x 5.0
+   ④                    y 0.03 [-0.24,0.51]  x 0.16 [-0.51,0.69]
+   joints               y -0.39 [-0.69,-0.15]  x 0.22 [-0.02,0.52]
+   crop                 y 0.47 [0.25,0.82]  x 0.42 [0.30,0.66]
+   crop+joints          y 0.28 [0.14,0.55]  x 0.45 [0.26,0.72]
+   crop, no shift aug   y 0.11 [0.07,0.21]  x 0.26 [0.11,0.54]
+   whole                y 0.24 [0.09,0.43]  x 0.34 [0.20,0.49]
+   whole+joints         y 0.19 [0.08,0.34]  x 0.28 [0.10,0.47]
+   whole, no shift aug  y 0.03 [0.00,0.11]  x 0.11 [-0.08,0.34]
+== staged reopened L: runs 4, offset sd y 4.2 x 3.2
+   ④                    y -  x -
+   joints               y -  x -
+   crop                 y -  x -
+   crop+joints          y -  x -
+   crop, no shift aug   y -  x -
+   whole                y -  x -
+   whole+joints         y -  x -
+   whole, no shift aug  y -  x -
+== staged reopened R: runs 5, offset sd y 6.1 x 4.2
+   ④                    y -  x -
+   joints               y -  x -
+   crop                 y -  x -
+   crop+joints          y -  x -
+   crop, no shift aug   y -  x -
+   whole                y -  x -
+   whole+joints         y -  x -
+   whole, no shift aug  y -  x -
+== frames with a large measured offset (>= 12 px): share where the planned move points to the needed side (cos > .5) and lands >= 3 px nearer; per run
+   R ④                    runs 24 cos>.5 12 nearer>=3px 11 median gain +1.7 px
+   L ④                    runs 34 cos>.5 6 nearer>=3px 3 median gain -0.1 px
+   R joints               runs 24 cos>.5 6 nearer>=3px 3 median gain -1.9 px
+   L joints               runs 34 cos>.5 14 nearer>=3px 1 median gain +0.9 px
+   R crop                 runs 24 cos>.5 20 nearer>=3px 19 median gain +6.4 px
+   L crop                 runs 34 cos>.5 26 nearer>=3px 15 median gain +2.4 px
+   R crop+joints          runs 24 cos>.5 19 nearer>=3px 17 median gain +5.4 px
+   L crop+joints          runs 34 cos>.5 25 nearer>=3px 16 median gain +2.9 px
+   R crop, no shift aug   runs 24 cos>.5 14 nearer>=3px 12 median gain +2.5 px
+   L crop, no shift aug   runs 34 cos>.5 15 nearer>=3px 11 median gain +0.3 px
+   R whole                runs 24 cos>.5 17 nearer>=3px 16 median gain +4.8 px
+   L whole                runs 34 cos>.5 24 nearer>=3px 19 median gain +3.6 px
+   R whole+joints         runs 24 cos>.5 17 nearer>=3px 15 median gain +4.4 px
+   L whole+joints         runs 34 cos>.5 25 nearer>=3px 23 median gain +4.3 px
+   R whole, no shift aug  runs 24 cos>.5 12 nearer>=3px 4 median gain +1.5 px
+   L whole, no shift aug  runs 34 cos>.5 27 nearer>=3px 12 median gain +2.0 px

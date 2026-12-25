@@ -1,0 +1,7 @@
+                                   frames  episodes  err_deg  actual_deg  planned_deg  gripper_ok  moving   cos  gain  px_cos
+kind                     held_out                                                                                            
+open after empty close   held-out     227        11     4.82        3.47         6.07        0.93     225  0.40  0.69    0.75
+                         train         45         2     0.95        3.33         3.37        1.00      45  0.93  0.94    0.99
+reach before first close held-out     205        23     3.28        3.67         4.50        1.00     202  0.48  0.57    0.92
+                         train        405        41     1.12        4.05         3.84        1.00     405  0.96  0.90    0.98
+regrasp peak 2.01 GB

@@ -1,0 +1,64 @@
+                  0.25     0.5    0.75   n
+s    pos  k                               
+1224 5.0  hold  2677.0  2985.0  3233.0   6
+          miss   217.0   370.0   609.0   3
+     7.5  hold  2384.0  3293.0  3743.0   9
+          miss    63.0    63.0    63.0   1
+     10.0 hold  1091.0  1670.0  2484.0   4
+          miss  1076.0  1947.0  2534.0   6
+     12.5 miss   968.0  1706.0  1772.0  10
+     15.0 hold   704.0   930.0  2115.0   8
+          miss   962.0   962.0   962.0   1
+demo 5.0  hold   696.0  1026.0  1335.0  32
+          miss   242.0   281.0   345.0   4
+     7.5  hold   388.0   770.0  1034.0  26
+     10.0 hold   930.0  1104.0  1486.0  25
+     12.5 hold   847.0  1176.0  1387.0  24
+     15.0 hold  1265.0  1771.0  2279.0  22
+          miss   890.0   890.0   890.0   1
+old  5.0  hold   607.0   904.0  1587.0  26
+          miss    65.0    87.0   196.0  20
+     7.5  hold   498.0  1652.0  2389.0  15
+          miss    55.0    69.0    96.0   7
+     10.0 hold   744.0  1750.0  3194.0  26
+          miss   331.0   407.0   935.0  21
+     12.5 hold  2197.0  3098.0  4018.0  18
+          miss   129.0   269.0   449.0   5
+     15.0 hold  1406.0  2899.0  3998.0  26
+          miss   160.0   570.0   798.0   9
+1224 all AUC miss<hold 0.77 pre<1000: miss 10/21, hold 6/27
+1224 5-10 AUC miss<hold 0.85 pre<1000: miss 6/10, hold 1/19
+1224 12.5-15 AUC miss<hold 0.48 pre<1000: miss 4/11, hold 5/8
+old all AUC miss<hold 0.85 pre<1000: miss 53/62, hold 35/111
+old 5-10 AUC miss<hold 0.81 pre<1000: miss 41/48, hold 29/67
+old 12.5-15 AUC miss<hold 0.94 pre<1000: miss 12/14, hold 6/44
+demo all AUC miss<hold 0.87 pre<1000: miss 5/5, hold 54/129
+demo 5-10 AUC miss<hold 0.88 pre<1000: miss 4/4, hold 43/83
+12-24 re-closes: low touch before {False: {'size': 106, 'sum': 10}, True: {'size': 77, 'sum': 1}}
+12-24 hold rate not-forward (dx<=5) 8/50 forward 3/133 difference 0.137 cluster 95 % [0.029 0.427]
+12-24 hold rate by ex<=10 mm 6/71 ex>10 5/110 difference 0.039 [-0.053  0.193]
+12-24 drift: median dx at the 2nd close, last failed close per run 2.5 26.0 runs whose 2nd close is further forward 14 / 20
+earlier re-closes: low touch before {False: {'size': 22, 'sum': 6}, True: {'size': 82, 'sum': 4}}
+earlier hold rate not-forward (dx<=5) 3/28 forward 7/76 difference 0.015 cluster 95 % [-0.116  0.168]
+earlier hold rate by ex<=10 mm 8/30 ex>10 2/72 difference 0.239 [0.085 0.429]
+earlier drift: median dx at the 2nd close, last failed close per run 13.7 17.2 runs whose 2nd close is further forward 33 / 40
+12.5 cm: first held re-close minus first close, x mm [-10.0, -2.0, -4.0, -8.0, -13.0, -10.0, 22.0]
+opening moved up in the picture since the first miss (px): last failed per run median -4.097999999999999
+pos        12.5    15.0        
+miss      True    False   True 
+ex        12.26   14.63  -15.81
+ey        -4.71   -1.97  -10.86
+ez         0.77   -2.04  -10.34
+ehx        2.02    2.04    2.68
+ehy       -2.16   -2.42    8.75
+drel      15.58   14.33   25.72
+drelx     20.98   22.39   24.44
+pre     1705.90  943.38  961.78
+tq         7.46    5.09    8.44
+speed      1.06    0.94    1.75
+ax         0.09    0.06    0.10
+ay         0.99    0.99    0.98
+az         0.13    0.15    0.15
+owidth    29.00   27.00   27.00
+otilt     -2.60   -1.42   -4.71
+j7        55.79   58.62   52.24

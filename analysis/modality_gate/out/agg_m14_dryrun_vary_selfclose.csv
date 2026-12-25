@@ -1,0 +1,17 @@
+policy,rule,run,side,mode,own_close,open,back,excursion,reclose,shift,opens,ref_dist,success,step95,step_max
+m14_dryrun_vary,raw,off16kbin_missL_10cm_01,L,real,-17,-1,,,-1,,0,6.482,False,0.01352,18.6
+m14_dryrun_vary,plain,off16kbin_missL_10cm_01,L,real,-17,-1,,,-1,,0,6.465,False,0.007196,18.83
+m14_dryrun_vary,raw,off16kbin_missL_10cm_01,R,miss,,,,,,,,,,0.1617,17.68
+m14_dryrun_vary,plain,off16kbin_missL_10cm_01,R,miss,,,,,,,,,,0.0221,17.09
+m14_dryrun_vary,raw,off16kbin_missL_10cm_01,R,ctrl,,,,,,,,,,0.1617,17.68
+m14_dryrun_vary,plain,off16kbin_missL_10cm_01,R,ctrl,,,,,,,,,,0.0221,17.09
+m14_dryrun_vary,raw,off16kbin_missL_10cm_02,L,real,-17,-1,,,-1,,0,7.359,False,0.01313,19.62
+m14_dryrun_vary,plain,off16kbin_missL_10cm_02,L,real,-17,-1,,,-1,,0,7.28,False,0.01318,19.74
+m14_dryrun_vary,raw,off16kbin_missL_10cm_03,L,real,-17,-1,,,-1,,0,9.748,False,0.01241,19.49
+m14_dryrun_vary,plain,off16kbin_missL_10cm_03,L,real,-17,-1,,,-1,,0,9.764,False,0.007983,19.56
+m14_dryrun_vary,raw,off16kbin_missL_5cm_01,L,real,-17,-1,,,-1,,0,7.498,False,0.01038,23.5
+m14_dryrun_vary,plain,off16kbin_missL_5cm_01,L,real,-17,-1,,,-1,,0,7.379,False,0.01034,23.58
+m14_dryrun_vary,raw,off16kbin_missL_5cm_02,L,miss,-17,-1,,,-1,,0,8.7,False,0.009622,22.79
+m14_dryrun_vary,plain,off16kbin_missL_5cm_02,L,miss,-17,-1,,,-1,,0,8.651,False,0.01142,22.82
+m14_dryrun_vary,raw,off16kbin_missL_5cm_02,L,ctrl,-17,-1,,,-1,,0,8.7,False,0.009622,22.79
+m14_dryrun_vary,plain,off16kbin_missL_5cm_02,L,ctrl,-17,-1,,,-1,,0,8.651,False,0.01142,22.82

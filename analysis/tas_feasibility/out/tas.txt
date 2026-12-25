@@ -1,0 +1,18 @@
+demo steps 5915 episodes 40
+share of steps in which each age is closest to the demo: {0: 0.33, 2: 0.13, 4: 0.08, 6: 0.06, 8: 0.06, 10: 0.05, 12: 0.04, 14: 0.03, 16: 0.03, 18: 0.03, 20: 0.03, 22: 0.03, 24: 0.02, 26: 0.03, 28: 0.06}
+lead along the coming demo motion (deg): demo step 0.39 newest 2.7 ensemble 2.73 age 28 3.46 one-step oracle 2.42
+       some_open_20  share_steps_some_open  some_closed_at_close  newest_open
+label                                                                        
+empty          0.95                   0.88                  0.85         0.95
+grasp          0.68                   0.16                  1.00         0.05
+seed 0 epoch 29 val loss 2.584 (uniform 2.708); val cost picked 0.334 newest 0.347 ensemble 0.380 oracle 0.307; mean age 7.1; lead 2.46 vs ensemble 2.76
+seed 1 epoch 26 val loss 2.557 (uniform 2.708); val cost picked 0.369 newest 0.368 ensemble 0.422 oracle 0.339; mean age 5.9; lead 3.10 vs ensemble 3.60
+seed 2 epoch 19 val loss 2.591 (uniform 2.708); val cost picked 0.372 newest 0.368 ensemble 0.414 oracle 0.332; mean age 7.5; lead 1.96 vs ensemble 2.86
+               n  closed_in_time  close_median  opens20  opens  mean_age
+label seed                                                              
+empty 0     20.0            19.0           0.0      5.0    7.0      19.0
+      1     20.0            19.0           1.0     11.0   17.0      13.6
+      2     20.0            19.0           0.0      9.0   11.0      16.4
+grasp 0     59.0            59.0           0.0      2.0    2.0      13.0
+      1     59.0            59.0           1.0      1.0    1.0      12.9
+      2     59.0            59.0           1.0      2.0    2.0      13.6

@@ -1,0 +1,9 @@
+30 recorded robot frames (3 runs, every 40 steps)
+⑬ in the edited controller: modality_split = 'hand'
+1. controller vs offline evaluation (⑬, 18 commands): max |diff| 2.74e-04 (rad / m)
+2. other touch: arm commands max |diff| 0.00e+00, gripper commands max |diff| 2.051 (normalized)
+   ⑬ through the ORIGINAL controller (no split): arm commands differ by up to 2.314 (normalized) -> the edit is needed
+3. ④: edited vs original controller max |diff| 0.00e+00; modality_split = None
+3. OFF16K: edited vs original controller max |diff| 0.00e+00; modality_split = None
+4. ⑬ forward per step: median 16.1 ms, 95 % 27.4 ms (budget 100 ms at 10 Hz)
+4. ④ forward per step: median 14.5 ms, 95 % 19.3 ms (budget 100 ms at 10 Hz)

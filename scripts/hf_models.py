@@ -20,9 +20,15 @@ INPUTS = {"tactile_empty_pattern": {"tactile_empty_pattern.npz"},
 MANIFEST = "metadata.json"
 
 
+# Token policies of src/train_progress_tokens.py keep their token networks in residual_tactile/ (nets.pt + cached tokens);
+# code/ holds the training scripts a run needs that are not part of the repository's standard code.
+TOKEN_FILES = {"residual_tactile/nets.pt", "residual_tactile/tokens_train.npz", "residual_tactile/tokens_test.npz",
+               "residual_tactile/tokens_eval.npz"}
+
+
 def allowed(name):
-    return name in REQUIRED | OPTIONAL | set().union(*INPUTS.values()) or bool(re.fullmatch(
-        rf"{EPOCH}\.ckpt|train_val_[a-zA-Z0-9_]+\.png", name))
+    return name in REQUIRED | OPTIONAL | TOKEN_FILES | set().union(*INPUTS.values()) or bool(re.fullmatch(
+        rf"{EPOCH}\.ckpt|train_val_[a-zA-Z0-9_]+\.png|code/[a-zA-Z0-9_]+\.(py|sh)", name))
 
 
 def references(root):

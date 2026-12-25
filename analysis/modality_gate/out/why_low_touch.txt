@@ -1,0 +1,23 @@
+Gripper group of the hand, robot scenes k = 6..15, median over frames and seeds (calibrated experts of P):
+             p_open20   precision  weight
+mode expert                              
+real image      0.007   91.322998   0.172
+miss image      0.007  150.837006   0.274
+ctrl image      0.007  150.837006   0.261
+real joints     0.003  182.082993   0.373
+miss joints     0.003  153.505005   0.294
+ctrl joints     0.003  153.505005   0.275
+real torque     0.005  135.326996   0.254
+miss torque     0.006  213.033005   0.328
+ctrl torque     0.006  213.033005   0.311
+real ltouch     0.421    8.993000   0.026
+miss ltouch     0.639    8.926000   0.017
+ctrl ltouch     0.139   10.912000   0.018
+real rtouch     0.619    7.693000   0.017
+miss rtouch     0.353    4.532000   0.011
+ctrl rtouch     0.447    4.515000   0.012
+train L: closed frames 55.9%; of them followed by open at t+20: 10.82% (2029 frames)
+train R: closed frames 41.8%; of them followed by open at t+20: 14.30% (2007 frames)
+train closes: firm 203 (reopened within 2 s: 2), non-grasp 3 (reopened within 2 s: 2)
+joints (all 18 channels), uncalibrated, robot scenes:       p_open20   precision | mode                       | ctrl       0.0  855.919006 | miss       0.0  855.919006 | real       0.0  863.422974
+joints without gripper widths, uncalibrated, robot scenes:       p_open20   precision | mode                       | ctrl     0.002  187.169006 | miss     0.002  187.169006 | real     0.003   89.303001

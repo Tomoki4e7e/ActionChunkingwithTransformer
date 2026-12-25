@@ -1,0 +1,94 @@
+=== D1/D3 robot closes: an OPEN candidate (> 35 mm) for the current time while the hand stays closed (k = 3.. <= 60 after the close)
+                         closes   any  any10  any20  post  post10  post20  new10  new20  share_any  share_post  share_new
+label first       src                                                                                                    
+grasp first close m13      32.0  30.0   30.0   30.0  17.0    17.0    17.0    1.0    1.0       0.10        0.02       0.00
+                  m4       27.0  17.0   17.0   17.0  11.0    11.0    11.0    1.0    2.0       0.02        0.00       0.00
+                  other    17.0   5.0    5.0    5.0   2.0     2.0     2.0    0.0    0.0       0.00        0.00       0.00
+      later       m4        3.0   3.0    3.0    3.0   3.0     3.0     3.0    1.0    1.0       1.00        0.19       0.14
+miss  first close m13      14.0  14.0   14.0   14.0  14.0    13.0    14.0   12.0   14.0       0.92        0.88       0.73
+                  m4        6.0   5.0    5.0    5.0   5.0     5.0     5.0    5.0    5.0       0.95        0.94       0.88
+                  other    30.0  30.0   30.0   30.0  30.0    30.0    30.0   25.0   29.0       0.99        0.98       0.76
+      later       m4       22.0  22.0   22.0   22.0  22.0    22.0    22.0   22.0   22.0       1.00        1.00       1.00
+                   closes   any  any10  any20  post  post10  post20  new10  new20  share_any  share_post  share_new
+label first                                                                                                        
+grasp first close    76.0  52.0   52.0   52.0  30.0    30.0    30.0    2.0    3.0       0.05        0.00       0.00
+      later           3.0   3.0    3.0    3.0   3.0     3.0     3.0    1.0    1.0       1.00        0.19       0.14
+miss  first close    50.0  49.0   49.0   49.0  49.0    48.0    49.0   42.0   48.0       0.96        0.94       0.78
+      later          22.0  22.0   22.0   22.0  22.0    22.0    22.0   22.0   22.0       1.00        1.00       1.00
+                 any  post   pre  newest  frac  frac_post  youngest  oldest  some_closed
+label k                                                                                 
+grasp (2, 5]    0.67  0.31  0.65    0.01  0.14       0.10      6.68   19.42         0.99
+      (5, 10]   0.38  0.08  0.38    0.00  0.06       0.01      9.06   13.26         1.00
+      (10, 20]  0.20  0.04  0.17    0.02  0.02       0.00      5.41    6.53         1.00
+      (20, 30]  0.08  0.03  0.06    0.03  0.01       0.01      1.17    1.51         1.00
+      (30, 60]  0.02  0.01  0.01    0.00  0.00       0.00     -0.50   -0.42         1.00
+miss  (2, 5]    0.91  0.75  0.90    0.53  0.35       0.53      2.48   28.54         0.39
+      (5, 10]   0.94  0.80  0.75    0.77  0.27       0.40      3.38   24.93         0.74
+      (10, 20]  0.90  0.87  0.46    0.82  0.20       0.37      1.24   19.91         0.87
+      (20, 30]  0.89  0.86  0.24    0.84  0.20       0.34      1.13   15.84         0.97
+      (30, 60]  0.70  0.70  0.04    0.62  0.17       0.20      0.26   11.57         1.00
+fraction of post-close plans saying open, k 5-20: AUC miss vs grasp 0.96 114
+=== landing of planned re-closes relative to the missed close (dx > 0 = inward for the image: L right, R left)
+misses with an opening + some re-close plan 67 of 72
+all      n 67 runs 39 err0 7.4 median plan 11.2 BEST plan 6.6; best >= 3 px nearer 30, median plan >= 3 px nearer 15; dx median 1.5 [min -2.8, max 4.8] dy 0.8 [-4.2, 4.7]; arm rms from the miss pose 2.8 deg
+first    n 47 runs 38 err0 5.0 median plan 10.7 BEST plan 4.7; best >= 3 px nearer 10, median plan >= 3 px nearer 0; dx median 1.5 [min -4.7, max 5.1] dy -2.9 [-8.2, 4.7]; arm rms from the miss pose 3.9 deg
+m4 runs  n 24 runs 5 err0 14.9 median plan 11.3 BEST plan 8.9; best >= 3 px nearer 20, median plan >= 3 px nearer 15; dx median 3.6 [min 1.7, max 5.2] dy 2.8 [1.5, 5.6]; arm rms from the miss pose 1.9 deg
+L        n 17 runs 17 err0 5.0 median plan 8.3 BEST plan 4.1; best >= 3 px nearer 4, median plan >= 3 px nearer 0; dx median -1.0 [min -6.8, max 3.2] dy -1.0 [-5.3, 3.7]; arm rms from the miss pose 2.6 deg
+R        n 50 runs 31 err0 8.9 median plan 12.1 BEST plan 8.2; best >= 3 px nearer 26, median plan >= 3 px nearer 15; dx median 3.7 [min 0.2, max 5.6] dy 1.9 [-3.3, 6.8]; arm rms from the miss pose 3.3 deg
+
+=== D2 unseen demos 40 steps 11133 (t >= 49, full 50 candidates); mean abs arm error, 14 joints, deg. 1 step ahead
+mean of episode means
+               n  eps  oracle   ens  newest  oldest  random  hold   std    rng    age
+phase                                                                                
+approach    2703   40    2.20  3.43    2.38    4.89    3.55  0.19  1.66   5.74   7.14
+closing     2420   40    3.36  4.22    4.50    5.09    4.66  0.28  2.28   8.15  19.52
+one-hand    1716   40    3.61  4.57    4.50    5.17    5.04  0.24  2.49   8.52  19.98
+open after   397   20    3.35  6.82    3.66    8.73    7.25  0.61  4.09  13.94   5.28
+two-hand    3897   40    5.16  6.47    5.84    7.08    6.84  0.40  2.54   8.76  17.51
+10-step segment of one plan (ages 0-39); p = progress along the true 10-step motion, 1 = as the demo
+            H_oracle  H_ens  H_newest  H_old  H_random  H_hold  H_age  p_oracle  p_ens  p_newest
+phase                                                                                           
+approach        2.35   3.41      2.52   4.36      3.40    0.84   6.78      0.47   0.43      0.49
+closing         3.71   4.43      4.74   5.05      4.82    1.40  16.90      0.55   0.52      0.48
+one-hand        3.85   4.82      4.59   5.41      5.26    1.07  15.83      0.49   0.39      0.56
+open after      3.61   6.92      3.93   9.23      7.10    2.15   4.16      0.49  -0.27      0.59
+two-hand        5.61   6.76      6.21   7.25      7.08    1.92  14.36      0.57   0.49      0.57
+ALL {'oracle': 3.82, 'ens': 5.03, 'newest': 4.48, 'oldest': 5.95, 'random': 5.36, 'hold': 0.3, 'std': 2.29, 'rng': 7.94, 'age': 15.31, 'H_oracle': 4.14, 'H_ens': 5.21, 'H_newest': 4.72, 'H_old': 5.94, 'H_random': 5.46, 'H_hold': 1.37, 'H_age': 12.74, 'p_oracle': 0.52, 'p_ens': 0.47, 'p_newest': 0.51}
+oracle age share 0-4 / 5-19 / 20-49: [0.41, 0.26, 0.33]
+
+=== D3 demo holds (touch = grasp) 95 holds
+                       any       newest         frac      
+                      mean count   mean count   mean count
+z                                                         
+<=10 before opening  0.455   950  0.208   950  0.087   950
+11-30                0.170  1880  0.026  1880  0.030  1880
+31-50                0.093  1745  0.010  1745  0.013  1745
+>50                  0.036  7534  0.001  7534  0.005  7534
+holds with steps > 50 before opening: 83 with any open candidate 12 newest open 1
+
+=== human regrasps in unseen demos vs ④ plans (pose at the re-close)
+                                      ep side  label   next  wait  human_dx  human_dy  human_px  human_deg  plans  best_px  med_px  best_deg  med_deg  plan_dx_med  closed_plans  closed_best_deg  closed_best_px
+0     eval__2026-12-03-11-24-21_sock_5cm    L  empty  grasp   127       5.4     -11.2      12.5        3.9     69      0.2     2.7       2.6      3.2          7.3             5              2.6             2.5
+1     test__2026-12-03-09-00-38_sock_5cm    R  empty  empty    42     -14.8     -13.0      19.7        4.4     18     15.9    22.1       5.7      7.0          1.3             4              5.7            15.9
+2     test__2026-12-03-09-00-38_sock_5cm    R  empty  grasp    11       6.3      -2.5       6.8        2.1      8     18.9    19.8       7.7      8.6         14.0             3              7.7            19.1
+3     test__2026-12-03-09-13-50_sock_5cm    R  empty  grasp    74      -1.9     -34.6      34.7       16.3     44      2.2     9.6       8.0     10.9         -0.6            23              8.0             2.2
+4     test__2026-12-03-09-45-40_sock_5cm    R  empty  grasp    42      -3.4       2.6       4.3        4.4     34      7.7    12.0       3.5      3.9         -3.1             4              3.7             8.3
+5     test__2026-12-03-11-42-53_sock_5cm    R  empty  grasp    71      13.6      11.1      17.6        7.7     60     12.1    17.7       4.0      4.5         12.0            10              4.5            12.1
+6   test__2026-12-03-12-01-00_sock_7.5cm    R  empty  grasp    51       0.7     -12.8      12.8        9.5     48     31.3    36.7      17.3     18.8         20.0             3             17.3            32.2
+7   test__2026-12-03-12-16-33_sock_7.5cm    L   none   none     5       0.6       5.4       5.4        0.9      2      3.8     4.2       1.9      2.2          3.1             2              1.9             3.8
+8   test__2026-12-03-12-16-33_sock_7.5cm    L   none  grasp    66       1.2      -1.7       2.1        1.7     63      1.6     5.0       1.3      1.7          4.4             0              NaN             NaN
+9   test__2026-12-03-12-16-33_sock_7.5cm    R  light  grasp    22       2.7      -3.4       4.4        1.1     19     13.7    20.7       7.5      7.9         16.9             6              7.6            13.7
+10  test__2026-12-03-12-29-03_sock_7.5cm    L   none  empty    23      26.0       1.6      26.1        6.7     19     18.6    23.0       7.0      8.1         14.1             0              NaN             NaN
+11  test__2026-12-03-12-29-03_sock_7.5cm    L  empty  grasp    48       7.8      12.2      14.5        8.1     22     24.1    30.5      11.2     12.6         -7.2             0              NaN             NaN
+12   test__2026-12-03-13-39-11_sock_10cm    L  empty  grasp    37      -3.6      -0.9       3.7        1.7     20      1.1     7.0       1.8      2.6          2.8            15              1.8             4.4
+13   test__2026-12-03-13-55-40_sock_10cm    L  empty  grasp    73      -0.8      -1.7       1.9        2.0     66      8.0     9.8       9.2     10.6         -9.4            18              9.3             8.8
+14   test__2026-12-04-03-50-37_sock_15cm    R  empty  grasp    43      -2.9      11.4      11.8        3.9     40      4.4    11.9       5.3      6.0         -6.1             6              5.8             9.2
+15   test__2026-12-04-03-50-37_sock_15cm    R   none   none     7     -16.6      -9.4      19.0        4.2      4      9.4    16.8       6.9      7.5        -11.4             1              6.9             9.4
+16   test__2026-12-04-03-50-37_sock_15cm    R   none  grasp    33       1.8     -21.7      21.7       12.2     30      4.7    23.2      11.8     13.8         -9.7             0              NaN             NaN
+17   test__2026-12-04-03-57-33_sock_15cm    L  empty  grasp   156      -1.6      -3.1       3.6        3.8     69      0.3     8.6       2.0      3.0          5.5            15              3.2             1.7
+{'human_px': 12.1, 'human_deg': 4.0, 'best_px': 7.9, 'best_deg': 6.3, 'med_px': 14.4, 'med_deg': 7.3, 'closed_best_px': 9.0, 'closed_best_deg': 5.7} best plan nearer to the human re-close than staying by >= 3 px: 9 / 18 ; <= 1.5 deg: 1 ; before the hand opens: 5 / 14
+
+CONTROL
+robot misses n 67: best plan >= 3 px nearer 30, expected for a target in a random direction 18.5
+only misses with err0 >= 3 px (n 59): 30 vs chance 18.5
+demo regrasps (joints): best plan nearer to the human pose than staying 7/18, plans before the hand opens 5/14, by >= 30 % 4 and 3; episodes 12

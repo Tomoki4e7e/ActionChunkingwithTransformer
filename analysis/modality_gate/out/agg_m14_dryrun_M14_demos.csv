@@ -1,0 +1,5 @@
+policy,rule,split,ep,trig,wrong_open_L,held_L,open_while_held_L,close_lag_L,wrong_open_R,held_R,open_while_held_R,close_lag_R,arm_err_two,n_two
+m14_dryrun_M14,raw,demo_test,2026-12-03-09-00-38_sock_5cm,,0,318,0,0,0,152,152,,9.063,152
+m14_dryrun_M14,plain,demo_test,2026-12-03-09-00-38_sock_5cm,,0,318,0,0,0,152,152,,9.09,152
+m14_dryrun_M14,raw,demo_test,2026-12-03-09-03-58_sock_5cm,,0,224,0,0,0,161,161,,14.11,161
+m14_dryrun_M14,plain,demo_test,2026-12-03-09-03-58_sock_5cm,,0,224,0,0,0,161,161,,14.11,161

@@ -1,0 +1,95 @@
+frames 239 with opening 238
+phase   A  A20   C   D  D20   G  G20
+model                               
+m13    25   25  25  25   25  26   26
+m4      6    6   6   6    6  16   16
+
+== dec (run means, median [min,max])
+m13 A n 50 runs 8 lift 0.46 [0.22,0.68] peak-dist 203 fixed 171 within24 0.02
+m13 C n 24 runs 7 lift 0.37 [0.17,0.99] peak-dist 185 fixed 172 within24 0.04
+m13 D n 50 runs 8 lift 0.54 [0.30,0.72] peak-dist 206 fixed 172 within24 0.02
+m13 G n 52 runs 13 lift 0.37 [0.27,0.51] peak-dist 183 fixed 158 within24 0.02
+m4 A n 12 runs 4 lift 1.33 [0.95,1.46] peak-dist 104 fixed 71 within24 0.00
+m4 C n 6 runs 4 lift 1.29 [1.01,1.47] peak-dist 112 fixed 78 within24 0.00
+m4 D n 12 runs 4 lift 1.31 [0.92,1.54] peak-dist 108 fixed 78 within24 0.08
+m4 G n 32 runs 8 lift 0.86 [0.82,1.14] peak-dist 122 fixed 61 within24 0.00
+m13 all corr peak x 0.01 y -0.16 | centroid x 0.27 y 0.12 sd opening 6.7 11.5
+m13 after miss corr peak x 0.07 y -0.11 | centroid x 0.35 y 0.03 sd opening 7.0 5.3
+m4 all corr peak x 0.29 y 0.46 | centroid x 0.42 y 0.25 sd opening 5.4 17.9
+m4 after miss corr peak x 0.14 y 0.81 | centroid x 0.47 y 0.82 sd opening 5.5 21.8
+
+== roll (run means, median [min,max])
+m13 A n 50 runs 8 lift 0.81 [0.74,0.89] peak-dist 202 fixed 198 within24 0.00
+m13 C n 24 runs 7 lift 0.94 [0.76,1.08] peak-dist 204 fixed 200 within24 0.00
+m13 D n 50 runs 8 lift 0.81 [0.74,0.88] peak-dist 205 fixed 201 within24 0.00
+m13 G n 52 runs 13 lift 0.77 [0.53,0.87] peak-dist 190 fixed 187 within24 0.00
+m4 A n 12 runs 4 lift 0.57 [0.53,0.62] peak-dist 181 fixed 181 within24 0.00
+m4 C n 6 runs 4 lift 0.58 [0.51,0.59] peak-dist 181 fixed 181 within24 0.00
+m4 D n 12 runs 4 lift 0.55 [0.50,0.59] peak-dist 181 fixed 181 within24 0.00
+m4 G n 32 runs 8 lift 0.62 [0.57,0.66] peak-dist 186 fixed 186 within24 0.00
+m13 all corr peak x -0.04 y -0.30 | centroid x -0.02 y 0.04 sd opening 6.7 11.5
+m13 after miss corr peak x 0.06 y nan | centroid x 0.22 y 0.27 sd opening 7.0 5.3
+m4 all corr peak x 0.01 y nan | centroid x -0.08 y -0.25 sd opening 5.4 17.9
+m4 after miss corr peak x nan y nan | centroid x -0.36 y -0.88 sd opening 5.5 21.8
+
+== feat (run means, median [min,max])
+m13 A n 50 runs 8 lift 2.46 [2.18,4.17] peak-dist 49 fixed 21 within24 0.22
+m13 C n 24 runs 7 lift 2.01 [1.59,2.59] peak-dist 83 fixed 23 within24 0.04
+m13 D n 50 runs 8 lift 2.22 [1.97,3.52] peak-dist 54 fixed 23 within24 0.12
+m13 G n 52 runs 13 lift 3.13 [2.55,3.42] peak-dist 41 fixed 11 within24 0.19
+m4 A n 12 runs 4 lift 1.75 [1.43,2.24] peak-dist 71 fixed 34 within24 0.08
+m4 C n 6 runs 4 lift 1.70 [1.35,2.40] peak-dist 51 fixed 37 within24 0.17
+m4 D n 12 runs 4 lift 1.69 [1.66,2.49] peak-dist 76 fixed 37 within24 0.00
+m4 G n 32 runs 8 lift 2.42 [2.14,2.75] peak-dist 36 fixed 27 within24 0.41
+m13 all corr peak x -0.28 y -0.11 | centroid x -0.36 y -0.36 sd opening 6.7 11.5
+m13 after miss corr peak x -0.39 y 0.40 | centroid x -0.25 y 0.40 sd opening 7.0 5.3
+m4 all corr peak x 0.15 y -0.10 | centroid x -0.10 y -0.14 sd opening 5.4 17.9
+m4 after miss corr peak x 0.37 y -0.23 | centroid x -0.53 y -0.65 sd opening 5.5 21.8
+
+== gain step30 / step50 (run means median [min,max])
+m13 after-miss x n 24 runs 7 0.01 [-0.12,0.11] | 0.06
+m13 after-miss y n 24 runs 7 0.48 [0.17,1.02] | 0.33
+m13 before-miss x n 50 runs 8 0.12 [-0.03,0.25] | 0.12
+m13 before-miss y n 50 runs 8 0.94 [0.31,1.81] | 0.95
+m13 before-reclose x n 50 runs 8 0.07 [-0.04,0.23] | 0.12
+m13 before-reclose y n 50 runs 8 0.82 [0.21,1.49] | 0.78
+m13 first-ok x n 52 runs 13 0.14 [-0.00,0.22] | 0.13
+m13 first-ok y n 52 runs 13 1.03 [0.79,1.20] | 1.13
+m4 after-miss x n 6 runs 4 0.01 [-0.03,0.04] | 0.01
+m4 after-miss y n 6 runs 4 0.23 [-0.17,0.43] | 0.18
+m4 before-miss x n 12 runs 4 0.01 [-0.02,0.01] | 0.01
+m4 before-miss y n 12 runs 4 0.23 [-0.10,0.36] | 0.18
+m4 before-reclose x n 12 runs 4 -0.00 [-0.03,0.03] | 0.01
+m4 before-reclose y n 12 runs 4 0.23 [-0.09,0.41] | 0.20
+m4 first-ok x n 32 runs 8 0.05 [0.01,0.08] | 0.04
+m4 first-ok y n 32 runs 8 0.60 [0.52,0.64] | 0.62
+                           mean       count    
+edit                          x     y     x   y
+model g              side                      
+m13   after-miss     L    -0.07  0.56    24  24
+                     R     0.05  0.37    24  24
+      before-miss    L     0.18  1.78    48  48
+                     R     0.07  0.40    52  52
+      before-reclose L     0.12  1.53    48  48
+                     R     0.05  0.38    52  52
+      first-ok       L     0.22  1.65    52  52
+                     R     0.06  0.37    52  52
+m4    after-miss     R    -0.00  0.24    12  12
+      before-miss    R     0.00  0.23    24  24
+      before-reclose R    -0.01  0.24    24  24
+      first-ok       L     0.11  0.93    32  32
+                     R    -0.01  0.25    32  32
+
+== cover: movement of planned hand (px)
+edit                  cover_chair  cover_floor  ...  cover_open  cover_toe
+model g                                         ...                       
+m13   after-miss              0.1          0.2  ...        10.0        1.8
+      before-miss             0.2          0.3  ...         5.8        1.0
+      before-reclose          0.2          0.3  ...         6.7        1.2
+      first-ok                0.2          0.2  ...         2.7        0.7
+m4    after-miss              0.1          0.1  ...         1.6        0.4
+      before-miss             0.1          0.1  ...         1.2        0.4
+      before-reclose          0.1          0.1  ...         1.9        0.2
+      first-ok                0.1          0.1  ...         1.1        0.5
+
+[8 rows x 5 columns]

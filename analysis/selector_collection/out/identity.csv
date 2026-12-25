@@ -1,0 +1,11 @@
+run,steps,sent,bit_equal_to_unchanged,state_bit_equal,max_arm_deg_vs_log,max_width_mm_vs_log,mimic_mm,steps_not_bit_equal_to_log,limits_active
+eval_m4bin_normal_10cm_01,695,695,True,False,2.5444437451708134e-14,0.0,0.0,441,0
+eval_m4bin_normal_10cm_02,461,461,True,False,2.5444437451708134e-14,0.0,0.0,281,0
+eval_m4bin_normal_10cm_03,550,550,True,False,2.5444437451708134e-14,0.0,0.0,348,0
+eval_m4bin_normal_10cm_04,274,274,True,False,2.5444437451708134e-14,0.0,0.0,169,0
+eval_m4bin_normal_10cm_05,478,478,True,False,2.5444437451708134e-14,0.0,0.0,316,0
+eval_m4bin_normal_15cm_01,490,490,True,False,2.5444437451708134e-14,0.0,0.0,292,0
+eval_m4bin_normal_15cm_02,801,801,True,False,2.5444437451708134e-14,0.0,0.0,489,0
+eval_m4bin_normal_5cm_01,341,341,True,False,2.5444437451708134e-14,0.0,0.0,212,0
+eval_m4bin_normal_5cm_02,562,562,True,False,2.5444437451708134e-14,0.0,0.0,401,0
+eval_m4bin_normal_5cm_03,385,385,True,False,2.5444437451708134e-14,0.0,0.0,268,0

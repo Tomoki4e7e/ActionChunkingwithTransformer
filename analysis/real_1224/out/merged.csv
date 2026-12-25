@@ -1,0 +1,51 @@
+id,outcome,conf,note,run,T,Lseq,L1,Ln,Rseq,R1,Rn,pos,k
+C20,left_only,high,,m4r2bin_m4r2_trial_5cm_01,721,92Gend,grasp,1,159eend,empty,1,5.0,1
+C40,dressed,high,,m4r2bin_m4r2_trial_5cm_02,356,98G212,grasp,1,151G156,grasp,1,5.0,2
+C15,dressed,high,"held at the top for a long time, then released",m4r2bin_m4r2_trial_5cm_03,1018,92Gend,grasp,1,148Gend,grasp,1,5.0,3
+C21,dressed,high,,m4r2bin_m4r2_trial_5cm_04,509,95G330,grasp,1,155e15 193G232,empty,2,5.0,4
+C38,dressed,high,,m4r2bin_m4r2_trial_5cm_05,355,100G225,grasp,1,154G172,grasp,1,5.0,5
+C19,fail,high,left hand pulls the sock off the foot,m4r2bin_m4r2_trial_5cm_06,453,96e17 117e27 174e17 211e54 288e14 324e11 361G10 400e27,empty,8,240e10 320e10 438e10,empty,3,5.0,6
+C43,left_only,high,,m4r2bin_m4r2_trial_5cm_07,1200,95Gend,grasp,1,170G12 210e14 250e16 271e10 310e10 323e10 363e11 376s5 403e17 422e9 448e11 482e54 556e13 594e11 630e41 676e10 694e10 729G30 780e10 813G201 1042e14 1082e17 1101e10 1138e9 1176e16,grasp,25,5.0,7
+C06,dressed,high,,m4r2bin_m4r2_trial_5cm_08,401,103G240,grasp,1,154G188,grasp,1,5.0,8
+C16,both_held,high,"both hold, stuck at the heel until the end",m4r2bin_m4r2_trial_5cm_09,1200,98Gend,grasp,1,150Gend,grasp,1,5.0,9
+C09,dressed,high,,m4r2bin_m4r2_trial_5cm_10,337,101G192,grasp,1,154G138,grasp,1,5.0,10
+C08,dressed,high,,m4r2bin_m4r2_trial_7.5cm_1,325,110G177,grasp,1,165G119,grasp,1,7.5,1
+C32,dressed,high,,m4r2bin_m4r2_trial_7.5cm_2,391,115G199,grasp,1,168G145,grasp,1,7.5,2
+C46,left_only,high,,m4r2bin_m4r2_trial_7.5cm_3,695,114Gend,grasp,1,181e27 234e176 438eend,empty,3,7.5,3
+C30,dressed,high,,m4r2bin_m4r2_trial_7.5cm_4,420,109G278,grasp,1,161G221,grasp,1,7.5,4
+C26,dressed,high,,m4r2bin_m4r2_trial_7.5cm_5,336,108G200,grasp,1,171G136,grasp,1,7.5,5
+C14,dressed,high,,m4r2bin_m4r2_trial_7.5cm_6,342,103G210,grasp,1,155G158,grasp,1,7.5,6
+C05,dressed,high,,m4r2bin_m4r2_trial_7.5cm_7,359,106G224,grasp,1,185G145,grasp,1,7.5,7
+C49,dressed,high,,m4r2bin_m4r2_trial_7.5cm_8,373,113G225,grasp,1,186G152,grasp,1,7.5,8
+C12,dressed,high,,m4r2bin_m4r2_trial_7.5cm_9,351,107G207,grasp,1,163G149,grasp,1,7.5,9
+C48,dressed,high,,m4r2bin_m4r2_trial_7.5cm_10,355,106G187,grasp,1,159G133,grasp,1,7.5,10
+C36,both_held,high,"both hold, stuck at the heel until the end",m4r2bin_m4r2_trial_10cm_01,1200,115Gend,grasp,1,167Gend,grasp,1,10.0,1
+C41,dressed,high,,m4r2bin_m4r2_trial_10cm_02,449,117G237,grasp,1,165e13 203G150,empty,2,10.0,2
+C03,dressed,high,,m4r2bin_m4r2_trial_10cm_03,377,112G194,grasp,1,160G146,grasp,1,10.0,3
+C07,left_only,high,,m4r2bin_m4r2_trial_10cm_04,1200,117Gend,grasp,1,163e17 206e15 246e15 286e16 328e12 368e11 406e13 444e10 478e11 517e13 555e12 593e10 631e12 668e14 704e12 743e12 780e12 817e10 852e14 891e15 931e14 970e13 1008e12 1046e13 1086e14 1124e13 1167e13,empty,27,10.0,4
+C31,dressed,high,,m4r2bin_m4r2_trial_10cm_05,395,120G225,grasp,1,171G174,grasp,1,10.0,5
+C37,dressed,high,,m4r2bin_m4r2_trial_10cm_06,368,115G216,grasp,1,165G166,grasp,1,10.0,6
+C11,left_only,high,,m4r2bin_m4r2_trial_10cm_07,1200,127Gend,grasp,1,177e30 227e12 266e26 340e10 376e12 427e10 492e25 550e49 630e10 660G34 731e15 775e13 810e34 872e67 988e15 1030e13 1094e20 1145e47,empty,18,10.0,7
+C24,dressed,high,"late, after many right closes",m4r2bin_m4r2_trial_10cm_08,1068,121G717 994Gend,grasp,2,167e13 207e15 246G39 312e16 353e23 398e17 441e17 472e21 518e15 559e18 598G18 644G193 1042e23,empty,13,10.0,8
+C29,dressed,high,late,m4r2bin_m4r2_trial_10cm_09,729,124G521,grasp,1,175e13 211e10 249e12 290e12 330e11 370e12 411e11 449e11 488G156,empty,9,10.0,9
+C01,left_only,high,right closes again and again beside the opening,m4r2bin_m4r2_trial_10cm_10,1200,121Gend,grasp,1,165e18 213e12 255e10 297e10 338e10 380e13 422e10 461e10 503e13 547e14 590e13 632e15 681e14 728e18 780e14 827e10 866e24 922e13 968e10 1013e10 1058e15 1103e17 1153e13 1198send,empty,24,10.0,10
+C35,dressed,high,,m4r2bin_m4r2_trial_12.5cm_01,616,119e65 203G299,empty,2,161e10 235e15 269G233,empty,3,12.5,1
+C13,left_only,high,,m4r2bin_m4r2_trial_12.5cm_02,485,118G288,grasp,1,164e13 209e10 250e9 296e10 345e10 390e10,empty,6,12.5,2
+C45,dressed,high,late second cycle; not released at the end,m4r2bin_m4r2_trial_12.5cm_03,1200,150G382 613Gend,grasp,2,189e13 231e13 275e11 323e10 375e10 422e10 470e10 529e10 654Gend,empty,9,12.5,3
+C10,dressed,low,"late second cycle, edge at the top border at the end, never clearly beyond it",m4r2bin_m4r2_trial_12.5cm_04,1200,141G174 373e10 407e15 440e50 525e10 557G505,grasp,6,181e10 220e9 267e9 313e10 446e27 591e23 642e15 692e10 731e13 780G280,empty,10,12.5,4
+C04,both_held,low,"right lifts its side for a short time, loses it, left alone at the end",m4r2bin_m4r2_trial_12.5cm_05,400,134G180,grasp,1,171e9 205G83,empty,2,12.5,5
+C02,left_only,high,,m4r2bin_m4r2_trial_12.5cm_06,1200,127G519 799e9 897e10 989e10 1052e22 1122e33 1183e10,grasp,7,167e10 202e13 250G249 528G114 1157e10,empty,5,12.5,6
+C33,dressed,high,"late, after many closes",m4r2bin_m4r2_trial_12.5cm_07,729,132e10 171e10 210e9 245e9 282e10 321e15 362G200,empty,7,319e10 397G165,empty,2,12.5,7
+C39,fail,high,no hand moves the sock,m4r2bin_m4r2_trial_12.5cm_08,1200,137e47 212e12 265e10 295e23 345e9 376e14 409e13 453e10 482e12 524e11 558e10 593e10 627e10 671e10 703e13 740e11 776e15 817e10 847e10 885e10 916e18 964e9 998e10 1033e10 1063e22 1108e21 1154e9 1178eend,empty,28,176e10 326e10 437e10 512e10 631e10 731e10 808e10 954e10 1066e10 1184e10,empty,10,12.5,8
+C34,dressed,high,"late, after many right closes",m4r2bin_m4r2_trial_12.5cm_09,1021,124G826,grasp,1,160e10 194e10 231e10 264e10 305e13 341e14 375e9 415e11 448e13 484e10 518e11 554e12 591e12 630e14 667e10 704e13 747e10 789G158,empty,18,12.5,9
+C22,left_only,low,,m4r2bin_m4r2_trial_12.5cm_10,1200,135G798 1033e12 1076e10 1110Gend,grasp,4,181e30 228e12 266e12 307e15 350e15 393e26 467e10 495e31 553e10 599e24 642e12 690G58 790G45 871G62 1146e11 1190eend,empty,16,12.5,10
+C47,dressed,high,,m4r2bin_m4r2_trial_15cm_01,567,151G217,grasp,1,190G174,grasp,1,15.0,1
+C50,dressed,low,edge beyond the top but both hands never let go,m4r2bin_m4r2_trial_15cm_02,627,134Gend,grasp,1,181Gend,grasp,1,15.0,2
+C28,dressed,high,,m4r2bin_m4r2_trial_15cm_03,304,124G159,grasp,1,169G112,grasp,1,15.0,3
+C23,dressed,high,,m4r2bin_m4r2_trial_15cm_04,433,128Gend,grasp,1,169G185 400eend,grasp,2,15.0,4
+C17,dressed,high,,m4r2bin_m4r2_trial_15cm_05,375,137G164,grasp,1,181G118,grasp,1,15.0,5
+C42,dressed,high,,m4r2bin_m4r2_trial_15cm_06,498,141G226,grasp,1,174G193,grasp,1,15.0,6
+C25,both_held,high,"both hold, stuck, right slips",m4r2bin_m4r2_trial_15cm_07,1169,133G745 962Gend,grasp,2,181G690 1002eend,grasp,2,15.0,7
+C27,left_only,high,,m4r2bin_m4r2_trial_15cm_08,1200,131Gend,grasp,1,171G19 213G17 264e9 298e10 346e9 401e17 460e9 522e10 581e13 635e10 683e11 730e12 836e10 892e13 934e11 987e9 1033e13 1087e9 1177e10,grasp,19,15.0,8
+C44,left_only,high,,m4r2bin_m4r2_trial_15cm_09,1200,125Gend,grasp,1,167n17 208e10 249e10 290e10 335e10 379e10 420e14 464e10 511e10 559e10 605e10 649e15 698e10 744e10 786e10 829e12 877e10 918e10 958e10 999e10 1039e10 1080e17 1128e10 1171e10,none,24,15.0,9
+C18,dressed,high,,m4r2bin_m4r2_trial_15cm_10,383,124G207,grasp,1,165G164,grasp,1,15.0,10

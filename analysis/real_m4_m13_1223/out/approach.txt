@@ -1,0 +1,17 @@
+start pose left arm (deg) mean m4 [ 50.   -57.   -35.   102.99 152.   -16.    61.83] m13 [ 50.   -57.   -35.   102.99 152.   -16.    62.1 ] sd [0.  0.  0.  0.  0.  0.  0.5]
+t  0 executed x-edge 10cm m4 -48.9 m13 -49.2 | 15cm m4 -55.6 m13 -56.5 p(10cm) 0.837
+t 15 executed x-edge 10cm m4 -46.7 m13 -49.8 | 15cm m4 -54.0 m13 -55.7 p(10cm) 0.252
+t 30 executed x-edge 10cm m4 -45.8 m13 -51.8 | 15cm m4 -55.6 m13 -57.5 p(10cm) 0.016
+t 45 executed x-edge 10cm m4 -39.0 m13 -48.3 | 15cm m4 -49.6 m13 -58.6 p(10cm) 0.000
+t 60 executed x-edge 10cm m4 -31.2 m13 -41.4 | 15cm m4 -41.0 m13 -53.8 p(10cm) 0.000
+t 75 executed x-edge 10cm m4 -23.8 m13 -33.6 | 15cm m4 -34.5 m13 -46.2 p(10cm) 0.001
+t 90 executed x-edge 10cm m4 -16.8 m13 -26.4 | 15cm m4 -28.6 m13 -39.8 p(10cm) 0.000
+t105 executed x-edge 10cm m4 -9.3 m13 -19.2 | 15cm m4 -21.7 m13 -35.2 p(10cm) 0.000
+t120 executed x-edge 10cm m4 -8.8 m13 -12.9 | 15cm m4 -14.5 m13 -30.8 p(10cm) 0.003
+identical frames: planned x advance over the chunk (last step - now), px
+t0-1: advance m4 8.8 m13 4.7 diff -3.8 p=0.0001  (on m4 frames -2.7, on m13 frames -4.3) | furthest m4 -43.0 m13 -46.7
+t1-20: advance m4 12.6 m13 9.1 diff -3.6 p=0.0051  (on m4 frames -0.8, on m13 frames -4.3) | furthest m4 -38.2 m13 -41.5
+t20-40: advance m4 20.8 m13 18.0 diff -2.4 p=0.0086  (on m4 frames -3.1, on m13 frames -2.2) | furthest m4 -31.1 m13 -33.6
+t40-60: advance m4 23.2 m13 21.1 diff -2.1 p=0.0016  (on m4 frames -1.6, on m13 frames -3.3) | furthest m4 -23.4 m13 -26.0
+t60-80: advance m4 18.5 m13 18.4 diff -0.1 p=0.6893  (on m4 frames -1.1, on m13 frames -0.1) | furthest m4 -17.6 m13 -17.4
+t80-100: advance m4 12.2 m13 12.5 diff -0.0 p=0.9403  (on m4 frames 0.6, on m13 frames -0.2) | furthest m4 -12.7 m13 -11.7

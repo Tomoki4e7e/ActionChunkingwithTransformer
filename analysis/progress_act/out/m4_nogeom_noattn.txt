@@ -1,0 +1,28 @@
+== m4_nogeom_noattn rollout
+offset at a grasp in the demos (px) {'L': [35.0, -11.8], 'R': [-32.6, -15.5]}
+surprise threshold of the rewind (95 % of the train demos never cross it for 0.6 s) nan
+                   n  opened  back_ok  back  excursion  reclosed  shift  success  t_open  other_travel  jump  rewinds  err_px_at_miss  err_px_reclose  closer
+config mode side                                                                                                                                             
+plain  ctrl L     28       2        0 -0.30       3.01         2   3.19        0    -1.0          8.99  1.17        0            6.11           10.24       2
+            R     17       5        2 -0.20       3.54         5   3.57        2    -1.0         10.40  3.93        0            5.07           24.95       0
+       miss L     28      28        3 -0.28       2.97        28   2.91        3     4.0          6.12  1.60        0            6.11            7.04       3
+            R     17      17       10  0.44       4.64        17   4.02       10     4.0          7.45  4.53        0            5.07            9.77       2
+       real L     10      10        3 -0.12       2.91        10   2.95        3     4.0          4.81  1.24        0            7.61            7.78       3
+            R     15      15        3 -0.15       4.50        15   4.49        3     4.0          8.33  3.49        0           14.21            7.07      10
+29 s
+rollout m4_nogeom_noattn peak 2.01 GB
+== m4_nogeom_noattn demos
+                arm_deg      grip_wrong     
+                   mean size       mean size
+split     hands                             
+demo_eval 0       3.143  296      0.041  296
+          1       4.376  137      0.071  137
+          2       7.010  230      0.130  230
+demo_test 0       3.142  805      0.036  805
+          1       5.499  433      0.115  433
+          2       7.006  702      0.096  702
+demos m4_nogeom_noattn peak 2.33 GB
+== m4_nogeom_noattn reach
+demo_test 23 gain 1.20 [0.97, 1.56] left reopens 0.5 % {5.0: -0.17, 7.5: 0.36, 10.0: 0.87, 12.5: 0.94, 15.0: 0.88}
+real 128 gain 0.71 [0.56, 0.85] left reopens 8.0 % {5.0: 0.15, 7.5: 0.52, 10.0: 0.7, 12.5: 0.78, 15.0: 0.91}
+reach m4_nogeom_noattn peak 1.84 GB

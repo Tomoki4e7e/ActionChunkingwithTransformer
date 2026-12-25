@@ -1,0 +1,9 @@
+lam 0 vs train.returns, max diff [0.0, 0.0, 0.0, 0.0]
+eval_m13bin_normal_10cm_01 H-step identity, max diff 2.384185791015625e-07
+eval_off16kbin_missL_10cm_01 H-step identity, max diff 2.384185791015625e-07
+eval_off16kr1bin_missL_10cm_03 H-step identity, max diff 4.76837158203125e-07
+eval_ss16kbin_base_policy_trial_12.5cm_05 H-step identity, max diff 2.384185791015625e-07
+eval_ss16kbin_normal_10cm_05 H-step identity, max diff 2.384185791015625e-07
+eval_tac12k_joint_fix_normal_10cm_02 H-step identity, max diff 2.384185791015625e-07
+④ plain run: arm cost logged vs avg -> avg, max diff 4.9558e-07 | largest logged costs, 18 outputs [0.41 3.9  4.17 4.34 4.42]
+nan in u or D: 0

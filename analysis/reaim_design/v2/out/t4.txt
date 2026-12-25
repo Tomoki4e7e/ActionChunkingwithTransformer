@@ -1,0 +1,36 @@
+                               run side  label  d_ox  d_oy  d_cx  d_cy  d_wid  d_gx  d_gy  d_hx  d_hy
+0     eval_off16kbin_missL_10cm_01    L  empty  10.0  -0.2   7.2  -0.1   -5.5   7.9   3.3  18.3  -4.0
+1     eval_off16kbin_missL_10cm_02    L  empty  18.0  -1.3  13.8  -1.3   -8.5  12.1   3.0  18.7  -5.6
+2     eval_off16kbin_missL_10cm_03    L  empty   0.5   0.6   0.5   0.2    0.0   9.3   4.1  21.4   1.4
+3      eval_off16kbin_missL_5cm_01    L  empty   9.5  -1.0  10.0  -0.7    1.0  11.4  -3.2  17.5  -7.1
+4      eval_off16kbin_missL_5cm_02    L  grasp   5.5  -1.0   6.5  -0.5    0.5  12.1  -3.4  17.8  -6.0
+5      eval_off16kbin_missL_5cm_03    L  empty  26.5  -0.4  26.0  -0.6   -1.0  15.7  -4.9  21.6 -10.5
+6    eval_off16kbin_missL_7.5cm_01    L  empty   1.0  -0.1   0.8  -0.2    0.0  13.8  -5.9  21.8 -11.4
+7    eval_off16kbin_missL_7.5cm_02    L  grasp   2.5  -2.1   2.0  -1.0    0.0  11.2  -2.0  22.6  -7.9
+8    eval_off16kbin_missL_7.5cm_03    L  empty  18.0  -1.7  19.0  -1.5    2.0  14.9  -2.5  20.0  -9.4
+9     eval_off16kbin_missR_10cm_01    R  empty   5.0 -16.1   6.8 -15.8   -3.5   7.3  -9.6 -36.7  -2.3
+10    eval_off16kbin_missR_10cm_02    R  empty   1.5 -18.0  -2.5 -15.3    9.0   2.0 -10.6 -36.0  -7.9
+11    eval_off16kbin_missR_10cm_03    R  empty   1.0 -23.9   0.2 -21.5    1.5  -1.4  -9.1 -36.6  -7.4
+12     eval_off16kbin_missR_5cm_01    R  empty   2.0 -19.3   0.8 -17.3    1.5 -11.1 -10.7 -31.6   2.7
+13     eval_off16kbin_missR_5cm_02    R  empty   1.0 -20.8   1.5 -21.0   -1.0 -11.5 -14.4 -32.1   1.0
+14     eval_off16kbin_missR_5cm_03    R  grasp   0.0  -1.9  -1.2  -2.1    2.5  -5.9   5.1 -28.4  -0.9
+15     eval_off16kbin_missR_5cm_04    R  empty   1.5 -18.7   0.0 -16.1    3.0  -8.8   0.4 -38.5   8.1
+16   eval_off16kbin_missR_7.5cm_01    R  empty  -3.5 -21.2  -4.5 -20.9    2.5  -6.6  -8.3 -28.7   1.4
+17   eval_off16kbin_missR_7.5cm_02    R  empty  -2.0 -20.3  -3.0 -18.8    2.5  -2.7 -12.5 -32.3   1.8
+18   eval_off16kbin_missR_7.5cm_03    R  empty  -5.5 -23.6  -6.2 -22.1    0.0  -1.1  -5.9 -37.9   4.1
+19  eval_off16kr1bin_missL_10cm_01    L  grasp   1.0   0.2   1.0  -0.5    0.0  -0.1   3.1  16.7  -4.6
+20  eval_off16kr1bin_missL_10cm_02    L  grasp   5.0  -1.5   4.8  -0.8   -0.5   3.0   0.1  19.8  -5.8
+21  eval_off16kr1bin_missL_10cm_03    L  empty  14.5  -0.9  11.2  -0.6   -6.5   5.0   2.5  17.8  -4.7
+22  eval_off16kr2bin_missL_10cm_01    L  grasp  13.0  -2.1   9.0  -1.4   -8.5   4.8   3.6  17.2  -4.2
+23  eval_off16kr2bin_missL_10cm_02    L  empty  29.5  -0.7  25.8  -0.6   -7.0  14.9   3.9  16.2  -5.4
+24  eval_off16kr2bin_missL_10cm_03    L  grasp  12.0  -1.9   8.2  -1.2   -7.5   4.9   1.9  18.5  -5.1
+25  eval_off16kr2bin_missL_10cm_04    L  grasp  -5.5  -0.3  -0.8  -0.3    9.0   6.1   1.6  19.3  -7.4
+26  eval_off16kr2bin_missL_10cm_05    L  grasp   2.0  -0.1   2.2  -0.1    0.0   5.9   4.5  19.1  -5.8
+27  eval_off16kr2bin_missL_10cm_06    L  grasp   1.5  -1.0   1.8  -0.6    0.0  11.3  -1.5  26.1 -13.0
+28  eval_off16kr2bin_missL_15cm_01    L  grasp   6.0  -0.5   6.0  -0.6    0.0  -1.0  -1.9  11.0  -2.0
+29  eval_off16kr2bin_missL_15cm_02    L  grasp   2.0   0.0   2.2   0.1    0.5  -1.8  -1.3  16.5  -0.5
+30  eval_off16kr2bin_missL_15cm_03    L  grasp   0.0   0.9   0.0   0.3    0.0  -0.4  -1.1  15.5  -1.1
+L y: change of the predicted closing position per px of opening change 0.20 [-1.39,1.85], of the centre 0.08 [-2.56,2.90] (runs 21, sd 0.9)
+L x: change of the predicted closing position per px of opening change 0.31 [0.08,0.50], of the centre 0.39 [0.15,0.59] (runs 21, sd 9.1)
+R y: change of the predicted closing position per px of opening change 0.65 [-0.58,0.91], of the centre 0.74 [-0.49,1.08] (runs 10, sd 6.3)
+R x: change of the predicted closing position per px of opening change 0.36 [-1.23,2.12], of the centre 0.32 [-1.84,1.27] (runs 10, sd 3.0)

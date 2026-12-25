@@ -1,0 +1,76 @@
+                        run  src  pos       L1  cmd_obs_x  cmd_obs_deg  rest  fid  m4_close  m4_plan  m4_when  m4_cmd  m4_max  m13_close  m13_plan  m13_when  m13_cmd  m13_max
+0    m4r2bin_normal_10cm_01   m4   10     firm       -0.5          0.7     3  0.0        -5     -3.7      6.5    -7.2     0.8         -5      -2.9       6.5     -7.4      3.7
+1    m4r2bin_normal_10cm_02   m4   10     firm       -0.0          0.7     4  0.0        -5     -1.7      6.0    -4.5     0.3         -8      -1.0       5.5     -9.3      3.9
+2    m4r2bin_normal_15cm_01   m4   15     firm       -0.6          0.8     4  0.0        -6     -7.8      7.5   -11.1    -1.0         -7      -8.1       6.5    -10.8     -0.4
+3      m4bin_normal_10cm_01   m4   10     firm       -1.4          1.1     5  0.0        -5     -5.2      7.5    -7.6    -2.1         -9      -4.5       7.5     -8.2     -2.6
+4      m4bin_normal_10cm_02   m4   10     firm       -0.7          0.8     5  0.0        -6     -2.8      5.0    -9.7    -1.7         -8      -4.1       5.0    -10.4     -3.9
+5      m4bin_normal_10cm_03   m4   10     firm       -1.0          1.0     6  0.0        -6     -9.4      7.5   -11.1    -6.4        -13      -8.0       7.0    -10.1     -6.7
+6      m4bin_normal_10cm_04   m4   10     firm       -0.8          0.8     6  0.0        -6     -7.3      8.0   -11.0    -7.2         -8      -5.4       7.0     -8.3     -6.7
+7      m4bin_normal_10cm_05   m4   10     firm       -1.4          1.0     7  0.0        -6     -6.0      6.0   -10.9    -6.3         -6      -4.7       6.0     -7.7     -5.0
+8      m4bin_normal_15cm_01   m4   15     firm       -1.1          0.9     6  0.0        -6     -6.6      8.0   -11.4    -4.0         -8      -6.5       7.5     -9.6     -4.0
+9      m4bin_normal_15cm_02   m4   15  shallow       -1.1          0.8    19  0.0       -85    -19.4     13.0   -18.9   -16.5        -86     -14.3      12.0    -16.4    -13.9
+10    m13bin_normal_10cm_01  m13   10     firm       -1.1          0.7     7  0.0        -2    -13.4     13.0   -15.2    -6.2         -6     -16.7      12.0    -13.6    -11.4
+11    m13bin_normal_10cm_02  m13   10     firm       -0.7          0.7    12  0.0         1    -10.0     12.5   -13.6    -8.5        -15      -8.4      12.0    -14.3     -8.2
+12    m13bin_normal_15cm_01  m13   15     miss       -1.2          0.8    15  0.0         1    -10.4     18.0   -18.0    -9.3         -6     -12.8      16.0    -16.7    -12.6
+13    m13bin_normal_15cm_02  m13   15     firm       -1.2          0.8    22  0.0         4     -8.8     15.0   -15.0    -7.7         -7     -10.9      15.5    -15.8    -10.7
+14    m13bin_normal_15cm_03  m13   15     miss       -1.1          1.0    10  0.0         1    -14.2     11.0   -19.4   -17.2         -7     -12.3      10.0    -20.0    -20.3
+15    m13bin_normal_10cm_03  m13   10     firm       -1.2          0.6     7  0.0        -1    -10.3      8.5   -12.8   -13.1         -6     -10.9       8.0    -12.4    -15.5
+16    m13bin_normal_10cm_04  m13   10     firm       -0.3          0.3    15  0.0        -4     -4.6      9.0    -8.9    -6.2         -9      -7.6       8.5    -10.3     -8.2
+17  m13r2bin_normal_10cm_01  m13   10     miss       -0.9          0.4    18  0.0         1     -3.0     15.5    -7.1    -2.4         -8      -7.3      15.5     -9.9     -7.5
+18  m13r2bin_normal_10cm_02  m13   10     firm       -0.5          0.5     8  0.0         0     -6.9      9.5   -10.8    -5.0         -5     -11.4       8.5    -12.8     -6.0
+19  m13r2bin_normal_10cm_03  m13   10     firm        0.1          0.5    27  0.0        -2     -7.9     11.0    -7.2     1.3         -7      -7.2      12.0     -9.1     -5.7
+20  m13r2bin_normal_15cm_01  m13   15     miss       -1.1          0.9    11  0.0        -2     -7.8     11.5   -15.4    -4.2        -10      -6.3      11.0    -15.9     -8.0
+21  m13r2bin_normal_15cm_02  m13   15     firm       -1.1          0.7     8  0.0         1     -3.3     11.5    -7.5     0.3         -6      -1.9      10.0     -7.1     -0.1
+22  m13r2bin_normal_15cm_03  m13   15     firm       -1.1          1.0    11  0.0        -8    -10.0     10.0   -12.9    -8.8        -12      -9.0      11.0    -14.0     -7.7
+23  m13r2bin_normal_15cm_04  m13   15     miss       -0.9          0.9     8  0.0         1    -12.6     11.0   -17.9   -11.6         -9     -15.7       9.5    -20.5    -16.4
+24  m13r2bin_normal_10cm_04  m13   10     miss       -0.5          0.7     9  0.0         2    -14.1     10.0   -17.1   -13.2         -7     -10.9      10.0    -12.5     -7.2
+25  m13r2bin_normal_10cm_05  m13   10     miss       -0.2          0.6     7  0.0        -1     -8.4     10.5   -13.3    -5.2         -7      -5.8       9.5     -8.2     -4.0
+              cmd_obs_x  cmd_obs_deg  rest  m4_plan  m13_plan  m4_cmd  m13_cmd  m4_close  m13_close  m4_when  m13_when
+pos g                                                                                                                 
+10  m13 miss       -0.5          0.6  11.3     -8.5      -8.0   -12.5    -10.2       0.7       -7.3     12.0      11.7
+    m13 ok         -0.6          0.6  12.7     -8.8     -10.4   -11.4    -12.1      -1.3       -8.0     10.6      10.2
+    m4 ok          -0.8          0.9   5.1     -5.1      -4.4    -8.8     -8.8      -5.6       -8.1      6.6       6.4
+15  m13 miss       -1.1          0.9  11.0    -11.2     -11.8   -17.7    -18.3       0.2       -8.0     12.9      11.6
+    m13 ok         -1.2          0.8  13.7     -7.4      -7.2   -11.8    -12.3      -1.0       -8.3     12.2      12.2
+    m4 ok          -1.0          0.8   9.7    -11.2      -9.6   -13.8    -12.3     -32.3      -33.7      9.5       8.7
+plan all m13-m4 median 0.7 mean 0.0 n=26 wilcoxon p=0.7454
+plan m13 m13-m4 median 0.0 mean -0.6 n=16 wilcoxon p=0.3755
+plan m4 m13-m4 median 0.7 mean 1.0 n=10 wilcoxon p=0.0488
+cmd all m13-m4 median -0.3 mean 0.2 n=26 wilcoxon p=0.9801
+cmd m13 m13-m4 median -0.6 mean -0.1 n=16 wilcoxon p=0.4332
+cmd m4 m13-m4 median 0.6 mean 0.5 n=10 wilcoxon p=0.3750
+close all m13-m4 median -5.0 mean -5.4 n=26 wilcoxon p=0.0000
+close m13 m13-m4 median -7.0 mean -7.4 n=16 wilcoxon p=0.0004
+close m4 m13-m4 median -2.0 mean -2.2 n=10 wilcoxon p=0.0078
+gx miss/shallow -68.0 firm -60.5 p=0.009 | m13 -64.5 m4 -59.5 p=0.0075
+fgx miss/shallow -15.2 firm -10.149999999999999 p=0.030 | m13 -12.4 m4 -9.765 p=0.0511
+dx10 miss/shallow 2.0 firm 5.0 p=0.023 | m13 2.5 m4 8.0 p=0.0015
+after miss/shallow -1.0 firm 0.5 p=0.032 | m13 -1.0 m4 1.0 p=0.0017
+                        run       L1  gx    fgx  dx10
+23  m13r2bin_normal_15cm_04     miss -77 -19.60     5
+14    m13bin_normal_15cm_03     miss -71 -18.80     2
+24  m13r2bin_normal_10cm_04     miss -69 -12.00     0
+9      m4bin_normal_15cm_02  shallow -69 -17.70     0
+11    m13bin_normal_10cm_02     firm -68 -13.50     2
+20  m13r2bin_normal_15cm_01     miss -67 -14.80     3
+13    m13bin_normal_15cm_02     firm -66 -14.60     0
+10    m13bin_normal_10cm_01     firm -66 -12.50     4
+18  m13r2bin_normal_10cm_02     firm -65 -12.30     4
+22  m13r2bin_normal_15cm_03     firm -64 -12.80     4
+15    m13bin_normal_10cm_03     firm -63 -11.20     5
+12    m13bin_normal_15cm_01     miss -62 -15.60     2
+25  m13r2bin_normal_10cm_05     miss -62  -7.98     4
+5      m4bin_normal_10cm_03     firm -62 -10.10     5
+6      m4bin_normal_10cm_04     firm -61 -10.20     8
+16    m13bin_normal_10cm_04     firm -61  -9.95     1
+7      m4bin_normal_10cm_05     firm -60  -9.43     4
+17  m13r2bin_normal_10cm_01     miss -60  -8.95     0
+19  m13r2bin_normal_10cm_03     firm -60  -9.27    -2
+2    m4r2bin_normal_15cm_01     firm -60 -10.40     9
+4      m4bin_normal_10cm_02     firm -59  -8.95     8
+8      m4bin_normal_15cm_01     firm -59 -10.30     8
+0    m4r2bin_normal_10cm_01     firm -59  -6.69     8
+21  m13r2bin_normal_15cm_02     firm -58  -6.00     5
+3      m4bin_normal_10cm_01     firm -57  -6.21     8
+1    m4r2bin_normal_10cm_02     firm -57  -4.45     8
+rest p 0.000709572980316605

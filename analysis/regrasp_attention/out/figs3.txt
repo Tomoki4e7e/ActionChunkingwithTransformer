@@ -1,0 +1,12 @@
+strongest cell within 24 px of opening / own tip / any of opening+both tips; chance = share of cells
+m4 feat 32 opening 0.41 own 0.22 any 0.41 chance 0.04 0.02 0.07 any by run [0.00,1.00]
+m4 arm 32 opening 0.00 own 0.00 any 0.00 chance 0.04 0.02 0.07 any by run [0.00,0.00]
+m4 occ 32 opening 0.22 own 0.16 any 0.47 chance 0.04 0.02 0.07 any by run [0.00,0.75]
+m13 feat 52 opening 0.19 own 0.06 any 0.21 chance 0.05 0.02 0.07 any by run [0.00,0.75]
+m13 arm 52 opening 0.02 own 0.00 any 0.02 chance 0.05 0.02 0.07 any by run [0.00,0.25]
+m13 occ 52 opening 0.29 own 0.15 any 0.40 chance 0.05 0.02 0.07 any by run [0.00,0.75]
+guided feat 32 opening 0.19 own 0.28 any 0.34 chance 0.04 0.02 0.07 any by run [0.00,0.50]
+guided arm 32 opening 0.34 own 0.31 any 0.91 chance 0.04 0.02 0.07 any by run [0.50,1.00]
+guided occ 32 opening 0.59 own 0.28 any 0.75 chance 0.04 0.02 0.07 any by run [0.25,1.00]
+m4r2bin_normal_10cm_02
+m13bin_normal_10cm_01

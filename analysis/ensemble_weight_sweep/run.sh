@@ -1,0 +1,1 @@
+for m in selfclose demos; do CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=6G -p MemorySwapMax=0 nice -n 15 /home/airec/anaconda3/envs/env_inoue/bin/python -W ignore sweep.py $m; done; echo FINISHED

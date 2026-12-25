@@ -1,0 +1,11 @@
+steps from first finger motion to < 25 mm, median {'1224': 3.0, 'old': 3.0}
+1224 first closes AUC (hold has more touch before) 0.74 [0.59 0.86] median miss/hold 1491 3163
+1224 re-closes: hold vs per-run median of failed AUC 0.63 [0.38 0.82] medians 1851 1478
+   pre2<300: 0/46 held, above 11/137
+   pre2<600: 0/62 held, above 11/121
+   pre2<1000: 1/74 held, above 10/109
+old first closes AUC (hold has more touch before) 0.87 [0.8  0.93] median miss/hold 55 1664
+old re-closes: hold vs per-run median of failed AUC 0.8 [0.45 1.  ] medians 4194 91
+   pre2<300: 1/39 held, above 9/65
+   pre2<600: 2/45 held, above 8/59
+   pre2<1000: 2/53 held, above 8/51

@@ -1,0 +1,7 @@
+{
+  "note": "Upper-bound experiment 12-22: the 12 demonstrations with an empty close followed by another close (analysis/reaim_diagnosis/out/data_regrasps.csv), split by whole episode, balanced for hand, number of non-grasp closes and sock position. Fixed before training. Model 9 trains on train + A and is evaluated on B; model 10 trains on train + B and is evaluated on A.",
+  "A": [["test", "2026-12-04-03-50-37_sock_15cm"], ["test", "2026-12-03-11-42-53_sock_5cm"], ["test", "2026-12-03-12-01-00_sock_7.5cm"],
+        ["test", "2026-12-03-13-39-11_sock_10cm"], ["test", "2026-12-03-13-55-40_sock_10cm"], ["eval", "2026-12-03-11-24-21_sock_5cm"]],
+  "B": [["test", "2026-12-03-09-00-38_sock_5cm"], ["test", "2026-12-03-09-13-50_sock_5cm"], ["test", "2026-12-03-09-45-40_sock_5cm"],
+        ["test", "2026-12-03-12-29-03_sock_7.5cm"], ["test", "2026-12-04-03-57-33_sock_15cm"], ["test", "2026-12-03-12-16-33_sock_7.5cm"]]
+}

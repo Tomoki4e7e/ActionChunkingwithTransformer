@@ -1,0 +1,14 @@
+==== CHECK (added afterwards)
+natural  a       wrong 32: k<=8 16, k 9-60 1, k>60 15 | left 21-40 11, >40 21 | end {'open': 15, 'record': 15, 'slip': 2}
+natural  b       wrong 48: k<=8 17, k 9-60 6, k>60 25 | left 21-40 16, >40 32 | end {'open': 26, 'record': 19, 'slip': 3}
+natural  c       wrong 29: k<=8 3, k 9-60 7, k>60 19 | left 21-40 6, >40 23 | end {'open': 14, 'record': 14, 'slip': 1}
+natural  d0.3_3  wrong 37: k<=8 3, k 9-60 4, k>60 30 | left 21-40 19, >40 18 | end {'open': 23, 'record': 14}
+demos    a       wrong 17: k<=8 17, k 9-60 0, k>60 0 | left 21-40 1, >40 16 | end {'open': 17}
+demos    b       wrong 21: k<=8 17, k 9-60 4, k>60 0 | left 21-40 3, >40 18 | end {'open': 21}
+demos    c       wrong 4: k<=8 1, k 9-60 3, k>60 0 | left 21-40 2, >40 2 | end {'open': 4}
+demos    d0.3_3  wrong 6: k<=8 0, k 9-60 1, k>60 5 | left 21-40 4, >40 2 | end {'open': 6}
+a firm wrong at k>8 16/276 (6%) J 0.082
+b firm wrong at k>8 31/276 (11%) J 0.788
+c firm wrong at k>8 26/276 (9%) J 0.866
+dcv firm wrong at k>8 32/276 (12%) J 0.624
+J(c)-J(b) 0.129 [0.066 0.207]

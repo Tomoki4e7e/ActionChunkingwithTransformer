@@ -1,0 +1,9 @@
+④, one plan, open = commanded width > 0.035 m (counts; miss / ctrl of 45, real of 25)
+            open_at20           open_any          
+mode             ctrl miss real     ctrl miss real
+image    k                                        
+frozen   3          0    0    1        0   44   15
+         10         0    1    2        1   42   21
+recorded 3          0    0    1        0   42   12
+         10         0    0    2        1   39   22
+synthetic misses that open in the chunk: first open step median 0 [0-0], open steps median 3 of 50, max width median 0.045 m

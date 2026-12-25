@@ -1,0 +1,16 @@
+samples 1464: demo empty 36, demo grasp 1076, real empty 104, real grasp 248
+                  auc_empty_vs_firm  r2_offset_x  r2_offset_y
+image features L               0.77         0.55         0.37
+               R               0.77         0.28         0.28
+decoder output L               0.85         0.47         0.28
+               R               0.87         0.23         0.25
+the plan itself, empty closes only: does the planned move (3 s, px) point against the offset (re-aim)?
+  L demo n=16: corr(plan x, -offset x) +0.78, corr(plan y, -offset y) -0.38; plan opens 0.00, back -0.94
+  L real n=40: corr(plan x, -offset x) -0.71, corr(plan y, -offset y) -0.38; plan opens 0.07, back -0.61
+  R demo n=20: corr(plan x, -offset x) -0.05, corr(plan y, -offset y) +0.47; plan opens 0.45, back 1.44
+  R real n=64: corr(plan x, -offset x) -0.01, corr(plan y, -offset y) -0.63; plan opens 0.03, back -0.09
+  L empty: plan opens 0.05, back median -0.74, n=56
+  L grasp: plan opens 0.00, back median 0.38, n=692
+  R empty: plan opens 0.13, back median 0.33, n=84
+  R grasp: plan opens 0.00, back median 0.44, n=632
+probe peak 2.01 GB

@@ -1,0 +1,365 @@
+src,run,kind,lab,total,tz,avg,track,trackz,avgz
+12-24,eval_m4r2bin_m4r2_trial_10cm_01,first,grasp,5.767,-6.191,0.8914,4.876,1.419,-7.61
+12-24,eval_m4r2bin_m4r2_trial_10cm_02,first,empty,-19.61,-9.559,-24.04,4.432,-1.05,-8.508
+12-24,eval_m4r2bin_m4r2_trial_10cm_02,re-close,grasp,-13.59,-5.591,-16.51,2.919,1.341,-6.932
+12-24,eval_m4r2bin_m4r2_trial_10cm_03,first,grasp,-12.75,-7.632,-24.02,11.27,3.018,-10.65
+12-24,eval_m4r2bin_m4r2_trial_10cm_04,first,empty,-1.191,-4.527,-6.495,5.303,2.591,-7.118
+12-24,eval_m4r2bin_m4r2_trial_10cm_04,re-close,empty,18.18,-11.06,9.496,8.687,1.885,-12.94
+12-24,eval_m4r2bin_m4r2_trial_10cm_04,re-close,empty,10.33,-9.717,5.86,4.466,-0.3595,-9.358
+12-24,eval_m4r2bin_m4r2_trial_10cm_04,re-close,empty,11.3,-3.17,7.75,3.547,0.1008,-3.271
+12-24,eval_m4r2bin_m4r2_trial_10cm_04,re-close,empty,10.28,-3.591,5.53,4.754,2.538,-6.129
+12-24,eval_m4r2bin_m4r2_trial_10cm_04,re-close,empty,7.613,-6.518,3.025,4.588,0.9961,-7.514
+12-24,eval_m4r2bin_m4r2_trial_10cm_04,re-close,empty,4.119,-7.286,-1.133,5.252,2.197,-9.483
+12-24,eval_m4r2bin_m4r2_trial_10cm_04,re-close,empty,15.61,-8.552,8.177,7.431,1.702,-10.25
+12-24,eval_m4r2bin_m4r2_trial_10cm_04,re-close,empty,11.32,-8.881,7.002,4.319,1.395,-10.28
+12-24,eval_m4r2bin_m4r2_trial_10cm_04,re-close,empty,0.156,-6.511,-0.4734,0.6294,0.7619,-7.273
+12-24,eval_m4r2bin_m4r2_trial_10cm_04,re-close,empty,7.621,-4.7,4.62,3.001,-0.1753,-4.524
+12-24,eval_m4r2bin_m4r2_trial_10cm_04,re-close,empty,10.99,-8.904,5.306,5.685,1.629,-10.53
+12-24,eval_m4r2bin_m4r2_trial_10cm_04,re-close,empty,5.407,-7.626,5.569,-0.1615,0.08763,-7.714
+12-24,eval_m4r2bin_m4r2_trial_10cm_04,re-close,empty,8.813,-8.045,6.364,2.449,-0.2002,-7.845
+12-24,eval_m4r2bin_m4r2_trial_10cm_04,re-close,empty,9.942,-2.269,5.109,4.833,2.032,-4.301
+12-24,eval_m4r2bin_m4r2_trial_10cm_04,re-close,empty,1.564,-5.705,1.555,0.008615,0.2768,-5.982
+12-24,eval_m4r2bin_m4r2_trial_10cm_04,re-close,empty,12.3,-5.644,7.592,4.712,1.61,-7.255
+12-24,eval_m4r2bin_m4r2_trial_10cm_04,re-close,empty,21.71,-12.78,14.37,7.339,1.731,-14.51
+12-24,eval_m4r2bin_m4r2_trial_10cm_04,re-close,empty,2.448,-2.326,0.8839,1.564,2.621,-4.947
+12-24,eval_m4r2bin_m4r2_trial_10cm_04,re-close,empty,1.278,-5.17,0.3157,0.9627,-0.203,-4.967
+12-24,eval_m4r2bin_m4r2_trial_10cm_04,re-close,empty,1.153,-3.432,-0.3995,1.553,-0.1827,-3.249
+12-24,eval_m4r2bin_m4r2_trial_10cm_04,re-close,empty,9.184,-8.238,4.116,5.068,0.9008,-9.139
+12-24,eval_m4r2bin_m4r2_trial_10cm_04,re-close,empty,7.466,-5.911,4.228,3.238,1.409,-7.32
+12-24,eval_m4r2bin_m4r2_trial_10cm_04,re-close,empty,-2.089,-5.442,-1.753,-0.3353,-0.3607,-5.081
+12-24,eval_m4r2bin_m4r2_trial_10cm_04,re-close,empty,-3.585,3.836,-3.583,-0.001397,0.477,3.359
+12-24,eval_m4r2bin_m4r2_trial_10cm_04,re-close,empty,14.18,-4.707,7.091,7.089,1.603,-6.309
+12-24,eval_m4r2bin_m4r2_trial_10cm_04,re-close,empty,-7.221,-4.141,-7.21,-0.01064,0.5023,-4.644
+12-24,eval_m4r2bin_m4r2_trial_10cm_05,first,grasp,4.873,-13.3,-4.813,9.685,2.578,-15.88
+12-24,eval_m4r2bin_m4r2_trial_10cm_06,first,grasp,-9.086,-12.06,-18.61,9.525,0.7555,-12.82
+12-24,eval_m4r2bin_m4r2_trial_10cm_07,first,empty,5.132,-2.27,2.906,2.226,0.2924,-2.563
+12-24,eval_m4r2bin_m4r2_trial_10cm_07,re-close,empty,16.85,-2.89,6.759,10.09,2.341,-5.23
+12-24,eval_m4r2bin_m4r2_trial_10cm_07,re-close,empty,14.45,-1.396,12.37,2.076,-0.02685,-1.369
+12-24,eval_m4r2bin_m4r2_trial_10cm_07,re-close,empty,5.332,-4.105,-1.702,7.035,-0.2501,-3.855
+12-24,eval_m4r2bin_m4r2_trial_10cm_07,re-close,empty,-0.9896,-8.713,-4.32,3.33,0.2259,-8.939
+12-24,eval_m4r2bin_m4r2_trial_10cm_07,re-close,empty,12.66,1.953,6.971,5.693,1.134,0.8193
+12-24,eval_m4r2bin_m4r2_trial_10cm_07,re-close,empty,13.83,0.7008,6.968,6.865,-0.698,1.399
+12-24,eval_m4r2bin_m4r2_trial_10cm_07,re-close,empty,13.75,-4.032,7.175,6.578,1.556,-5.588
+12-24,eval_m4r2bin_m4r2_trial_10cm_07,re-close,empty,7.259,-2.316,2.384,4.875,1.073,-3.389
+12-24,eval_m4r2bin_m4r2_trial_10cm_07,re-close,grasp,-2.448,-9.602,-6.3,3.852,2.27,-11.87
+12-24,eval_m4r2bin_m4r2_trial_10cm_07,re-close,empty,7.679,-4.456,8.755,-1.075,-0.1574,-4.299
+12-24,eval_m4r2bin_m4r2_trial_10cm_07,re-close,empty,-1.293,4.347,1.15,-2.443,0.7736,3.574
+12-24,eval_m4r2bin_m4r2_trial_10cm_07,re-close,empty,5.6,-4.708,-2.676,8.276,3.898,-8.606
+12-24,eval_m4r2bin_m4r2_trial_10cm_07,re-close,empty,8.831,2.272,11.51,-2.676,-0.2726,2.545
+12-24,eval_m4r2bin_m4r2_trial_10cm_07,re-close,empty,8.793,0.2572,7.224,1.57,0.1902,0.06698
+12-24,eval_m4r2bin_m4r2_trial_10cm_07,re-close,empty,-10.53,-2.996,-10.75,0.2103,0.5645,-3.561
+12-24,eval_m4r2bin_m4r2_trial_10cm_07,re-close,empty,0.9883,-1.71,4.547,-3.559,-2.098,0.3882
+12-24,eval_m4r2bin_m4r2_trial_10cm_07,re-close,empty,9.141,-2.415,9.348,-0.2075,0.6745,-3.089
+12-24,eval_m4r2bin_m4r2_trial_10cm_08,first,empty,-10.74,-5.986,-17.68,6.933,1.835,-7.822
+12-24,eval_m4r2bin_m4r2_trial_10cm_08,re-close,empty,-16.53,-3.054,-18.06,1.524,0.8038,-3.858
+12-24,eval_m4r2bin_m4r2_trial_10cm_08,re-close,grasp,-15.33,-6.584,-19.97,4.643,2.43,-9.015
+12-24,eval_m4r2bin_m4r2_trial_10cm_08,re-close,empty,-3.699,-14.7,-3.709,0.009406,-1.087,-13.61
+12-24,eval_m4r2bin_m4r2_trial_10cm_08,re-close,empty,-12.19,-9.392,-11.88,-0.3137,0.6585,-10.05
+12-24,eval_m4r2bin_m4r2_trial_10cm_08,re-close,empty,-12.38,-9.58,-13.01,0.6325,0.1339,-9.714
+12-24,eval_m4r2bin_m4r2_trial_10cm_08,re-close,empty,-8.904,1.698,-10.08,1.175,0.2534,1.445
+12-24,eval_m4r2bin_m4r2_trial_10cm_08,re-close,empty,-1.007,-9.653,-4.211,3.204,-0.4284,-9.224
+12-24,eval_m4r2bin_m4r2_trial_10cm_08,re-close,empty,-6.694,-9.167,-6.301,-0.3937,0.3564,-9.524
+12-24,eval_m4r2bin_m4r2_trial_10cm_08,re-close,empty,-8.601,0.5747,-9.257,0.6565,0.7214,-0.1467
+12-24,eval_m4r2bin_m4r2_trial_10cm_08,re-close,grasp,-5.663,-6.941,-6.802,1.139,0.5915,-7.532
+12-24,eval_m4r2bin_m4r2_trial_10cm_08,re-close,grasp,-4.431,2.847,-4.119,-0.3118,0.296,2.551
+12-24,eval_m4r2bin_m4r2_trial_10cm_08,re-close,empty,12.31,-5.161,10.37,1.94,0.8241,-5.985
+12-24,eval_m4r2bin_m4r2_trial_10cm_09,first,empty,4.319,-3.868,-5.692,10.01,3.761,-7.628
+12-24,eval_m4r2bin_m4r2_trial_10cm_09,re-close,empty,-0.2939,-16.24,-10.56,10.27,3.27,-19.51
+12-24,eval_m4r2bin_m4r2_trial_10cm_09,re-close,empty,-2.205,-2.231,-6.747,4.542,3.524,-5.756
+12-24,eval_m4r2bin_m4r2_trial_10cm_09,re-close,empty,-4.745,0.6995,-8.075,3.33,4.511,-3.812
+12-24,eval_m4r2bin_m4r2_trial_10cm_09,re-close,empty,-5.912,-1.874,-10.83,4.917,3.371,-5.245
+12-24,eval_m4r2bin_m4r2_trial_10cm_09,re-close,empty,-7.676,-5.534,-10.52,2.845,4.227,-9.761
+12-24,eval_m4r2bin_m4r2_trial_10cm_09,re-close,empty,-11.33,-8.572,-14.75,3.423,1.726,-10.3
+12-24,eval_m4r2bin_m4r2_trial_10cm_09,re-close,empty,-10.07,-10.25,-13.11,3.035,2.778,-13.03
+12-24,eval_m4r2bin_m4r2_trial_10cm_09,re-close,grasp,-4.011,-1.876,-9.899,5.888,4.047,-5.923
+12-24,eval_m4r2bin_m4r2_trial_10cm_10,first,empty,-12.56,-18.68,-18.72,6.164,-2.776,-15.9
+12-24,eval_m4r2bin_m4r2_trial_10cm_10,re-close,empty,1.724,-3.226,-3.338,5.062,0.09888,-3.325
+12-24,eval_m4r2bin_m4r2_trial_10cm_10,re-close,empty,7.622,-7.004,1.97,5.651,0.1441,-7.149
+12-24,eval_m4r2bin_m4r2_trial_10cm_10,re-close,empty,3.747,-7.174,-1.796,5.543,2.246,-9.42
+12-24,eval_m4r2bin_m4r2_trial_10cm_10,re-close,empty,11.35,-1.836,7.52,3.829,2.005,-3.841
+12-24,eval_m4r2bin_m4r2_trial_10cm_10,re-close,empty,6.75,-6.139,1.998,4.752,2.001,-8.14
+12-24,eval_m4r2bin_m4r2_trial_10cm_10,re-close,empty,6.333,-1.977,0.6193,5.714,1.313,-3.29
+12-24,eval_m4r2bin_m4r2_trial_10cm_10,re-close,empty,-0.9672,-5.824,-2.9,1.932,-0.6301,-5.194
+12-24,eval_m4r2bin_m4r2_trial_10cm_10,re-close,empty,8.228,-4.017,4.602,3.626,-0.9064,-3.111
+12-24,eval_m4r2bin_m4r2_trial_10cm_10,re-close,empty,4.164,-3.882,2.566,1.598,0.7604,-4.642
+12-24,eval_m4r2bin_m4r2_trial_10cm_10,re-close,empty,2.972,-3.266,-0.2217,3.194,1.181,-4.447
+12-24,eval_m4r2bin_m4r2_trial_10cm_10,re-close,empty,6.379,-1.671,2.681,3.698,1.085,-2.757
+12-24,eval_m4r2bin_m4r2_trial_10cm_10,re-close,empty,3.601,0.4065,2.425,1.176,0.4318,-0.02536
+12-24,eval_m4r2bin_m4r2_trial_10cm_10,re-close,empty,4.527,1.285,3.74,0.7867,0.4056,0.8794
+12-24,eval_m4r2bin_m4r2_trial_10cm_10,re-close,empty,3.59,-1.527,1.46,2.13,1.118,-2.645
+12-24,eval_m4r2bin_m4r2_trial_10cm_10,re-close,empty,6.511,-0.5862,1.792,4.719,0.4138,-1
+12-24,eval_m4r2bin_m4r2_trial_10cm_10,re-close,empty,5.033,0.06649,1.8,3.233,0.3137,-0.2472
+12-24,eval_m4r2bin_m4r2_trial_10cm_10,re-close,empty,5.317,4.87,2.519,2.799,1.312,3.558
+12-24,eval_m4r2bin_m4r2_trial_10cm_10,re-close,empty,4.352,1.041,-0.032,4.384,0.8052,0.2358
+12-24,eval_m4r2bin_m4r2_trial_10cm_10,re-close,empty,11.94,7.043,8.872,3.072,0.8015,6.241
+12-24,eval_m4r2bin_m4r2_trial_10cm_10,re-close,empty,17.75,0.4936,16.75,0.9968,-0.4429,0.9365
+12-24,eval_m4r2bin_m4r2_trial_10cm_10,re-close,empty,-3.534,0.2049,-5.37,1.836,0.2567,-0.0518
+12-24,eval_m4r2bin_m4r2_trial_10cm_10,re-close,empty,7.595,7.542,3.385,4.21,0.5223,7.019
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_01,first,empty,18.87,-12.94,12.25,6.617,-0.03549,-12.9
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_01,re-close,empty,6.227,-15.46,-2.133,8.36,-1.072,-14.39
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_01,re-close,grasp,-8.561,-7.475,-10.54,1.981,0.8949,-8.37
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_02,first,empty,14.1,-12.17,7.683,6.417,2.465,-14.63
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_02,re-close,empty,10.33,-12.64,5.989,4.337,1.599,-14.24
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_02,re-close,empty,16.11,-10.47,8.523,7.59,1.759,-12.22
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_02,re-close,empty,18.04,-6.584,12.45,5.588,2.308,-8.892
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_02,re-close,empty,18.21,-5.074,15.39,2.813,1.174,-6.248
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_02,re-close,empty,13.18,-4.606,7.221,5.96,1.91,-6.516
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_03,first,empty,15.36,-23.81,8.407,6.953,2.903,-26.71
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_03,re-close,empty,19.32,-8.846,16.4,2.918,0.8781,-9.724
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_03,re-close,empty,8.924,-15.18,7.518,1.406,1.105,-16.28
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_03,re-close,empty,22.06,-1.682,16.59,5.465,2.07,-3.752
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_03,re-close,empty,20.8,-1.19,14.61,6.191,2.064,-3.254
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_03,re-close,empty,21.15,1.422,17.48,3.664,1.741,-0.3181
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_03,re-close,empty,21.27,-2.115,15.22,6.051,2.151,-4.266
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_03,re-close,empty,25.37,-0.2135,17.98,7.393,2.913,-3.127
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_03,re-close,grasp,10.24,6.815,5.224,5.021,0.3702,6.445
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_04,first,empty,20.53,-11.71,12.53,8.009,1.349,-13.06
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_04,re-close,empty,17.11,-14.99,13,4.104,1.768,-16.76
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_04,re-close,empty,22.95,-2.298,14.5,8.447,2.68,-4.979
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_04,re-close,empty,33.2,5.111,27.23,5.97,2.027,3.084
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_04,re-close,empty,11.02,-11.39,6.308,4.708,1.431,-12.82
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_04,re-close,empty,7.723,-2.061,3.318,4.404,-1.798,-0.2629
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_04,re-close,empty,9.028,-1.81,5.526,3.502,-0.5089,-1.302
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_04,re-close,empty,7.84,7.117,7.382,0.4574,-1.77,8.887
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_04,re-close,empty,14,8.316,8.115,5.886,1.299,7.016
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_04,re-close,grasp,5.285,7.369,5.386,-0.1007,-2.273,9.642
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_05,first,empty,33.99,-10.95,25.59,8.4,3.318,-14.27
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_05,re-close,grasp,3.399,-7.49,1.11,2.289,1.126,-8.616
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_06,first,empty,18.79,-10.02,11.07,7.722,1.922,-11.94
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_06,re-close,empty,-7.221,-2.744,-11.34,4.123,1.769,-4.513
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_06,re-close,grasp,-3.96,-5.621,-3.816,-0.1446,0.01713,-5.638
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_06,re-close,grasp,-4.117,-10.73,-5.435,1.318,0.2073,-10.94
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_06,re-close,empty,7.686,-21.95,3.259,4.427,-0.584,-21.36
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_07,first,empty,1.499,0.6978,-2.776,4.275,-1.429,2.126
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_07,re-close,grasp,-5.81,-8.067,-7.395,1.585,-1.726,-6.341
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_08,first,empty,17.53,-7.223,10.57,6.958,0.7052,-7.928
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_08,re-close,empty,7.553,0.342,-0.9308,8.484,1.113,-0.7715
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_08,re-close,empty,3.214,-5.017,-2.828,6.042,-0.2072,-4.81
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_08,re-close,empty,-0.7326,-3.004,-3.161,2.428,1.361,-4.364
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_08,re-close,empty,2.667,-2.018,-2.42,5.087,-1.72,-0.2978
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_08,re-close,empty,5.38,-10.03,0.2734,5.107,0.1627,-10.19
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_08,re-close,empty,-3.859,1.248,-7.147,3.288,-0.7585,2.007
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_08,re-close,empty,-0.3041,-0.6835,-3.478,3.174,0.2618,-0.9453
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_08,re-close,empty,-1.89,2.474,-4.913,3.023,-0.8215,3.296
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_08,re-close,empty,-0.3704,-1.709,-5.577,5.207,-0.391,-1.318
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_09,first,empty,21.14,1.078,14.08,7.063,2.334,-1.256
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_09,re-close,empty,12.97,-6.949,4.732,8.235,0.7409,-7.69
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_09,re-close,empty,13.84,-3.682,6.003,7.84,4.178,-7.86
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_09,re-close,empty,0.1998,-4.362,-6.822,7.022,2.976,-7.337
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_09,re-close,empty,-2.15,-7.045,-2.813,0.6628,0.3739,-7.419
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_09,re-close,empty,-0.8313,-11.05,-3.059,2.228,-0.1572,-10.89
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_09,re-close,empty,19.87,-6.25,10.96,8.904,3.543,-9.792
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_09,re-close,empty,-1.931,-8.967,-5.846,3.916,0.7991,-9.766
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_09,re-close,empty,-2.668,-6.688,-4.755,2.087,-0.6818,-6.007
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_09,re-close,empty,9.039,0.03671,5.378,3.661,2.72,-2.683
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_09,re-close,empty,13.11,-3.505,6.464,6.644,1.991,-5.497
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_09,re-close,empty,14.04,-10.68,7.229,6.814,2.799,-13.48
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_09,re-close,empty,7.139,-6.439,4.09,3.049,0.1853,-6.624
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_09,re-close,empty,9.067,-2.128,10.97,-1.904,-0.6856,-1.443
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_09,re-close,empty,15.78,-9.641,7.845,7.938,2.315,-11.96
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_09,re-close,empty,14.95,-7.613,10.9,4.05,1.002,-8.615
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_09,re-close,empty,7.529,1.832,5.874,1.655,1.135,0.6969
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_09,re-close,grasp,10.84,-5.795,8.288,2.554,-0.2996,-5.495
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_10,first,empty,11.4,5.471,7.793,3.607,1.445,4.027
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_10,re-close,empty,7.478,-7.624,-3.666,11.14,-0.03192,-7.592
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_10,re-close,empty,17.92,0.9988,15.03,2.897,0.1658,0.833
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_10,re-close,empty,5.292,3.386,5.838,-0.5452,-0.7624,4.148
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_10,re-close,empty,3.57,0.4018,1.275,2.296,3.094,-2.693
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_10,re-close,empty,7.012,1.598,4.837,2.175,1.603,-0.005062
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_10,re-close,empty,19.23,-3.735,11.8,7.427,-0.07564,-3.659
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_10,re-close,empty,-2.269,-3.983,-6.052,3.783,0.3563,-4.34
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_10,re-close,empty,8.414,7.879,-0.7967,9.211,0.6826,7.196
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_10,re-close,empty,-3.636,2.366,-3.648,0.01126,-0.8263,3.193
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_10,re-close,empty,34.36,-5.297,22,12.36,1.248,-6.544
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_10,re-close,grasp,-5.826,9.803,-2.956,-2.87,-2.196,12
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_10,re-close,grasp,-2.679,10.29,3.299,-5.978,-2.857,13.15
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_10,re-close,grasp,11.69,-7.109,17.07,-5.376,-4.205,-2.904
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_10,re-close,empty,18.51,7.212,13.52,4.988,2.275,4.937
+12-24,eval_m4r2bin_m4r2_trial_12.5cm_10,re-close,empty,4.45,0.7699,4.983,-0.5334,-1.527,2.297
+12-24,eval_m4r2bin_m4r2_trial_15cm_01,first,grasp,5.689,-4.861,0.8994,4.789,0.4521,-5.313
+12-24,eval_m4r2bin_m4r2_trial_15cm_02,first,grasp,3.724,4.066,0.6048,3.119,0.9634,3.103
+12-24,eval_m4r2bin_m4r2_trial_15cm_03,first,grasp,12.7,1.134,6.389,6.313,1.231,-0.09696
+12-24,eval_m4r2bin_m4r2_trial_15cm_04,first,grasp,10.01,-10.71,4.261,5.752,1.063,-11.77
+12-24,eval_m4r2bin_m4r2_trial_15cm_04,re-close,empty,4.658,-2.082,1.439,3.218,-0.4076,-1.675
+12-24,eval_m4r2bin_m4r2_trial_15cm_05,first,grasp,16.98,10.17,13.17,3.813,-1.372,11.54
+12-24,eval_m4r2bin_m4r2_trial_15cm_06,first,grasp,40.86,3.087,32.88,7.98,3.475,-0.3876
+12-24,eval_m4r2bin_m4r2_trial_15cm_07,first,grasp,15.17,-2.333,12.92,2.241,0.5884,-2.921
+12-24,eval_m4r2bin_m4r2_trial_15cm_07,re-close,empty,19.76,-5.077,13.88,5.883,1.322,-6.399
+12-24,eval_m4r2bin_m4r2_trial_15cm_08,first,grasp,-3.274,-15.9,-9.907,6.633,2.003,-17.9
+12-24,eval_m4r2bin_m4r2_trial_15cm_08,re-close,grasp,10.18,-12.49,6.444,3.739,-1.11,-11.38
+12-24,eval_m4r2bin_m4r2_trial_15cm_08,re-close,empty,20.44,-3.114,13.74,6.704,1.182,-4.296
+12-24,eval_m4r2bin_m4r2_trial_15cm_08,re-close,empty,18.68,-8.662,9.683,9,2.377,-11.04
+12-24,eval_m4r2bin_m4r2_trial_15cm_08,re-close,empty,31.34,-2.409,24.49,6.856,1.8,-4.209
+12-24,eval_m4r2bin_m4r2_trial_15cm_08,re-close,empty,27.86,8.303,21.3,6.556,2.75,5.553
+12-24,eval_m4r2bin_m4r2_trial_15cm_08,re-close,empty,24.09,3.565,17.79,6.299,2.648,0.9175
+12-24,eval_m4r2bin_m4r2_trial_15cm_08,re-close,empty,29.54,5.348,21.75,7.794,3.265,2.083
+12-24,eval_m4r2bin_m4r2_trial_15cm_08,re-close,empty,30.03,7.535,22.24,7.794,1.809,5.726
+12-24,eval_m4r2bin_m4r2_trial_15cm_08,re-close,empty,23.17,3.15,14.32,8.854,2.416,0.734
+12-24,eval_m4r2bin_m4r2_trial_15cm_08,re-close,empty,23.29,3.687,14.94,8.353,2.128,1.559
+12-24,eval_m4r2bin_m4r2_trial_15cm_08,re-close,empty,21.52,3.488,13.86,7.663,2.358,1.13
+12-24,eval_m4r2bin_m4r2_trial_15cm_08,re-close,empty,19.46,9.131,13.66,5.795,0.8472,8.284
+12-24,eval_m4r2bin_m4r2_trial_15cm_08,re-close,empty,26.18,4.511,17.4,8.785,2.307,2.204
+12-24,eval_m4r2bin_m4r2_trial_15cm_08,re-close,empty,24.16,-0.1442,15.75,8.41,1.386,-1.53
+12-24,eval_m4r2bin_m4r2_trial_15cm_08,re-close,empty,28.59,3.918,22.02,6.57,2.073,1.845
+12-24,eval_m4r2bin_m4r2_trial_15cm_08,re-close,empty,28.86,3.68,18.77,10.09,1.828,1.852
+12-24,eval_m4r2bin_m4r2_trial_15cm_08,re-close,empty,23.22,-3.513,15.58,7.637,1.75,-5.263
+12-24,eval_m4r2bin_m4r2_trial_15cm_08,re-close,empty,27.99,4.793,21.09,6.891,1.939,2.854
+12-24,eval_m4r2bin_m4r2_trial_15cm_09,re-close,empty,10.57,-11.8,4.168,6.399,0.1032,-11.91
+12-24,eval_m4r2bin_m4r2_trial_15cm_09,re-close,empty,5.277,-4.619,-0.2262,5.503,1.383,-6.002
+12-24,eval_m4r2bin_m4r2_trial_15cm_09,re-close,empty,8.617,-7.101,3.586,5.031,0.9523,-8.053
+12-24,eval_m4r2bin_m4r2_trial_15cm_09,re-close,empty,8.025,-6.455,2.158,5.867,1.941,-8.395
+12-24,eval_m4r2bin_m4r2_trial_15cm_09,re-close,empty,6.049,-7.496,2.047,4.002,1.11,-8.607
+12-24,eval_m4r2bin_m4r2_trial_15cm_09,re-close,empty,6.752,-10.1,3.333,3.419,1.486,-11.58
+12-24,eval_m4r2bin_m4r2_trial_15cm_09,re-close,empty,8.898,-10.46,5.553,3.345,1.506,-11.96
+12-24,eval_m4r2bin_m4r2_trial_15cm_09,re-close,empty,19.12,-7.684,11.93,7.193,0.9635,-8.647
+12-24,eval_m4r2bin_m4r2_trial_15cm_09,re-close,empty,21.34,-6.369,15.59,5.748,1.519,-7.888
+12-24,eval_m4r2bin_m4r2_trial_15cm_09,re-close,empty,7.357,-7.953,2.795,4.562,1.548,-9.501
+12-24,eval_m4r2bin_m4r2_trial_15cm_09,re-close,empty,10.43,-6.321,5.02,5.415,0.8949,-7.216
+12-24,eval_m4r2bin_m4r2_trial_15cm_09,re-close,empty,11.67,-12.16,7.342,4.325,1.264,-13.42
+12-24,eval_m4r2bin_m4r2_trial_15cm_09,re-close,empty,15.85,-8.367,11.68,4.164,1.466,-9.832
+12-24,eval_m4r2bin_m4r2_trial_15cm_09,re-close,empty,4.67,-3.652,-0.5382,5.209,1.444,-5.095
+12-24,eval_m4r2bin_m4r2_trial_15cm_09,re-close,empty,8.235,-12.91,4.885,3.35,1.624,-14.53
+12-24,eval_m4r2bin_m4r2_trial_15cm_09,re-close,empty,9.396,-9.252,6.111,3.286,1.279,-10.53
+12-24,eval_m4r2bin_m4r2_trial_15cm_09,re-close,empty,3.535,-3.218,-0.2382,3.774,1.977,-5.195
+12-24,eval_m4r2bin_m4r2_trial_15cm_09,re-close,empty,7.336,-7.677,2.351,4.985,1.346,-9.023
+12-24,eval_m4r2bin_m4r2_trial_15cm_09,re-close,empty,7.015,-4.982,1.514,5.5,1.17,-6.151
+12-24,eval_m4r2bin_m4r2_trial_15cm_09,re-close,empty,9.76,-5.731,2.431,7.329,0.6978,-6.429
+12-24,eval_m4r2bin_m4r2_trial_15cm_09,re-close,empty,7.898,-12.16,3.647,4.252,1.699,-13.86
+12-24,eval_m4r2bin_m4r2_trial_15cm_09,re-close,empty,9.868,-10.63,4.765,5.102,2.671,-13.31
+12-24,eval_m4r2bin_m4r2_trial_15cm_09,re-close,empty,9.248,-9.951,4.889,4.36,2.063,-12.01
+12-24,eval_m4r2bin_m4r2_trial_15cm_10,first,grasp,3.375,-8.262,-5.229,8.604,3.507,-11.77
+12-24,eval_m4r2bin_m4r2_trial_5cm_01,first,empty,12.96,-17.69,10.27,2.681,0.02163,-17.72
+12-24,eval_m4r2bin_m4r2_trial_5cm_02,first,grasp,-23.32,-2.019,-30.23,6.911,3.63,-5.649
+12-24,eval_m4r2bin_m4r2_trial_5cm_03,first,grasp,0.9997,-9.818,-3.993,4.993,1.424,-11.24
+12-24,eval_m4r2bin_m4r2_trial_5cm_04,first,empty,7.483,-1.267,5.43,2.053,-1.983,0.7165
+12-24,eval_m4r2bin_m4r2_trial_5cm_04,re-close,grasp,-23.54,-9.218,-17.46,-6.073,-2.384,-6.833
+12-24,eval_m4r2bin_m4r2_trial_5cm_05,first,grasp,-8.713,-7.237,-8.932,0.2192,-2.016,-5.221
+12-24,eval_m4r2bin_m4r2_trial_5cm_06,first,empty,4.872,-1.68,-4.64,9.512,0.1711,-1.851
+12-24,eval_m4r2bin_m4r2_trial_5cm_06,re-close,empty,4.105,-12.49,-2.48,6.585,0.885,-13.38
+12-24,eval_m4r2bin_m4r2_trial_5cm_06,re-close,empty,-20.68,-25.93,-22.58,1.896,-0.3353,-25.6
+12-24,eval_m4r2bin_m4r2_trial_5cm_07,first,grasp,-26.83,-6.869,-34.6,7.773,3.967,-10.84
+12-24,eval_m4r2bin_m4r2_trial_5cm_07,re-close,empty,2.646,-7.468,-5.943,8.589,3.119,-10.59
+12-24,eval_m4r2bin_m4r2_trial_5cm_07,re-close,empty,-4.468,-14.86,-11.06,6.597,3.912,-18.78
+12-24,eval_m4r2bin_m4r2_trial_5cm_07,re-close,empty,21.94,-9.727,8.491,13.45,-0.8203,-8.907
+12-24,eval_m4r2bin_m4r2_trial_5cm_07,re-close,empty,16.29,-12.25,6.427,9.866,2.329,-14.58
+12-24,eval_m4r2bin_m4r2_trial_5cm_07,re-close,empty,31.28,-4.452,21.25,10.03,0.1256,-4.577
+12-24,eval_m4r2bin_m4r2_trial_5cm_07,re-close,empty,14.95,-8.892,6.902,8.052,1.663,-10.56
+12-24,eval_m4r2bin_m4r2_trial_5cm_07,re-close,empty,-9.906,-14.67,-14.18,4.279,3.832,-18.5
+12-24,eval_m4r2bin_m4r2_trial_5cm_07,re-close,empty,45.96,-3.983,35.26,10.7,-0.6085,-3.374
+12-24,eval_m4r2bin_m4r2_trial_5cm_07,re-close,empty,11.74,-12.18,1.369,10.37,-0.7048,-11.47
+12-24,eval_m4r2bin_m4r2_trial_5cm_07,re-close,empty,-5.167,-21.56,-12.17,7.001,0.7139,-22.27
+12-24,eval_m4r2bin_m4r2_trial_5cm_07,re-close,empty,7.382,-23.16,4.191,3.192,-1.019,-22.14
+12-24,eval_m4r2bin_m4r2_trial_5cm_07,re-close,empty,0.05633,-17.11,-5.217,5.274,2.258,-19.37
+12-24,eval_m4r2bin_m4r2_trial_5cm_07,re-close,empty,4.473,-17.17,-1.508,5.98,1.851,-19.02
+12-24,eval_m4r2bin_m4r2_trial_5cm_07,re-close,empty,50.83,-23.17,37.93,12.9,-4.198,-18.98
+12-24,eval_m4r2bin_m4r2_trial_5cm_07,re-close,empty,5.045,-8.781,-1.783,6.828,0.04087,-8.821
+12-24,eval_m4r2bin_m4r2_trial_5cm_07,re-close,grasp,-0.9192,-22.98,-6.583,5.664,1.837,-24.81
+12-24,eval_m4r2bin_m4r2_trial_5cm_07,re-close,empty,12.02,-9.926,3.231,8.79,2.572,-12.5
+12-24,eval_m4r2bin_m4r2_trial_5cm_07,re-close,grasp,-3.74,-13.22,-7.83,4.09,0.6021,-13.82
+12-24,eval_m4r2bin_m4r2_trial_5cm_07,re-close,empty,4.684,-13.42,-0.7385,5.423,1.561,-14.98
+12-24,eval_m4r2bin_m4r2_trial_5cm_07,re-close,empty,7.005,-14.43,1.662,5.343,3.414,-17.85
+12-24,eval_m4r2bin_m4r2_trial_5cm_07,re-close,empty,36.9,-1.869,27.3,9.599,0.06641,-1.936
+12-24,eval_m4r2bin_m4r2_trial_5cm_07,re-close,empty,19.4,-3.819,10.54,8.855,2.095,-5.915
+12-24,eval_m4r2bin_m4r2_trial_5cm_07,re-close,empty,8.345,-12.57,-0.1783,8.523,2.35,-14.92
+12-24,eval_m4r2bin_m4r2_trial_5cm_08,first,grasp,-2.4,3.046,-10.98,8.581,3.563,-0.5177
+12-24,eval_m4r2bin_m4r2_trial_5cm_09,first,grasp,-17.01,-9.17,-17.56,0.5507,-0.7768,-8.393
+12-24,eval_m4r2bin_m4r2_trial_5cm_10,first,grasp,-17.1,-4.948,-19.37,2.266,-1.29,-3.657
+12-24,eval_m4r2bin_m4r2_trial_7.5cm_1,first,grasp,-23.92,-7.192,-27.23,3.308,0.1073,-7.3
+12-24,eval_m4r2bin_m4r2_trial_7.5cm_10,first,grasp,-18.46,-3.093,-26.02,7.561,1.335,-4.428
+12-24,eval_m4r2bin_m4r2_trial_7.5cm_2,first,grasp,-23.28,-11.8,-26.2,2.929,-0.1758,-11.62
+12-24,eval_m4r2bin_m4r2_trial_7.5cm_3,first,empty,-0.34,2.227,-8.471,8.131,2.718,-0.4915
+12-24,eval_m4r2bin_m4r2_trial_7.5cm_3,re-close,empty,8.088,5.131,-0.4631,8.552,1.732,3.4
+12-24,eval_m4r2bin_m4r2_trial_7.5cm_3,re-close,empty,19.49,7.88,11.25,8.241,1.448,6.432
+12-24,eval_m4r2bin_m4r2_trial_7.5cm_4,first,grasp,-6.778,-2.329,-7.789,1.011,-2.114,-0.215
+12-24,eval_m4r2bin_m4r2_trial_7.5cm_5,first,grasp,-11.4,-5.343,-14.93,3.528,-1.892,-3.451
+12-24,eval_m4r2bin_m4r2_trial_7.5cm_6,first,grasp,-21.16,-10.22,-22.74,1.578,-1.178,-9.046
+12-24,eval_m4r2bin_m4r2_trial_7.5cm_7,first,grasp,5.808,-6.307,3.067,2.741,0.4819,-6.789
+12-24,eval_m4r2bin_m4r2_trial_7.5cm_8,first,grasp,2.305,-15.77,-4.817,7.122,-2.415,-13.35
+12-24,eval_m4r2bin_m4r2_trial_7.5cm_9,first,grasp,-16.02,-7.122,-25.61,9.582,-3.434,-3.687
+demo train,2026-12-03-08-31-14_sock_5cm,first,grasp,-4.988,0.3427,,,,
+demo train,2026-12-03-08-52-09_sock_5cm,first,grasp,5.271,-4.226,,,,
+demo train,2026-12-03-09-37-43_sock_5cm,first,grasp,4.026,0.03489,,,,
+demo train,2026-12-03-09-40-52_sock_5cm,first,grasp,-6.669,7.136,,,,
+demo train,2026-12-03-10-00-36_sock_5cm,first,grasp,-4.283,-2.474,,,,
+demo train,2026-12-03-11-19-30_sock_5cm,first,grasp,9.682,-3.747,,,,
+demo train,2026-12-03-11-27-37_sock_5cm,first,grasp,-3.847,-25.95,,,,
+demo train,2026-12-03-11-35-27_sock_5cm,first,empty,12.27,6.479,,,,
+demo train,2026-12-03-11-35-27_sock_5cm,re-close,empty,0.0379,-5.3,,,,
+demo train,2026-12-03-11-39-21_sock_5cm,first,grasp,-0.4768,-3.114,,,,
+demo train,2026-12-03-11-46-13_sock_5cm,first,grasp,-0.4838,1.579,,,,
+demo train,2026-12-08-07-39-15_sock_5cm,first,grasp,17.08,-1.169,,,,
+demo train,2026-12-08-07-44-09_sock_5cm,first,grasp,3.033,0.168,,,,
+demo train,2026-12-08-07-47-05_sock_5cm,first,grasp,4.446,-10.93,,,,
+demo train,2026-12-08-07-53-34_sock_5cm,first,grasp,14.8,-0.9657,,,,
+demo train,2026-12-08-07-57-10_sock_5cm,first,grasp,9.211,4.782,,,,
+demo train,2026-12-08-08-00-23_sock_5cm,first,grasp,8.483,8.238,,,,
+demo train,2026-12-08-08-10-13_sock_5cm,first,grasp,1.486,-0.2867,,,,
+demo train,2026-12-08-08-12-22_sock_5cm,first,grasp,6.084,0.1769,,,,
+demo train,2026-12-08-08-15-01_sock_5cm,first,grasp,1.921,-3.488,,,,
+demo train,2026-12-08-09-00-39_sock_5cm,first,grasp,-2.591,-2.678,,,,
+demo train,2026-12-03-11-53-29_sock_7.5cm,first,grasp,9.958,-3.465,,,,
+demo train,2026-12-03-11-57-44_sock_7.5cm,first,grasp,-12.14,-17.92,,,,
+demo train,2026-12-03-12-10-31_sock_7.5cm,first,grasp,6.693,1.025,,,,
+demo train,2026-12-03-12-13-43_sock_7.5cm,first,grasp,3.303,1.318,,,,
+demo train,2026-12-03-12-22-54_sock_7.5cm,first,grasp,9.714,-0.702,,,,
+demo train,2026-12-03-12-33-38_sock_7.5cm,first,grasp,0.09404,-14.76,,,,
+demo train,2026-12-03-12-36-39_sock_7.5cm,first,grasp,-1.079,0.4315,,,,
+demo train,2026-12-03-12-40-47_sock_7.5cm,first,grasp,-1.895,-5.638,,,,
+demo train,2026-12-03-12-47-31_sock_7.5cm,first,grasp,-6.231,-3.603,,,,
+demo train,2026-12-03-12-54-48_sock_7.5cm,first,grasp,5.562,-8.332,,,,
+demo train,2026-12-08-09-07-26_sock_7.5cm,first,grasp,7.535,1.487,,,,
+demo train,2026-12-08-09-16-33_sock_7.5cm,first,grasp,-4.042,-5.714,,,,
+demo train,2026-12-08-09-24-41_sock_7.5cm,first,grasp,10.53,2.828,,,,
+demo train,2026-12-08-09-27-40_sock_7.5cm,first,grasp,-9.196,-2.101,,,,
+demo train,2026-12-08-09-30-33_sock_7.5cm,first,grasp,-2.341,-6.215,,,,
+demo train,2026-12-08-09-33-43_sock_7.5cm,first,grasp,1.197,-12.66,,,,
+demo train,2026-12-08-09-37-21_sock_7.5cm,first,grasp,-11.1,1.426,,,,
+demo train,2026-12-08-09-40-27_sock_7.5cm,first,grasp,-9.873,-2.742,,,,
+demo train,2026-12-08-09-45-50_sock_7.5cm,first,grasp,-8.589,-10.45,,,,
+demo train,2026-12-08-09-51-28_sock_7.5cm,first,grasp,-5.019,-4.228,,,,
+demo test,2026-12-03-09-00-38_sock_5cm,first,grasp,8.15,18.01,,,,
+demo test,2026-12-03-09-00-38_sock_5cm,re-close,grasp,0.3407,9.862,,,,
+demo test,2026-12-03-09-00-38_sock_5cm,re-close,empty,-4.503,-7.418,,,,
+demo test,2026-12-03-09-00-38_sock_5cm,re-close,empty,2.012,7.623,,,,
+demo test,2026-12-03-09-00-38_sock_5cm,re-close,grasp,2.98,12.45,,,,
+demo test,2026-12-03-09-03-58_sock_5cm,first,grasp,26.51,0.2222,,,,
+demo test,2026-12-03-09-13-50_sock_5cm,first,empty,7.831,19.17,,,,
+demo test,2026-12-03-09-13-50_sock_5cm,re-close,grasp,3.81,0.03398,,,,
+demo test,2026-12-03-09-23-37_sock_5cm,first,grasp,40.03,-1.338,,,,
+demo test,2026-12-03-09-26-58_sock_5cm,first,grasp,47.12,-8.928,,,,
+demo test,2026-12-03-09-45-40_sock_5cm,first,empty,45.34,-30.68,,,,
+demo test,2026-12-03-09-45-40_sock_5cm,re-close,grasp,5.314,-12.61,,,,
+demo test,2026-12-03-09-48-46_sock_5cm,first,grasp,34.44,-3.421,,,,
+demo test,2026-12-03-09-57-33_sock_5cm,first,grasp,0.01072,-24.63,,,,
+demo test,2026-12-03-11-42-53_sock_5cm,first,empty,-44.2,8.855,,,,
+demo test,2026-12-03-11-42-53_sock_5cm,re-close,grasp,-33.78,-20.41,,,,
+demo test,2026-12-08-07-49-56_sock_5cm,first,grasp,-7.512,14.74,,,,
+demo test,2026-12-03-12-01-00_sock_7.5cm,first,grasp,21.56,3.515,,,,
+demo test,2026-12-03-12-01-00_sock_7.5cm,re-close,empty,-8.961,1.592,,,,
+demo test,2026-12-03-12-01-00_sock_7.5cm,re-close,grasp,25.04,-24.38,,,,
+demo test,2026-12-03-12-16-33_sock_7.5cm,first,grasp,-22.76,-25.23,,,,
+demo test,2026-12-03-12-16-33_sock_7.5cm,re-close,grasp,-25.74,-23.62,,,,
+demo test,2026-12-03-12-26-08_sock_7.5cm,first,grasp,-38.58,-6.367,,,,
+demo test,2026-12-03-12-26-08_sock_7.5cm,re-close,grasp,-51.16,-3.372,,,,
+demo test,2026-12-03-12-29-03_sock_7.5cm,first,grasp,-18.55,-19.21,,,,
+demo test,2026-12-08-09-10-44_sock_7.5cm,first,grasp,14.42,1.586,,,,
+demo test,2026-12-08-09-20-43_sock_7.5cm,first,grasp,0.2195,12.02,,,,
+demo test,2026-12-03-13-35-41_sock_10cm,first,grasp,-12.88,31.72,,,,
+demo test,2026-12-03-13-39-11_sock_10cm,first,grasp,-14.28,10.68,,,,
+demo test,2026-12-03-13-55-40_sock_10cm,first,grasp,-16.58,-1.116,,,,
+demo test,2026-12-08-09-56-42_sock_10cm,first,grasp,-20.14,22.4,,,,
+demo test,2026-12-08-09-56-42_sock_10cm,re-close,grasp,-2.843,-2.657,,,,
+demo test,2026-12-08-09-56-42_sock_10cm,re-close,grasp,9.365,-24.61,,,,
+demo test,2026-12-08-10-20-28_sock_10cm,first,grasp,19.24,-9.798,,,,
+demo test,2026-12-07-11-47-26_sock_12.5cm,first,grasp,6.169,-9.079,,,,
+demo test,2026-12-07-12-29-10_sock_12.5cm,first,grasp,6.877,2.507,,,,
+demo test,2026-12-07-12-31-55_sock_12.5cm,first,grasp,1.186,-20.63,,,,
+demo test,2026-12-08-10-42-44_sock_12.5cm,first,grasp,13.17,18.02,,,,
+demo test,2026-12-08-10-42-44_sock_12.5cm,re-close,grasp,8.946,14.96,,,,
+demo test,2026-12-04-03-50-37_sock_15cm,first,empty,64.16,-21.89,,,,
+demo test,2026-12-04-03-50-37_sock_15cm,re-close,grasp,5.563,-19.26,,,,
+demo test,2026-12-04-03-50-37_sock_15cm,re-close,grasp,2.615,21.56,,,,
+demo test,2026-12-04-03-57-33_sock_15cm,first,grasp,5.207,-14.31,,,,
+demo test,2026-12-04-03-57-33_sock_15cm,re-close,grasp,10.61,-6.883,,,,
+demo test,2026-12-04-04-14-01_sock_15cm,first,grasp,-14.42,30.53,,,,
+demo test,2026-12-04-04-43-14_sock_15cm,first,grasp,-0.9583,-20.53,,,,

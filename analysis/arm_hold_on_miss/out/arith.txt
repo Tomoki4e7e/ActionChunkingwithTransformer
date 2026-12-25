@@ -1,0 +1,23 @@
+opening delay after the close (steps, 0.1 s; None = never). L = steps the newest plans say open (50 mm), then closed; d = first plan that knows
+   L: [3, 5, 10, 20, 25, 30, 33, 34, 35, 36, 37, 38, 40, 45, 50]
+d 0 [None, None, None, None, None, None, None, None, None, None, None, 37, 37, 37, 37]
+d 3 [None, None, None, None, None, None, None, None, None, None, None, 40, 40, 40, 40]
+d 6 [None, None, None, None, None, None, None, None, None, None, None, 43, 43, 43, 43]
+d 10 [None, None, None, None, None, None, None, None, None, None, None, 47, 47, 47, 47]
+smallest L that opens at all: 38
+steady state average width by L (mm): {3: 2.3, 10: 8.1, 20: 17.1, 30: 27.0, 35: 32.3, 40: 37.9}
+open plan 40 / 45 mm, L=50, d=3: 47 43
+if the reopening threshold were 25 mm, L=50 / smallest L, d=3: 31 29
+real BinaryGrippers, L=50, d=3: opens at step 40
+
+arm travel (rms deg, median) after the close when plans from close+d hold, older plans keep running, plain average; no_hold = where the plan made at the close ends (5 s)
+              t10   t20   t38   t60  no_hold   n
+m   label d                                     
+m13 empty 3  0.78  1.05  1.22  1.04     2.62   7
+          6  0.80  1.10  1.34  1.07     2.62   7
+    grasp 3  0.54  0.95  1.17  0.93     4.09  19
+          6  0.58  0.93  1.22  1.01     4.09  19
+m4  empty 3  0.63  1.15  1.16  1.23     3.23   7
+          6  0.58  1.07  1.23  1.14     3.23   7
+    grasp 3  0.79  1.04  1.30  1.08     3.02  19
+          6  0.81  1.10  1.50  1.17     3.02  19

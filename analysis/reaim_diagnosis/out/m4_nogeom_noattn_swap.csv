@@ -1,0 +1,265 @@
+model,run,side,label,variant,opens,back
+m4_nogeom_noattn,eval_off16kbin_missL_10cm_01,L,empty,recorded,1,-0.08248
+m4_nogeom_noattn,eval_off16kbin_missL_10cm_01,L,empty,touch of the other,0,
+m4_nogeom_noattn,eval_off16kbin_missL_10cm_01,L,empty,image of the other,1,0.1826
+m4_nogeom_noattn,eval_off16kbin_missL_10cm_02,L,empty,recorded,1,-0.1556
+m4_nogeom_noattn,eval_off16kbin_missL_10cm_02,L,empty,touch of the other,0,
+m4_nogeom_noattn,eval_off16kbin_missL_10cm_02,L,empty,image of the other,1,-0.4139
+m4_nogeom_noattn,eval_off16kbin_missL_10cm_03,L,empty,recorded,1,0.8587
+m4_nogeom_noattn,eval_off16kbin_missL_10cm_03,L,empty,touch of the other,0,
+m4_nogeom_noattn,eval_off16kbin_missL_10cm_03,L,empty,image of the other,1,1.62
+m4_nogeom_noattn,eval_off16kbin_missL_5cm_01,L,empty,recorded,1,-0.2258
+m4_nogeom_noattn,eval_off16kbin_missL_5cm_01,L,empty,touch of the other,0,
+m4_nogeom_noattn,eval_off16kbin_missL_5cm_01,L,empty,image of the other,1,-0.2722
+m4_nogeom_noattn,eval_off16kbin_missL_5cm_02,L,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kbin_missL_5cm_02,L,grasp,touch of the other,0,
+m4_nogeom_noattn,eval_off16kbin_missL_5cm_02,L,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kbin_missL_5cm_03,L,empty,recorded,1,-0.226
+m4_nogeom_noattn,eval_off16kbin_missL_5cm_03,L,empty,touch of the other,0,
+m4_nogeom_noattn,eval_off16kbin_missL_5cm_03,L,empty,image of the other,1,0.239
+m4_nogeom_noattn,eval_off16kbin_missL_7.5cm_01,L,empty,recorded,1,-0.3198
+m4_nogeom_noattn,eval_off16kbin_missL_7.5cm_01,L,empty,touch of the other,0,
+m4_nogeom_noattn,eval_off16kbin_missL_7.5cm_01,L,empty,image of the other,1,-0.1808
+m4_nogeom_noattn,eval_off16kbin_missL_7.5cm_02,L,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kbin_missL_7.5cm_02,L,grasp,touch of the other,1,0.2959
+m4_nogeom_noattn,eval_off16kbin_missL_7.5cm_02,L,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kbin_missL_7.5cm_03,L,empty,recorded,1,0.01975
+m4_nogeom_noattn,eval_off16kbin_missL_7.5cm_03,L,empty,touch of the other,0,
+m4_nogeom_noattn,eval_off16kbin_missL_7.5cm_03,L,empty,image of the other,1,0.07954
+m4_nogeom_noattn,eval_off16kbin_missR_10cm_01,L,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kbin_missR_10cm_01,L,grasp,touch of the other,0,
+m4_nogeom_noattn,eval_off16kbin_missR_10cm_01,L,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kbin_missR_10cm_02,L,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kbin_missR_10cm_02,L,grasp,touch of the other,1,0.4468
+m4_nogeom_noattn,eval_off16kbin_missR_10cm_02,L,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kbin_missR_10cm_03,L,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kbin_missR_10cm_03,L,grasp,touch of the other,1,-0.2689
+m4_nogeom_noattn,eval_off16kbin_missR_10cm_03,L,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kbin_missR_5cm_01,L,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kbin_missR_5cm_01,L,grasp,touch of the other,1,0.7649
+m4_nogeom_noattn,eval_off16kbin_missR_5cm_01,L,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kbin_missR_5cm_02,L,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kbin_missR_5cm_02,L,grasp,touch of the other,1,0.8412
+m4_nogeom_noattn,eval_off16kbin_missR_5cm_02,L,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kbin_missR_5cm_03,L,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kbin_missR_5cm_03,L,grasp,touch of the other,0,
+m4_nogeom_noattn,eval_off16kbin_missR_5cm_03,L,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kbin_missR_5cm_04,L,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kbin_missR_5cm_04,L,grasp,touch of the other,0,
+m4_nogeom_noattn,eval_off16kbin_missR_5cm_04,L,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kbin_missR_7.5cm_01,L,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kbin_missR_7.5cm_01,L,grasp,touch of the other,1,0.2852
+m4_nogeom_noattn,eval_off16kbin_missR_7.5cm_01,L,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kbin_missR_7.5cm_02,L,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kbin_missR_7.5cm_02,L,grasp,touch of the other,1,0.2146
+m4_nogeom_noattn,eval_off16kbin_missR_7.5cm_02,L,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kbin_missR_7.5cm_03,L,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kbin_missR_7.5cm_03,L,grasp,touch of the other,1,0.966
+m4_nogeom_noattn,eval_off16kbin_missR_7.5cm_03,L,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kbin_normal_10cm_01,L,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kbin_normal_10cm_01,L,grasp,touch of the other,1,-0.6792
+m4_nogeom_noattn,eval_off16kbin_normal_10cm_01,L,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kbin_normal_10cm_02,L,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kbin_normal_10cm_02,L,grasp,touch of the other,1,-0.1581
+m4_nogeom_noattn,eval_off16kbin_normal_10cm_02,L,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kbin_normal_10cm_03,L,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kbin_normal_10cm_03,L,grasp,touch of the other,1,1.418
+m4_nogeom_noattn,eval_off16kbin_normal_10cm_03,L,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kbin_normal_12.5cm_01,L,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kbin_normal_12.5cm_01,L,grasp,touch of the other,0,
+m4_nogeom_noattn,eval_off16kbin_normal_12.5cm_01,L,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kbin_normal_12.5cm_02,L,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kbin_normal_12.5cm_02,L,grasp,touch of the other,0,
+m4_nogeom_noattn,eval_off16kbin_normal_12.5cm_02,L,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kbin_normal_12.5cm_03,L,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kbin_normal_12.5cm_03,L,grasp,touch of the other,1,-1.103
+m4_nogeom_noattn,eval_off16kbin_normal_12.5cm_03,L,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kbin_normal_15cm_01,L,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kbin_normal_15cm_01,L,grasp,touch of the other,1,1.803
+m4_nogeom_noattn,eval_off16kbin_normal_15cm_01,L,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kbin_normal_15cm_02,L,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kbin_normal_15cm_02,L,grasp,touch of the other,1,-0.01155
+m4_nogeom_noattn,eval_off16kbin_normal_15cm_02,L,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kbin_normal_15cm_03,L,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kbin_normal_15cm_03,L,grasp,touch of the other,1,2.223
+m4_nogeom_noattn,eval_off16kbin_normal_15cm_03,L,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kbin_normal_15cm_04,L,empty,recorded,0,
+m4_nogeom_noattn,eval_off16kbin_normal_15cm_04,L,empty,touch of the other,0,
+m4_nogeom_noattn,eval_off16kbin_normal_15cm_04,L,empty,image of the other,0,
+m4_nogeom_noattn,eval_off16kbin_normal_15cm_05,L,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kbin_normal_15cm_05,L,grasp,touch of the other,0,
+m4_nogeom_noattn,eval_off16kbin_normal_15cm_05,L,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kbin_normal_5cm_01,L,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kbin_normal_5cm_01,L,grasp,touch of the other,0,
+m4_nogeom_noattn,eval_off16kbin_normal_5cm_01,L,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kbin_normal_5cm_02,L,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kbin_normal_5cm_02,L,grasp,touch of the other,1,-0.8575
+m4_nogeom_noattn,eval_off16kbin_normal_5cm_02,L,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kbin_normal_5cm_03,L,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kbin_normal_5cm_03,L,grasp,touch of the other,1,0.389
+m4_nogeom_noattn,eval_off16kbin_normal_5cm_03,L,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kbin_normal_7.5cm_01,L,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kbin_normal_7.5cm_01,L,grasp,touch of the other,1,1.517
+m4_nogeom_noattn,eval_off16kbin_normal_7.5cm_01,L,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kbin_normal_7.5cm_02,L,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kbin_normal_7.5cm_02,L,grasp,touch of the other,1,1.558
+m4_nogeom_noattn,eval_off16kbin_normal_7.5cm_02,L,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kbin_normal_7.5cm_03,L,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kbin_normal_7.5cm_03,L,grasp,touch of the other,1,0.8827
+m4_nogeom_noattn,eval_off16kbin_normal_7.5cm_03,L,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kr1bin_missL_10cm_01,L,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kr1bin_missL_10cm_01,L,grasp,touch of the other,1,-1.091
+m4_nogeom_noattn,eval_off16kr1bin_missL_10cm_01,L,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kr1bin_missL_10cm_02,L,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kr1bin_missL_10cm_02,L,grasp,touch of the other,1,-0.2714
+m4_nogeom_noattn,eval_off16kr1bin_missL_10cm_02,L,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kr1bin_missL_10cm_03,L,empty,recorded,1,-0.622
+m4_nogeom_noattn,eval_off16kr1bin_missL_10cm_03,L,empty,touch of the other,0,
+m4_nogeom_noattn,eval_off16kr1bin_missL_10cm_03,L,empty,image of the other,1,-0.1752
+m4_nogeom_noattn,eval_off16kr2bin_missL_10cm_01,L,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kr2bin_missL_10cm_01,L,grasp,touch of the other,1,0.2183
+m4_nogeom_noattn,eval_off16kr2bin_missL_10cm_01,L,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kr2bin_missL_10cm_02,L,empty,recorded,1,-0.7952
+m4_nogeom_noattn,eval_off16kr2bin_missL_10cm_02,L,empty,touch of the other,0,
+m4_nogeom_noattn,eval_off16kr2bin_missL_10cm_02,L,empty,image of the other,1,-0.7406
+m4_nogeom_noattn,eval_off16kr2bin_missL_10cm_03,L,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kr2bin_missL_10cm_03,L,grasp,touch of the other,1,-0.2431
+m4_nogeom_noattn,eval_off16kr2bin_missL_10cm_03,L,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kr2bin_missL_10cm_04,L,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kr2bin_missL_10cm_04,L,grasp,touch of the other,1,0.7243
+m4_nogeom_noattn,eval_off16kr2bin_missL_10cm_04,L,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kr2bin_missL_10cm_05,L,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kr2bin_missL_10cm_05,L,grasp,touch of the other,1,-0.4971
+m4_nogeom_noattn,eval_off16kr2bin_missL_10cm_05,L,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kr2bin_missL_10cm_06,L,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kr2bin_missL_10cm_06,L,grasp,touch of the other,1,-0.0373
+m4_nogeom_noattn,eval_off16kr2bin_missL_10cm_06,L,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kr2bin_missL_15cm_01,L,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kr2bin_missL_15cm_01,L,grasp,touch of the other,1,2.051
+m4_nogeom_noattn,eval_off16kr2bin_missL_15cm_01,L,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kr2bin_missL_15cm_02,L,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kr2bin_missL_15cm_02,L,grasp,touch of the other,1,1.976
+m4_nogeom_noattn,eval_off16kr2bin_missL_15cm_02,L,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kr2bin_missL_15cm_03,L,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kr2bin_missL_15cm_03,L,grasp,touch of the other,1,2.152
+m4_nogeom_noattn,eval_off16kr2bin_missL_15cm_03,L,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kbin_missL_10cm_01,R,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kbin_missL_10cm_01,R,grasp,touch of the other,1,1.452
+m4_nogeom_noattn,eval_off16kbin_missL_10cm_01,R,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kbin_missL_10cm_02,R,empty,recorded,1,1.827
+m4_nogeom_noattn,eval_off16kbin_missL_10cm_02,R,empty,touch of the other,0,
+m4_nogeom_noattn,eval_off16kbin_missL_10cm_02,R,empty,image of the other,1,1.652
+m4_nogeom_noattn,eval_off16kbin_missL_5cm_02,R,empty,recorded,1,-3.166
+m4_nogeom_noattn,eval_off16kbin_missL_5cm_02,R,empty,touch of the other,0,
+m4_nogeom_noattn,eval_off16kbin_missL_5cm_02,R,empty,image of the other,1,-2.393
+m4_nogeom_noattn,eval_off16kbin_missL_7.5cm_02,R,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kbin_missL_7.5cm_02,R,grasp,touch of the other,1,0.8487
+m4_nogeom_noattn,eval_off16kbin_missL_7.5cm_02,R,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kbin_missR_10cm_01,R,empty,recorded,1,3.072
+m4_nogeom_noattn,eval_off16kbin_missR_10cm_01,R,empty,touch of the other,0,
+m4_nogeom_noattn,eval_off16kbin_missR_10cm_01,R,empty,image of the other,1,3.041
+m4_nogeom_noattn,eval_off16kbin_missR_10cm_02,R,empty,recorded,1,0.985
+m4_nogeom_noattn,eval_off16kbin_missR_10cm_02,R,empty,touch of the other,0,
+m4_nogeom_noattn,eval_off16kbin_missR_10cm_02,R,empty,image of the other,1,1.266
+m4_nogeom_noattn,eval_off16kbin_missR_10cm_03,R,empty,recorded,0,
+m4_nogeom_noattn,eval_off16kbin_missR_10cm_03,R,empty,touch of the other,0,
+m4_nogeom_noattn,eval_off16kbin_missR_10cm_03,R,empty,image of the other,0,
+m4_nogeom_noattn,eval_off16kbin_missR_5cm_01,R,empty,recorded,0,
+m4_nogeom_noattn,eval_off16kbin_missR_5cm_01,R,empty,touch of the other,0,
+m4_nogeom_noattn,eval_off16kbin_missR_5cm_01,R,empty,image of the other,0,
+m4_nogeom_noattn,eval_off16kbin_missR_5cm_02,R,empty,recorded,1,0.7139
+m4_nogeom_noattn,eval_off16kbin_missR_5cm_02,R,empty,touch of the other,0,
+m4_nogeom_noattn,eval_off16kbin_missR_5cm_02,R,empty,image of the other,1,0.9187
+m4_nogeom_noattn,eval_off16kbin_missR_5cm_03,R,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kbin_missR_5cm_03,R,grasp,touch of the other,0,
+m4_nogeom_noattn,eval_off16kbin_missR_5cm_03,R,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kbin_missR_5cm_04,R,empty,recorded,0,
+m4_nogeom_noattn,eval_off16kbin_missR_5cm_04,R,empty,touch of the other,0,
+m4_nogeom_noattn,eval_off16kbin_missR_5cm_04,R,empty,image of the other,0,
+m4_nogeom_noattn,eval_off16kbin_missR_7.5cm_01,R,empty,recorded,1,-1.17
+m4_nogeom_noattn,eval_off16kbin_missR_7.5cm_01,R,empty,touch of the other,0,
+m4_nogeom_noattn,eval_off16kbin_missR_7.5cm_01,R,empty,image of the other,1,-0.7133
+m4_nogeom_noattn,eval_off16kbin_missR_7.5cm_02,R,empty,recorded,1,-0.1763
+m4_nogeom_noattn,eval_off16kbin_missR_7.5cm_02,R,empty,touch of the other,0,
+m4_nogeom_noattn,eval_off16kbin_missR_7.5cm_02,R,empty,image of the other,1,0.1484
+m4_nogeom_noattn,eval_off16kbin_missR_7.5cm_03,R,empty,recorded,1,2.932
+m4_nogeom_noattn,eval_off16kbin_missR_7.5cm_03,R,empty,touch of the other,0,
+m4_nogeom_noattn,eval_off16kbin_missR_7.5cm_03,R,empty,image of the other,1,2.78
+m4_nogeom_noattn,eval_off16kbin_normal_10cm_01,R,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kbin_normal_10cm_01,R,grasp,touch of the other,1,1.667
+m4_nogeom_noattn,eval_off16kbin_normal_10cm_01,R,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kbin_normal_10cm_02,R,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kbin_normal_10cm_02,R,grasp,touch of the other,0,
+m4_nogeom_noattn,eval_off16kbin_normal_10cm_02,R,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kbin_normal_10cm_03,R,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kbin_normal_10cm_03,R,grasp,touch of the other,0,
+m4_nogeom_noattn,eval_off16kbin_normal_10cm_03,R,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kbin_normal_12.5cm_01,R,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kbin_normal_12.5cm_01,R,grasp,touch of the other,1,3.409
+m4_nogeom_noattn,eval_off16kbin_normal_12.5cm_01,R,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kbin_normal_12.5cm_02,R,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kbin_normal_12.5cm_02,R,grasp,touch of the other,0,
+m4_nogeom_noattn,eval_off16kbin_normal_12.5cm_02,R,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kbin_normal_12.5cm_03,R,empty,recorded,1,-0.5058
+m4_nogeom_noattn,eval_off16kbin_normal_12.5cm_03,R,empty,touch of the other,0,
+m4_nogeom_noattn,eval_off16kbin_normal_12.5cm_03,R,empty,image of the other,1,-0.4581
+m4_nogeom_noattn,eval_off16kbin_normal_15cm_01,R,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kbin_normal_15cm_01,R,grasp,touch of the other,1,1.19
+m4_nogeom_noattn,eval_off16kbin_normal_15cm_01,R,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kbin_normal_15cm_02,R,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kbin_normal_15cm_02,R,grasp,touch of the other,1,0.9621
+m4_nogeom_noattn,eval_off16kbin_normal_15cm_02,R,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kbin_normal_15cm_03,R,empty,recorded,1,0.3222
+m4_nogeom_noattn,eval_off16kbin_normal_15cm_03,R,empty,touch of the other,0,
+m4_nogeom_noattn,eval_off16kbin_normal_15cm_03,R,empty,image of the other,1,0.361
+m4_nogeom_noattn,eval_off16kbin_normal_15cm_05,R,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kbin_normal_15cm_05,R,grasp,touch of the other,1,0.3258
+m4_nogeom_noattn,eval_off16kbin_normal_15cm_05,R,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kbin_normal_5cm_01,R,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kbin_normal_5cm_01,R,grasp,touch of the other,1,5.344
+m4_nogeom_noattn,eval_off16kbin_normal_5cm_01,R,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kbin_normal_5cm_02,R,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kbin_normal_5cm_02,R,grasp,touch of the other,0,
+m4_nogeom_noattn,eval_off16kbin_normal_5cm_02,R,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kbin_normal_5cm_03,R,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kbin_normal_5cm_03,R,grasp,touch of the other,1,-0.1947
+m4_nogeom_noattn,eval_off16kbin_normal_5cm_03,R,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kbin_normal_7.5cm_01,R,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kbin_normal_7.5cm_01,R,grasp,touch of the other,0,
+m4_nogeom_noattn,eval_off16kbin_normal_7.5cm_01,R,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kbin_normal_7.5cm_02,R,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kbin_normal_7.5cm_02,R,grasp,touch of the other,0,
+m4_nogeom_noattn,eval_off16kbin_normal_7.5cm_02,R,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kbin_normal_7.5cm_03,R,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kbin_normal_7.5cm_03,R,grasp,touch of the other,0,
+m4_nogeom_noattn,eval_off16kbin_normal_7.5cm_03,R,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kr1bin_missL_10cm_01,R,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kr1bin_missL_10cm_01,R,grasp,touch of the other,1,-0.5897
+m4_nogeom_noattn,eval_off16kr1bin_missL_10cm_01,R,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kr1bin_missL_10cm_02,R,empty,recorded,0,
+m4_nogeom_noattn,eval_off16kr1bin_missL_10cm_02,R,empty,touch of the other,0,
+m4_nogeom_noattn,eval_off16kr1bin_missL_10cm_02,R,empty,image of the other,0,
+m4_nogeom_noattn,eval_off16kr2bin_missL_10cm_01,R,empty,recorded,0,
+m4_nogeom_noattn,eval_off16kr2bin_missL_10cm_01,R,empty,touch of the other,0,
+m4_nogeom_noattn,eval_off16kr2bin_missL_10cm_01,R,empty,image of the other,0,
+m4_nogeom_noattn,eval_off16kr2bin_missL_10cm_03,R,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kr2bin_missL_10cm_03,R,grasp,touch of the other,0,
+m4_nogeom_noattn,eval_off16kr2bin_missL_10cm_03,R,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kr2bin_missL_10cm_04,R,empty,recorded,0,
+m4_nogeom_noattn,eval_off16kr2bin_missL_10cm_04,R,empty,touch of the other,0,
+m4_nogeom_noattn,eval_off16kr2bin_missL_10cm_04,R,empty,image of the other,1,-0.5044
+m4_nogeom_noattn,eval_off16kr2bin_missL_10cm_05,R,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kr2bin_missL_10cm_05,R,grasp,touch of the other,1,1.477
+m4_nogeom_noattn,eval_off16kr2bin_missL_10cm_05,R,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kr2bin_missL_10cm_06,R,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kr2bin_missL_10cm_06,R,grasp,touch of the other,0,
+m4_nogeom_noattn,eval_off16kr2bin_missL_10cm_06,R,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kr2bin_missL_15cm_01,R,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kr2bin_missL_15cm_01,R,grasp,touch of the other,0,
+m4_nogeom_noattn,eval_off16kr2bin_missL_15cm_01,R,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kr2bin_missL_15cm_02,R,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kr2bin_missL_15cm_02,R,grasp,touch of the other,0,
+m4_nogeom_noattn,eval_off16kr2bin_missL_15cm_02,R,grasp,image of the other,0,
+m4_nogeom_noattn,eval_off16kr2bin_missL_15cm_03,R,grasp,recorded,0,
+m4_nogeom_noattn,eval_off16kr2bin_missL_15cm_03,R,grasp,touch of the other,0,
+m4_nogeom_noattn,eval_off16kr2bin_missL_15cm_03,R,grasp,image of the other,0,

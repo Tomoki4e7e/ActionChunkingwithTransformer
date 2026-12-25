@@ -1,0 +1,5 @@
+policy,rule,split,ep,trig,wrong_open_L,held_L,open_while_held_L,close_lag_L,wrong_open_R,held_R,open_while_held_R,close_lag_R,arm_err_two,n_two
+m13_M14,raw,demo_test,2026-12-03-09-00-38_sock_5cm,,0,318,2,0,0,152,8,2,2.239,152
+m13_M14,ref,demo_test,2026-12-03-09-00-38_sock_5cm,,0,318,2,0,0,152,3,0,4.05,152
+m13_M14,raw,demo_test,2026-12-03-09-03-58_sock_5cm,,0,224,2,0,0,161,1,0,3.682,161
+m13_M14,ref,demo_test,2026-12-03-09-03-58_sock_5cm,,0,224,3,7,0,161,1,0,6.287,161

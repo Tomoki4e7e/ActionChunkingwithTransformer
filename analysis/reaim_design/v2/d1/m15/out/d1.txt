@@ -1,0 +1,2 @@
+m15 first misses: n 42 hit 12 chance 11.4; hit - chance per miss +0.01 [-0.11, +0.14]
+m15 later: n 20 hit 9 chance 6.1; hit - chance per miss +0.15 [-0.29, +0.64]
