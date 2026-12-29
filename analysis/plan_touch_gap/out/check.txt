@@ -1,0 +1,3 @@
+m4r2bin_m4r2_trial_5cm_01 tactile rebuild error (action SD): median 0.0000 max 0.0006
+m4r2bin_m4r2_trial_15cm_05 tactile rebuild error (action SD): median 0.0000 max 0.0005
+m4bin_normal_10cm_03 tactile rebuild error (action SD): median 0.0000 max 0.0007

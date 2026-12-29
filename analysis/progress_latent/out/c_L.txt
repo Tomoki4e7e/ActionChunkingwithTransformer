@@ -1,0 +1,37 @@
+
+== L: train demos 96, unseen 24
+  mean movement: error 12.1 mm
+  arm joints of this hand      error 11.4 mm, minus mean-movement -0.7 [-1.4,-0.0]
+  joints+torque                error 11.6 mm, minus mean-movement -0.6 [-1.1,-0.0]
+  joints+torque+touch          error 11.7 mm, minus mean-movement -0.4 [-0.9,-0.0]
+  progress latent              error 12.1 mm, minus mean-movement -0.0 [-0.0,+0.0]
+  image                        error 11.7 mm, minus mean-movement -0.4 [-1.5,+0.6]
+  image+joints+torque+touch    error 11.8 mm, minus mean-movement -0.3 [-1.3,+0.7]
+  arm joints+torque, no width  error 11.6 mm, minus mean-movement -0.6 [-1.1,-0.0]
+  arm joints of this hand+latent error 11.7 mm, minus mean-movement -0.4 [-0.9,+0.0]
+  image+arm joints of this hand error 11.7 mm, minus mean-movement -0.5 [-1.5,+0.5]
+  net: movement latent, no width error 13.6 mm, minus mean-movement +1.4 [-0.6,+3.5]
+  minus arm joints of this hand: {'joints+torque': '+0.1 [-0.2,+0.4]', 'joints+torque+touch': '+0.3 [-0.3,+0.9]', 'progress latent': '+0.7 [+0.0,+1.4]', 'image': '+0.3 [-0.7,+1.3]', 'image+joints+torque+touch': '+0.4 [-0.6,+1.4]', 'arm joints+torque, no width': '+0.1 [-0.2,+0.4]', 'arm joints of this hand+latent': '+0.3 [-0.1,+0.6]', 'image+arm joints of this hand': '+0.2 [-0.7,+1.2]', 'net: movement latent, no width': '+2.1 [+0.4,+4.2]'}
+  human pairs 5, input at close-3: needed movement 41.4 mm (mean xyz [-26.2 -28.3   1.8]), error of own mean movement 23.1
+    arm joints of this hand      error minus no-move -5.3 [-9.2,-1.1], minus own mean +13.1 [+4.6,+18.9], cos +0.54, r(x,y,z) [0.38, 0.07, 0.23]
+    joints+torque                error minus no-move -6.0 [-10.7,-2.0], minus own mean +12.4 [+3.8,+19.0], cos +0.56, r(x,y,z) [-0.61, 0.26, 0.8]
+    joints+torque+touch          error minus no-move -7.3 [-13.5,-2.3], minus own mean +11.0 [+1.9,+18.7], cos +0.60, r(x,y,z) [-0.06, 0.39, 0.96]
+    progress latent              error minus no-move -5.4 [-8.7,-1.9], minus own mean +13.0 [+4.7,+18.3], cos +0.58, r(x,y,z) [-0.85, -0.47, 0.49]
+    image                        error minus no-move -5.7 [-8.3,-3.8], minus own mean +12.6 [+1.6,+19.8], cos +0.64, r(x,y,z) [0.1, 0.19, 0.74]
+    image+joints+torque+touch    error minus no-move -6.8 [-11.0,-4.2], minus own mean +11.5 [+0.8,+19.5], cos +0.66, r(x,y,z) [0.08, 0.4, 0.82]
+    arm joints+torque, no width  error minus no-move -5.7 [-9.9,-1.9], minus own mean +12.7 [+4.0,+19.1], cos +0.56, r(x,y,z) [-0.72, 0.17, 0.84]
+    arm joints of this hand+latent error minus no-move -4.5 [-7.0,-1.6], minus own mean +13.9 [+5.1,+19.2], cos +0.54, r(x,y,z) [-0.92, -0.37, -0.19]
+    image+arm joints of this hand error minus no-move -5.7 [-8.3,-3.7], minus own mean +12.6 [+1.6,+19.7], cos +0.64, r(x,y,z) [0.1, 0.2, 0.74]
+    net: movement latent, no width error minus no-move -1.4 [-5.6,+1.9], minus own mean +16.9 [+5.3,+24.8], cos +0.36, r(x,y,z) [-0.92, -0.44, 0.4]
+  human pairs 5, input at close+5: needed movement 39.2 mm (mean xyz [-24.6 -23.6   8.6]), error of own mean movement 28.7
+    arm joints of this hand      error minus no-move -2.7 [-7.2,+1.8], minus own mean +7.8 [-5.1,+17.2], cos +0.42, r(x,y,z) [0.16, -0.02, -0.49]
+    joints+torque                error minus no-move -1.8 [-6.8,+2.9], minus own mean +8.8 [-4.7,+18.6], cos +0.32, r(x,y,z) [0.55, 0.19, -0.06]
+    joints+torque+touch          error minus no-move -0.2 [-7.0,+4.6], minus own mean +10.3 [-2.1,+20.9], cos +0.14, r(x,y,z) [0.33, 0.34, 0.19]
+    progress latent              error minus no-move -3.3 [-6.7,+0.1], minus own mean +7.2 [-5.8,+16.7], cos +0.45, r(x,y,z) [-0.37, 0.54, 0.36]
+    image                        error minus no-move -3.4 [-7.5,+0.9], minus own mean +7.1 [-6.3,+16.8], cos +0.51, r(x,y,z) [-0.48, -0.47, -0.06]
+    image+joints+torque+touch    error minus no-move -2.8 [-8.2,+2.9], minus own mean +7.7 [-4.7,+18.2], cos +0.42, r(x,y,z) [-0.43, -0.05, -0.04]
+    arm joints+torque, no width  error minus no-move -3.1 [-7.4,+0.8], minus own mean +7.4 [-6.0,+17.6], cos +0.43, r(x,y,z) [0.64, 0.2, -0.03]
+    arm joints of this hand+latent error minus no-move -1.4 [-3.9,+0.9], minus own mean +9.1 [-4.4,+18.4], cos +0.31, r(x,y,z) [0.02, -0.26, -0.39]
+    image+arm joints of this hand error minus no-move -3.4 [-7.3,+0.9], minus own mean +7.1 [-6.4,+16.7], cos +0.51, r(x,y,z) [-0.48, -0.43, -0.08]
+    net: movement latent, no width error minus no-move +0.7 [-3.1,+5.7], minus own mean +11.2 [-4.7,+22.3], cos +0.36, r(x,y,z) [-0.26, -0.78, -0.35]
+  robot: 0 pairs, skipped

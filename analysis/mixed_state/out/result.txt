@@ -1,0 +1,69 @@
+
+R trial: misses 21, firm 29   [miss v firm | same, labels without touch | miss v 10 steps before every close]
+  M+    0.94 [0.87,0.99] | no-touch labels 0.98 | before close 0.90 [0.86,0.93]
+  J+    0.94 [0.87,0.99] | no-touch labels 0.98 | before close 0.98 [0.96,0.99]
+  T+    0.94 [0.86,0.99] | no-touch labels 0.98 | before close 0.72 [0.65,0.79]
+  Mrec  0.25 [0.12,0.39] | no-touch labels 0.23 | before close 0.47 [0.38,0.58]
+  Trec  0.03 [0.00,0.08] | no-touch labels 0.02 | before close 0.22 [0.16,0.30]
+  E+    0.97 [0.91,1.00] | no-touch labels 1.00 | before close 0.95 [0.91,0.98]   (previous)
+  G+    0.97 [0.90,1.00] | no-touch labels 1.00 | before close 0.76 [0.63,0.84]   (previous)
+
+R other: misses 9, firm 19   [miss v firm | same, labels without touch | miss v 10 steps before every close]
+  M+    0.96 [0.88,1.00] | no-touch labels nan | before close 0.82 [0.74,0.91]
+  J+    0.95 [0.87,1.00] | no-touch labels nan | before close 0.94 [0.85,0.99]
+  T+    0.91 [0.77,1.00] | no-touch labels nan | before close 0.61 [0.51,0.71]
+  Mrec  0.36 [0.16,0.58] | no-touch labels nan | before close 0.61 [0.49,0.71]
+  Trec  0.15 [0.00,0.36] | no-touch labels nan | before close 0.44 [0.28,0.57]
+  E+    0.97 [0.90,1.00] | no-touch labels nan | before close 0.87 [0.78,0.95]   (previous)
+  G+    1.00 [1.00,1.00] | no-touch labels nan | before close 0.76 [0.58,0.90]   (previous)
+
+R old: misses 19, firm 78   [miss v firm | same, labels without touch | miss v 10 steps before every close]
+  M+    1.00 [0.98,1.00] | no-touch labels 0.99 | before close 0.98 [0.95,1.00]
+  J+    0.99 [0.97,1.00] | no-touch labels 0.99 | before close 0.99 [0.97,1.00]
+  T+    1.00 [1.00,1.00] | no-touch labels 0.99 | before close 0.94 [0.91,0.97]
+  Mrec  0.20 [0.11,0.28] | no-touch labels 0.21 | before close 0.62 [0.54,0.70]
+  Trec  0.01 [0.00,0.04] | no-touch labels 0.02 | before close 0.31 [0.23,0.41]
+
+L trial: misses 4, firm 46   [miss v firm | same, labels without touch | miss v 10 steps before every close]
+  M+    1.00 [1.00,1.00] | no-touch labels 1.00 | before close 1.00 [0.98,1.00]
+  J+    0.99 [0.96,1.00] | no-touch labels 1.00 | before close 1.00 [1.00,1.00]
+  T+    0.96 [0.90,1.00] | no-touch labels 0.97 | before close 0.90 [0.83,0.99]
+  Mrec  0.21 [0.05,0.37] | no-touch labels 0.17 | before close 0.78 [0.62,0.90]
+  Trec  0.00 [0.00,0.00] | no-touch labels 0.00 | before close 0.70 [0.54,0.81]
+  E+    0.98 [0.92,1.00] | no-touch labels 0.97 | before close 0.78 [0.39,1.00]   (previous)
+  G+    1.00 [1.00,1.00] | no-touch labels 1.00 | before close 0.50 [0.14,0.94]   (previous)
+
+L other: misses 0, firm 29   [miss v firm | same, labels without touch | miss v 10 steps before every close]
+
+L old: misses 11, firm 87   [miss v firm | same, labels without touch | miss v 10 steps before every close]
+  M+    0.98 [0.96,1.00] | no-touch labels 0.92 | before close 1.00 [1.00,1.00]
+  J+    0.98 [0.95,1.00] | no-touch labels 0.92 | before close 1.00 [1.00,1.00]
+  T+    0.98 [0.95,1.00] | no-touch labels 0.91 | before close 0.87 [0.83,0.91]
+  Mrec  0.31 [0.18,0.43] | no-touch labels 0.35 | before close 0.83 [0.77,0.88]
+  Trec  0.01 [0.00,0.03] | no-touch labels 0.08 | before close 0.95 [0.91,0.98]
+
+ungated, every step of the runs of ④: closed steps after any miss (k>=3) v all other steps (AUC), v steps with the hand open / firm
+  R M+    all 0.82 open 0.82 firm 0.83 | demo 99 % 0.64: above in misses 30%, other steps 1%
+  R J+    all 0.88 open 0.90 firm 0.84 | demo 99 % 1.01: above in misses 18%, other steps 0%
+  R T+    all 0.78 open 0.75 firm 0.83 | demo 99 % 0.56: above in misses 30%, other steps 2%
+  R Mrec  all 0.73 open 0.87 firm 0.45 | demo 99 % 1.11: above in misses 0%, other steps 3%
+  R Trec  all 0.65 open 0.89 firm 0.17 | demo 99 % 1.86: above in misses 0%, other steps 3%
+  R E+    all 0.84 open 0.79 firm 0.93 | demo 99 % 1.06: above in misses 4%, other steps 3%
+  R G+    all 0.79 open 0.73 firm 0.92 | demo 99 % 1.81: above in misses 2%, other steps 1%
+  L M+    all 0.89 open 0.89 firm 0.89 | demo 99 % 0.59: above in misses 22%, other steps 0%
+  L J+    all 0.91 open 0.93 firm 0.90 | demo 99 % 1.18: above in misses 9%, other steps 1%
+  L T+    all 0.77 open 0.71 firm 0.80 | demo 99 % 0.42: above in misses 17%, other steps 4%
+  L Mrec  all 0.45 open 0.84 firm 0.25 | demo 99 % 0.73: above in misses 2%, other steps 2%
+  L Trec  all 0.35 open 0.89 firm 0.08 | demo 99 % 1.17: above in misses 2%, other steps 2%
+  L E+    all 0.91 open 0.87 firm 0.93 | demo 99 % 0.98: above in misses 1%, other steps 0%
+  L G+    all 0.95 open 0.88 firm 0.98 | demo 99 % 1.70: above in misses 5%, other steps 0%
+
+median by k (12-24)
+  R M+ miss -10:-0.35 -8:-0.31 -6:-0.49 -4:-0.28 -2:-0.19 0:0.06 2:-0.18 4:0.17 6:0.48 8:0.53 10:0.59 12:0.40 14:0.62
+  R M+ firm -10:-0.22 -8:-0.29 -6:-0.38 -4:-0.40 -2:-0.39 0:-0.19 2:-0.18 4:-0.51 6:-0.68 8:-0.68 10:-0.40 12:-0.18 14:-0.08
+  R J+ miss -10:-0.27 -8:-0.50 -6:-0.63 -4:-0.53 -2:-0.24 0:0.18 2:0.33 4:0.47 6:0.70 8:0.64 10:0.66 12:0.60 14:0.78
+  R J+ firm -10:-0.38 -8:-0.56 -6:-1.05 -4:-1.17 -2:-0.85 0:-0.22 2:0.25 4:-0.39 6:-0.77 8:-0.82 10:-0.66 12:-0.26 14:-0.12
+  L M+ miss -10:-0.01 -8:0.02 -6:0.03 -4:-0.02 -2:-0.01 0:0.09 2:0.25 4:0.40 6:0.49 8:0.51 10:0.59 12:0.61 14:0.59
+  L M+ firm -10:-0.06 -8:-0.10 -6:-0.10 -4:-0.08 -2:-0.06 0:0.02 2:0.11 4:-0.29 6:-0.56 8:-0.49 10:-0.29 12:-0.05 14:0.05
+  L J+ miss -10:-0.05 -8:-0.04 -6:-0.03 -4:-0.04 -2:-0.03 0:0.19 2:0.62 4:0.61 6:0.59 8:0.56 10:0.63 12:0.65 14:0.70
+  L J+ firm -10:-0.13 -8:-0.17 -6:-0.14 -4:-0.14 -2:-0.10 0:0.22 2:0.50 4:-0.15 6:-0.65 8:-0.63 10:-0.42 12:-0.18 14:-0.05

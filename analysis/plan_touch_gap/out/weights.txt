@@ -1,0 +1,15 @@
+index check: newest plan step 0 against pose t 0.410, t+1 0.412 (SD)
+pose error on unseen demos, L1 in SD (steps >= 50), both hands: now 0.4798, newest first 0.4148, D 0.4392, E 0.4614, E+ 0.4530, G+ 0.4472, E+ x G+ 0.4603, learned 0.4042
+mean age of the plans used, demos / real misses k 3-9: now 27/26, newest first 1/1, D 22/19, E 22/13, E+ 23/9, G+ 23/10, E+ x G+ 25/14, learned 9/17
+
+(a1) misses of 12-24 opened k 3..20 (recorded hand opened at median 13: later ones are cut) | (a2) misses of 12-15..20, hand stayed closed | (b) first closes <= 3 steps late, own runs / demos, median delay | (c) firm wrongly opened own / old | (d) demos | (e) arm step p99 deg
+now           (a1) 0/25 (a2) 4/30 | (b) 100% of 157, demos 100% of 64, median 0/0, late>10 0 | (c) 5/149 old 0/165 | (d) 6/86 | (e) 0.99
+newest first  (a1) 21/25 (a2) 27/30 | (b) 1% of 157, demos 53% of 64, median 6/3, late>10 16 | (c) 9/149 old 0/165 | (d) 3/86 | (e) 2.72
+rule          (a1) 20/25 (a2) 27/30 | (b) 100% of 157, demos 100% of 64, median 0/0, late>10 0 | (c) 9/149 old 0/165 | (d) 3/86 | (e) 0.99 (arm as now)
+D             (a1) 0/25 (a2) 5/30 | (b) 48% of 157, demos 58% of 64, median 4/1, late>10 4 | (c) 5/149 old 0/165 | (d) 1/86 | (e) 1.44
+E             (a1) 1/25 (a2) 4/30 | (b) 59% of 157, demos 91% of 64, median 3/0, late>10 6 | (c) 6/149 old 0/165 | (d) 1/86 | (e) 1.76
+E+            (a1) 18/25 (a2) 22/30 | (b) 47% of 157, demos 53% of 64, median 5/2, late>10 5 | (c) 6/149 old 0/165 | (d) 7/86 | (e) 1.55
+G+            (a1) 19/25 (a2) 26/30 | (b) 10% of 157, demos 53% of 64, median 6/2, late>10 7 | (c) 9/149 old 0/165 | (d) 8/86 | (e) 1.56
+E+ x G+       (a1) 14/25 (a2) 20/30 | (b) 54% of 157, demos 56% of 64, median 2/2, late>10 2 | (c) 5/149 old 0/165 | (d) 7/86 | (e) 1.43
+learned       (a1) 11/25 (a2) 19/30 | (b) 10% of 157, demos 53% of 64, median 6/2, late>10 7 | (c) 8/149 old 0/165 | (d) 3/86 | (e) 3.06
+a2: hand still closed 20 steps after the close: 30/30

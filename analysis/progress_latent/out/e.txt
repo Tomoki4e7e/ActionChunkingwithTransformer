@@ -1,0 +1,14 @@
+
+other: miss 9, firm 19
+  constant (measured only)                       median before -0.95 miss -0.57 firm -1.74 | miss v firm 0.98 [0.91,1.00], miss v before close 0.63 [0.51,0.74]
+  expected from progress value, arm+width        median before -0.59 miss +0.66 firm -0.24 | miss v firm 0.95 [0.83,1.00], miss v before close 0.95 [0.89,0.99]
+  expected from progress latent, arm+width       median before -0.57 miss +0.79 firm -0.20 | miss v firm 0.95 [0.87,1.00], miss v before close 0.96 [0.93,1.00]
+  expected from progress value, arm only         median before -0.10 miss +0.36 firm -0.84 | miss v firm 0.91 [0.77,1.00], miss v before close 0.68 [0.56,0.79]
+  expected from progress latent, arm only        median before -0.21 miss +0.47 firm -0.98 | miss v firm 0.88 [0.71,0.98], miss v before close 0.71 [0.57,0.85]
+
+trial: miss 21, firm 29
+  constant (measured only)                       median before -1.16 miss -0.46 firm -1.86 | miss v firm 0.99 [0.97,1.00], miss v before close 0.76 [0.68,0.84]
+  expected from progress value, arm+width        median before -0.71 miss +0.84 firm -0.44 | miss v firm 0.96 [0.90,1.00], miss v before close 0.99 [0.97,0.99]
+  expected from progress latent, arm+width       median before -0.68 miss +0.92 firm -0.36 | miss v firm 0.95 [0.88,0.99], miss v before close 0.99 [0.98,1.00]
+  expected from progress value, arm only         median before -0.17 miss +0.55 firm -0.99 | miss v firm 0.92 [0.83,1.00], miss v before close 0.80 [0.72,0.88]
+  expected from progress latent, arm only        median before -0.19 miss +0.64 firm -0.71 | miss v firm 0.94 [0.86,1.00], miss v before close 0.83 [0.76,0.90]

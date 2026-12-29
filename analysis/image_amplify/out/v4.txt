@@ -1,0 +1,79 @@
+share of the change since the first frame explained by the joints (unseen episodes): map 0.33, raw image 0.28
+
+trial: hours of misses [0.0, 0.2, 0.3, 0.6, 0.9, 1.0, 1.2, 1.2, 1.3, 1.3, 1.5, 1.5, 1.6, 1.7, 1.7, 1.8, 1.8, 1.9, 1.9, 2.0, 2.4] | firm [0.1, 0.1, 0.2, 0.3, 0.4, 0.4, 0.5, 0.5, 0.6, 0.6, 0.7, 0.7, 0.7, 0.8, 0.8, 0.8, 0.9, 1.0, 1.1, 1.1, 2.1, 2.1, 2.1, 2.2, 2.2, 2.2, 2.3, 2.4, 2.5]
+ lag -3: pairs same position 63, also within 1 h 63
+   time only                        AUC all 0.69, same position 0.14 (p 0.912), same position within 1 h 0.14
+   first frame map                  AUC all 0.75, same position 0.27 (p 0.619), same position within 1 h 0.27
+   first frame raw                  AUC all 0.78, same position 0.29 (p 0.547), same position within 1 h 0.29
+   map now                          AUC all 0.89, same position 0.75 (p 0.006), same position within 1 h 0.75
+   change since first frame (map)   AUC all 0.87, same position 0.70 (p 0.002), same position within 1 h 0.70
+   amplified (map)                  AUC all 0.96, same position 0.87 (p 0.002), same position within 1 h 0.87
+   change since first frame (raw)   AUC all 0.83, same position 0.60 (p 0.072), same position within 1 h 0.60
+   amplified (raw)                  AUC all 0.82, same position 0.67 (p 0.034), same position within 1 h 0.67
+   size of amplified (no labels): all 0.57, same position 0.51
+ lag +5: pairs same position 63, also within 1 h 63
+   time only                        AUC all 0.69, same position 0.14 (p 0.894), same position within 1 h 0.14
+   first frame map                  AUC all 0.75, same position 0.27 (p 0.621), same position within 1 h 0.27
+   first frame raw                  AUC all 0.78, same position 0.29 (p 0.567), same position within 1 h 0.29
+   map now                          AUC all 0.89, same position 0.73 (p 0.020), same position within 1 h 0.73
+   change since first frame (map)   AUC all 0.89, same position 0.83 (p 0.002), same position within 1 h 0.83
+   amplified (map)                  AUC all 0.90, same position 0.75 (p 0.012), same position within 1 h 0.75
+   change since first frame (raw)   AUC all 0.83, same position 0.70 (p 0.024), same position within 1 h 0.70
+   amplified (raw)                  AUC all 0.85, same position 0.76 (p 0.010), same position within 1 h 0.76
+   size of amplified (no labels): all 0.40, same position 0.40
+ lag +10: pairs same position 63, also within 1 h 63
+   time only                        AUC all 0.69, same position 0.14 (p 0.908), same position within 1 h 0.14
+   first frame map                  AUC all 0.75, same position 0.27 (p 0.601), same position within 1 h 0.27
+   first frame raw                  AUC all 0.78, same position 0.29 (p 0.503), same position within 1 h 0.29
+   map now                          AUC all 0.86, same position 0.71 (p 0.010), same position within 1 h 0.71
+   change since first frame (map)   AUC all 0.84, same position 0.63 (p 0.040), same position within 1 h 0.63
+   amplified (map)                  AUC all 0.90, same position 0.78 (p 0.008), same position within 1 h 0.78
+   change since first frame (raw)   AUC all 0.81, same position 0.67 (p 0.018), same position within 1 h 0.67
+   amplified (raw)                  AUC all 0.75, same position 0.63 (p 0.058), same position within 1 h 0.63
+   size of amplified (no labels): all 0.51, same position 0.44
+
+other: hours of misses [0.0, 0.1, 0.6, 0.7, 0.8, 0.9, 33.3, 33.3, 33.5] | firm [0.0, 0.1, 0.2, 0.2, 0.3, 0.4, 0.8, 0.9, 0.9, 1.0, 33.1, 33.2, 33.2, 33.2, 33.4, 33.4, 33.5, 33.6, 33.6]
+ lag -3: pairs same position 33, also within 1 h 33
+   time only                        AUC all 0.32, same position 0.00 (p 1.000), same position within 1 h 0.00
+   first frame map                  AUC all 0.53, same position 0.30 (p 0.244), same position within 1 h 0.30
+   first frame raw                  AUC all 0.49, same position 0.27 (p 0.433), same position within 1 h 0.27
+   map now                          AUC all 0.54, same position 0.39 (p 0.216), same position within 1 h 0.39
+   change since first frame (map)   AUC all 0.49, same position 0.33 (p 0.339), same position within 1 h 0.33
+   amplified (map)                  AUC all 0.74, same position 0.76 (p 0.008), same position within 1 h 0.76
+   change since first frame (raw)   AUC all 0.59, same position 0.45 (p 0.212), same position within 1 h 0.45
+   amplified (raw)                  AUC all 0.61, same position 0.39 (p 0.441), same position within 1 h 0.39
+   size of amplified (no labels): all 0.62, same position 0.48
+ lag +5: pairs same position 33, also within 1 h 33
+   time only                        AUC all 0.32, same position 0.00 (p 1.000), same position within 1 h 0.00
+   first frame map                  AUC all 0.53, same position 0.30 (p 0.234), same position within 1 h 0.30
+   first frame raw                  AUC all 0.49, same position 0.27 (p 0.439), same position within 1 h 0.27
+   map now                          AUC all 0.39, same position 0.24 (p 0.559), same position within 1 h 0.24
+   change since first frame (map)   AUC all 0.45, same position 0.30 (p 0.381), same position within 1 h 0.30
+   amplified (map)                  AUC all 0.61, same position 0.58 (p 0.104), same position within 1 h 0.58
+   change since first frame (raw)   AUC all 0.54, same position 0.61 (p 0.088), same position within 1 h 0.61
+   amplified (raw)                  AUC all 0.51, same position 0.45 (p 0.335), same position within 1 h 0.45
+   size of amplified (no labels): all 0.54, same position 0.52
+ lag +10: pairs same position 33, also within 1 h 33
+   time only                        AUC all 0.32, same position 0.00 (p 1.000), same position within 1 h 0.00
+   first frame map                  AUC all 0.53, same position 0.30 (p 0.269), same position within 1 h 0.30
+   first frame raw                  AUC all 0.49, same position 0.27 (p 0.453), same position within 1 h 0.27
+   map now                          AUC all 0.51, same position 0.33 (p 0.421), same position within 1 h 0.33
+   change since first frame (map)   AUC all 0.56, same position 0.39 (p 0.291), same position within 1 h 0.39
+   amplified (map)                  AUC all 0.61, same position 0.42 (p 0.349), same position within 1 h 0.42
+   change since first frame (raw)   AUC all 0.54, same position 0.48 (p 0.228), same position within 1 h 0.48
+   amplified (raw)                  AUC all 0.50, same position 0.36 (p 0.565), same position within 1 h 0.36
+   size of amplified (no labels): all 0.58, same position 0.52
+
+movement to the next firm close
+  unseen demos joints                       13.3 mm, minus mean -2.4 [-3.6,-0.9], minus joints +0.0 [+0.0,+0.0]
+  unseen demos change since first+joints    14.0 mm, minus mean -1.7 [-3.2,-0.1], minus joints +0.7 [-1.1,+2.3]
+  unseen demos amplified map+joints         14.8 mm, minus mean -1.0 [-2.2,+0.3], minus joints +1.4 [-0.1,+3.0]
+  unseen demos amplified raw+joints         14.3 mm, minus mean -1.5 [-2.5,-0.4], minus joints +0.9 [-0.3,+2.1]
+  robot 18 at close-3 joints                       minus no-move +3.9 [+1.6,+6.4], minus joints +0.0 [+0.0,+0.0], cos +0.25
+  robot 18 at close-3 change since first+joints    minus no-move +2.9 [+1.1,+4.3], minus joints -1.1 [-2.7,+0.3], cos +0.21
+  robot 18 at close-3 amplified map+joints         minus no-move +2.0 [+0.3,+3.8], minus joints -1.9 [-3.8,-0.4], cos +0.27
+  robot 18 at close-3 amplified raw+joints         minus no-move +2.5 [+0.5,+4.4], minus joints -1.5 [-3.3,+0.1], cos +0.28
+  robot 18 at close+5 joints                       minus no-move -1.0 [-3.8,+1.7], minus joints +0.0 [+0.0,+0.0], cos +0.56
+  robot 18 at close+5 change since first+joints    minus no-move -2.3 [-4.8,+0.1], minus joints -1.3 [-2.7,-0.1], cos +0.55
+  robot 18 at close+5 amplified map+joints         minus no-move -3.5 [-5.8,-1.2], minus joints -2.5 [-4.6,-0.9], cos +0.58
+  robot 18 at close+5 amplified raw+joints         minus no-move -2.8 [-5.2,-0.4], minus joints -1.8 [-3.7,-0.4], cos +0.58

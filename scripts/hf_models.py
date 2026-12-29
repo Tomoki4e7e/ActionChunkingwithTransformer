@@ -13,7 +13,8 @@ REPO = "Prome4e7e/act-sock-models"
 RUN = r"[a-zA-Z0-9_-]+/\d{8}_\d{4}_\d{2}"
 EPOCH = r"policy_epoch_\d+_seed_\d+"
 REQUIRED = {"config.yaml", "dataset_stats.npz", "policy_best.ckpt", "policy_last.ckpt"}
-OPTIONAL = {"dataset_stats.pkl", "depth.json", "start_metrics.csv"}
+OPTIONAL = {"dataset_stats.pkl", "depth.json", "start_metrics.csv",
+            "modality_split.json", "modality_weight.json", "intent_target.json", "near_shift.json"}
 # Files a run cannot be loaded without when its config.yaml has the key (--tactile_empty_pattern, --residual_tactile).
 INPUTS = {"tactile_empty_pattern": {"tactile_empty_pattern.npz"},
           "residual_tactile": {"residual_tactile/left.pt", "residual_tactile/right.pt", "residual_tactile/metrics.json"}}
@@ -27,7 +28,7 @@ TOKEN_FILES = {"residual_tactile/nets.pt", "residual_tactile/tokens_train.npz", 
 
 
 def allowed(name):
-    return name in REQUIRED | OPTIONAL | TOKEN_FILES | set().union(*INPUTS.values()) or bool(re.fullmatch(
+    return name in REQUIRED | OPTIONAL | TOKEN_FILES | {"code/folds.json"} | set().union(*INPUTS.values()) or bool(re.fullmatch(
         rf"{EPOCH}\.ckpt|train_val_[a-zA-Z0-9_]+\.png|code/[a-zA-Z0-9_]+\.(py|sh)", name))
 
 

@@ -1,0 +1,32 @@
+unseen demos, right hand 5..15 steps after a real grasp; right touch replaced by its value 5 steps before the close
+  fused                              before 0.581, after 0.682, after without contact 0.593; drop by missing touch median 0.074
+  fused, inputs hidden in training   before 0.631, after 0.750, after without contact 0.682; drop by missing touch median 0.054
+  touch                              before 0.625, after 0.815, after without contact 0.630; drop by missing touch median 0.165
+
+other: right first closes, miss 9, firm 19; median progress before(-10..0) / after(+5..+15)
+  fused                             miss: 0.67 -> 0.67  firm: 0.66 -> 0.67
+  fused, inputs hidden in training  miss: 0.67 -> 0.74  firm: 0.67 -> 0.74
+  arm+width                         miss: 0.59 -> 0.67  firm: 0.59 -> 0.68
+  arm only                          miss: 0.64 -> 0.66  firm: 0.63 -> 0.65
+  torque                            miss: 0.69 -> 0.73  firm: 0.70 -> 0.71
+  touch                             miss: 0.63 -> 0.75  firm: 0.68 -> 0.81
+  AUC fused (low = miss)           miss v firm 0.54 [0.27,0.81], miss v before close 0.44 [0.28,0.58]
+  AUC fused hidden (low = miss)    miss v firm 0.54 [0.28,0.78], miss v before close 0.19 [0.09,0.29]
+  AUC touch (low = miss)           miss v firm 0.49 [0.17,0.81], miss v before close 0.19 [0.07,0.33]
+  AUC arm+width minus touch        miss v firm 0.47 [0.18,0.79], miss v before close 0.33 [0.16,0.52]
+  AUC arm only minus touch         miss v firm 0.51 [0.23,0.80], miss v before close 0.21 [0.08,0.37]
+  AUC torque minus touch           miss v firm 0.59 [0.30,0.83], miss v before close 0.29 [0.13,0.46]
+
+trial: right first closes, miss 21, firm 29; median progress before(-10..0) / after(+5..+15)
+  fused                             miss: 0.68 -> 0.67  firm: 0.67 -> 0.69
+  fused, inputs hidden in training  miss: 0.68 -> 0.75  firm: 0.68 -> 0.75
+  arm+width                         miss: 0.59 -> 0.68  firm: 0.61 -> 0.68
+  arm only                          miss: 0.65 -> 0.67  firm: 0.65 -> 0.66
+  torque                            miss: 0.68 -> 0.74  firm: 0.68 -> 0.70
+  touch                             miss: 0.69 -> 0.79  firm: 0.68 -> 0.78
+  AUC fused (low = miss)           miss v firm 0.71 [0.57,0.84], miss v before close 0.48 [0.38,0.60]
+  AUC fused hidden (low = miss)    miss v firm 0.51 [0.36,0.68], miss v before close 0.12 [0.06,0.19]
+  AUC touch (low = miss)           miss v firm 0.47 [0.29,0.64], miss v before close 0.18 [0.11,0.25]
+  AUC arm+width minus touch        miss v firm 0.46 [0.30,0.65], miss v before close 0.29 [0.20,0.39]
+  AUC arm only minus touch         miss v firm 0.50 [0.32,0.66], miss v before close 0.18 [0.11,0.25]
+  AUC torque minus touch           miss v firm 0.57 [0.41,0.73], miss v before close 0.32 [0.24,0.38]
