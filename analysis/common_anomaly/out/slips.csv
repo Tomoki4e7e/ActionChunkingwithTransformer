@@ -1,0 +1,102 @@
+run,T,side,onset,before,after,closed_after,both_closed_after,since_close,other_contact,width_before_mm,width_after_mm,outcome,note
+eval_m13bin_normal_10cm_01,699,R,320,1.917e+04,6223,13,12,145,1.265e+04,0,0,dressed,"12-23 original: yes L1=firm R1=firm; dressed at t330, second round of motions afterwards"
+eval_m13r2bin_normal_10cm_01,833,R,431,4568,1209,12,12,93,819,0,0,right_only,12-23 original: part L1=miss R1=miss; rounds 2 and 3: right pulls alone
+eval_m13r2bin_normal_10cm_02,377,R,299,1.597e+04,5537,25,25,127,1.347e+04,0,0,dressed,12-23 original: yes L1=firm R1=firm; 
+eval_m13r2bin_normal_10cm_04,1200,L,440,2475,652.3,30,25,75,328.3,0,0,left_only,12-23 original: part L1=miss R1=miss; round 3: left pulls alone
+eval_m13r2bin_normal_15cm_01,1200,L,746,8424,2255,16,11,83,386.4,0,0,both_held,"12-23 original: part L1=miss R1=miss; round 4: both hold and pull the edge out of view (t990), right slips at the end"
+eval_m13r2bin_normal_15cm_01,1200,R,993,5534,1656,12,12,56,5785,0,0,both_held,"12-23 original: part L1=miss R1=miss; round 4: both hold and pull the edge out of view (t990), right slips at the end"
+eval_m13r2bin_normal_5cm_02,416,L,225,8037,2360,132,132,95,1.534e+04,0,0,both_held,"12-23 original: part L1=shallow R1=firm; left slips at t~250, right pulls alone (3.4 s stall in this run)"
+eval_m4bin_normal_10cm_03,550,L,442,2.596e+04,6389,108,108,325,755.3,0,5.43,left_only,12-23 original: no L1=firm R1=miss; right stands at the edge without pulling; label from touch pattern (cos .94) and no motion of the edge
+eval_m4bin_normal_10cm_03,550,R,186,2559,736,364,364,34,2.589e+04,0,0,left_only,12-23 original: no L1=firm R1=miss; right stands at the edge without pulling; label from touch pattern (cos .94) and no motion of the edge
+eval_m4bin_normal_10cm_05,478,L,436,1.322e+04,3537,42,42,322,1297,0,4.75,left_only,12-23 original: no L1=firm R1=miss; right stays closed empty
+eval_m4bin_normal_15cm_02,801,L,421,4778,1042,380,380,216,1.873e+04,0,0,both_held,"12-23 original: part L1=shallow R1=firm; pulled up by t~420, left lost the sock, arms never release, stopped at 801"
+eval_m4bin_normal_15cm_02,801,R,688,1.875e+04,4576,113,113,446,554.6,0,9.49,both_held,"12-23 original: part L1=shallow R1=firm; pulled up by t~420, left lost the sock, arms never release, stopped at 801"
+eval_m4r2bin_normal_5cm_02,390,R,233,2.278e+04,5288,11,11,69,1.28e+04,0,0,both_held,"12-23 original: no L1=firm R1=shallow; right pulls to ~t230, slips (heel), opens at t245, then 2 empty closes in place"
+eval_off16kbin_normal_12.5cm_01,600,L,328,2.253e+04,6175,16,16,182,2.78e+04,0,-0.005,dressed,B45
+eval_off16kbin_normal_15cm_01,600,R,327,1.277e+04,3198,24,24,141,9738,0,0,dressed,B63
+eval_ss16k_normal_10cm_01,600,L,276,1546,449.2,227,26,123,724.9,4.17,13.78,left_only,A03 edge hardly moves
+eval_ss16k_normal_10cm_02,600,L,294,1.01e+04,2183,36,36,141,516.2,0,6.15,left_only,"B40 left pulls, right hand away from the sock, edge ends high"
+eval_ss16k_normal_10cm_03,600,L,536,1963,622.9,39,29,347,1301,0.99,10.46,fail,B61
+eval_ss16k_normal_10cm_04,600,L,286,1559,512.6,247,22,121,809.2,1.09,12.56,fail,B15
+eval_ss16k_normal_12.5cm_01,600,R,353,2553,405.9,40,40,33,1692,3.73,15.59,right_only,B72
+eval_ss16k_normal_12.5cm_02,600,L,265,1559,382.7,335,25,69,1171,1.97,14.46,right_only,B33
+eval_ss16k_normal_12.5cm_03,600,L,259,1645,382.6,341,29,106,2604,4.19,13.54,fail,B34
+eval_ss16k_normal_15cm_01,600,R,565,3166,511.4,35,35,34,1166,0,0,right_only,B05 edge raised slightly on the right at the end
+eval_ss16k_normal_15cm_02,600,L,370,2.408e+04,7036,10,10,197,1.088e+04,0,5.55,dressed,B73
+eval_ss16k_normal_15cm_02,600,R,372,1.165e+04,2935,9,8,150,9034,0,7.24,dressed,B73
+eval_ss16k_normal_15cm_03,600,L,464,1860,605.6,40,31,278,1724,2.26,10.26,fail,B58 almost static
+eval_ss16k_normal_15cm_03,600,R,456,3309,1016,39,39,41,1827,0.02,7.475,fail,B58 almost static
+eval_ss16k_normal_5cm_01,600,L,491,1582,490,109,28,408,1208,0.69,12.23,fail,B75
+eval_ss16k_normal_5cm_02,600,L,434,1613,412.3,166,28,286,1154,0.68,13.37,fail,A20 edge never moves
+eval_ss16k_normal_5cm_03,600,L,135,3737,483.3,337,34,59,1241,2.25,13.66,fail,B12
+eval_ss16k_normal_7.5cm_01,600,L,267,1.273e+04,4357,14,14,207,1054,0,3.2,left_only,"A02 right loses the edge, left pulls alone"
+eval_ss16k_normal_7.5cm_02,600,L,320,1581,328.1,280,27,188,1087,3.82,16.69,right_only,B04 edge rises a little on the right late
+eval_ss16k_normal_7.5cm_03,600,L,248,1.035e+04,3497,23,23,175,285.3,0,3.5,left_only,"A05 second round raises the edge a little more, right leaves early"
+eval_ss16kbin_base_policy_trial_10cm_02,600,R,244,6197,1165,44,44,88,1.988e+04,0,0,both_held,
+eval_ss16kbin_base_policy_trial_10cm_09,600,R,243,6995,2094,111,110,78,1.032e+04,0,0,both_held,
+eval_ss16kbin_base_policy_trial_10cm_10,600,R,260,4923,1411,56,56,107,1.259e+04,0,0,dressed,
+eval_ss16kbin_base_policy_trial_12.5cm_10,600,R,315,7147,2021,28,28,121,6220,0,0,dressed,
+eval_ss16kbin_base_policy_trial_5cm_01,600,L,243,8603,2016,83,82,149,1.506e+04,0,0,both_held,
+eval_ss16kbin_base_policy_trial_5cm_02,600,L,275,2.062e+04,5553,10,10,215,2.618e+04,0,-0.005,dressed,
+eval_ss16kbin_base_policy_trial_5cm_05,600,L,305,9022,3023,31,31,212,233.6,0,0,left_only,
+eval_ss16kbin_base_policy_trial_5cm_07,600,L,352,7278,2054,26,26,254,2.347e+04,0,0,dressed,
+eval_ss16kbin_base_policy_trial_5cm_08,600,L,180,2806,848.9,167,167,81,1.87e+04,0,0,right_only,
+eval_ss16kbin_base_policy_trial_5cm_09,600,L,282,4563,1480,55,53,183,1.786e+04,0,0,dressed,
+eval_ss16kbin_base_policy_trial_7.5cm_01,600,R,269,6831,1964,47,46,136,2.013e+04,0,0,dressed,
+eval_ss16kbin_base_policy_trial_7.5cm_07,600,R,219,3292,857.1,111,110,65,2.254e+04,0,0,both_held,
+eval_ss16kbin_base_policy_trial_7.5cm_08,600,R,293,8554,2667,17,16,172,2.009e+04,0,0,dressed,
+eval_ss16kbin_normal_5cm_01,565,L,478,2.926e+04,6864,87,87,390,278.5,0,9.41,left_only,B14
+eval_ss16kbin_normal_5cm_05,600,R,584,6669,1501,16,16,58,544.5,0,0,dressed,"B65 edge beyond the top, springs back to about 20 px"
+eval_ss16kbin_normal_left_10cm_right_5cm_02,444,L,329,1.558e+04,3957,115,115,245,1810,0,8.65,left_only,B25
+eval_ss16kbin_normal_left_10cm_right_5cm_03,600,L,242,8177,2552,358,358,139,1343,0,1.87,left_only,B49 slips back
+eval_ss16kbin_weight-0.05_normal_12.5cm_01,600,R,259,5857,1599,115,113,93,1.711e+04,0,0,dressed,B59
+eval_ss16kbin_weight-0.05_normal_7.5cm_01,389,L,332,1.178e+04,3385,57,57,241,349.9,0,7.785,left_only,B35 slips back
+eval_ss16kbin_weight-0.05_normal_7.5cm_02,379,L,272,1.919e+04,4810,107,107,176,199.4,0,5.54,left_only,B69
+eval_ss16kbin_weight-0.05_normal_7.5cm_03,600,R,316,2.147e+04,4862,16,16,169,1.37e+04,0,0,dressed,A30
+eval_ss16knobin_normal_10cm_01,600,L,427,2.869e+04,6220,11,11,304,1.806e+04,0,6.795,dressed,B79
+eval_ss16knobin_normal_10cm_01,600,R,427,2.547e+04,6755,11,11,257,2.079e+04,0.03,6.155,dressed,B79
+eval_ss16knobin_normal_10cm_02,600,L,331,1.131e+04,2544,19,19,184,7868,0,4.945,dressed,B81
+eval_ss16knobin_normal_10cm_02,600,R,339,7703,2144,11,11,144,7460,0,1.875,dressed,B81
+eval_ss16knobin_normal_10cm_03,600,L,485,1625,558.4,30,28,370,3309,3.21,11.11,right_only,B64
+eval_ss16knobin_normal_10cm_03,600,R,478,1.507e+04,4876,35,35,142,1615,1.36,4.395,right_only,B64
+eval_ss16knobin_normal_5cm_01,600,L,255,1554,352.4,163,31,168,1350,2.7,14.64,right_only,B24 slight raise then slip
+eval_ss16knobin_normal_5cm_02,600,L,356,2.625e+04,6738,15,15,243,2.666e+04,0,5.13,dressed,B36
+eval_ss16knobin_normal_5cm_02,600,R,358,2.674e+04,7742,14,13,181,7799,0,5.97,dressed,B36
+eval_ss16knobin_normal_5cm_03,600,L,253,1585,462.9,244,32,165,1217,1.69,13.21,fail,B60
+eval_ss16knobin_weight-0.05_normal_10cm_01,600,L,339,1.193e+04,4163,23,23,190,1.997e+04,0.47,3.415,dressed,B29
+eval_ss16knobin_weight-0.05_normal_10cm_01,600,R,341,2.392e+04,6697,21,21,151,6849,1.31,5.965,dressed,B29
+eval_ss16knobin_weight-0.05_normal_10cm_02,600,R,372,1512,218.6,228,228,198,2.405e+04,1.13,18.43,both_held,B31 static
+eval_ss16knobin_weight-0.05_normal_10cm_03,600,L,512,2.608e+04,6186,88,88,402,229.6,0.48,7.7,left_only,B56
+eval_ss16knobin_weight-0.05_normal_10cm_03,600,R,230,1559,275,370,370,81,2.688e+04,3.46,0,left_only,B56
+eval_ss16knobin_weight-0.05_normal_5cm_01,600,R,371,1613,430.9,18,18,116,3.178e+04,3.39,13.51,left_only,B80
+eval_ss16knobin_weight-0.05_normal_5cm_02,438,L,391,2.354e+04,5292,47,47,296,292.6,0,3.2,left_only,B54 sock pulled off the foot
+eval_ss16knobin_weight-0.05_normal_5cm_03,600,L,555,1711,517.6,19,18,56,1095,1.75,19.09,fail,B32
+eval_tac12k_joint_fix_normal_10cm_01,600,L,360,2.547e+04,6741,11,11,284,217.9,0,6.155,left_only,B20
+eval_tac12k_joint_fix_normal_10cm_02,600,L,520,1.033e+04,3596,20,20,380,2.23e+04,0,2.805,dressed,"B82 edge beyond the top, springs back to about 13 px"
+eval_tac12k_joint_fix_normal_10cm_02,600,R,523,2.283e+04,5774,17,17,329,2912,0,4.12,dressed,"B82 edge beyond the top, springs back to about 13 px"
+eval_tac12k_joint_fix_normal_10cm_03,600,L,305,1522,445.9,295,26,115,696.2,4.65,13.73,fail,B07
+eval_tac12k_joint_fix_normal_12.5cm_01,600,L,343,2.739e+04,7042,10,10,208,147.1,0,5.625,dressed,"B42 edge beyond the picture top, springs back slanted"
+eval_tac12k_joint_fix_normal_12.5cm_02,600,L,316,2.433e+04,8400,10,9,170,2.175e+04,0,5.795,dressed,B39
+eval_tac12k_joint_fix_normal_15cm_01,600,L,384,1614,218.9,19,19,250,9174,2.06,17.98,right_only,B41
+eval_tac12k_joint_fix_normal_15cm_01,600,R,376,2.434e+04,7330,28,27,152,1614,0,5.125,right_only,B41
+eval_tac12k_joint_fix_normal_15cm_02,600,L,327,2.074e+04,4755,24,24,184,623.6,0.33,4.23,left_only,"B10 left pulls, right leaves early, edge ends high with folds"
+eval_tac12k_joint_fix_normal_15cm_03,600,L,415,1531,520,185,185,88,1.961e+04,3.29,0,right_only,B37
+eval_tac12k_joint_fix_normal_5cm_01,600,L,467,2022,666.8,133,31,326,1252,1.18,9.455,fail,B09
+eval_tac12k_joint_fix_normal_5cm_02,600,L,294,1629,368.6,306,32,193,1081,3.32,14.31,fail,B67
+eval_tac12k_joint_fix_normal_5cm_03,600,L,439,1651,277.4,161,31,341,1501,3.11,15.79,fail,B70
+eval_tac12k_joint_fix_normal_5cm_03,600,R,546,1527,301.7,20,20,40,650.3,1.23,17.81,fail,B70
+eval_tac12k_joint_fix_normal_7.5cm_01,600,L,351,2.956e+04,1.033e+04,13,13,296,190.1,0,4.99,left_only,B48 sock pulled off the foot
+eval_tac12k_joint_fix_normal_7.5cm_01,600,R,141,1720,200.4,223,223,38,3e+04,2.47,0,left_only,B48 sock pulled off the foot
+eval_tac12k_joint_fix_normal_7.5cm_02,600,L,397,3.3e+04,1.009e+04,10,10,333,692.6,0.53,6.515,left_only,B17 sock pulled off the foot
+eval_tac12k_joint_fix_normal_7.5cm_03,600,L,365,1529,460.5,235,26,280,967.8,1.35,12.51,fail,B53 static
+eval_m4r2bin_m4r2_trial_5cm_03,1018,L,907,2.1e+04,5039,111,111,816,2.786e+04,0,3.53,dressed,gripper did not close for some reason
+eval_m4r2bin_m4r2_trial_5cm_03,1018,R,907,3.005e+04,7248,111,111,760,2.034e+04,0.19,12.37,dressed,gripper did not close for some reason
+eval_m4r2bin_m4r2_trial_10cm_09,729,R,634,1.519e+04,4428,9,9,147,1.014e+04,0,0,dressed,
+eval_m4r2bin_m4r2_trial_12.5cm_01,616,R,492,1.698e+04,4403,9,9,224,7346,0,0,dressed,left had too little cloth and regrasped; right also grasped once; then regrasp in the order left then right
+eval_m4r2bin_m4r2_trial_12.5cm_04,1200,R,1047,6683,1497,12,12,268,1.012e+04,0,0,dressed,basically the same as 03 with longer trial and error
+eval_m4r2bin_m4r2_trial_12.5cm_05,400,R,276,4304,1125,12,12,72,1.521e+04,0,0,dressed,
+eval_m4r2bin_m4r2_trial_12.5cm_10,1200,R,732,6494,1388,15,15,43,7265,0,0,left_only,right hand grabs the mannequin's skin badly
+eval_m4r2bin_m4r2_trial_15cm_01,567,R,347,1.624e+04,3818,16,16,158,9945,0,0,dressed,
+eval_m4r2bin_m4r2_trial_15cm_02,627,L,312,1.236e+04,3833,315,315,179,1.716e+04,0,0,dressed,
+eval_m4r2bin_m4r2_trial_15cm_04,433,R,344,2.345e+04,5686,9,9,176,2.175e+04,0,-0.005,dressed,
+eval_m4r2bin_m4r2_trial_15cm_07,1169,R,737,9392,2079,133,133,557,2.358e+04,0,0,both_held,

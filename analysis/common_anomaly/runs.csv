@@ -1,0 +1,233 @@
+run,outcome,confidence,source,note,binary,started
+eval_m13bin_normal_10cm_01,dressed,high,image_judged_1223,"12-23 original: yes L1=firm R1=firm; dressed at t330, second round of motions afterwards",True,2026-12-23T05:05:45
+eval_m13bin_normal_10cm_02,dressed,high,image_judged_1223,12-23 original: yes L1=firm R1=firm; ,True,2026-12-23T05:08:33
+eval_m13bin_normal_10cm_03,left_only,high,image_judged_1223,"12-23 original: part L1=firm R1=miss; left pulls alone, again in the second round",True,2026-12-23T05:58:05
+eval_m13bin_normal_10cm_04,dressed,high,image_judged_1223,12-23 original: yes L1=firm R1=firm; ,True,2026-12-23T06:00:25
+eval_m13bin_normal_15cm_01,right_only,high,image_judged_1223,12-23 original: part L1=miss R1=firm; right pulls alone,True,2026-12-23T05:15:10
+eval_m13bin_normal_15cm_02,dressed,high,image_judged_1223,12-23 original: yes L1=firm R1=firm; ,True,2026-12-23T05:53:38
+eval_m13bin_normal_15cm_03,right_only,high,image_judged_1223,12-23 original: part L1=miss R1=firm; right pulls alone; stopped at 350 before release,True,2026-12-23T05:55:50
+eval_m13bin_normal_5cm_01,dressed,high,image_judged_1223,12-23 original: yes L1=firm R1=firm; ,True,2026-12-23T05:10:36
+eval_m13bin_normal_5cm_02,dressed,low,image_judged_1223,"12-23 original: yes L1=firm R1=firm; right touch rule says empty (cos .88, norm 17000) but the image shows both sides pulled up",True,2026-12-23T05:13:01
+eval_m13bin_normal_5cm_03,dressed,high,image_judged_1223,12-23 original: yes L1=firm R1=firm; ,True,2026-12-23T06:03:10
+eval_m13bin_normal_5cm_04,dressed,high,image_judged_1223,12-23 original: yes L1=firm R1=firm; ,True,2026-12-23T06:05:13
+eval_m13r2bin_normal_10cm_01,right_only,high,image_judged_1223,12-23 original: part L1=miss R1=miss; rounds 2 and 3: right pulls alone,True,2026-12-23T06:19:50
+eval_m13r2bin_normal_10cm_02,dressed,high,image_judged_1223,12-23 original: yes L1=firm R1=firm; ,True,2026-12-23T06:22:42
+eval_m13r2bin_normal_10cm_03,left_only,high,image_judged_1223,12-23 original: part L1=firm R1=miss; left pulls alone,True,2026-12-23T06:39:56
+eval_m13r2bin_normal_10cm_04,left_only,high,image_judged_1223,12-23 original: part L1=miss R1=miss; round 3: left pulls alone,True,2026-12-23T07:07:10
+eval_m13r2bin_normal_10cm_05,fail,high,image_judged_1223,"12-23 original: no L1=miss R1=miss; 13 closes, all empty",True,2026-12-23T07:10:54
+eval_m13r2bin_normal_15cm_01,both_held,high,image_judged_1223,"12-23 original: part L1=miss R1=miss; round 4: both hold and pull the edge out of view (t990), right slips at the end",True,2026-12-23T06:56:00
+eval_m13r2bin_normal_15cm_02,dressed,high,image_judged_1223,12-23 original: yes L1=firm R1=firm; ,True,2026-12-23T06:59:12
+eval_m13r2bin_normal_15cm_03,dressed,high,image_judged_1223,12-23 original: yes L1=firm R1=firm; ,True,2026-12-23T07:01:05
+eval_m13r2bin_normal_15cm_04,fail,high,image_judged_1223,12-23 original: no L1=miss R1=miss; ,True,2026-12-23T07:03:06
+eval_m13r2bin_normal_5cm_01,dressed,high,image_judged_1223,12-23 original: yes L1=firm R1=firm; ,True,2026-12-23T07:14:27
+eval_m13r2bin_normal_5cm_02,both_held,high,image_judged_1223,"12-23 original: part L1=shallow R1=firm; left slips at t~250, right pulls alone (3.4 s stall in this run)",True,2026-12-23T07:16:23
+eval_m13r2bin_normal_5cm_03,dressed,high,image_judged_1223,12-23 original: yes L1=firm R1=firm; ,True,2026-12-23T07:18:47
+eval_m4bin_normal_10cm_01,dressed,high,image_judged_1223,12-23 original: yes L1=firm R1=firm; ,True,2026-12-23T04:26:33
+eval_m4bin_normal_10cm_02,left_only,high,image_judged_1223,"12-23 original: no L1=firm R1=miss; right stays closed empty, arms stand still",True,2026-12-23T04:39:21
+eval_m4bin_normal_10cm_03,left_only,low,image_judged_1223,12-23 original: no L1=firm R1=miss; right stands at the edge without pulling; label from touch pattern (cos .94) and no motion of the edge,True,2026-12-23T04:41:34
+eval_m4bin_normal_10cm_04,left_only,high,image_judged_1223,"12-23 original: no L1=firm R1=none; right waits open at the edge, never closes, stopped at step 274",True,2026-12-23T04:44:12
+eval_m4bin_normal_10cm_05,left_only,high,image_judged_1223,12-23 original: no L1=firm R1=miss; right stays closed empty,True,2026-12-23T04:48:07
+eval_m4bin_normal_15cm_01,dressed,high,image_judged_1223,12-23 original: yes L1=firm R1=firm; ,True,2026-12-23T04:57:25
+eval_m4bin_normal_15cm_02,both_held,low,image_judged_1223,"12-23 original: part L1=shallow R1=firm; pulled up by t~420, left lost the sock, arms never release, stopped at 801",True,2026-12-23T05:00:22
+eval_m4bin_normal_5cm_01,dressed,high,image_judged_1223,12-23 original: yes L1=firm R1=firm; ,True,2026-12-23T04:50:54
+eval_m4bin_normal_5cm_02,left_only,high,image_judged_1223,"12-23 original: no L1=shallow R1=none; left drags the sock off the foot; right closes only at t445, empty",True,2026-12-23T04:52:43
+eval_m4bin_normal_5cm_03,dressed,high,image_judged_1223,12-23 original: yes L1=firm R1=firm; ,True,2026-12-23T04:55:07
+eval_m4r2bin_normal_10cm_01,left_only,high,image_judged_1223,"12-23 original: no L1=firm R1=miss; right closes 12x empty in place, left keeps holding",True,2026-12-23T04:06:11
+eval_m4r2bin_normal_10cm_02,dressed,high,image_judged_1223,12-23 original: yes L1=firm R1=firm; ,True,2026-12-23T04:08:39
+eval_m4r2bin_normal_15cm_01,dressed,high,image_judged_1223,12-23 original: yes L1=firm R1=firm; ,True,2026-12-23T04:17:19
+eval_m4r2bin_normal_5cm_01,left_only,high,image_judged_1223,"12-23 original: no L1=firm R1=miss; right closes 9x empty in place, left keeps holding",True,2026-12-23T04:01:07
+eval_m4r2bin_normal_5cm_02,both_held,high,image_judged_1223,"12-23 original: no L1=firm R1=shallow; right pulls to ~t230, slips (heel), opens at t245, then 2 empty closes in place",True,2026-12-23T04:04:06
+eval_m4r2bin_normal_5cm_03,dressed,high,image_judged_1223,12-23 original: yes L1=firm R1=firm; ,True,2026-12-23T04:11:17
+eval_m4r2bin_normal_5cm_04,dressed,high,image_judged_1223,"12-23 original: yes L1=firm R1=firm; dressed at t260, then more motions until step 1200",True,2026-12-23T04:13:44
+eval_off16kbin_normal_10cm_01,dressed,high,image_judged_new,A23,True,2026-12-20T07:21:22
+eval_off16kbin_normal_10cm_02,both_held,high,image_judged_new,"B16 both hold, no pull",True,2026-12-20T07:24:10
+eval_off16kbin_normal_10cm_03,dressed,high,image_judged_new,B06,True,2026-12-20T07:27:24
+eval_off16kbin_normal_12.5cm_01,dressed,high,image_judged_new,B45,True,2026-12-20T07:30:06
+eval_off16kbin_normal_12.5cm_02,both_held,high,image_judged_new,B30 static,True,2026-12-20T07:32:24
+eval_off16kbin_normal_12.5cm_03,both_held,high,image_judged_new,B46 static,True,2026-12-20T07:35:11
+eval_off16kbin_normal_15cm_01,dressed,high,image_judged_new,B63,True,2026-12-20T07:38:24
+eval_off16kbin_normal_15cm_02,dressed,low,image_judged_new,"B62 both pull the edge beyond the picture top, never released",True,2026-12-20T07:40:44
+eval_off16kbin_normal_15cm_03,fail,high,image_judged_new,B22 edge static,True,2026-12-20T07:43:14
+eval_off16kbin_normal_15cm_04,fail,high,image_judged_new,B44 static,True,2026-12-20T07:45:30
+eval_off16kbin_normal_15cm_05,unclear,low,image_judged_new,"B51 both hold with the edge at the picture top, never released",True,2026-12-20T07:47:38
+eval_off16kbin_normal_5cm_01,both_held,high,image_judged_new,"B28 pulled up, sprang back below the heel",True,2026-12-20T06:51:51
+eval_off16kbin_normal_5cm_02,both_held,low,image_judged_new,"B23 both hold, edge near the picture top, never released",True,2026-12-20T06:54:58
+eval_off16kbin_normal_5cm_03,dressed,high,image_judged_new,B43,True,2026-12-20T07:06:38
+eval_off16kbin_normal_7.5cm_01,dressed,high,image_judged_new,B68,True,2026-12-20T07:14:01
+eval_off16kbin_normal_7.5cm_02,dressed,high,image_judged_new,B01,True,2026-12-20T07:16:29
+eval_off16kbin_normal_7.5cm_03,dressed,high,image_judged_new,A26,True,2026-12-20T07:18:46
+eval_ss16k_normal_10cm_01,left_only,high,image_judged_new,A03 edge hardly moves,,2026-12-15T03:23:13
+eval_ss16k_normal_10cm_02,left_only,low,image_judged_new,"B40 left pulls, right hand away from the sock, edge ends high",,2026-12-15T03:27:17
+eval_ss16k_normal_10cm_03,fail,high,image_judged_new,B61,,2026-12-15T03:29:34
+eval_ss16k_normal_10cm_04,fail,high,image_judged_new,B15,,2026-12-15T03:32:17
+eval_ss16k_normal_12.5cm_01,right_only,high,image_judged_new,B72,,2026-12-15T03:34:33
+eval_ss16k_normal_12.5cm_02,right_only,high,image_judged_new,B33,,2026-12-15T03:36:47
+eval_ss16k_normal_12.5cm_03,fail,high,image_judged_new,B34,,2026-12-15T03:38:54
+eval_ss16k_normal_15cm_01,right_only,high,image_judged_new,B05 edge raised slightly on the right at the end,,2026-12-15T03:41:42
+eval_ss16k_normal_15cm_02,dressed,high,image_judged_new,B73,,2026-12-15T03:44:05
+eval_ss16k_normal_15cm_03,fail,high,image_judged_new,B58 almost static,,2026-12-15T03:46:41
+eval_ss16k_normal_5cm_01,fail,high,image_judged_new,B75,,2026-12-15T03:07:17
+eval_ss16k_normal_5cm_02,fail,high,image_judged_new,A20 edge never moves,,2026-12-15T03:10:23
+eval_ss16k_normal_5cm_03,fail,high,image_judged_new,B12,,2026-12-15T03:12:11
+eval_ss16k_normal_7.5cm_01,left_only,high,image_judged_new,"A02 right loses the edge, left pulls alone",,2026-12-15T03:16:30
+eval_ss16k_normal_7.5cm_02,right_only,high,image_judged_new,B04 edge rises a little on the right late,,2026-12-15T03:18:45
+eval_ss16k_normal_7.5cm_03,left_only,low,image_judged_new,"A05 second round raises the edge a little more, right leaves early",,2026-12-15T03:20:56
+eval_ss16kbin_base_policy_trial_10cm_01,right_only,high,human,,True,2026-12-16T08:36:39
+eval_ss16kbin_base_policy_trial_10cm_02,both_held,high,human,,True,2026-12-16T08:40:00
+eval_ss16kbin_base_policy_trial_10cm_03,left_only,high,human,,True,2026-12-16T08:43:36
+eval_ss16kbin_base_policy_trial_10cm_04,left_only,high,human,,True,2026-12-16T08:46:07
+eval_ss16kbin_base_policy_trial_10cm_05,dressed,high,human,,True,2026-12-16T08:48:39
+eval_ss16kbin_base_policy_trial_10cm_06,dressed,high,human,,True,2026-12-16T08:51:18
+eval_ss16kbin_base_policy_trial_10cm_07,dressed,high,human,,True,2026-12-16T08:53:50
+eval_ss16kbin_base_policy_trial_10cm_08,left_only,high,human,,True,2026-12-16T08:56:56
+eval_ss16kbin_base_policy_trial_10cm_09,both_held,high,human,,True,2026-12-16T09:00:03
+eval_ss16kbin_base_policy_trial_10cm_10,dressed,high,human,,True,2026-12-16T09:02:49
+eval_ss16kbin_base_policy_trial_12.5cm_01,dressed,high,human,,True,2026-12-16T09:06:39
+eval_ss16kbin_base_policy_trial_12.5cm_02,dressed,high,human,,True,2026-12-16T09:09:10
+eval_ss16kbin_base_policy_trial_12.5cm_03,dressed,high,human,,True,2026-12-16T09:12:18
+eval_ss16kbin_base_policy_trial_12.5cm_04,dressed,high,human,,True,2026-12-16T09:15:45
+eval_ss16kbin_base_policy_trial_12.5cm_05,dressed,high,human,,True,2026-12-16T09:18:38
+eval_ss16kbin_base_policy_trial_12.5cm_06,right_only,high,human,,True,2026-12-16T09:21:51
+eval_ss16kbin_base_policy_trial_12.5cm_07,dressed,high,human,,True,2026-12-16T09:24:25
+eval_ss16kbin_base_policy_trial_12.5cm_08,right_only,high,human,,True,2026-12-16T09:27:13
+eval_ss16kbin_base_policy_trial_12.5cm_09,dressed,high,human,,True,2026-12-16T09:29:36
+eval_ss16kbin_base_policy_trial_12.5cm_10,dressed,high,human,,True,2026-12-16T09:32:15
+eval_ss16kbin_base_policy_trial_15cm_01,dressed,high,human,,True,2026-12-16T09:34:53
+eval_ss16kbin_base_policy_trial_15cm_02,dressed,high,human,,True,2026-12-16T09:37:49
+eval_ss16kbin_base_policy_trial_15cm_03,both_held,high,human,,True,2026-12-16T09:40:17
+eval_ss16kbin_base_policy_trial_15cm_04,dressed,high,human,,True,2026-12-16T09:43:05
+eval_ss16kbin_base_policy_trial_15cm_05,dressed,high,human,,True,2026-12-16T09:45:27
+eval_ss16kbin_base_policy_trial_15cm_06,dressed,high,human,,True,2026-12-16T09:47:56
+eval_ss16kbin_base_policy_trial_15cm_07,dressed,high,human,,True,2026-12-16T09:50:37
+eval_ss16kbin_base_policy_trial_15cm_08,dressed,high,human,,True,2026-12-16T09:53:17
+eval_ss16kbin_base_policy_trial_15cm_09,right_only,high,human,,True,2026-12-16T09:55:48
+eval_ss16kbin_base_policy_trial_15cm_10,left_only,high,human,,True,2026-12-16T09:58:27
+eval_ss16kbin_base_policy_trial_5cm_01,both_held,high,human,,True,2026-12-16T07:17:21
+eval_ss16kbin_base_policy_trial_5cm_02,dressed,high,human,,True,2026-12-16T07:22:35
+eval_ss16kbin_base_policy_trial_5cm_03,dressed,high,human,,True,2026-12-16T07:26:17
+eval_ss16kbin_base_policy_trial_5cm_04,both_held,high,human,,True,2026-12-16T07:28:40
+eval_ss16kbin_base_policy_trial_5cm_05,left_only,high,human,,True,2026-12-16T07:32:14
+eval_ss16kbin_base_policy_trial_5cm_06,right_only,high,human,,True,2026-12-16T07:35:05
+eval_ss16kbin_base_policy_trial_5cm_07,dressed,high,human,,True,2026-12-16T07:37:22
+eval_ss16kbin_base_policy_trial_5cm_08,right_only,high,human,,True,2026-12-16T07:39:43
+eval_ss16kbin_base_policy_trial_5cm_09,dressed,high,human,,True,2026-12-16T07:42:04
+eval_ss16kbin_base_policy_trial_5cm_10,dressed,high,human,,True,2026-12-16T07:45:27
+eval_ss16kbin_base_policy_trial_7.5cm_01,dressed,high,human,,True,2026-12-16T07:48:24
+eval_ss16kbin_base_policy_trial_7.5cm_02,dressed,high,human,,True,2026-12-16T07:51:09
+eval_ss16kbin_base_policy_trial_7.5cm_03,dressed,high,human,,True,2026-12-16T07:53:52
+eval_ss16kbin_base_policy_trial_7.5cm_04,dressed,high,human,,True,2026-12-16T07:56:49
+eval_ss16kbin_base_policy_trial_7.5cm_05,dressed,high,human,,True,2026-12-16T08:11:47
+eval_ss16kbin_base_policy_trial_7.5cm_06,dressed,high,human,,True,2026-12-16T08:23:38
+eval_ss16kbin_base_policy_trial_7.5cm_07,both_held,high,human,,True,2026-12-16T08:26:05
+eval_ss16kbin_base_policy_trial_7.5cm_08,dressed,high,human,,True,2026-12-16T08:28:58
+eval_ss16kbin_base_policy_trial_7.5cm_09,dressed,high,human,,True,2026-12-16T08:31:14
+eval_ss16kbin_base_policy_trial_7.5cm_10,dressed,high,human,,True,2026-12-16T08:33:32
+eval_ss16kbin_normal_10cm_01,dressed,high,image_judged_new,A29,True,2026-12-15T07:44:07
+eval_ss16kbin_normal_10cm_02,dressed,high,image_judged_new,B11,True,2026-12-15T07:47:24
+eval_ss16kbin_normal_10cm_03,dressed,high,image_judged_new,B38,True,2026-12-15T07:50:02
+eval_ss16kbin_normal_10cm_04,dressed,high,image_judged_new,B21,True,2026-12-16T06:42:48
+eval_ss16kbin_normal_10cm_05,dressed,high,image_judged_new,B47,True,2026-12-16T06:45:23
+eval_ss16kbin_normal_12.5cm_04,dressed,high,image_judged_new,B03,True,2026-12-16T06:48:46
+eval_ss16kbin_normal_12.5cm_05,dressed,high,image_judged_new,B74,True,2026-12-16T06:51:49
+eval_ss16kbin_normal_15cm_04,dressed,high,image_judged_new,B02,True,2026-12-16T06:54:27
+eval_ss16kbin_normal_15cm_05,dressed,high,image_judged_new,B71,True,2026-12-16T06:56:53
+eval_ss16kbin_normal_5cm_01,left_only,high,image_judged_new,B14,True,2026-12-15T07:29:00
+eval_ss16kbin_normal_5cm_02,fail,high,image_judged_new,A07 edge never moves,True,2026-12-15T07:31:28
+eval_ss16kbin_normal_5cm_03,left_only,high,image_judged_new,B76,True,2026-12-15T07:33:37
+eval_ss16kbin_normal_5cm_04,dressed,high,image_judged_new,B55,True,2026-12-16T06:25:19
+eval_ss16kbin_normal_5cm_05,dressed,low,image_judged_new,"B65 edge beyond the top, springs back to about 20 px",True,2026-12-16T06:29:04
+eval_ss16kbin_normal_7.5cm_04,fail,high,image_judged_new,"B08 stops early, hands never arrive",True,2026-12-16T06:32:30
+eval_ss16kbin_normal_7.5cm_05,dressed,high,image_judged_new,B50,True,2026-12-16T06:33:51
+eval_ss16kbin_normal_7.5cm_06,dressed,high,image_judged_new,B13,True,2026-12-16T06:36:36
+eval_ss16kbin_normal_left_10cm_right_5cm_01,dressed,high,image_judged_new,B27,True,2026-12-15T08:16:51
+eval_ss16kbin_normal_left_10cm_right_5cm_02,left_only,high,image_judged_new,B25,True,2026-12-15T08:20:15
+eval_ss16kbin_normal_left_10cm_right_5cm_03,left_only,high,image_judged_new,B49 slips back,True,2026-12-15T08:22:44
+eval_ss16kbin_normal_left_5cm_right_10cm_01,fail,high,image_judged_new,B26,True,2026-12-15T08:26:02
+eval_ss16kbin_normal_left_5cm_right_10cm_02,fail,high,image_judged_new,B78 static,True,2026-12-15T08:28:43
+eval_ss16kbin_normal_left_5cm_right_10cm_03,fail,high,image_judged_new,B66 static,True,2026-12-15T08:30:50
+eval_ss16kbin_weight-0.05_normal_12.5cm_01,dressed,high,image_judged_new,B59,True,2026-12-15T09:08:09
+eval_ss16kbin_weight-0.05_normal_12.5cm_02,dressed,high,image_judged_new,A08,True,2026-12-15T09:10:41
+eval_ss16kbin_weight-0.05_normal_12.5cm_03,dressed,high,image_judged_new,B19,True,2026-12-15T09:13:27
+eval_ss16kbin_weight-0.05_normal_15cm_01,dressed,high,image_judged_new,B52,True,2026-12-15T09:16:00
+eval_ss16kbin_weight-0.05_normal_15cm_02,dressed,high,image_judged_new,B77,True,2026-12-15T09:18:44
+eval_ss16kbin_weight-0.05_normal_15cm_03,right_only,low,image_judged_new,"B57 left alone pulls first, right alone in the second round; never together",True,2026-12-15T09:21:10
+eval_ss16kbin_weight-0.05_normal_7.5cm_01,left_only,high,image_judged_new,B35 slips back,True,2026-12-15T09:01:25
+eval_ss16kbin_weight-0.05_normal_7.5cm_02,left_only,high,image_judged_new,B69,True,2026-12-15T09:03:16
+eval_ss16kbin_weight-0.05_normal_7.5cm_03,dressed,high,image_judged_new,A30,True,2026-12-15T09:05:29
+eval_ss16knobin_normal_10cm_01,dressed,high,image_judged_new,B79,False,2026-12-15T07:52:53
+eval_ss16knobin_normal_10cm_02,dressed,high,image_judged_new,B81,False,2026-12-15T07:59:46
+eval_ss16knobin_normal_10cm_03,right_only,high,image_judged_new,B64,False,2026-12-15T07:55:35
+eval_ss16knobin_normal_5cm_01,right_only,high,image_judged_new,B24 slight raise then slip,False,2026-12-15T07:37:00
+eval_ss16knobin_normal_5cm_02,dressed,high,image_judged_new,B36,False,2026-12-15T07:38:47
+eval_ss16knobin_normal_5cm_03,fail,high,image_judged_new,B60,False,2026-12-15T07:41:15
+eval_ss16knobin_weight-0.05_normal_10cm_01,dressed,high,image_judged_new,B29,False,2026-12-15T08:44:47
+eval_ss16knobin_weight-0.05_normal_10cm_02,both_held,high,image_judged_new,B31 static,False,2026-12-15T08:47:17
+eval_ss16knobin_weight-0.05_normal_10cm_03,left_only,high,image_judged_new,B56,False,2026-12-15T08:49:41
+eval_ss16knobin_weight-0.05_normal_5cm_01,left_only,high,image_judged_new,B80,False,2026-12-15T08:53:07
+eval_ss16knobin_weight-0.05_normal_5cm_02,left_only,high,image_judged_new,B54 sock pulled off the foot,False,2026-12-15T08:55:31
+eval_ss16knobin_weight-0.05_normal_5cm_03,fail,high,image_judged_new,B32,False,2026-12-15T08:58:05
+eval_tac12k_joint_fix_normal_10cm_01,left_only,high,image_judged_new,B20,,2026-12-15T04:07:52
+eval_tac12k_joint_fix_normal_10cm_02,dressed,low,image_judged_new,"B82 edge beyond the top, springs back to about 13 px",,2026-12-15T04:10:11
+eval_tac12k_joint_fix_normal_10cm_03,fail,high,image_judged_new,B07,,2026-12-15T04:12:56
+eval_tac12k_joint_fix_normal_12.5cm_01,dressed,low,image_judged_new,"B42 edge beyond the picture top, springs back slanted",,2026-12-15T04:15:21
+eval_tac12k_joint_fix_normal_12.5cm_02,dressed,high,image_judged_new,B39,,2026-12-15T04:17:39
+eval_tac12k_joint_fix_normal_12.5cm_03,left_only,high,image_judged_new,B18,,2026-12-15T04:19:54
+eval_tac12k_joint_fix_normal_15cm_01,right_only,high,image_judged_new,B41,,2026-12-15T04:22:32
+eval_tac12k_joint_fix_normal_15cm_02,left_only,low,image_judged_new,"B10 left pulls, right leaves early, edge ends high with folds",,2026-12-15T04:24:43
+eval_tac12k_joint_fix_normal_15cm_03,right_only,high,image_judged_new,B37,,2026-12-15T04:27:21
+eval_tac12k_joint_fix_normal_5cm_01,fail,high,image_judged_new,B09,,2026-12-15T03:52:33
+eval_tac12k_joint_fix_normal_5cm_02,fail,high,image_judged_new,B67,,2026-12-15T03:56:07
+eval_tac12k_joint_fix_normal_5cm_03,fail,high,image_judged_new,B70,,2026-12-15T03:58:45
+eval_tac12k_joint_fix_normal_7.5cm_01,left_only,high,image_judged_new,B48 sock pulled off the foot,,2026-12-15T04:01:03
+eval_tac12k_joint_fix_normal_7.5cm_02,left_only,high,image_judged_new,B17 sock pulled off the foot,,2026-12-15T04:03:16
+eval_tac12k_joint_fix_normal_7.5cm_03,fail,high,image_judged_new,B53 static,,2026-12-15T04:05:28
+eval_m4r2bin_m4r2_trial_5cm_01,left_only,high,human_1224,right grasp failed; never tried to regrasp,True,2026-12-24T08:48:56
+eval_m4r2bin_m4r2_trial_5cm_02,dressed,high,human_1224,,True,2026-12-24T08:53:50
+eval_m4r2bin_m4r2_trial_5cm_03,dressed,high,human_1224,gripper did not close for some reason,True,2026-12-24T08:56:45
+eval_m4r2bin_m4r2_trial_5cm_04,dressed,high,human_1224,regrasped when the right grasp position was off,True,2026-12-24T09:00:06
+eval_m4r2bin_m4r2_trial_5cm_05,dressed,high,human_1224,,True,2026-12-24T09:03:44
+eval_m4r2bin_m4r2_trial_5cm_06,fail,high,human_1224,,True,2026-12-24T09:05:35
+eval_m4r2bin_m4r2_trial_5cm_07,left_only,high,human_1224,right had grasped but let go by mistake; then failed to regrasp,True,2026-12-24T09:07:40
+eval_m4r2bin_m4r2_trial_5cm_08,dressed,high,human_1224,,True,2026-12-24T09:11:14
+eval_m4r2bin_m4r2_trial_5cm_09,both_held,high,human_1224,could not pass the heel,True,2026-12-24T09:13:29
+eval_m4r2bin_m4r2_trial_5cm_10,dressed,high,human_1224,,True,2026-12-24T09:17:10
+eval_m4r2bin_m4r2_trial_7.5cm_1,dressed,high,human_1224,,True,2026-12-24T09:19:48
+eval_m4r2bin_m4r2_trial_7.5cm_2,dressed,high,human_1224,,True,2026-12-24T09:22:02
+eval_m4r2bin_m4r2_trial_7.5cm_3,left_only,high,human_1224,,True,2026-12-24T09:24:09
+eval_m4r2bin_m4r2_trial_7.5cm_4,dressed,high,human_1224,,True,2026-12-24T09:26:22
+eval_m4r2bin_m4r2_trial_7.5cm_5,dressed,high,human_1224,,True,2026-12-24T09:28:34
+eval_m4r2bin_m4r2_trial_7.5cm_6,dressed,high,human_1224,,True,2026-12-24T09:30:39
+eval_m4r2bin_m4r2_trial_7.5cm_7,dressed,high,human_1224,,True,2026-12-24T09:32:42
+eval_m4r2bin_m4r2_trial_7.5cm_8,dressed,high,human_1224,,True,2026-12-24T09:34:51
+eval_m4r2bin_m4r2_trial_7.5cm_9,dressed,high,human_1224,,True,2026-12-24T09:37:15
+eval_m4r2bin_m4r2_trial_7.5cm_10,dressed,high,human_1224,,True,2026-12-24T09:39:33
+eval_m4r2bin_m4r2_trial_10cm_01,both_held,high,human_1224,could not pass the heel,True,2026-12-24T09:41:33
+eval_m4r2bin_m4r2_trial_10cm_02,dressed,high,human_1224,regrasped when right was off,True,2026-12-24T09:45:19
+eval_m4r2bin_m4r2_trial_10cm_03,dressed,high,human_1224,,True,2026-12-24T09:48:05
+eval_m4r2bin_m4r2_trial_10cm_04,left_only,high,human_1224,right off; empty grasp; tried to regrasp but could not correct position,True,2026-12-24T09:50:11
+eval_m4r2bin_m4r2_trial_10cm_05,dressed,high,human_1224,,True,2026-12-24T09:53:52
+eval_m4r2bin_m4r2_trial_10cm_06,dressed,high,human_1224,,True,2026-12-24T09:57:18
+eval_m4r2bin_m4r2_trial_10cm_07,left_only,high,human_1224,right off; empty grasp; tried to regrasp but could not correct position,True,2026-12-24T09:59:10
+eval_m4r2bin_m4r2_trial_10cm_08,dressed,high,human_1224,right empty grasp; recovered after trial and error,True,2026-12-24T10:03:28
+eval_m4r2bin_m4r2_trial_10cm_09,dressed,high,human_1224,,True,2026-12-24T10:06:47
+eval_m4r2bin_m4r2_trial_10cm_10,left_only,high,human_1224,right off; empty grasp; tried to regrasp but could not correct position,True,2026-12-24T10:09:47
+eval_m4r2bin_m4r2_trial_12.5cm_01,dressed,high,human_1224,left had too little cloth and regrasped; right also grasped once; then regrasp in the order left then right,True,2026-12-24T10:16:24
+eval_m4r2bin_m4r2_trial_12.5cm_02,left_only,high,human_1224,,True,2026-12-24T10:19:54
+eval_m4r2bin_m4r2_trial_12.5cm_03,dressed,high,human_1224,right first off; regrasp position did not match; then released left once and regrasped left then right,True,2026-12-24T10:23:52
+eval_m4r2bin_m4r2_trial_12.5cm_04,dressed,high,human_1224,basically the same as 03 with longer trial and error,True,2026-12-24T10:28:34
+eval_m4r2bin_m4r2_trial_12.5cm_05,dressed,high,human_1224,,True,2026-12-24T10:32:33
+eval_m4r2bin_m4r2_trial_12.5cm_06,dressed,high,human_1224,,True,2026-12-24T10:34:39
+eval_m4r2bin_m4r2_trial_12.5cm_07,dressed,high,human_1224,,True,2026-12-24T10:38:10
+eval_m4r2bin_m4r2_trial_12.5cm_08,fail,high,human_1224,,True,2026-12-24T10:41:02
+eval_m4r2bin_m4r2_trial_12.5cm_09,dressed,high,human_1224,too little cloth in right but just passed the heel,True,2026-12-24T10:44:50
+eval_m4r2bin_m4r2_trial_12.5cm_10,left_only,high,human_1224,right hand grabs the mannequin's skin badly,True,2026-12-24T10:48:01
+eval_m4r2bin_m4r2_trial_15cm_01,dressed,high,human_1224,,True,2026-12-24T10:51:59
+eval_m4r2bin_m4r2_trial_15cm_02,dressed,high,human_1224,,True,2026-12-24T10:54:12
+eval_m4r2bin_m4r2_trial_15cm_03,dressed,high,human_1224,,True,2026-12-24T10:57:04
+eval_m4r2bin_m4r2_trial_15cm_04,dressed,high,human_1224,,True,2026-12-24T10:58:58
+eval_m4r2bin_m4r2_trial_15cm_05,dressed,high,human_1224,,True,2026-12-24T11:00:58
+eval_m4r2bin_m4r2_trial_15cm_06,dressed,high,human_1224,,True,2026-12-24T11:02:57
+eval_m4r2bin_m4r2_trial_15cm_07,both_held,high,human_1224,,True,2026-12-24T11:05:08
+eval_m4r2bin_m4r2_trial_15cm_08,left_only,high,human_1224,,True,2026-12-24T11:10:10
+eval_m4r2bin_m4r2_trial_15cm_09,left_only,high,human_1224,,True,2026-12-24T11:13:23
+eval_m4r2bin_m4r2_trial_15cm_10,dressed,high,human_1224,,True,2026-12-24T11:16:37

@@ -1,0 +1,8 @@
+pattern removed (made from empty closes): miss R v normal AUC 0.98
+pattern removed (made from empty closes): miss L v normal AUC 0.96
+pattern removed (made from empty closes): slip (slipped hand) v normal pull AUC 0.95
+pattern removed (made from empty closes): heel v normal pull AUC 0.70
+raw touch: miss R v normal AUC 0.68
+raw touch: miss L v normal AUC 0.87
+raw touch: slip (slipped hand) v normal pull AUC 0.75
+raw touch: heel v normal pull AUC 0.64

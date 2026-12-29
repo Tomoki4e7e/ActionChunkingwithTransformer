@@ -1,0 +1,3 @@
+touch/8/max     th 1.07 | missR 17/33 (newly on 17), missL 1/18 (newly on 1), slip 7/12 (newly on 4), heel 0/4 (newly on 0) | false runs 0/68, steps 0.0%
+touch/8/max     th 1.07 | missR 0/21 (newly on 0), missL 0/4 (newly on 0), slip 1/2 (newly on 1), heel 0/3 (newly on 0) | false runs 1/21, steps 0.5%
+back to normal 20 steps after a held re-close 0 / 0 | share of the empty-closed steps flagged 2% (282 closes)

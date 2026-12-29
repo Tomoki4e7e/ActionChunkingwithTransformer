@@ -1,0 +1,30 @@
+
+== right, closed on nothing: 36 runs, 7455 steps (after the change-over)
+  shake of the command (2nd difference of the hand position, mm): A 0.35, B 7.24, C 5.86 | B - A +6.90 [+6.20,+7.65], C - B -1.38 [-1.63,-1.16], C / B 0.81
+  joint change per step, deg (mean of the fastest joint / largest seen): A 0.23 / 3.3, B 1.27 / 8.4, C 1.00 / 5.7
+  command ahead of the hand (mm): A 5.4, B 26.9, C 22.1; A from B 24.4, C from B 5.5; share of older plans in C 0.23
+
+== right, open again: 34 runs, 10032 steps (after the change-over)
+  shake of the command (2nd difference of the hand position, mm): A 0.80, B 5.36, C 3.76 | B - A +4.56 [+4.13,+5.00], C - B -1.61 [-1.73,-1.50], C / B 0.70
+  joint change per step, deg (mean of the fastest joint / largest seen): A 0.31 / 5.2, B 0.89 / 11.9, C 0.65 / 8.3
+  command ahead of the hand (mm): A 9.0, B 23.6, C 18.8; A from B 21.4, C from B 6.2; share of older plans in C 0.30
+  change-over (10 steps after a miss or grasp), largest joint step, deg: A median 0.6 max 2.4, B median 2.7 max 6.2, C median 2.4 max 4.8
+
+== left, closed on nothing: 11 runs, 1505 steps (after the change-over)
+  shake of the command (2nd difference of the hand position, mm): A 0.37, B 7.00, C 5.21 | B - A +6.62 [+5.70,+7.57], C - B -1.79 [-2.11,-1.49], C / B 0.74
+  joint change per step, deg (mean of the fastest joint / largest seen): A 0.20 / 2.2, B 1.14 / 11.8, C 0.86 / 8.2
+  command ahead of the hand (mm): A 6.3, B 26.4, C 20.9; A from B 24.5, C from B 6.2; share of older plans in C 0.27
+
+== left, open again: 9 runs, 2027 steps (after the change-over)
+  shake of the command (2nd difference of the hand position, mm): A 0.72, B 7.34, C 5.13 | B - A +6.62 [+5.50,+8.11], C - B -2.21 [-2.67,-1.86], C / B 0.70
+  joint change per step, deg (mean of the fastest joint / largest seen): A 0.25 / 2.2, B 1.10 / 8.5, C 0.79 / 6.0
+  command ahead of the hand (mm): A 6.0, B 21.0, C 16.3; A from B 18.8, C from B 6.1; share of older plans in C 0.30
+  change-over (10 steps after a miss or grasp), largest joint step, deg: A median 0.5 max 1.9, B median 2.7 max 11.8, C median 2.9 max 8.2
+
+== right: re-closes that held, labelled grasp: 10 in 10 runs (all found by the detector: 20); hand 33 mm away at most while open
+  command towards the place of the later grasp (mm beyond the hand): A +4.86 [+3.57,+6.11], B -2.14 [-5.56,+1.29], C +0.57 [-2.06,+3.63] | B - A -7.01 [-10.61,-3.39], C - B +2.72 [+1.33,+4.22]
+  distance of the command from that place (mm): not moving 20.2, A 18.8, B 29.5, C 25.7 | B - A +10.76 [+7.97,+13.94], C - B -3.80 [-4.88,-2.85]
+
+== left: re-closes that held, labelled grasp: 5 in 5 runs (all found by the detector: 11); hand 29 mm away at most while open
+  command towards the place of the later grasp (mm beyond the hand): A +0.43 [-1.35,+2.20], B +1.84 [-5.01,+8.40], C +2.30 [-4.77,+8.08] | B - A +1.41 [-4.43,+7.23], C - B +0.46 [-0.86,+1.84]
+  distance of the command from that place (mm): not moving 17.8, A 18.6, B 25.9, C 22.5 | B - A +7.27 [+4.36,+10.40], C - B -3.40 [-3.88,-2.98]

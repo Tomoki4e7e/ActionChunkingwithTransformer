@@ -1,0 +1,112 @@
+
+== right, whole reach: 16 demos, 688 steps; other trial: hand 8 mm away
+  hand position error of the command (mm): hold 4.04, A 30.50, newest 28.74, equal 27.92, correct 27.80, other_now 27.74, other_all 27.75, command 27.73
+    correct - newest: -0.95 [-1.90,-0.12] mm
+    correct - other_now: +0.05 [-0.09,+0.22] mm
+    correct - other_all: +0.05 [-0.04,+0.16] mm
+    correct - command: +0.07 [-0.21,+0.34] mm
+    correct - equal: -0.12 [-0.23,-0.04] mm
+  share given to older plans / rejected: correct 0.29 / 0.02, other_now 0.26 / 0.06, other_all 0.29 / 0.03, command 0.29 / 0.00
+  rank correlation of the plan score with the true plan error: correct +0.32 [+0.21,+0.43], other_now +0.23 [+0.13,+0.32], other_all +0.34 [+0.26,+0.42], command +0.23 [+0.08,+0.38], age +0.27 [+0.10,+0.43]
+  true error (mm) of the best-scored quarter: correct 29.44, other_now 30.07, other_all 29.02, command 30.55, youngest 29.65, all 34.13
+  rank correlation of the scores with those of the correct pictures: other_now +0.37 [+0.25,+0.49], other_all +0.52 [+0.47,+0.57], command +0.02 [-0.09,+0.12]
+    best quarter, correct - other_all: +0.42 [-0.14,+1.15] mm; rank, correct - other_all: -0.01 [-0.07,+0.04]
+    best quarter, correct - command: -1.11 [-3.24,+1.27] mm; rank, correct - command: +0.10 [-0.10,+0.26]
+
+== right, last 25 steps: 16 demos, 208 steps; other trial: hand 9 mm away
+  hand position error of the command (mm): hold 3.82, A 29.54, newest 26.51, equal 24.88, correct 24.72, other_now 24.68, other_all 24.68, command 24.41
+    correct - newest: -1.79 [-3.66,+0.09] mm
+    correct - other_now: +0.04 [-0.10,+0.19] mm
+    correct - other_all: +0.04 [-0.15,+0.22] mm
+    correct - command: +0.31 [-0.28,+1.09] mm
+    correct - equal: -0.16 [-0.47,+0.07] mm
+  share given to older plans / rejected: correct 0.30 / 0.01, other_now 0.29 / 0.01, other_all 0.30 / 0.00, command 0.29 / 0.00
+  rank correlation of the plan score with the true plan error: correct +0.40 [+0.26,+0.53], other_now +0.31 [+0.17,+0.43], other_all +0.47 [+0.36,+0.58], command +0.17 [-0.01,+0.36], age +0.25 [+0.05,+0.44]
+  true error (mm) of the best-scored quarter: correct 28.61, other_now 29.38, other_all 27.89, command 33.06, youngest 29.50, all 36.14
+  rank correlation of the scores with those of the correct pictures: other_now +0.34 [+0.14,+0.51], other_all +0.53 [+0.42,+0.64], command -0.10 [-0.24,+0.06]
+    best quarter, correct - other_all: +0.73 [-0.37,+1.82] mm; rank, correct - other_all: -0.07 [-0.13,-0.00]
+    best quarter, correct - command: -4.45 [-8.30,-0.70] mm; rank, correct - command: +0.23 [-0.03,+0.49]
+
+== right, last 25 steps, other trial within 15 mm: 16 demos, 177 steps; other trial: hand 7 mm away
+  hand position error of the command (mm): hold 3.86, A 29.32, newest 25.86, equal 24.46, correct 24.29, other_now 24.24, other_all 24.25, command 24.02
+    correct - newest: -1.58 [-3.62,+0.33] mm
+    correct - other_now: +0.05 [-0.10,+0.20] mm
+    correct - other_all: +0.04 [-0.15,+0.22] mm
+    correct - command: +0.26 [-0.35,+1.03] mm
+    correct - equal: -0.17 [-0.48,+0.07] mm
+  share given to older plans / rejected: correct 0.30 / 0.01, other_now 0.29 / 0.01, other_all 0.30 / 0.00, command 0.29 / 0.00
+  rank correlation of the plan score with the true plan error: correct +0.41 [+0.27,+0.54], other_now +0.34 [+0.19,+0.48], other_all +0.46 [+0.34,+0.58], command +0.16 [-0.05,+0.36], age +0.26 [+0.05,+0.46]
+  true error (mm) of the best-scored quarter: correct 28.52, other_now 28.81, other_all 28.25, command 33.31, youngest 29.18, all 36.15
+  rank correlation of the scores with those of the correct pictures: other_now +0.38 [+0.20,+0.55], other_all +0.54 [+0.42,+0.65], command -0.10 [-0.24,+0.06]
+    best quarter, correct - other_all: +0.27 [-1.69,+1.81] mm; rank, correct - other_all: -0.05 [-0.12,+0.00]
+    best quarter, correct - command: -4.79 [-9.63,-0.29] mm; rank, correct - command: +0.25 [-0.04,+0.52]
+
+== right, whole reach, other trial within 15 mm: 16 demos, 623 steps; other trial: hand 6 mm away
+  hand position error of the command (mm): hold 4.04, A 29.45, newest 27.98, equal 27.11, correct 26.99, other_now 27.00, other_all 27.00, command 26.93
+    correct - newest: -0.99 [-1.88,-0.15] mm
+    correct - other_now: -0.00 [-0.11,+0.10] mm
+    correct - other_all: -0.00 [-0.05,+0.05] mm
+    correct - command: +0.06 [-0.20,+0.34] mm
+    correct - equal: -0.12 [-0.23,-0.03] mm
+  share given to older plans / rejected: correct 0.29 / 0.02, other_now 0.27 / 0.05, other_all 0.29 / 0.02, command 0.29 / 0.00
+  rank correlation of the plan score with the true plan error: correct +0.32 [+0.19,+0.42], other_now +0.23 [+0.12,+0.33], other_all +0.30 [+0.20,+0.39], command +0.23 [+0.08,+0.38], age +0.25 [+0.07,+0.41]
+  true error (mm) of the best-scored quarter: correct 28.58, other_now 29.26, other_all 28.51, command 29.45, youngest 29.09, all 33.14
+  rank correlation of the scores with those of the correct pictures: other_now +0.39 [+0.28,+0.50], other_all +0.53 [+0.48,+0.58], command +0.02 [-0.09,+0.13]
+    best quarter, correct - other_all: +0.07 [-0.30,+0.46] mm; rank, correct - other_all: +0.01 [-0.03,+0.06]
+    best quarter, correct - command: -0.86 [-2.68,+1.26] mm; rank, correct - command: +0.09 [-0.11,+0.25]
+
+== left, whole reach: 16 demos, 686 steps; other trial: hand 9 mm away
+  hand position error of the command (mm): hold 3.77, A 27.23, newest 23.29, equal 23.67, correct 23.60, other_now 23.57, other_all 23.63, command 23.55
+    correct - newest: +0.31 [-0.32,+0.93] mm
+    correct - other_now: +0.03 [-0.03,+0.10] mm
+    correct - other_all: -0.03 [-0.07,+0.01] mm
+    correct - command: +0.05 [-0.04,+0.14] mm
+    correct - equal: -0.07 [-0.14,-0.01] mm
+  share given to older plans / rejected: correct 0.29 / 0.01, other_now 0.25 / 0.06, other_all 0.29 / 0.02, command 0.27 / 0.03
+  rank correlation of the plan score with the true plan error: correct +0.12 [+0.03,+0.20], other_now -0.16 [-0.25,-0.07], other_all +0.07 [+0.00,+0.14], command +0.20 [+0.09,+0.30], age +0.39 [+0.26,+0.52]
+  true error (mm) of the best-scored quarter: correct 26.97, other_now 29.63, other_all 27.72, command 27.19, youngest 24.71, all 28.93
+  rank correlation of the scores with those of the correct pictures: other_now +0.21 [+0.15,+0.28], other_all +0.24 [+0.16,+0.33], command +0.13 [+0.06,+0.21]
+    best quarter, correct - other_all: -0.75 [-1.46,+0.01] mm; rank, correct - other_all: +0.04 [-0.02,+0.10]
+    best quarter, correct - command: -0.21 [-1.13,+0.70] mm; rank, correct - command: -0.08 [-0.18,+0.02]
+
+== left, last 25 steps: 16 demos, 208 steps; other trial: hand 12 mm away
+  hand position error of the command (mm): hold 3.14, A 29.68, newest 23.98, equal 24.39, correct 24.27, other_now 24.32, other_all 24.35, command 24.38
+    correct - newest: +0.30 [-0.91,+1.36] mm
+    correct - other_now: -0.05 [-0.18,+0.08] mm
+    correct - other_all: -0.07 [-0.12,-0.03] mm
+    correct - command: -0.11 [-0.19,-0.02] mm
+    correct - equal: -0.12 [-0.25,-0.03] mm
+  share given to older plans / rejected: correct 0.30 / 0.00, other_now 0.26 / 0.03, other_all 0.30 / 0.00, command 0.28 / 0.02
+  rank correlation of the plan score with the true plan error: correct +0.17 [+0.04,+0.30], other_now -0.24 [-0.42,-0.05], other_all +0.09 [-0.06,+0.25], command +0.05 [-0.10,+0.20], age +0.53 [+0.41,+0.63]
+  true error (mm) of the best-scored quarter: correct 27.80, other_now 32.01, other_all 29.32, command 30.52, youngest 24.58, all 30.84
+  rank correlation of the scores with those of the correct pictures: other_now +0.10 [-0.04,+0.23], other_all +0.18 [+0.03,+0.31], command +0.11 [-0.04,+0.24]
+    best quarter, correct - other_all: -1.52 [-3.40,+0.34] mm; rank, correct - other_all: +0.08 [-0.06,+0.22]
+    best quarter, correct - command: -2.72 [-4.46,-1.03] mm; rank, correct - command: +0.12 [-0.06,+0.27]
+
+== left, last 25 steps, other trial within 15 mm: 14 demos, 162 steps; other trial: hand 7 mm away
+  hand position error of the command (mm): hold 3.41, A 26.97, newest 20.43, equal 20.98, correct 20.82, other_now 20.94, other_all 20.92, command 20.91
+    correct - newest: +0.39 [-0.94,+1.69] mm
+    correct - other_now: -0.12 [-0.28,+0.02] mm
+    correct - other_all: -0.10 [-0.18,-0.04] mm
+    correct - command: -0.09 [-0.21,+0.03] mm
+    correct - equal: -0.16 [-0.31,-0.05] mm
+  share given to older plans / rejected: correct 0.30 / 0.00, other_now 0.27 / 0.03, other_all 0.30 / 0.00, command 0.29 / 0.01
+  rank correlation of the plan score with the true plan error: correct +0.18 [+0.03,+0.33], other_now -0.20 [-0.40,+0.01], other_all +0.12 [-0.07,+0.29], command +0.07 [-0.11,+0.23], age +0.51 [+0.39,+0.63]
+  true error (mm) of the best-scored quarter: correct 25.35, other_now 28.71, other_all 26.84, command 27.55, youngest 22.24, all 28.34
+  rank correlation of the scores with those of the correct pictures: other_now +0.10 [-0.04,+0.25], other_all +0.14 [-0.01,+0.30], command +0.12 [-0.03,+0.27]
+    best quarter, correct - other_all: -1.49 [-3.22,+0.42] mm; rank, correct - other_all: +0.06 [-0.12,+0.23]
+    best quarter, correct - command: -2.20 [-4.13,-0.31] mm; rank, correct - command: +0.11 [-0.08,+0.27]
+
+== left, whole reach, other trial within 15 mm: 16 demos, 584 steps; other trial: hand 6 mm away
+  hand position error of the command (mm): hold 3.87, A 25.44, newest 21.67, equal 22.01, correct 21.93, other_now 21.94, other_all 21.97, command 21.89
+    correct - newest: +0.26 [-0.34,+0.93] mm
+    correct - other_now: -0.01 [-0.06,+0.05] mm
+    correct - other_all: -0.04 [-0.08,+0.01] mm
+    correct - command: +0.04 [-0.07,+0.18] mm
+    correct - equal: -0.08 [-0.14,-0.02] mm
+  share given to older plans / rejected: correct 0.29 / 0.02, other_now 0.25 / 0.06, other_all 0.29 / 0.02, command 0.28 / 0.01
+  rank correlation of the plan score with the true plan error: correct +0.11 [+0.00,+0.20], other_now -0.16 [-0.24,-0.06], other_all +0.09 [+0.03,+0.15], command +0.19 [+0.07,+0.31], age +0.40 [+0.28,+0.52]
+  true error (mm) of the best-scored quarter: correct 25.55, other_now 27.97, other_all 26.19, command 25.48, youngest 23.30, all 27.36
+  rank correlation of the scores with those of the correct pictures: other_now +0.21 [+0.15,+0.27], other_all +0.22 [+0.12,+0.32], command +0.13 [+0.06,+0.21]
+    best quarter, correct - other_all: -0.64 [-1.35,+0.20] mm; rank, correct - other_all: +0.02 [-0.07,+0.08]
+    best quarter, correct - command: +0.07 [-0.98,+1.19] mm; rank, correct - command: -0.08 [-0.18,+0.02]

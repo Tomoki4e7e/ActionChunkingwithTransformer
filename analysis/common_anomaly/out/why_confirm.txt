@@ -1,0 +1,4 @@
+R before 12-24 n 33 closed for steps: median 191.0 share <= 14: 0.06 | shortfall in the window: miss 0.83 grasp -0.2 AUC 0.98
+R 12-24 n 21 closed for steps: median 13.0 share <= 14: 0.62 | shortfall in the window: miss 0.86 grasp -0.08 AUC 0.96
+L before 12-24 n 18 closed for steps: median 217.0 share <= 14: 0.0 | shortfall in the window: miss 0.59 grasp -0.18 AUC 0.98
+L 12-24 n 4 closed for steps: median 32.0 share <= 14: 0.25 | shortfall in the window: miss 0.57 grasp -0.33 AUC 1.0

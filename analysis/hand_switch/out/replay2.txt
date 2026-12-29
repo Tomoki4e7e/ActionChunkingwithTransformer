@@ -1,0 +1,23 @@
+12-24 first right misses: 20; closed for 13 steps, open again for 26 steps before the next close
+K=0.1: asks to open before the recorded opening 6/20 | closes again: key 0 pressed 20/20, -5 steps from the recorded close; key 0 never pressed 15/20, +0 steps from the recorded close | uncapped change >2 deg 0.0 % (max 1.8)
+K=0.2: asks to open before the recorded opening 18/20 | closes again: key 0 pressed 20/20, -5 steps from the recorded close; key 0 never pressed 10/20, +2 steps from the recorded close | uncapped change >2 deg 0.3 % (max 2.2)
+K=0.3: asks to open before the recorded opening 20/20 | closes again: key 0 pressed 20/20, -5 steps from the recorded close; key 0 never pressed 10/20, +2 steps from the recorded close | uncapped change >2 deg 0.3 % (max 2.2)
+K=0.5: asks to open before the recorded opening 20/20 | closes again: key 0 pressed 20/20, -5 steps from the recorded close; key 0 never pressed 10/20, +2 steps from the recorded close | uncapped change >2 deg 0.6 % (max 2.2)
+K=1.0: asks to open before the recorded opening 20/20 | closes again: key 0 pressed 20/20, -5 steps from the recorded close; key 0 never pressed 9/20, +2 steps from the recorded close | uncapped change >2 deg 1.9 % (max 2.9)
+K=inf: asks to open before the recorded opening 20/20 | closes again: key 0 pressed 20/20, -5 steps from the recorded close; key 0 never pressed 10/20, +2 steps from the recorded close | uncapped change >2 deg 6.6 % (max 4.1)
+heel, key 1 pressed 50 steps into the stall, both hands, height of the command minus height of the recorded hand (mm, mean over steps after the key) and lowest gripper command
+  _5cm_09 no key: steps 5-20 +2, 20-50 +1, 50-150 +1 | asks to open a hand: False
+  _5cm_09 K=0.2: steps 5-20 -0, 20-50 -9, 50-150 +0 | asks to open a hand: False
+  _5cm_09 K=0.3: steps 5-20 +1, 20-50 -8, 50-150 +1 | asks to open a hand: False
+  _5cm_09 K=0.5: steps 5-20 +1, 20-50 -7, 50-150 +1 | asks to open a hand: False
+  _5cm_09 K=1.0: steps 5-20 +1, 20-50 -7, 50-150 +0 | asks to open a hand: False
+  10cm_01 no key: steps 5-20 +2, 20-50 -2, 50-150 -0 | asks to open a hand: False
+  10cm_01 K=0.2: steps 5-20 -32, 20-50 -28, 50-150 -18 | asks to open a hand: False
+  10cm_01 K=0.3: steps 5-20 -32, 20-50 -27, 50-150 -17 | asks to open a hand: False
+  10cm_01 K=0.5: steps 5-20 -30, 20-50 -27, 50-150 -16 | asks to open a hand: False
+  10cm_01 K=1.0: steps 5-20 -28, 20-50 -27, 50-150 -15 | asks to open a hand: False
+  15cm_07 no key: steps 5-20 -0, 20-50 -1, 50-150 +0 | asks to open a hand: False
+  15cm_07 K=0.2: steps 5-20 -20, 20-50 -8, 50-150 -14 | asks to open a hand: False
+  15cm_07 K=0.3: steps 5-20 -21, 20-50 -8, 50-150 -15 | asks to open a hand: False
+  15cm_07 K=0.5: steps 5-20 -22, 20-50 -9, 50-150 -16 | asks to open a hand: False
+  15cm_07 K=1.0: steps 5-20 -22, 20-50 -10, 50-150 -18 | asks to open a hand: False

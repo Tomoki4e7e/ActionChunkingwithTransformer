@@ -1,0 +1,5 @@
+mean of both hands, height (mm) of the plan at step k minus the hand when the plan was made, k = [0, 2, 5, 10, 20, 30, 40, 49]
+_5cm_09 stall : plan height    -2    -1    -1    -5   -13    -8   +12   +31 | plan up the leg   -19   -16   -10    -3    +5    +6    -0    -4 | what plans of age k say for NOW, height minus hand    -2    -1    -1    -4   -13    -8   +12   +31 | averaged command +1.2
+10cm_01 stall : plan height   -19   -20   -22   -27   -29    -7   +26   +55 | plan up the leg    -9    -8    -6    -1   +12    +7    -8   -17 | what plans of age k say for NOW, height minus hand   -19   -20   -22   -27   -29    -7   +26   +55 | averaged command -0.3
+15cm_07 stall : plan height   -18   -16   -15   -15    -5    +8   +16   +21 | plan up the leg    -2    -5   -10    -8    -1    +2    +6    +6 | what plans of age k say for NOW, height minus hand   -18   -16   -15   -16    -6    +4   +10   +18 | averaged command +0.1
+normal pull (21): plan height    -6    -4    -0    +8   +30   +54   +71   +79 | plan up the leg    +3    +4    +4    +4    +1    -1    -1    -4 | plans of age k for NOW    -6    -5    -4    -2    +1    +3    +2    +5 | averaged command +1.6

@@ -1,0 +1,10 @@
+1224 left first closes: misses found 4/4 (delay after the close, steps: median 5, 90 % 5); grasps called a miss 0/46; AUC miss v grasp 1.00, miss v 10 steps before a close 1.00
+1224 left later closes: misses found 42/50 (delay after the close, steps: median 5, 90 % 6); grasps called a miss 1/8; AUC miss v grasp 0.87, miss v 10 steps before a close 0.96
+1224 right first closes: misses found 20/21 (delay after the close, steps: median 5, 90 % 7); grasps called a miss 4/29; AUC miss v grasp 0.95, miss v 10 steps before a close 1.00
+1224 right later closes: misses found 167/207 (delay after the close, steps: median 5, 90 % 9); grasps called a miss 6/21; AUC miss v grasp 0.83, miss v 10 steps before a close 0.98
+old left first closes: misses found 17/38 (delay after the close, steps: median 5, 90 % 7); grasps called a miss 6/138; AUC miss v grasp 0.91, miss v 10 steps before a close 0.89
+old left later closes: misses found 37/52 (delay after the close, steps: median 5, 90 % 5); grasps called a miss 10/41; AUC miss v grasp 0.89, miss v 10 steps before a close 0.95
+old right first closes: misses found 31/62 (delay after the close, steps: median 5, 90 % 7); grasps called a miss 11/111; AUC miss v grasp 0.91, miss v 10 steps before a close 0.95
+old right later closes: misses found 60/106 (delay after the close, steps: median 5, 90 % 7); grasps called a miss 4/21; AUC miss v grasp 0.83, miss v 10 steps before a close 0.86
+unseen demos left: first closes that hold called a miss 0/21
+unseen demos right: first closes that hold called a miss 3/21

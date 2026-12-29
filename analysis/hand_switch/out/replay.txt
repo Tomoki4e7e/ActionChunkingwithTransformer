@@ -1,0 +1,26 @@
+runs without the gripper rule: 10
+  eval_m4bin_normal_15cm_01 no key v logged command: median 0.0006 p99 0.002 max 0.002 deg, capped steps 0/490; record mode identical True
+  eval_m4bin_normal_10cm_04 no key v logged command: median 0.0005 p99 0.001 max 0.001 deg, capped steps 0/274; record mode identical True
+  eval_m4bin_normal_15cm_02 no key v logged command: median 0.0007 p99 0.002 max 0.002 deg, capped steps 0/801; record mode identical True
+  eval_m4bin_normal_5cm_03 no key v logged command: median 0.0004 p99 0.001 max 0.001 deg, capped steps 0/385; record mode identical True
+  eval_m4bin_normal_10cm_05 no key v logged command: median 0.0005 p99 0.001 max 0.002 deg, capped steps 0/478; record mode identical True
+  eval_m4bin_normal_5cm_01 no key v logged command: median 0.0006 p99 0.001 max 0.001 deg, capped steps 0/341; record mode identical True
+  eval_m4bin_normal_10cm_03 no key v logged command: median 0.0003 p99 0.001 max 0.001 deg, capped steps 0/550; record mode identical True
+  eval_m4bin_normal_5cm_02 no key v logged command: median 0.0005 p99 0.002 max 0.002 deg, capped steps 0/562; record mode identical True
+  eval_m4bin_normal_10cm_01 no key v logged command: median 0.0006 p99 0.001 max 0.001 deg, capped steps 0/695; record mode identical True
+  eval_m4bin_normal_10cm_02 no key v logged command: median 0.0005 p99 0.001 max 0.001 deg, capped steps 0/461; record mode identical True
+kind
+miss R    4
+slip      2
+miss R K=0.1: opens within 20 steps 1/4, median 0 steps | uncapped change >2 deg on 0.0 % of steps, max 0.9 | right-hand shake 0.85 mm
+miss R K=0.2: opens within 20 steps 3/4, median 4 steps | uncapped change >2 deg on 0.0 % of steps, max 1.2 | right-hand shake 1.34 mm
+miss R K=0.3: opens within 20 steps 3/4, median 4 steps | uncapped change >2 deg on 0.0 % of steps, max 1.3 | right-hand shake 1.70 mm
+miss R K=0.5: opens within 20 steps 3/4, median 3 steps | uncapped change >2 deg on 0.0 % of steps, max 1.5 | right-hand shake 2.31 mm
+miss R K=1.0: opens within 20 steps 3/4, median 3 steps | uncapped change >2 deg on 0.0 % of steps, max 1.7 | right-hand shake 3.61 mm
+miss R K=inf: opens within 20 steps 3/4, median 3 steps | uncapped change >2 deg on 0.8 % of steps, max 2.5 | right-hand shake 6.36 mm
+slip K=0.1: opens within 20 steps 0/2, median nan steps | uncapped change >2 deg on 0.0 % of steps, max 0.7 | right-hand shake 0.44 mm
+slip K=0.2: opens within 20 steps 0/2, median nan steps | uncapped change >2 deg on 0.0 % of steps, max 1.0 | right-hand shake 0.74 mm
+slip K=0.3: opens within 20 steps 0/2, median nan steps | uncapped change >2 deg on 0.0 % of steps, max 1.2 | right-hand shake 1.01 mm
+slip K=0.5: opens within 20 steps 0/2, median nan steps | uncapped change >2 deg on 0.0 % of steps, max 1.5 | right-hand shake 1.47 mm
+slip K=1.0: opens within 20 steps 0/2, median nan steps | uncapped change >2 deg on 0.0 % of steps, max 1.9 | right-hand shake 2.33 mm
+slip K=inf: opens within 20 steps 0/2, median nan steps | uncapped change >2 deg on 1.3 % of steps, max 2.3 | right-hand shake 3.80 mm

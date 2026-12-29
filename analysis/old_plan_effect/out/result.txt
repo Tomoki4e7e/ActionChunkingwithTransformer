@@ -1,0 +1,32 @@
+runs 57; first closes 56 (33 held), re-closes after a miss 227 in 25 runs (12 held)
+
+1 shift of the command at the close (last 4 steps), command - newest plan, mm; run means
+  first close, held          n  33 runs 33 | x -12.7 [-17.4,-8.3] y -0.1 [-2.9,+2.6] z -9.4 [-11.0,-8.0] | size 24.4 | against the last 5 plans x -11.1 [-15.0,-7.2] z -7.3 [-8.8,-6.0] | of x: plans from before the opening +0.0 (weight 0.00), after -13.1 | mean plan age 27
+  first close, missed        n  23 runs 23 | x -0.6 [-4.5,+3.4] y +7.4 [+2.5,+12.3] z -9.6 [-12.1,-7.2] | size 23.1 | against the last 5 plans x -0.2 [-4.4,+3.7] z -8.9 [-11.1,-6.6] | of x: plans from before the opening +0.0 (weight 0.00), after -1.1 | mean plan age 27
+  re-close, held             n  12 runs 11 | x -4.4 [-9.6,+0.8] y +5.9 [+2.0,+9.8] z -5.2 [-8.2,-2.5] | size 17.2 | against the last 5 plans x -5.4 [-9.9,-1.3] z -4.6 [-7.6,-2.2] | of x: plans from before the opening -0.2 (weight 0.13), after -4.6 | mean plan age 18
+  re-close, missed           n 215 runs 21 | x +0.8 [-2.0,+3.5] y +14.2 [+10.5,+17.6] z -7.3 [-9.2,-5.5] | size 22.8 | against the last 5 plans x +1.3 [-1.6,+4.0] z -6.3 [-8.1,-4.5] | of x: plans from before the opening +1.9 (weight 0.13), after -1.6 | mean plan age 19
+  first re-close of a run    n  22 runs 22 | x -4.0 [-6.8,-1.2] y +8.4 [+4.5,+12.6] z -9.4 [-11.5,-7.2] | size 20.5 | against the last 5 plans x -3.2 [-6.1,-0.2] z -8.4 [-10.3,-6.6] | of x: plans from before the opening +0.7 (weight 0.14), after -5.1 | mean plan age 17
+
+2 targets = hand at held first closes of the same sock position (n<0: held re-closes, none of the first closes held): {5.0: 9, 7.5: 9, 10.0: 5, 15.0: 10, 12.5: -7}
+  first close, held    distance to the target mm: command +19.2 [+15.9,+22.3], newest 26.0, last 5 23.5 | command - newest -6.8 [-10.8,-2.9], - last 5 -4.3 [-7.9,-0.7] | along the leg from the target: command -10.1 [-14.7,-5.4], newest +2.7 [-3.5,+8.7], last 5 +1.0 [-5.0,+6.8]
+  first close, missed  distance to the target mm: command +16.3 [+12.7,+19.5], newest 33.1, last 5 31.3 | command - newest -16.9 [-19.3,-14.5], - last 5 -15.0 [-17.7,-12.5] | along the leg from the target: command +5.7 [+0.8,+10.3], newest +6.4 [-0.9,+13.3], last 5 +5.9 [-1.4,+13.0]
+  re-close, held       distance to the target mm: command +20.4 [+16.1,+24.4], newest 27.5, last 5 27.4 | command - newest -7.2 [-12.2,-2.5], - last 5 -7.0 [-11.1,-3.3] | along the leg from the target: command +9.0 [+1.8,+16.5], newest +13.4 [+3.9,+22.3], last 5 +14.4 [+5.7,+23.1]
+  re-close, missed     distance to the target mm: command +41.7 [+35.2,+48.3], newest 49.2, last 5 48.0 | command - newest -7.6 [-10.2,-4.7], - last 5 -6.4 [-9.0,-3.3] | along the leg from the target: command +30.5 [+20.9,+40.5], newest +29.7 [+19.5,+40.3], last 5 +29.1 [+19.1,+39.4]
+
+3 do re-closes with more old-plan influence miss more? (run-level bootstrap of the AUC, >.5 = larger when missed)
+  size of the shift                                  all 0.60 [0.43,0.77] | 2nd close only 0.58 [0.25,0.91]
+  shift up the leg                                   all 0.71 [0.51,0.87] | 2nd close only 0.60 [0.15,1.00]
+  extra distance to the target through averaging     all 0.53 [0.34,0.71] | 2nd close only 0.61 [0.00,0.95]
+  same, against the last 5 plans                     all 0.56 [0.36,0.73] | 2nd close only 0.60 [0.21,0.91]
+  weight of plans from before the opening            all 0.48 [0.27,0.71] | 2nd close only 0.51 [0.10,0.90]
+  mean plan age                                      all 0.55 [0.32,0.77] | 2nd close only 0.50 [0.11,0.78]
+  steps since the opening                            all 0.54 [0.31,0.73] | 2nd close only 0.52 [0.20,0.83]
+  distance of the command to the target              all 0.84 [0.67,0.96] | 2nd close only 0.79 [0.58,0.95]
+  distance of the last 5 plans to the target         all 0.76 [0.56,0.94] | 2nd close only 0.65 [0.39,0.93]
+  distance of the hand to the target                 all 0.82 [0.66,0.96] | 2nd close only 0.83 [0.65,0.98]
+
+4 while open, all steps (up to 40 before the close): command - last 5 plans towards the place of the later HELD re-close of the same cycle
+   -40..-21: hand 29.3, command 27.7, newest 40.2, last 5 38.8 mm | command - newest -12.5 [-18.5,-7.1], - last 5 -11.1 [-16.6,-6.3] (runs 10; favours the command, the hand followed it)
+   -20..-11: hand 19.5, command 16.0, newest 27.8, last 5 26.0 mm | command - newest -11.8 [-16.2,-7.6], - last 5 -10.0 [-13.5,-6.5] (runs 11; favours the command, the hand followed it)
+   -10.. -4: hand 5.4, command 6.0, newest 17.2, last 5 15.7 mm | command - newest -11.1 [-15.3,-7.1], - last 5 -9.7 [-13.1,-6.3] (runs 11; favours the command, the hand followed it)
+    -3..  0: hand 1.5, command 5.0, newest 17.2, last 5 14.7 mm | command - newest -12.2 [-14.4,-10.0], - last 5 -9.6 [-12.3,-7.1] (runs 11; favours the command, the hand followed it)

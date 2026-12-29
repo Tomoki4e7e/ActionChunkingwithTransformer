@@ -1,0 +1,51 @@
+events {'miss R': 54, 'miss L': 22, 'slip': 9, 'slip (dressed)': 5, 'heel': 5, 'heel (unsure)': 2} | misses in runs of 63
+normal robot runs 89, dressed but held > 200 steps 12
+
+1 separation from normal robot runs at the same stage: AUC (run level) | share of events above the 99 % point of unseen demos (all steps) / same share of the normal runs
+P           miss R: 0.45 [0.36,0.55] 0%/0% | miss L: 0.33 [0.22,0.46] 0%/0% | slip: 0.85 [0.75,0.94] 0%/0% | heel: 0.72 [0.43,0.94] 0%/0%
+PX          miss R: 0.44 [0.34,0.53] 2%/1% | miss L: 0.33 [0.21,0.46] 0%/0% | slip: 0.85 [0.76,0.93] 7%/1% | heel: 0.71 [0.46,0.92] 0%/1%
+PT          miss R: 0.78 [0.71,0.85] 0%/0% | miss L: 0.46 [0.32,0.60] 0%/0% | slip: 0.80 [0.64,0.94] 0%/0% | heel: 0.76 [0.47,0.97] 0%/0%
+PU          miss R: 0.42 [0.32,0.51] 7%/3% | miss L: 0.45 [0.31,0.60] 23%/30% | slip: 0.71 [0.51,0.88] 0%/0% | heel: 0.69 [0.46,0.91] 0%/0%
+X_picture   miss R: 0.35 [0.25,0.44] 2%/0% | miss L: 0.39 [0.28,0.51] 0%/0% | slip: 0.41 [0.23,0.60] 0%/0% | heel: 0.75 [0.56,0.93] 0%/0%
+X_joints_L  miss R: 0.33 [0.24,0.42] 0%/1% | miss L: 0.26 [0.17,0.38] 0%/0% | slip: 0.40 [0.22,0.59] 0%/1% | heel: 0.75 [0.53,0.95] 0%/1%
+X_joints_R  miss R: 0.39 [0.31,0.49] 2%/2% | miss L: 0.23 [0.13,0.35] 0%/2% | slip: 0.47 [0.32,0.65] 0%/1% | heel: 0.72 [0.45,0.96] 0%/1%
+X_torque_L  miss R: 0.62 [0.52,0.71] 0%/0% | miss L: 0.74 [0.62,0.84] 0%/0% | slip: 0.90 [0.82,0.96] 7%/0% | heel: 0.65 [0.45,0.85] 0%/0%
+X_torque_R  miss R: 0.83 [0.76,0.89] 0%/0% | miss L: 0.56 [0.40,0.70] 0%/0% | slip: 0.72 [0.52,0.91] 36%/0% | heel: 0.62 [0.29,0.92] 0%/0%
+X_touch_L   miss R: 0.55 [0.45,0.65] 0%/0% | miss L: 0.61 [0.48,0.73] 0%/0% | slip: 0.52 [0.34,0.72] 0%/0% | heel: 0.24 [0.08,0.44] 0%/0%
+X_touch_R   miss R: 0.67 [0.58,0.74] 0%/0% | miss L: 0.54 [0.41,0.67] 0%/0% | slip: 0.47 [0.32,0.64] 0%/0% | heel: 0.62 [0.28,0.87] 0%/0%
+T_picture   miss R: 0.57 [0.47,0.67] 2%/0% | miss L: 0.50 [0.40,0.61] 0%/0% | slip: 0.51 [0.31,0.70] 0%/0% | heel: 0.91 [0.77,1.00] 0%/0%
+T_joints_L  miss R: 0.56 [0.46,0.66] 0%/0% | miss L: 0.39 [0.27,0.51] 0%/0% | slip: 0.52 [0.32,0.73] 0%/0% | heel: 0.77 [0.47,0.99] 0%/0%
+T_joints_R  miss R: 0.57 [0.47,0.67] 0%/0% | miss L: 0.40 [0.26,0.55] 0%/0% | slip: 0.49 [0.33,0.68] 0%/0% | heel: 0.73 [0.42,0.93] 0%/0%
+T_torque_L  miss R: 0.59 [0.49,0.67] 0%/0% | miss L: 0.77 [0.62,0.89] 0%/0% | slip: 0.79 [0.62,0.91] 0%/0% | heel: 0.85 [0.72,0.94] 0%/0%
+T_torque_R  miss R: 0.86 [0.80,0.91] 0%/0% | miss L: 0.52 [0.37,0.66] 0%/0% | slip: 0.75 [0.51,0.93] 0%/0% | heel: 0.77 [0.40,1.00] 0%/0%
+T_touch_L   miss R: 0.54 [0.45,0.63] 0%/0% | miss L: 0.84 [0.75,0.91] 0%/0% | slip: 0.50 [0.31,0.67] 0%/0% | heel: 0.28 [0.11,0.50] 0%/0%
+T_touch_R   miss R: 0.84 [0.77,0.90] 0%/0% | miss L: 0.62 [0.48,0.75] 0%/0% | slip: 0.37 [0.24,0.54] 0%/0% | heel: 0.51 [0.20,0.76] 0%/0%
+time        miss R: 0.51 [0.42,0.61] 2%/0% | miss L: 0.60 [0.49,0.73] 0%/0% | slip: 0.57 [0.40,0.73] 14%/0% | heel: 0.90 [0.75,0.99] 0%/0%
+
+2 one threshold for all, set on unseen demos (90 % of their per-demo maxima): found within 40 steps (heel: 150 after the hands stopped advancing)
+P           demo threshold: miss R 0/54 (delay nan, already on 0), miss L 0/22 (delay nan, already on 0), slip 3/14 (delay 28, already on 0), heel 0/5 (delay nan, already on 0), heel? 0/2 (delay nan, already on 0) | false: normal robot runs 4/89 (0% of steps), demos 3/30
+PX          demo threshold: miss R 1/54 (delay 15, already on 0), miss L 0/22 (delay nan, already on 0), slip 4/14 (delay 24, already on 0), heel 0/5 (delay nan, already on 0), heel? 0/2 (delay nan, already on 0) | false: normal robot runs 5/89 (0% of steps), demos 2/30
+PT          demo threshold: miss R 0/54 (delay nan, already on 0), miss L 0/22 (delay nan, already on 0), slip 0/14 (delay nan, already on 0), heel 0/5 (delay nan, already on 0), heel? 0/2 (delay nan, already on 0) | false: normal robot runs 0/89 (0% of steps), demos 3/30
+PU          demo threshold: miss R 2/54 (delay 4, already on 1), miss L 6/22 (delay 12, already on 2), slip 0/14 (delay nan, already on 1), heel 0/5 (delay nan, already on 0), heel? 0/2 (delay nan, already on 0) | false: normal robot runs 54/89 (4% of steps), demos 3/30
+time        demo threshold: miss R 1/54 (delay 0, already on 1), miss L 0/22 (delay nan, already on 0), slip 2/14 (delay 0, already on 2), heel 0/5 (delay nan, already on 0), heel? 0/2 (delay nan, already on 0) | false: normal robot runs 2/89 (0% of steps), demos 3/30
+
+3 NOT part of the design: threshold that gives <= 20 % false runs on the normal ROBOT runs (upper bound, uses robot data)
+P           robot threshold: miss R 1/54 (delay 12, already on 0), miss L 0/22 (delay nan, already on 0), slip 9/14 (delay 24, already on 0), heel 1/5 (delay 105, already on 0), heel? 1/2 (delay 18, already on 0) | false: normal robot runs 16/89 (1% of steps), demos 11/30
+PX          robot threshold: miss R 1/54 (delay 12, already on 0), miss L 0/22 (delay nan, already on 0), slip 9/14 (delay 24, already on 0), heel 1/5 (delay 105, already on 0), heel? 1/2 (delay 18, already on 0) | false: normal robot runs 16/89 (1% of steps), demos 8/30
+PT          robot threshold: miss R 3/54 (delay 1, already on 1), miss L 1/22 (delay 8, already on 0), slip 6/14 (delay 24, already on 0), heel 2/5 (delay 56, already on 0), heel? 1/2 (delay 62, already on 0) | false: normal robot runs 16/89 (1% of steps), demos 29/30
+PU          robot threshold: miss R 0/54 (delay nan, already on 0), miss L 1/22 (delay 3, already on 0), slip 0/14 (delay nan, already on 0), heel 0/5 (delay nan, already on 0), heel? 0/2 (delay nan, already on 0) | false: normal robot runs 14/89 (1% of steps), demos 2/30
+time        robot threshold: miss R 1/54 (delay 0, already on 1), miss L 0/22 (delay nan, already on 0), slip 3/14 (delay 0, already on 2), heel 3/5 (delay 121, already on 0), heel? 1/2 (delay 137, already on 0) | false: normal robot runs 18/89 (1% of steps), demos 8/30
+X_picture   robot threshold: miss R 1/54 (delay 12, already on 0), miss L 1/22 (delay 15, already on 0), slip 0/14 (delay nan, already on 0), heel 0/5 (delay nan, already on 0), heel? 0/2 (delay nan, already on 0) | false: normal robot runs 15/89 (1% of steps), demos 4/30
+X_joints_L  robot threshold: miss R 3/54 (delay 3, already on 1), miss L 0/22 (delay nan, already on 0), slip 0/14 (delay nan, already on 0), heel 1/5 (delay 54, already on 0), heel? 0/2 (delay nan, already on 0) | false: normal robot runs 18/89 (1% of steps), demos 7/30
+X_joints_R  robot threshold: miss R 1/54 (delay 1, already on 0), miss L 0/22 (delay nan, already on 0), slip 0/14 (delay nan, already on 0), heel 1/5 (delay 121, already on 0), heel? 0/2 (delay nan, already on 0) | false: normal robot runs 17/89 (1% of steps), demos 2/30
+X_torque_L  robot threshold: miss R 0/54 (delay nan, already on 0), miss L 0/22 (delay nan, already on 0), slip 5/14 (delay 21, already on 0), heel 0/5 (delay nan, already on 0), heel? 0/2 (delay nan, already on 0) | false: normal robot runs 15/89 (1% of steps), demos 8/30
+X_torque_R  robot threshold: miss R 0/54 (delay nan, already on 0), miss L 0/22 (delay nan, already on 0), slip 7/14 (delay 19, already on 0), heel 2/5 (delay 74, already on 0), heel? 1/2 (delay 16, already on 0) | false: normal robot runs 15/89 (1% of steps), demos 4/30
+X_touch_L   robot threshold: miss R 6/54 (delay 7, already on 1), miss L 2/22 (delay 20, already on 0), slip 3/14 (delay 0, already on 1), heel 0/5 (delay nan, already on 0), heel? 0/2 (delay nan, already on 0) | false: normal robot runs 18/89 (3% of steps), demos 20/30
+X_touch_R   robot threshold: miss R 0/54 (delay nan, already on 0), miss L 1/22 (delay 27, already on 0), slip 2/14 (delay 0, already on 1), heel 1/5 (delay 0, already on 2), heel? 0/2 (delay nan, already on 0) | false: normal robot runs 16/89 (2% of steps), demos 10/30
+T_picture   robot threshold: miss R 2/54 (delay 10, already on 1), miss L 1/22 (delay 4, already on 0), slip 0/14 (delay nan, already on 0), heel 0/5 (delay nan, already on 0), heel? 0/2 (delay nan, already on 0) | false: normal robot runs 18/89 (1% of steps), demos 16/30
+T_joints_L  robot threshold: miss R 3/54 (delay 12, already on 1), miss L 0/22 (delay nan, already on 0), slip 1/14 (delay 16, already on 0), heel 2/5 (delay 37, already on 0), heel? 1/2 (delay 41, already on 0) | false: normal robot runs 17/89 (2% of steps), demos 28/30
+T_joints_R  robot threshold: miss R 4/54 (delay 0, already on 2), miss L 2/22 (delay 2, already on 1), slip 0/14 (delay nan, already on 0), heel 0/5 (delay nan, already on 0), heel? 0/2 (delay nan, already on 0) | false: normal robot runs 17/89 (1% of steps), demos 21/30
+T_torque_L  robot threshold: miss R 1/54 (delay 0, already on 1), miss L 0/22 (delay nan, already on 0), slip 4/14 (delay 22, already on 0), heel 1/5 (delay 50, already on 0), heel? 2/2 (delay 70, already on 0) | false: normal robot runs 16/89 (1% of steps), demos 28/30
+T_torque_R  robot threshold: miss R 8/54 (delay 31, already on 2), miss L 0/22 (delay nan, already on 0), slip 4/14 (delay 21, already on 0), heel 4/5 (delay 47, already on 0), heel? 1/2 (delay 60, already on 0) | false: normal robot runs 16/89 (1% of steps), demos 26/30
+T_touch_L   robot threshold: miss R 2/54 (delay 11, already on 1), miss L 3/22 (delay 0, already on 2), slip 0/14 (delay nan, already on 0), heel 0/5 (delay nan, already on 0), heel? 0/2 (delay nan, already on 0) | false: normal robot runs 15/89 (1% of steps), demos 28/30
+T_touch_R   robot threshold: miss R 25/54 (delay 0, already on 18), miss L 0/22 (delay nan, already on 0), slip 0/14 (delay nan, already on 0), heel 1/5 (delay 2, already on 0), heel? 0/2 (delay nan, already on 0) | false: normal robot runs 18/89 (1% of steps), demos 30/30

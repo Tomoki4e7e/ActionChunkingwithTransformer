@@ -1,0 +1,15 @@
+heel: n 5, runs 5, step median 209 (169-228), outcome {'both_held': 5}
+heel (unsure): n 2, runs 2, step median 200 (189-210), outcome {'both_held': 1, 'unclear': 1}
+miss L: n 22, runs 22, step median 128 (89-200), outcome {'fail': 9, 'right_only': 8, 'both_held': 2, 'dressed': 2, 'left_only': 1}
+miss R: n 54, runs 54, step median 165 (139-445), outcome {'left_only': 28, 'dressed': 12, 'fail': 9, 'both_held': 3, 'right_only': 2}
+slip: n 9, runs 9, step median 243 (180-737), outcome {'both_held': 7, 'left_only': 1, 'right_only': 1}
+slip (dressed): n 5, runs 5, step median 269 (259-312), outcome {'dressed': 5}
+command - hand (mean of both hands), mm: heel [ 2.6  0.4 26.1] per run [2.3, 3.2, 2.5, 2.4, 2.4] | normal pull [  8.1   2.9 106.3]  [distance, height, height gained in the window]
+  eval_m4r2bin_m4r2_trial_5cm_09: newest plan: height at the end +36, highest +36 mm; the hand really gained +3 mm in 49 steps; plans that open a gripper 0%
+  eval_m4r2bin_m4r2_trial_10cm_01: newest plan: height at the end +73, highest +73 mm; the hand really gained -2 mm in 49 steps; plans that open a gripper 0%
+  eval_m4r2bin_m4r2_trial_15cm_07: newest plan: height at the end +39, highest +41 mm; the hand really gained +4 mm in 49 steps; plans that open a gripper 6%
+  eval_off16kbin_normal_10cm_02: no plans of this model
+  eval_off16kbin_normal_12.5cm_02: no plans of this model
+  eval_off16kbin_normal_5cm_02: no plans of this model
+  eval_off16kbin_normal_15cm_05: no plans of this model
+normal pull, same model, 21 runs: height at the end +85, highest +99, really gained +78 mm

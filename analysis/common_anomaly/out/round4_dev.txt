@@ -1,0 +1,12 @@
+T/max/raw       th 1.55 | missR 0/33 (newly on 0), missL 0/18 (newly on 0), slip 0/12 (newly on 0), heel 0/4 (newly on 0) | false runs 1/68, steps 0.0%
+T/max/mean20    th 1.27 | missR 0/33 (newly on 0), missL 0/18 (newly on 0), slip 0/12 (newly on 0), heel 0/4 (newly on 0) | false runs 0/68, steps 0.0%
+T/max/cum       th 5.00 | missR 0/33 (newly on 0), missL 0/18 (newly on 0), slip 0/12 (newly on 0), heel 0/4 (newly on 0) | false runs 0/68, steps 0.0%
+T/top3/raw      th 1.11 | missR 0/33 (newly on 0), missL 0/18 (newly on 0), slip 0/12 (newly on 0), heel 0/4 (newly on 0) | false runs 0/68, steps 0.0%
+T/top3/mean20   th 0.88 | missR 0/33 (newly on 0), missL 0/18 (newly on 0), slip 0/12 (newly on 0), heel 0/4 (newly on 0) | false runs 0/68, steps 0.0%
+T/top3/cum      th 0.59 | missR 0/33 (newly on 0), missL 0/18 (newly on 0), slip 0/12 (newly on 0), heel 0/4 (newly on 0) | false runs 0/68, steps 0.0%
+XT/max/raw      th 1.69 | missR 3/33 (newly on 3), missL 0/18 (newly on 0), slip 11/12 (newly on 11), heel 2/4 (newly on 2) | false runs 19/68, steps 1.0%
+XT/max/mean20   th 1.28 | missR 1/33 (newly on 1), missL 0/18 (newly on 0), slip 11/12 (newly on 9), heel 2/4 (newly on 2) | false runs 20/68, steps 1.7%
+XT/max/cum      th 5.00 | missR 0/33 (newly on 0), missL 0/18 (newly on 0), slip 0/12 (newly on 0), heel 0/4 (newly on 0) | false runs 0/68, steps 0.0%
+XT/top3/raw     th 1.35 | missR 0/33 (newly on 0), missL 0/18 (newly on 0), slip 6/12 (newly on 6), heel 0/4 (newly on 0) | false runs 3/68, steps 0.1%
+XT/top3/mean20  th 1.06 | missR 2/33 (newly on 2), missL 0/18 (newly on 0), slip 8/12 (newly on 7), heel 0/4 (newly on 0) | false runs 2/68, steps 0.1%
+XT/top3/cum     th 2.89 | missR 0/33 (newly on 0), missL 0/18 (newly on 0), slip 7/12 (newly on 6), heel 0/4 (newly on 0) | false runs 2/68, steps 0.1%

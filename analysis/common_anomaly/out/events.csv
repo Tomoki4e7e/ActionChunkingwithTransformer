@@ -1,0 +1,98 @@
+run,kind,t,end,outcome
+eval_m13bin_normal_10cm_03,miss R,184,358,left_only
+eval_m13bin_normal_15cm_01,miss L,168,353,right_only
+eval_m13bin_normal_15cm_03,miss L,172,350,right_only
+eval_m13bin_normal_5cm_02,miss R,179,327,dressed
+eval_m13r2bin_normal_10cm_01,miss L,144,227,right_only
+eval_m13r2bin_normal_10cm_01,miss R,196,221,right_only
+eval_m13r2bin_normal_10cm_03,miss R,202,325,left_only
+eval_m13r2bin_normal_10cm_04,miss L,129,236,left_only
+eval_m13r2bin_normal_10cm_04,miss R,177,208,left_only
+eval_m13r2bin_normal_10cm_05,miss L,123,243,fail
+eval_m13r2bin_normal_10cm_05,miss R,169,237,fail
+eval_m13r2bin_normal_15cm_01,miss L,186,297,both_held
+eval_m13r2bin_normal_15cm_01,miss R,231,292,both_held
+eval_m13r2bin_normal_15cm_04,miss L,200,322,fail
+eval_m13r2bin_normal_15cm_04,miss R,258,317,fail
+eval_m13r2bin_normal_5cm_02,slip,225,357,both_held
+eval_m4bin_normal_10cm_02,miss R,139,461,left_only
+eval_m4bin_normal_10cm_03,miss R,153,550,left_only
+eval_m4bin_normal_10cm_03,slip,186,550,left_only
+eval_m4bin_normal_10cm_05,miss R,150,478,left_only
+eval_m4bin_normal_15cm_02,slip,421,801,both_held
+eval_m4bin_normal_5cm_02,miss R,445,461,left_only
+eval_m4r2bin_normal_10cm_01,miss R,147,157,left_only
+eval_m4r2bin_normal_5cm_01,miss R,145,158,left_only
+eval_off16kbin_normal_12.5cm_03,miss R,161,600,both_held
+eval_off16kbin_normal_15cm_03,miss R,159,600,fail
+eval_off16kbin_normal_15cm_04,miss L,105,600,fail
+eval_ss16kbin_base_policy_trial_10cm_01,miss L,127,363,right_only
+eval_ss16kbin_base_policy_trial_10cm_02,slip,244,288,both_held
+eval_ss16kbin_base_policy_trial_10cm_03,miss R,165,375,left_only
+eval_ss16kbin_base_policy_trial_10cm_04,miss R,146,331,left_only
+eval_ss16kbin_base_policy_trial_10cm_08,miss R,160,344,left_only
+eval_ss16kbin_base_policy_trial_10cm_09,slip,243,354,both_held
+eval_ss16kbin_base_policy_trial_10cm_10,slip (dressed),260,316,dressed
+eval_ss16kbin_base_policy_trial_12.5cm_06,miss L,138,345,right_only
+eval_ss16kbin_base_policy_trial_12.5cm_08,miss L,134,600,right_only
+eval_ss16kbin_base_policy_trial_15cm_09,miss L,133,308,right_only
+eval_ss16kbin_base_policy_trial_15cm_10,miss R,207,366,left_only
+eval_ss16kbin_base_policy_trial_5cm_01,slip,243,326,both_held
+eval_ss16kbin_base_policy_trial_5cm_04,miss L,109,391,both_held
+eval_ss16kbin_base_policy_trial_5cm_05,miss R,147,338,left_only
+eval_ss16kbin_base_policy_trial_5cm_06,miss L,102,329,right_only
+eval_ss16kbin_base_policy_trial_5cm_08,slip,180,347,right_only
+eval_ss16kbin_base_policy_trial_5cm_09,slip (dressed),282,337,dressed
+eval_ss16kbin_base_policy_trial_7.5cm_01,slip (dressed),269,316,dressed
+eval_ss16kbin_base_policy_trial_7.5cm_07,miss R,155,331,both_held
+eval_ss16kbin_base_policy_trial_7.5cm_07,slip,219,330,both_held
+eval_ss16kbin_normal_5cm_01,miss R,151,565,left_only
+eval_ss16kbin_normal_5cm_02,miss L,89,600,fail
+eval_ss16kbin_normal_5cm_02,miss R,142,600,fail
+eval_ss16kbin_normal_5cm_03,miss R,148,359,left_only
+eval_ss16kbin_normal_left_10cm_right_5cm_02,miss R,139,444,left_only
+eval_ss16kbin_normal_left_10cm_right_5cm_03,miss R,157,600,left_only
+eval_ss16kbin_normal_left_5cm_right_10cm_01,miss L,111,600,fail
+eval_ss16kbin_normal_left_5cm_right_10cm_01,miss R,163,600,fail
+eval_ss16kbin_normal_left_5cm_right_10cm_02,miss L,124,600,fail
+eval_ss16kbin_normal_left_5cm_right_10cm_02,miss R,174,600,fail
+eval_ss16kbin_normal_left_5cm_right_10cm_03,miss L,122,600,fail
+eval_ss16kbin_normal_left_5cm_right_10cm_03,miss R,170,600,fail
+eval_ss16kbin_weight-0.05_normal_12.5cm_01,slip (dressed),259,374,dressed
+eval_ss16kbin_weight-0.05_normal_15cm_03,miss R,180,330,right_only
+eval_ss16kbin_weight-0.05_normal_7.5cm_01,miss R,140,389,left_only
+eval_ss16kbin_weight-0.05_normal_7.5cm_02,miss R,149,379,left_only
+eval_m4r2bin_m4r2_trial_5cm_01,miss R,159,721,left_only
+eval_m4r2bin_m4r2_trial_5cm_04,miss R,155,170,dressed
+eval_m4r2bin_m4r2_trial_5cm_06,miss L,96,113,fail
+eval_m4r2bin_m4r2_trial_5cm_06,miss R,240,250,fail
+eval_m4r2bin_m4r2_trial_7.5cm_3,miss R,181,208,left_only
+eval_m4r2bin_m4r2_trial_10cm_02,miss R,165,178,dressed
+eval_m4r2bin_m4r2_trial_10cm_04,miss R,163,180,left_only
+eval_m4r2bin_m4r2_trial_10cm_07,miss R,177,207,left_only
+eval_m4r2bin_m4r2_trial_10cm_08,miss R,167,180,dressed
+eval_m4r2bin_m4r2_trial_10cm_09,miss R,175,188,dressed
+eval_m4r2bin_m4r2_trial_10cm_10,miss R,165,183,left_only
+eval_m4r2bin_m4r2_trial_12.5cm_01,miss L,119,184,dressed
+eval_m4r2bin_m4r2_trial_12.5cm_01,miss R,161,171,dressed
+eval_m4r2bin_m4r2_trial_12.5cm_02,miss R,164,177,left_only
+eval_m4r2bin_m4r2_trial_12.5cm_03,miss R,189,202,dressed
+eval_m4r2bin_m4r2_trial_12.5cm_04,miss R,181,191,dressed
+eval_m4r2bin_m4r2_trial_12.5cm_05,miss R,171,180,dressed
+eval_m4r2bin_m4r2_trial_12.5cm_06,miss R,167,177,dressed
+eval_m4r2bin_m4r2_trial_12.5cm_07,miss L,132,142,dressed
+eval_m4r2bin_m4r2_trial_12.5cm_07,miss R,319,329,dressed
+eval_m4r2bin_m4r2_trial_12.5cm_08,miss L,137,184,fail
+eval_m4r2bin_m4r2_trial_12.5cm_08,miss R,176,186,fail
+eval_m4r2bin_m4r2_trial_12.5cm_09,miss R,160,170,dressed
+eval_m4r2bin_m4r2_trial_12.5cm_10,miss R,181,211,left_only
+eval_m4r2bin_m4r2_trial_15cm_02,slip (dressed),312,627,dressed
+eval_m4r2bin_m4r2_trial_15cm_07,slip,737,870,both_held
+eval_m4r2bin_m4r2_trial_15cm_09,miss R,167,184,left_only
+eval_m4r2bin_m4r2_trial_5cm_09,heel,195,1200,both_held
+eval_m4r2bin_m4r2_trial_10cm_01,heel,228,1200,both_held
+eval_m4r2bin_m4r2_trial_15cm_07,heel,209,742,both_held
+eval_off16kbin_normal_10cm_02,heel,169,600,both_held
+eval_off16kbin_normal_12.5cm_02,heel,226,600,both_held
+eval_off16kbin_normal_5cm_02,heel (unsure),189,600,both_held
+eval_off16kbin_normal_15cm_05,heel (unsure),210,600,unclear
