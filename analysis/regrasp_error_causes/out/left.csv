@@ -1,0 +1,1309 @@
+run,n,ok,lead,what,dl,x
+eval_m4hs_switch_12.5cm_02,2,False,6,空振り後 元,4.4629,511.47
+eval_m4hs_switch_12.5cm_02,2,False,6,空振り後<-1回目の左,4.4629,497.02
+eval_m4hs_switch_12.5cm_02,2,False,6,空振り後<-1回目の左 関節だけ,4.4629,504.29
+eval_m4hs_switch_12.5cm_02,2,False,6,対照: 3ステップ前の左,4.4629,510.93
+eval_m4hs_switch_12.5cm_02,2,False,6,1回目 元,4.4629,467.73
+eval_m4hs_switch_12.5cm_02,2,False,6,1回目<-空振り後の左,4.4629,490.44
+eval_m4hs_switch_12.5cm_02,2,False,10,空振り後 元,5.1407,508.28
+eval_m4hs_switch_12.5cm_02,2,False,10,空振り後<-1回目の左,5.1407,491.48
+eval_m4hs_switch_12.5cm_02,2,False,10,空振り後<-1回目の左 関節だけ,5.1407,498.87
+eval_m4hs_switch_12.5cm_02,2,False,10,対照: 3ステップ前の左,5.1407,507.81
+eval_m4hs_switch_12.5cm_02,2,False,10,1回目 元,5.1407,469.13
+eval_m4hs_switch_12.5cm_02,2,False,10,1回目<-空振り後の左,5.1407,490.25
+eval_m4hs_switch_12.5cm_02,3,False,6,空振り後 元,-0.61347,498.97
+eval_m4hs_switch_12.5cm_02,3,False,6,空振り後<-1回目の左,-0.61347,485.44
+eval_m4hs_switch_12.5cm_02,3,False,6,空振り後<-1回目の左 関節だけ,-0.61347,493.33
+eval_m4hs_switch_12.5cm_02,3,False,6,対照: 3ステップ前の左,-0.61347,499.26
+eval_m4hs_switch_12.5cm_02,3,False,6,1回目 元,-0.61347,467.73
+eval_m4hs_switch_12.5cm_02,3,False,6,1回目<-空振り後の左,-0.61347,487.57
+eval_m4hs_switch_12.5cm_02,3,False,10,空振り後 元,3.4515,500.25
+eval_m4hs_switch_12.5cm_02,3,False,10,空振り後<-1回目の左,3.4515,486.01
+eval_m4hs_switch_12.5cm_02,3,False,10,空振り後<-1回目の左 関節だけ,3.4515,492.77
+eval_m4hs_switch_12.5cm_02,3,False,10,対照: 3ステップ前の左,3.4515,498.98
+eval_m4hs_switch_12.5cm_02,3,False,10,1回目 元,3.4515,469.13
+eval_m4hs_switch_12.5cm_02,3,False,10,1回目<-空振り後の左,3.4515,488.12
+eval_m4hs_switch_12.5cm_04,2,False,6,空振り後 元,-15.302,425.75
+eval_m4hs_switch_12.5cm_04,2,False,6,空振り後<-1回目の左,-15.302,430.62
+eval_m4hs_switch_12.5cm_04,2,False,6,空振り後<-1回目の左 関節だけ,-15.302,426.28
+eval_m4hs_switch_12.5cm_04,2,False,6,対照: 3ステップ前の左,-15.302,426.36
+eval_m4hs_switch_12.5cm_04,2,False,6,1回目 元,-15.302,435.74
+eval_m4hs_switch_12.5cm_04,2,False,6,1回目<-空振り後の左,-15.302,435.6
+eval_m4hs_switch_12.5cm_04,2,False,10,空振り後 元,-18.431,430.4
+eval_m4hs_switch_12.5cm_04,2,False,10,空振り後<-1回目の左,-18.431,435.03
+eval_m4hs_switch_12.5cm_04,2,False,10,空振り後<-1回目の左 関節だけ,-18.431,431.85
+eval_m4hs_switch_12.5cm_04,2,False,10,対照: 3ステップ前の左,-18.431,430.56
+eval_m4hs_switch_12.5cm_04,2,False,10,1回目 元,-18.431,431.82
+eval_m4hs_switch_12.5cm_04,2,False,10,1回目<-空振り後の左,-18.431,435.48
+eval_m4hs_switch_12.5cm_04,3,False,6,空振り後 元,-2.7029,434.15
+eval_m4hs_switch_12.5cm_04,3,False,6,空振り後<-1回目の左,-2.7029,434.84
+eval_m4hs_switch_12.5cm_04,3,False,6,空振り後<-1回目の左 関節だけ,-2.7029,432.21
+eval_m4hs_switch_12.5cm_04,3,False,6,対照: 3ステップ前の左,-2.7029,437.63
+eval_m4hs_switch_12.5cm_04,3,False,6,1回目 元,-2.7029,435.74
+eval_m4hs_switch_12.5cm_04,3,False,6,1回目<-空振り後の左,-2.7029,438.18
+eval_m4hs_switch_12.5cm_04,3,False,10,空振り後 元,-4.4498,428.63
+eval_m4hs_switch_12.5cm_04,3,False,10,空振り後<-1回目の左,-4.4498,428.35
+eval_m4hs_switch_12.5cm_04,3,False,10,空振り後<-1回目の左 関節だけ,-4.4498,426.43
+eval_m4hs_switch_12.5cm_04,3,False,10,対照: 3ステップ前の左,-4.4498,431.59
+eval_m4hs_switch_12.5cm_04,3,False,10,1回目 元,-4.4498,431.82
+eval_m4hs_switch_12.5cm_04,3,False,10,1回目<-空振り後の左,-4.4498,438.97
+eval_m4r2bin_m4r2_trial_10cm_02,2,True,6,空振り後 元,38.487,471.29
+eval_m4r2bin_m4r2_trial_10cm_02,2,True,6,空振り後<-1回目の左,38.487,462.21
+eval_m4r2bin_m4r2_trial_10cm_02,2,True,6,空振り後<-1回目の左 関節だけ,38.487,464.96
+eval_m4r2bin_m4r2_trial_10cm_02,2,True,6,対照: 3ステップ前の左,38.487,472.05
+eval_m4r2bin_m4r2_trial_10cm_02,2,True,6,1回目 元,38.487,484
+eval_m4r2bin_m4r2_trial_10cm_02,2,True,6,1回目<-空振り後の左,38.487,491.98
+eval_m4r2bin_m4r2_trial_10cm_02,2,True,10,空振り後 元,37.595,470.69
+eval_m4r2bin_m4r2_trial_10cm_02,2,True,10,空振り後<-1回目の左,37.595,453.38
+eval_m4r2bin_m4r2_trial_10cm_02,2,True,10,空振り後<-1回目の左 関節だけ,37.595,459.74
+eval_m4r2bin_m4r2_trial_10cm_02,2,True,10,対照: 3ステップ前の左,37.595,470.81
+eval_m4r2bin_m4r2_trial_10cm_02,2,True,10,1回目 元,37.595,483.29
+eval_m4r2bin_m4r2_trial_10cm_02,2,True,10,1回目<-空振り後の左,37.595,494.73
+eval_m4r2bin_m4r2_trial_10cm_04,2,False,6,空振り後 元,40.476,472.5
+eval_m4r2bin_m4r2_trial_10cm_04,2,False,6,空振り後<-1回目の左,40.476,464.6
+eval_m4r2bin_m4r2_trial_10cm_04,2,False,6,空振り後<-1回目の左 関節だけ,40.476,470.47
+eval_m4r2bin_m4r2_trial_10cm_04,2,False,6,対照: 3ステップ前の左,40.476,472.65
+eval_m4r2bin_m4r2_trial_10cm_04,2,False,6,1回目 元,40.476,471.09
+eval_m4r2bin_m4r2_trial_10cm_04,2,False,6,1回目<-空振り後の左,40.476,481.07
+eval_m4r2bin_m4r2_trial_10cm_04,2,False,10,空振り後 元,36.647,478.89
+eval_m4r2bin_m4r2_trial_10cm_04,2,False,10,空振り後<-1回目の左,36.647,468.44
+eval_m4r2bin_m4r2_trial_10cm_04,2,False,10,空振り後<-1回目の左 関節だけ,36.647,475.46
+eval_m4r2bin_m4r2_trial_10cm_04,2,False,10,対照: 3ステップ前の左,36.647,478.5
+eval_m4r2bin_m4r2_trial_10cm_04,2,False,10,1回目 元,36.647,477.65
+eval_m4r2bin_m4r2_trial_10cm_04,2,False,10,1回目<-空振り後の左,36.647,481.67
+eval_m4r2bin_m4r2_trial_10cm_04,7,False,6,空振り後 元,35.198,486.99
+eval_m4r2bin_m4r2_trial_10cm_04,7,False,6,空振り後<-1回目の左,35.198,482.51
+eval_m4r2bin_m4r2_trial_10cm_04,7,False,6,空振り後<-1回目の左 関節だけ,35.198,486.09
+eval_m4r2bin_m4r2_trial_10cm_04,7,False,6,対照: 3ステップ前の左,35.198,486.63
+eval_m4r2bin_m4r2_trial_10cm_04,7,False,6,1回目 元,35.198,471.09
+eval_m4r2bin_m4r2_trial_10cm_04,7,False,6,1回目<-空振り後の左,35.198,480.93
+eval_m4r2bin_m4r2_trial_10cm_04,7,False,10,空振り後 元,32.171,484.4
+eval_m4r2bin_m4r2_trial_10cm_04,7,False,10,空振り後<-1回目の左,32.171,475.71
+eval_m4r2bin_m4r2_trial_10cm_04,7,False,10,空振り後<-1回目の左 関節だけ,32.171,482.59
+eval_m4r2bin_m4r2_trial_10cm_04,7,False,10,対照: 3ステップ前の左,32.171,485.11
+eval_m4r2bin_m4r2_trial_10cm_04,7,False,10,1回目 元,32.171,477.65
+eval_m4r2bin_m4r2_trial_10cm_04,7,False,10,1回目<-空振り後の左,32.171,481.28
+eval_m4r2bin_m4r2_trial_10cm_04,12,False,6,空振り後 元,36.501,486.36
+eval_m4r2bin_m4r2_trial_10cm_04,12,False,6,空振り後<-1回目の左,36.501,478.69
+eval_m4r2bin_m4r2_trial_10cm_04,12,False,6,空振り後<-1回目の左 関節だけ,36.501,484.83
+eval_m4r2bin_m4r2_trial_10cm_04,12,False,6,対照: 3ステップ前の左,36.501,486.32
+eval_m4r2bin_m4r2_trial_10cm_04,12,False,6,1回目 元,36.501,471.09
+eval_m4r2bin_m4r2_trial_10cm_04,12,False,6,1回目<-空振り後の左,36.501,480.97
+eval_m4r2bin_m4r2_trial_10cm_04,12,False,10,空振り後 元,33.689,484.11
+eval_m4r2bin_m4r2_trial_10cm_04,12,False,10,空振り後<-1回目の左,33.689,477.48
+eval_m4r2bin_m4r2_trial_10cm_04,12,False,10,空振り後<-1回目の左 関節だけ,33.689,482.99
+eval_m4r2bin_m4r2_trial_10cm_04,12,False,10,対照: 3ステップ前の左,33.689,484.17
+eval_m4r2bin_m4r2_trial_10cm_04,12,False,10,1回目 元,33.689,477.64
+eval_m4r2bin_m4r2_trial_10cm_04,12,False,10,1回目<-空振り後の左,33.689,482.13
+eval_m4r2bin_m4r2_trial_10cm_04,17,False,6,空振り後 元,41.104,483.73
+eval_m4r2bin_m4r2_trial_10cm_04,17,False,6,空振り後<-1回目の左,41.104,478.79
+eval_m4r2bin_m4r2_trial_10cm_04,17,False,6,空振り後<-1回目の左 関節だけ,41.104,483.42
+eval_m4r2bin_m4r2_trial_10cm_04,17,False,6,対照: 3ステップ前の左,41.104,483.44
+eval_m4r2bin_m4r2_trial_10cm_04,17,False,6,1回目 元,41.104,471.09
+eval_m4r2bin_m4r2_trial_10cm_04,17,False,6,1回目<-空振り後の左,41.104,481.5
+eval_m4r2bin_m4r2_trial_10cm_04,17,False,10,空振り後 元,37.585,486.29
+eval_m4r2bin_m4r2_trial_10cm_04,17,False,10,空振り後<-1回目の左,37.585,480.49
+eval_m4r2bin_m4r2_trial_10cm_04,17,False,10,空振り後<-1回目の左 関節だけ,37.585,484.9
+eval_m4r2bin_m4r2_trial_10cm_04,17,False,10,対照: 3ステップ前の左,37.585,486.74
+eval_m4r2bin_m4r2_trial_10cm_04,17,False,10,1回目 元,37.585,477.64
+eval_m4r2bin_m4r2_trial_10cm_04,17,False,10,1回目<-空振り後の左,37.585,483.03
+eval_m4r2bin_m4r2_trial_10cm_04,22,False,6,空振り後 元,49.73,484.99
+eval_m4r2bin_m4r2_trial_10cm_04,22,False,6,空振り後<-1回目の左,49.73,477.94
+eval_m4r2bin_m4r2_trial_10cm_04,22,False,6,空振り後<-1回目の左 関節だけ,49.73,483.33
+eval_m4r2bin_m4r2_trial_10cm_04,22,False,6,対照: 3ステップ前の左,49.73,485.23
+eval_m4r2bin_m4r2_trial_10cm_04,22,False,6,1回目 元,49.73,471.09
+eval_m4r2bin_m4r2_trial_10cm_04,22,False,6,1回目<-空振り後の左,49.73,482.9
+eval_m4r2bin_m4r2_trial_10cm_04,22,False,10,空振り後 元,44.624,486.73
+eval_m4r2bin_m4r2_trial_10cm_04,22,False,10,空振り後<-1回目の左,44.624,477.74
+eval_m4r2bin_m4r2_trial_10cm_04,22,False,10,空振り後<-1回目の左 関節だけ,44.624,484.72
+eval_m4r2bin_m4r2_trial_10cm_04,22,False,10,対照: 3ステップ前の左,44.624,487
+eval_m4r2bin_m4r2_trial_10cm_04,22,False,10,1回目 元,44.624,477.65
+eval_m4r2bin_m4r2_trial_10cm_04,22,False,10,1回目<-空振り後の左,44.624,484.23
+eval_m4r2bin_m4r2_trial_10cm_04,27,False,6,空振り後 元,38.029,504.38
+eval_m4r2bin_m4r2_trial_10cm_04,27,False,6,空振り後<-1回目の左,38.029,495.37
+eval_m4r2bin_m4r2_trial_10cm_04,27,False,6,空振り後<-1回目の左 関節だけ,38.029,502.25
+eval_m4r2bin_m4r2_trial_10cm_04,27,False,6,対照: 3ステップ前の左,38.029,504.98
+eval_m4r2bin_m4r2_trial_10cm_04,27,False,6,1回目 元,38.029,471.09
+eval_m4r2bin_m4r2_trial_10cm_04,27,False,6,1回目<-空振り後の左,38.029,481.52
+eval_m4r2bin_m4r2_trial_10cm_04,27,False,10,空振り後 元,35.124,501.25
+eval_m4r2bin_m4r2_trial_10cm_04,27,False,10,空振り後<-1回目の左,35.124,495.14
+eval_m4r2bin_m4r2_trial_10cm_04,27,False,10,空振り後<-1回目の左 関節だけ,35.124,502.1
+eval_m4r2bin_m4r2_trial_10cm_04,27,False,10,対照: 3ステップ前の左,35.124,501.09
+eval_m4r2bin_m4r2_trial_10cm_04,27,False,10,1回目 元,35.124,477.65
+eval_m4r2bin_m4r2_trial_10cm_04,27,False,10,1回目<-空振り後の左,35.124,482.9
+eval_m4r2bin_m4r2_trial_10cm_07,2,False,6,空振り後 元,38.034,469.06
+eval_m4r2bin_m4r2_trial_10cm_07,2,False,6,空振り後<-1回目の左,38.034,453.84
+eval_m4r2bin_m4r2_trial_10cm_07,2,False,6,空振り後<-1回目の左 関節だけ,38.034,461.59
+eval_m4r2bin_m4r2_trial_10cm_07,2,False,6,対照: 3ステップ前の左,38.034,468.82
+eval_m4r2bin_m4r2_trial_10cm_07,2,False,6,1回目 元,38.034,436.68
+eval_m4r2bin_m4r2_trial_10cm_07,2,False,6,1回目<-空振り後の左,38.034,467.29
+eval_m4r2bin_m4r2_trial_10cm_07,2,False,10,空振り後 元,29.987,469.93
+eval_m4r2bin_m4r2_trial_10cm_07,2,False,10,空振り後<-1回目の左,29.987,448.46
+eval_m4r2bin_m4r2_trial_10cm_07,2,False,10,空振り後<-1回目の左 関節だけ,29.987,459.59
+eval_m4r2bin_m4r2_trial_10cm_07,2,False,10,対照: 3ステップ前の左,29.987,469.11
+eval_m4r2bin_m4r2_trial_10cm_07,2,False,10,1回目 元,29.987,439.36
+eval_m4r2bin_m4r2_trial_10cm_07,2,False,10,1回目<-空振り後の左,29.987,465.44
+eval_m4r2bin_m4r2_trial_10cm_07,5,False,6,空振り後 元,31.571,483.62
+eval_m4r2bin_m4r2_trial_10cm_07,5,False,6,空振り後<-1回目の左,31.571,463.96
+eval_m4r2bin_m4r2_trial_10cm_07,5,False,6,空振り後<-1回目の左 関節だけ,31.571,470.81
+eval_m4r2bin_m4r2_trial_10cm_07,5,False,6,対照: 3ステップ前の左,31.571,483.54
+eval_m4r2bin_m4r2_trial_10cm_07,5,False,6,1回目 元,31.571,436.68
+eval_m4r2bin_m4r2_trial_10cm_07,5,False,6,1回目<-空振り後の左,31.571,461.58
+eval_m4r2bin_m4r2_trial_10cm_07,5,False,10,空振り後 元,26.054,482.83
+eval_m4r2bin_m4r2_trial_10cm_07,5,False,10,空振り後<-1回目の左,26.054,463.42
+eval_m4r2bin_m4r2_trial_10cm_07,5,False,10,空振り後<-1回目の左 関節だけ,26.054,471.28
+eval_m4r2bin_m4r2_trial_10cm_07,5,False,10,対照: 3ステップ前の左,26.054,483.36
+eval_m4r2bin_m4r2_trial_10cm_07,5,False,10,1回目 元,26.054,439.36
+eval_m4r2bin_m4r2_trial_10cm_07,5,False,10,1回目<-空振り後の左,26.054,461.18
+eval_m4r2bin_m4r2_trial_10cm_07,8,False,6,空振り後 元,44.439,473.78
+eval_m4r2bin_m4r2_trial_10cm_07,8,False,6,空振り後<-1回目の左,44.439,452.83
+eval_m4r2bin_m4r2_trial_10cm_07,8,False,6,空振り後<-1回目の左 関節だけ,44.439,463.21
+eval_m4r2bin_m4r2_trial_10cm_07,8,False,6,対照: 3ステップ前の左,44.439,474.01
+eval_m4r2bin_m4r2_trial_10cm_07,8,False,6,1回目 元,44.439,436.68
+eval_m4r2bin_m4r2_trial_10cm_07,8,False,6,1回目<-空振り後の左,44.439,467.45
+eval_m4r2bin_m4r2_trial_10cm_07,8,False,10,空振り後 元,39.435,474.38
+eval_m4r2bin_m4r2_trial_10cm_07,8,False,10,空振り後<-1回目の左,39.435,450.64
+eval_m4r2bin_m4r2_trial_10cm_07,8,False,10,空振り後<-1回目の左 関節だけ,39.435,462.24
+eval_m4r2bin_m4r2_trial_10cm_07,8,False,10,対照: 3ステップ前の左,39.435,474.25
+eval_m4r2bin_m4r2_trial_10cm_07,8,False,10,1回目 元,39.435,439.36
+eval_m4r2bin_m4r2_trial_10cm_07,8,False,10,1回目<-空振り後の左,39.435,467.38
+eval_m4r2bin_m4r2_trial_10cm_07,12,False,6,空振り後 元,43.536,483.26
+eval_m4r2bin_m4r2_trial_10cm_07,12,False,6,空振り後<-1回目の左,43.536,465.64
+eval_m4r2bin_m4r2_trial_10cm_07,12,False,6,空振り後<-1回目の左 関節だけ,43.536,478.32
+eval_m4r2bin_m4r2_trial_10cm_07,12,False,6,対照: 3ステップ前の左,43.536,483.32
+eval_m4r2bin_m4r2_trial_10cm_07,12,False,6,1回目 元,43.536,436.68
+eval_m4r2bin_m4r2_trial_10cm_07,12,False,6,1回目<-空振り後の左,43.536,467.21
+eval_m4r2bin_m4r2_trial_10cm_07,12,False,10,空振り後 元,37.166,470.79
+eval_m4r2bin_m4r2_trial_10cm_07,12,False,10,空振り後<-1回目の左,37.166,447.44
+eval_m4r2bin_m4r2_trial_10cm_07,12,False,10,空振り後<-1回目の左 関節だけ,37.166,457.55
+eval_m4r2bin_m4r2_trial_10cm_07,12,False,10,対照: 3ステップ前の左,37.166,471.33
+eval_m4r2bin_m4r2_trial_10cm_07,12,False,10,1回目 元,37.166,439.36
+eval_m4r2bin_m4r2_trial_10cm_07,12,False,10,1回目<-空振り後の左,37.166,466.17
+eval_m4r2bin_m4r2_trial_10cm_07,15,False,6,空振り後 元,40.215,480.84
+eval_m4r2bin_m4r2_trial_10cm_07,15,False,6,空振り後<-1回目の左,40.215,453.18
+eval_m4r2bin_m4r2_trial_10cm_07,15,False,6,空振り後<-1回目の左 関節だけ,40.215,462.53
+eval_m4r2bin_m4r2_trial_10cm_07,15,False,6,対照: 3ステップ前の左,40.215,478.76
+eval_m4r2bin_m4r2_trial_10cm_07,15,False,6,1回目 元,40.215,436.68
+eval_m4r2bin_m4r2_trial_10cm_07,15,False,6,1回目<-空振り後の左,40.215,466.18
+eval_m4r2bin_m4r2_trial_10cm_07,15,False,10,空振り後 元,33.507,470.08
+eval_m4r2bin_m4r2_trial_10cm_07,15,False,10,空振り後<-1回目の左,33.507,446.28
+eval_m4r2bin_m4r2_trial_10cm_07,15,False,10,空振り後<-1回目の左 関節だけ,33.507,453.86
+eval_m4r2bin_m4r2_trial_10cm_07,15,False,10,対照: 3ステップ前の左,33.507,468.09
+eval_m4r2bin_m4r2_trial_10cm_07,15,False,10,1回目 元,33.507,439.36
+eval_m4r2bin_m4r2_trial_10cm_07,15,False,10,1回目<-空振り後の左,33.507,464.32
+eval_m4r2bin_m4r2_trial_10cm_07,18,False,6,空振り後 元,47.197,468.38
+eval_m4r2bin_m4r2_trial_10cm_07,18,False,6,空振り後<-1回目の左,47.197,445.92
+eval_m4r2bin_m4r2_trial_10cm_07,18,False,6,空振り後<-1回目の左 関節だけ,47.197,460.35
+eval_m4r2bin_m4r2_trial_10cm_07,18,False,6,対照: 3ステップ前の左,47.197,468.16
+eval_m4r2bin_m4r2_trial_10cm_07,18,False,6,1回目 元,47.197,436.68
+eval_m4r2bin_m4r2_trial_10cm_07,18,False,6,1回目<-空振り後の左,47.197,470.59
+eval_m4r2bin_m4r2_trial_10cm_07,18,False,10,空振り後 元,42.444,480.83
+eval_m4r2bin_m4r2_trial_10cm_07,18,False,10,空振り後<-1回目の左,42.444,459.34
+eval_m4r2bin_m4r2_trial_10cm_07,18,False,10,空振り後<-1回目の左 関節だけ,42.444,474.15
+eval_m4r2bin_m4r2_trial_10cm_07,18,False,10,対照: 3ステップ前の左,42.444,479.42
+eval_m4r2bin_m4r2_trial_10cm_07,18,False,10,1回目 元,42.444,439.36
+eval_m4r2bin_m4r2_trial_10cm_07,18,False,10,1回目<-空振り後の左,42.444,471.1
+eval_m4r2bin_m4r2_trial_10cm_08,2,False,6,空振り後 元,31.202,496.39
+eval_m4r2bin_m4r2_trial_10cm_08,2,False,6,空振り後<-1回目の左,31.202,491.04
+eval_m4r2bin_m4r2_trial_10cm_08,2,False,6,空振り後<-1回目の左 関節だけ,31.202,493.73
+eval_m4r2bin_m4r2_trial_10cm_08,2,False,6,対照: 3ステップ前の左,31.202,496.52
+eval_m4r2bin_m4r2_trial_10cm_08,2,False,6,1回目 元,31.202,485.16
+eval_m4r2bin_m4r2_trial_10cm_08,2,False,6,1回目<-空振り後の左,31.202,487.07
+eval_m4r2bin_m4r2_trial_10cm_08,2,False,10,空振り後 元,29.981,484.17
+eval_m4r2bin_m4r2_trial_10cm_08,2,False,10,空振り後<-1回目の左,29.981,481.36
+eval_m4r2bin_m4r2_trial_10cm_08,2,False,10,空振り後<-1回目の左 関節だけ,29.981,482.79
+eval_m4r2bin_m4r2_trial_10cm_08,2,False,10,対照: 3ステップ前の左,29.981,483.3
+eval_m4r2bin_m4r2_trial_10cm_08,2,False,10,1回目 元,29.981,488.06
+eval_m4r2bin_m4r2_trial_10cm_08,2,False,10,1回目<-空振り後の左,29.981,489.64
+eval_m4r2bin_m4r2_trial_10cm_08,3,True,6,空振り後 元,36.972,500.42
+eval_m4r2bin_m4r2_trial_10cm_08,3,True,6,空振り後<-1回目の左,36.972,495.32
+eval_m4r2bin_m4r2_trial_10cm_08,3,True,6,空振り後<-1回目の左 関節だけ,36.972,497.92
+eval_m4r2bin_m4r2_trial_10cm_08,3,True,6,対照: 3ステップ前の左,36.972,499.64
+eval_m4r2bin_m4r2_trial_10cm_08,3,True,6,1回目 元,36.972,485.16
+eval_m4r2bin_m4r2_trial_10cm_08,3,True,6,1回目<-空振り後の左,36.972,487.3
+eval_m4r2bin_m4r2_trial_10cm_08,3,True,10,空振り後 元,32.865,488.56
+eval_m4r2bin_m4r2_trial_10cm_08,3,True,10,空振り後<-1回目の左,32.865,483.89
+eval_m4r2bin_m4r2_trial_10cm_08,3,True,10,空振り後<-1回目の左 関節だけ,32.865,484.74
+eval_m4r2bin_m4r2_trial_10cm_08,3,True,10,対照: 3ステップ前の左,32.865,488.53
+eval_m4r2bin_m4r2_trial_10cm_08,3,True,10,1回目 元,32.865,488.06
+eval_m4r2bin_m4r2_trial_10cm_08,3,True,10,1回目<-空振り後の左,32.865,489.23
+eval_m4r2bin_m4r2_trial_10cm_08,6,False,6,空振り後 元,45.112,502.98
+eval_m4r2bin_m4r2_trial_10cm_08,6,False,6,空振り後<-1回目の左,45.112,495.04
+eval_m4r2bin_m4r2_trial_10cm_08,6,False,6,空振り後<-1回目の左 関節だけ,45.112,499.58
+eval_m4r2bin_m4r2_trial_10cm_08,6,False,6,対照: 3ステップ前の左,45.112,502.51
+eval_m4r2bin_m4r2_trial_10cm_08,6,False,6,1回目 元,45.112,485.16
+eval_m4r2bin_m4r2_trial_10cm_08,6,False,6,1回目<-空振り後の左,45.112,488.73
+eval_m4r2bin_m4r2_trial_10cm_08,6,False,10,空振り後 元,43.633,501.56
+eval_m4r2bin_m4r2_trial_10cm_08,6,False,10,空振り後<-1回目の左,43.633,492.06
+eval_m4r2bin_m4r2_trial_10cm_08,6,False,10,空振り後<-1回目の左 関節だけ,43.633,496.9
+eval_m4r2bin_m4r2_trial_10cm_08,6,False,10,対照: 3ステップ前の左,43.633,500.9
+eval_m4r2bin_m4r2_trial_10cm_08,6,False,10,1回目 元,43.633,488.06
+eval_m4r2bin_m4r2_trial_10cm_08,6,False,10,1回目<-空振り後の左,43.633,491.64
+eval_m4r2bin_m4r2_trial_10cm_08,7,False,6,空振り後 元,48.395,499.8
+eval_m4r2bin_m4r2_trial_10cm_08,7,False,6,空振り後<-1回目の左,48.395,493.02
+eval_m4r2bin_m4r2_trial_10cm_08,7,False,6,空振り後<-1回目の左 関節だけ,48.395,498.18
+eval_m4r2bin_m4r2_trial_10cm_08,7,False,6,対照: 3ステップ前の左,48.395,499.63
+eval_m4r2bin_m4r2_trial_10cm_08,7,False,6,1回目 元,48.395,485.16
+eval_m4r2bin_m4r2_trial_10cm_08,7,False,6,1回目<-空振り後の左,48.395,488.54
+eval_m4r2bin_m4r2_trial_10cm_08,7,False,10,空振り後 元,45.768,499.7
+eval_m4r2bin_m4r2_trial_10cm_08,7,False,10,空振り後<-1回目の左,45.768,487.94
+eval_m4r2bin_m4r2_trial_10cm_08,7,False,10,空振り後<-1回目の左 関節だけ,45.768,493.18
+eval_m4r2bin_m4r2_trial_10cm_08,7,False,10,対照: 3ステップ前の左,45.768,499.82
+eval_m4r2bin_m4r2_trial_10cm_08,7,False,10,1回目 元,45.768,488.06
+eval_m4r2bin_m4r2_trial_10cm_08,7,False,10,1回目<-空振り後の左,45.768,491.28
+eval_m4r2bin_m4r2_trial_10cm_08,9,False,6,空振り後 元,51.019,499.74
+eval_m4r2bin_m4r2_trial_10cm_08,9,False,6,空振り後<-1回目の左,51.019,494.06
+eval_m4r2bin_m4r2_trial_10cm_08,9,False,6,空振り後<-1回目の左 関節だけ,51.019,497.69
+eval_m4r2bin_m4r2_trial_10cm_08,9,False,6,対照: 3ステップ前の左,51.019,499.91
+eval_m4r2bin_m4r2_trial_10cm_08,9,False,6,1回目 元,51.019,485.16
+eval_m4r2bin_m4r2_trial_10cm_08,9,False,6,1回目<-空振り後の左,51.019,488.93
+eval_m4r2bin_m4r2_trial_10cm_08,9,False,10,空振り後 元,49.266,503.8
+eval_m4r2bin_m4r2_trial_10cm_08,9,False,10,空振り後<-1回目の左,49.266,495.38
+eval_m4r2bin_m4r2_trial_10cm_08,9,False,10,空振り後<-1回目の左 関節だけ,49.266,501.22
+eval_m4r2bin_m4r2_trial_10cm_08,9,False,10,対照: 3ステップ前の左,49.266,503.32
+eval_m4r2bin_m4r2_trial_10cm_08,9,False,10,1回目 元,49.266,488.06
+eval_m4r2bin_m4r2_trial_10cm_08,9,False,10,1回目<-空振り後の左,49.266,492.25
+eval_m4r2bin_m4r2_trial_10cm_08,11,True,6,空振り後 元,56.804,504.34
+eval_m4r2bin_m4r2_trial_10cm_08,11,True,6,空振り後<-1回目の左,56.804,498.1
+eval_m4r2bin_m4r2_trial_10cm_08,11,True,6,空振り後<-1回目の左 関節だけ,56.804,501.7
+eval_m4r2bin_m4r2_trial_10cm_08,11,True,6,対照: 3ステップ前の左,56.804,503.84
+eval_m4r2bin_m4r2_trial_10cm_08,11,True,6,1回目 元,56.804,485.16
+eval_m4r2bin_m4r2_trial_10cm_08,11,True,6,1回目<-空振り後の左,56.804,488.97
+eval_m4r2bin_m4r2_trial_10cm_08,11,True,10,空振り後 元,50.672,500.12
+eval_m4r2bin_m4r2_trial_10cm_08,11,True,10,空振り後<-1回目の左,50.672,490.15
+eval_m4r2bin_m4r2_trial_10cm_08,11,True,10,空振り後<-1回目の左 関節だけ,50.672,494.14
+eval_m4r2bin_m4r2_trial_10cm_08,11,True,10,対照: 3ステップ前の左,50.672,500.24
+eval_m4r2bin_m4r2_trial_10cm_08,11,True,10,1回目 元,50.672,488.06
+eval_m4r2bin_m4r2_trial_10cm_08,11,True,10,1回目<-空振り後の左,50.672,491.88
+eval_m4r2bin_m4r2_trial_10cm_09,2,False,6,空振り後 元,26.601,463.55
+eval_m4r2bin_m4r2_trial_10cm_09,2,False,6,空振り後<-1回目の左,26.601,457.78
+eval_m4r2bin_m4r2_trial_10cm_09,2,False,6,空振り後<-1回目の左 関節だけ,26.601,461.73
+eval_m4r2bin_m4r2_trial_10cm_09,2,False,6,対照: 3ステップ前の左,26.601,462.42
+eval_m4r2bin_m4r2_trial_10cm_09,2,False,6,1回目 元,26.601,454.15
+eval_m4r2bin_m4r2_trial_10cm_09,2,False,6,1回目<-空振り後の左,26.601,462.78
+eval_m4r2bin_m4r2_trial_10cm_09,2,False,10,空振り後 元,22.68,453.82
+eval_m4r2bin_m4r2_trial_10cm_09,2,False,10,空振り後<-1回目の左,22.68,444.62
+eval_m4r2bin_m4r2_trial_10cm_09,2,False,10,空振り後<-1回目の左 関節だけ,22.68,449.19
+eval_m4r2bin_m4r2_trial_10cm_09,2,False,10,対照: 3ステップ前の左,22.68,451.55
+eval_m4r2bin_m4r2_trial_10cm_09,2,False,10,1回目 元,22.68,451.7
+eval_m4r2bin_m4r2_trial_10cm_09,2,False,10,1回目<-空振り後の左,22.68,462.18
+eval_m4r2bin_m4r2_trial_10cm_09,3,False,6,空振り後 元,38.376,472.59
+eval_m4r2bin_m4r2_trial_10cm_09,3,False,6,空振り後<-1回目の左,38.376,461.87
+eval_m4r2bin_m4r2_trial_10cm_09,3,False,6,空振り後<-1回目の左 関節だけ,38.376,468.02
+eval_m4r2bin_m4r2_trial_10cm_09,3,False,6,対照: 3ステップ前の左,38.376,472.03
+eval_m4r2bin_m4r2_trial_10cm_09,3,False,6,1回目 元,38.376,454.15
+eval_m4r2bin_m4r2_trial_10cm_09,3,False,6,1回目<-空振り後の左,38.376,467.52
+eval_m4r2bin_m4r2_trial_10cm_09,3,False,10,空振り後 元,36.368,466.11
+eval_m4r2bin_m4r2_trial_10cm_09,3,False,10,空振り後<-1回目の左,36.368,447.36
+eval_m4r2bin_m4r2_trial_10cm_09,3,False,10,空振り後<-1回目の左 関節だけ,36.368,455.22
+eval_m4r2bin_m4r2_trial_10cm_09,3,False,10,対照: 3ステップ前の左,36.368,465.23
+eval_m4r2bin_m4r2_trial_10cm_09,3,False,10,1回目 元,36.368,451.7
+eval_m4r2bin_m4r2_trial_10cm_09,3,False,10,1回目<-空振り後の左,36.368,471.07
+eval_m4r2bin_m4r2_trial_10cm_09,4,False,6,空振り後 元,49.23,481.73
+eval_m4r2bin_m4r2_trial_10cm_09,4,False,6,空振り後<-1回目の左,49.23,466.38
+eval_m4r2bin_m4r2_trial_10cm_09,4,False,6,空振り後<-1回目の左 関節だけ,49.23,475.04
+eval_m4r2bin_m4r2_trial_10cm_09,4,False,6,対照: 3ステップ前の左,49.23,481.8
+eval_m4r2bin_m4r2_trial_10cm_09,4,False,6,1回目 元,49.23,454.15
+eval_m4r2bin_m4r2_trial_10cm_09,4,False,6,1回目<-空振り後の左,49.23,471.19
+eval_m4r2bin_m4r2_trial_10cm_09,4,False,10,空振り後 元,46.229,471.97
+eval_m4r2bin_m4r2_trial_10cm_09,4,False,10,空振り後<-1回目の左,46.229,453.09
+eval_m4r2bin_m4r2_trial_10cm_09,4,False,10,空振り後<-1回目の左 関節だけ,46.229,461.84
+eval_m4r2bin_m4r2_trial_10cm_09,4,False,10,対照: 3ステップ前の左,46.229,470.88
+eval_m4r2bin_m4r2_trial_10cm_09,4,False,10,1回目 元,46.229,451.7
+eval_m4r2bin_m4r2_trial_10cm_09,4,False,10,1回目<-空振り後の左,46.229,475.97
+eval_m4r2bin_m4r2_trial_10cm_09,6,False,6,空振り後 元,55.836,489.2
+eval_m4r2bin_m4r2_trial_10cm_09,6,False,6,空振り後<-1回目の左,55.836,472.37
+eval_m4r2bin_m4r2_trial_10cm_09,6,False,6,空振り後<-1回目の左 関節だけ,55.836,482.91
+eval_m4r2bin_m4r2_trial_10cm_09,6,False,6,対照: 3ステップ前の左,55.836,488.97
+eval_m4r2bin_m4r2_trial_10cm_09,6,False,6,1回目 元,55.836,454.15
+eval_m4r2bin_m4r2_trial_10cm_09,6,False,6,1回目<-空振り後の左,55.836,471.88
+eval_m4r2bin_m4r2_trial_10cm_09,6,False,10,空振り後 元,52.318,480.46
+eval_m4r2bin_m4r2_trial_10cm_09,6,False,10,空振り後<-1回目の左,52.318,458.03
+eval_m4r2bin_m4r2_trial_10cm_09,6,False,10,空振り後<-1回目の左 関節だけ,52.318,467.24
+eval_m4r2bin_m4r2_trial_10cm_09,6,False,10,対照: 3ステップ前の左,52.318,479.48
+eval_m4r2bin_m4r2_trial_10cm_09,6,False,10,1回目 元,52.318,451.7
+eval_m4r2bin_m4r2_trial_10cm_09,6,False,10,1回目<-空振り後の左,52.318,478.12
+eval_m4r2bin_m4r2_trial_10cm_09,7,False,6,空振り後 元,57.818,496.04
+eval_m4r2bin_m4r2_trial_10cm_09,7,False,6,空振り後<-1回目の左,57.818,477.44
+eval_m4r2bin_m4r2_trial_10cm_09,7,False,6,空振り後<-1回目の左 関節だけ,57.818,489.06
+eval_m4r2bin_m4r2_trial_10cm_09,7,False,6,対照: 3ステップ前の左,57.818,495.98
+eval_m4r2bin_m4r2_trial_10cm_09,7,False,6,1回目 元,57.818,454.15
+eval_m4r2bin_m4r2_trial_10cm_09,7,False,6,1回目<-空振り後の左,57.818,469.82
+eval_m4r2bin_m4r2_trial_10cm_09,7,False,10,空振り後 元,53.867,478.17
+eval_m4r2bin_m4r2_trial_10cm_09,7,False,10,空振り後<-1回目の左,53.867,456.63
+eval_m4r2bin_m4r2_trial_10cm_09,7,False,10,空振り後<-1回目の左 関節だけ,53.867,466.81
+eval_m4r2bin_m4r2_trial_10cm_09,7,False,10,対照: 3ステップ前の左,53.867,478.16
+eval_m4r2bin_m4r2_trial_10cm_09,7,False,10,1回目 元,53.867,451.7
+eval_m4r2bin_m4r2_trial_10cm_09,7,False,10,1回目<-空振り後の左,53.867,478.8
+eval_m4r2bin_m4r2_trial_10cm_09,9,True,6,空振り後 元,59.38,488.31
+eval_m4r2bin_m4r2_trial_10cm_09,9,True,6,空振り後<-1回目の左,59.38,469.89
+eval_m4r2bin_m4r2_trial_10cm_09,9,True,6,空振り後<-1回目の左 関節だけ,59.38,481.74
+eval_m4r2bin_m4r2_trial_10cm_09,9,True,6,対照: 3ステップ前の左,59.38,487.93
+eval_m4r2bin_m4r2_trial_10cm_09,9,True,6,1回目 元,59.38,454.15
+eval_m4r2bin_m4r2_trial_10cm_09,9,True,6,1回目<-空振り後の左,59.38,470.03
+eval_m4r2bin_m4r2_trial_10cm_09,9,True,10,空振り後 元,55.689,478.72
+eval_m4r2bin_m4r2_trial_10cm_09,9,True,10,空振り後<-1回目の左,55.689,455.32
+eval_m4r2bin_m4r2_trial_10cm_09,9,True,10,空振り後<-1回目の左 関節だけ,55.689,465.54
+eval_m4r2bin_m4r2_trial_10cm_09,9,True,10,対照: 3ステップ前の左,55.689,478.5
+eval_m4r2bin_m4r2_trial_10cm_09,9,True,10,1回目 元,55.689,451.7
+eval_m4r2bin_m4r2_trial_10cm_09,9,True,10,1回目<-空振り後の左,55.689,479.69
+eval_m4r2bin_m4r2_trial_10cm_10,2,False,6,空振り後 元,45.545,503.48
+eval_m4r2bin_m4r2_trial_10cm_10,2,False,6,空振り後<-1回目の左,45.545,497.12
+eval_m4r2bin_m4r2_trial_10cm_10,2,False,6,空振り後<-1回目の左 関節だけ,45.545,500.02
+eval_m4r2bin_m4r2_trial_10cm_10,2,False,6,対照: 3ステップ前の左,45.545,504.37
+eval_m4r2bin_m4r2_trial_10cm_10,2,False,6,1回目 元,45.545,478.22
+eval_m4r2bin_m4r2_trial_10cm_10,2,False,6,1回目<-空振り後の左,45.545,482.88
+eval_m4r2bin_m4r2_trial_10cm_10,2,False,10,空振り後 元,45.52,500.67
+eval_m4r2bin_m4r2_trial_10cm_10,2,False,10,空振り後<-1回目の左,45.52,493.44
+eval_m4r2bin_m4r2_trial_10cm_10,2,False,10,空振り後<-1回目の左 関節だけ,45.52,496.93
+eval_m4r2bin_m4r2_trial_10cm_10,2,False,10,対照: 3ステップ前の左,45.52,501.03
+eval_m4r2bin_m4r2_trial_10cm_10,2,False,10,1回目 元,45.52,475.81
+eval_m4r2bin_m4r2_trial_10cm_10,2,False,10,1回目<-空振り後の左,45.52,485.72
+eval_m4r2bin_m4r2_trial_10cm_10,6,False,6,空振り後 元,50.492,506.25
+eval_m4r2bin_m4r2_trial_10cm_10,6,False,6,空振り後<-1回目の左,50.492,492.64
+eval_m4r2bin_m4r2_trial_10cm_10,6,False,6,空振り後<-1回目の左 関節だけ,50.492,499.48
+eval_m4r2bin_m4r2_trial_10cm_10,6,False,6,対照: 3ステップ前の左,50.492,506.63
+eval_m4r2bin_m4r2_trial_10cm_10,6,False,6,1回目 元,50.492,478.22
+eval_m4r2bin_m4r2_trial_10cm_10,6,False,6,1回目<-空振り後の左,50.492,486.88
+eval_m4r2bin_m4r2_trial_10cm_10,6,False,10,空振り後 元,49.187,502.85
+eval_m4r2bin_m4r2_trial_10cm_10,6,False,10,空振り後<-1回目の左,49.187,491.97
+eval_m4r2bin_m4r2_trial_10cm_10,6,False,10,空振り後<-1回目の左 関節だけ,49.187,498.58
+eval_m4r2bin_m4r2_trial_10cm_10,6,False,10,対照: 3ステップ前の左,49.187,503.2
+eval_m4r2bin_m4r2_trial_10cm_10,6,False,10,1回目 元,49.187,475.81
+eval_m4r2bin_m4r2_trial_10cm_10,6,False,10,1回目<-空振り後の左,49.187,490.48
+eval_m4r2bin_m4r2_trial_10cm_10,10,False,6,空振り後 元,53.435,500.2
+eval_m4r2bin_m4r2_trial_10cm_10,10,False,6,空振り後<-1回目の左,53.435,489.14
+eval_m4r2bin_m4r2_trial_10cm_10,10,False,6,空振り後<-1回目の左 関節だけ,53.435,496.96
+eval_m4r2bin_m4r2_trial_10cm_10,10,False,6,対照: 3ステップ前の左,53.435,500.53
+eval_m4r2bin_m4r2_trial_10cm_10,10,False,6,1回目 元,53.435,478.22
+eval_m4r2bin_m4r2_trial_10cm_10,10,False,6,1回目<-空振り後の左,53.435,489.37
+eval_m4r2bin_m4r2_trial_10cm_10,10,False,10,空振り後 元,54.722,499.45
+eval_m4r2bin_m4r2_trial_10cm_10,10,False,10,空振り後<-1回目の左,54.722,486.39
+eval_m4r2bin_m4r2_trial_10cm_10,10,False,10,空振り後<-1回目の左 関節だけ,54.722,496.54
+eval_m4r2bin_m4r2_trial_10cm_10,10,False,10,対照: 3ステップ前の左,54.722,499.72
+eval_m4r2bin_m4r2_trial_10cm_10,10,False,10,1回目 元,54.722,475.81
+eval_m4r2bin_m4r2_trial_10cm_10,10,False,10,1回目<-空振り後の左,54.722,491.06
+eval_m4r2bin_m4r2_trial_10cm_10,15,False,6,空振り後 元,54.108,511.08
+eval_m4r2bin_m4r2_trial_10cm_10,15,False,6,空振り後<-1回目の左,54.108,491.96
+eval_m4r2bin_m4r2_trial_10cm_10,15,False,6,空振り後<-1回目の左 関節だけ,54.108,502.23
+eval_m4r2bin_m4r2_trial_10cm_10,15,False,6,対照: 3ステップ前の左,54.108,511.51
+eval_m4r2bin_m4r2_trial_10cm_10,15,False,6,1回目 元,54.108,478.22
+eval_m4r2bin_m4r2_trial_10cm_10,15,False,6,1回目<-空振り後の左,54.108,490.67
+eval_m4r2bin_m4r2_trial_10cm_10,15,False,10,空振り後 元,54.522,509.05
+eval_m4r2bin_m4r2_trial_10cm_10,15,False,10,空振り後<-1回目の左,54.522,487.68
+eval_m4r2bin_m4r2_trial_10cm_10,15,False,10,空振り後<-1回目の左 関節だけ,54.522,498.77
+eval_m4r2bin_m4r2_trial_10cm_10,15,False,10,対照: 3ステップ前の左,54.522,509.55
+eval_m4r2bin_m4r2_trial_10cm_10,15,False,10,1回目 元,54.522,475.81
+eval_m4r2bin_m4r2_trial_10cm_10,15,False,10,1回目<-空振り後の左,54.522,491.89
+eval_m4r2bin_m4r2_trial_10cm_10,19,False,6,空振り後 元,54.384,512.36
+eval_m4r2bin_m4r2_trial_10cm_10,19,False,6,空振り後<-1回目の左,54.384,497.56
+eval_m4r2bin_m4r2_trial_10cm_10,19,False,6,空振り後<-1回目の左 関節だけ,54.384,506.06
+eval_m4r2bin_m4r2_trial_10cm_10,19,False,6,対照: 3ステップ前の左,54.384,512.51
+eval_m4r2bin_m4r2_trial_10cm_10,19,False,6,1回目 元,54.384,478.22
+eval_m4r2bin_m4r2_trial_10cm_10,19,False,6,1回目<-空振り後の左,54.384,490.93
+eval_m4r2bin_m4r2_trial_10cm_10,19,False,10,空振り後 元,54.192,512.78
+eval_m4r2bin_m4r2_trial_10cm_10,19,False,10,空振り後<-1回目の左,54.192,496.05
+eval_m4r2bin_m4r2_trial_10cm_10,19,False,10,空振り後<-1回目の左 関節だけ,54.192,505.76
+eval_m4r2bin_m4r2_trial_10cm_10,19,False,10,対照: 3ステップ前の左,54.192,513.51
+eval_m4r2bin_m4r2_trial_10cm_10,19,False,10,1回目 元,54.192,475.81
+eval_m4r2bin_m4r2_trial_10cm_10,19,False,10,1回目<-空振り後の左,54.192,492.21
+eval_m4r2bin_m4r2_trial_10cm_10,24,False,6,空振り後 元,61.66,494.32
+eval_m4r2bin_m4r2_trial_10cm_10,24,False,6,空振り後<-1回目の左,61.66,476.07
+eval_m4r2bin_m4r2_trial_10cm_10,24,False,6,空振り後<-1回目の左 関節だけ,61.66,490.21
+eval_m4r2bin_m4r2_trial_10cm_10,24,False,6,対照: 3ステップ前の左,61.66,493.96
+eval_m4r2bin_m4r2_trial_10cm_10,24,False,6,1回目 元,61.66,478.22
+eval_m4r2bin_m4r2_trial_10cm_10,24,False,6,1回目<-空振り後の左,61.66,493.1
+eval_m4r2bin_m4r2_trial_10cm_10,24,False,10,空振り後 元,60.715,504.43
+eval_m4r2bin_m4r2_trial_10cm_10,24,False,10,空振り後<-1回目の左,60.715,487.93
+eval_m4r2bin_m4r2_trial_10cm_10,24,False,10,空振り後<-1回目の左 関節だけ,60.715,498.36
+eval_m4r2bin_m4r2_trial_10cm_10,24,False,10,対照: 3ステップ前の左,60.715,504.93
+eval_m4r2bin_m4r2_trial_10cm_10,24,False,10,1回目 元,60.715,475.81
+eval_m4r2bin_m4r2_trial_10cm_10,24,False,10,1回目<-空振り後の左,60.715,493.73
+eval_m4r2bin_m4r2_trial_12.5cm_01,2,False,6,空振り後 元,-1.5597,463.51
+eval_m4r2bin_m4r2_trial_12.5cm_01,2,False,6,空振り後<-1回目の左,-1.5597,465.86
+eval_m4r2bin_m4r2_trial_12.5cm_01,2,False,6,空振り後<-1回目の左 関節だけ,-1.5597,467.19
+eval_m4r2bin_m4r2_trial_12.5cm_01,2,False,6,対照: 3ステップ前の左,-1.5597,464.3
+eval_m4r2bin_m4r2_trial_12.5cm_01,2,False,6,1回目 元,-1.5597,466.49
+eval_m4r2bin_m4r2_trial_12.5cm_01,2,False,6,1回目<-空振り後の左,-1.5597,464.77
+eval_m4r2bin_m4r2_trial_12.5cm_01,2,False,10,空振り後 元,-0.10335,463.66
+eval_m4r2bin_m4r2_trial_12.5cm_01,2,False,10,空振り後<-1回目の左,-0.10335,468.66
+eval_m4r2bin_m4r2_trial_12.5cm_01,2,False,10,空振り後<-1回目の左 関節だけ,-0.10335,467.94
+eval_m4r2bin_m4r2_trial_12.5cm_01,2,False,10,対照: 3ステップ前の左,-0.10335,463.48
+eval_m4r2bin_m4r2_trial_12.5cm_01,2,False,10,1回目 元,-0.10335,474.45
+eval_m4r2bin_m4r2_trial_12.5cm_01,2,False,10,1回目<-空振り後の左,-0.10335,470.95
+eval_m4r2bin_m4r2_trial_12.5cm_01,3,True,6,空振り後 元,10.152,479.33
+eval_m4r2bin_m4r2_trial_12.5cm_01,3,True,6,空振り後<-1回目の左,10.152,474.59
+eval_m4r2bin_m4r2_trial_12.5cm_01,3,True,6,空振り後<-1回目の左 関節だけ,10.152,476.78
+eval_m4r2bin_m4r2_trial_12.5cm_01,3,True,6,対照: 3ステップ前の左,10.152,478.7
+eval_m4r2bin_m4r2_trial_12.5cm_01,3,True,6,1回目 元,10.152,466.49
+eval_m4r2bin_m4r2_trial_12.5cm_01,3,True,6,1回目<-空振り後の左,10.152,467.62
+eval_m4r2bin_m4r2_trial_12.5cm_01,3,True,10,空振り後 元,9.282,471.91
+eval_m4r2bin_m4r2_trial_12.5cm_01,3,True,10,空振り後<-1回目の左,9.282,467.12
+eval_m4r2bin_m4r2_trial_12.5cm_01,3,True,10,空振り後<-1回目の左 関節だけ,9.282,467.68
+eval_m4r2bin_m4r2_trial_12.5cm_01,3,True,10,対照: 3ステップ前の左,9.282,470.2
+eval_m4r2bin_m4r2_trial_12.5cm_01,3,True,10,1回目 元,9.282,474.45
+eval_m4r2bin_m4r2_trial_12.5cm_01,3,True,10,1回目<-空振り後の左,9.282,474.83
+eval_m4r2bin_m4r2_trial_12.5cm_02,2,False,6,空振り後 元,29.458,503.98
+eval_m4r2bin_m4r2_trial_12.5cm_02,2,False,6,空振り後<-1回目の左,29.458,491.95
+eval_m4r2bin_m4r2_trial_12.5cm_02,2,False,6,空振り後<-1回目の左 関節だけ,29.458,498.48
+eval_m4r2bin_m4r2_trial_12.5cm_02,2,False,6,対照: 3ステップ前の左,29.458,503.97
+eval_m4r2bin_m4r2_trial_12.5cm_02,2,False,6,1回目 元,29.458,473.56
+eval_m4r2bin_m4r2_trial_12.5cm_02,2,False,6,1回目<-空振り後の左,29.458,479.49
+eval_m4r2bin_m4r2_trial_12.5cm_02,2,False,10,空振り後 元,31.506,511.81
+eval_m4r2bin_m4r2_trial_12.5cm_02,2,False,10,空振り後<-1回目の左,31.506,499.84
+eval_m4r2bin_m4r2_trial_12.5cm_02,2,False,10,空振り後<-1回目の左 関節だけ,31.506,504.9
+eval_m4r2bin_m4r2_trial_12.5cm_02,2,False,10,対照: 3ステップ前の左,31.506,511.46
+eval_m4r2bin_m4r2_trial_12.5cm_02,2,False,10,1回目 元,31.506,475.64
+eval_m4r2bin_m4r2_trial_12.5cm_02,2,False,10,1回目<-空振り後の左,31.506,482.83
+eval_m4r2bin_m4r2_trial_12.5cm_02,3,False,6,空振り後 元,43.985,513.56
+eval_m4r2bin_m4r2_trial_12.5cm_02,3,False,6,空振り後<-1回目の左,43.985,493.09
+eval_m4r2bin_m4r2_trial_12.5cm_02,3,False,6,空振り後<-1回目の左 関節だけ,43.985,504.61
+eval_m4r2bin_m4r2_trial_12.5cm_02,3,False,6,対照: 3ステップ前の左,43.985,513.64
+eval_m4r2bin_m4r2_trial_12.5cm_02,3,False,6,1回目 元,43.985,473.56
+eval_m4r2bin_m4r2_trial_12.5cm_02,3,False,6,1回目<-空振り後の左,43.985,484.68
+eval_m4r2bin_m4r2_trial_12.5cm_02,3,False,10,空振り後 元,43.885,515.3
+eval_m4r2bin_m4r2_trial_12.5cm_02,3,False,10,空振り後<-1回目の左,43.885,495.3
+eval_m4r2bin_m4r2_trial_12.5cm_02,3,False,10,空振り後<-1回目の左 関節だけ,43.885,504.91
+eval_m4r2bin_m4r2_trial_12.5cm_02,3,False,10,対照: 3ステップ前の左,43.885,514.66
+eval_m4r2bin_m4r2_trial_12.5cm_02,3,False,10,1回目 元,43.885,475.64
+eval_m4r2bin_m4r2_trial_12.5cm_02,3,False,10,1回目<-空振り後の左,43.885,486.44
+eval_m4r2bin_m4r2_trial_12.5cm_02,4,False,6,空振り後 元,27.968,494.21
+eval_m4r2bin_m4r2_trial_12.5cm_02,4,False,6,空振り後<-1回目の左,27.968,470.15
+eval_m4r2bin_m4r2_trial_12.5cm_02,4,False,6,空振り後<-1回目の左 関節だけ,27.968,480.76
+eval_m4r2bin_m4r2_trial_12.5cm_02,4,False,6,対照: 3ステップ前の左,27.968,494.14
+eval_m4r2bin_m4r2_trial_12.5cm_02,4,False,6,1回目 元,27.968,473.56
+eval_m4r2bin_m4r2_trial_12.5cm_02,4,False,6,1回目<-空振り後の左,27.968,479.52
+eval_m4r2bin_m4r2_trial_12.5cm_02,4,False,10,空振り後 元,29.422,490.07
+eval_m4r2bin_m4r2_trial_12.5cm_02,4,False,10,空振り後<-1回目の左,29.422,474.24
+eval_m4r2bin_m4r2_trial_12.5cm_02,4,False,10,空振り後<-1回目の左 関節だけ,29.422,479.89
+eval_m4r2bin_m4r2_trial_12.5cm_02,4,False,10,対照: 3ステップ前の左,29.422,489.78
+eval_m4r2bin_m4r2_trial_12.5cm_02,4,False,10,1回目 元,29.422,475.64
+eval_m4r2bin_m4r2_trial_12.5cm_02,4,False,10,1回目<-空振り後の左,29.422,482.88
+eval_m4r2bin_m4r2_trial_12.5cm_02,5,False,6,空振り後 元,25.292,503.92
+eval_m4r2bin_m4r2_trial_12.5cm_02,5,False,6,空振り後<-1回目の左,25.292,482.86
+eval_m4r2bin_m4r2_trial_12.5cm_02,5,False,6,空振り後<-1回目の左 関節だけ,25.292,490.44
+eval_m4r2bin_m4r2_trial_12.5cm_02,5,False,6,対照: 3ステップ前の左,25.292,503.58
+eval_m4r2bin_m4r2_trial_12.5cm_02,5,False,6,1回目 元,25.292,473.56
+eval_m4r2bin_m4r2_trial_12.5cm_02,5,False,6,1回目<-空振り後の左,25.292,479.78
+eval_m4r2bin_m4r2_trial_12.5cm_02,5,False,10,空振り後 元,25.075,506.22
+eval_m4r2bin_m4r2_trial_12.5cm_02,5,False,10,空振り後<-1回目の左,25.075,487.15
+eval_m4r2bin_m4r2_trial_12.5cm_02,5,False,10,空振り後<-1回目の左 関節だけ,25.075,491.97
+eval_m4r2bin_m4r2_trial_12.5cm_02,5,False,10,対照: 3ステップ前の左,25.075,505.65
+eval_m4r2bin_m4r2_trial_12.5cm_02,5,False,10,1回目 元,25.075,475.64
+eval_m4r2bin_m4r2_trial_12.5cm_02,5,False,10,1回目<-空振り後の左,25.075,482.8
+eval_m4r2bin_m4r2_trial_12.5cm_02,6,False,6,空振り後 元,31.843,518.69
+eval_m4r2bin_m4r2_trial_12.5cm_02,6,False,6,空振り後<-1回目の左,31.843,487.98
+eval_m4r2bin_m4r2_trial_12.5cm_02,6,False,6,空振り後<-1回目の左 関節だけ,31.843,500.42
+eval_m4r2bin_m4r2_trial_12.5cm_02,6,False,6,対照: 3ステップ前の左,31.843,518.73
+eval_m4r2bin_m4r2_trial_12.5cm_02,6,False,6,1回目 元,31.843,473.56
+eval_m4r2bin_m4r2_trial_12.5cm_02,6,False,6,1回目<-空振り後の左,31.843,484.07
+eval_m4r2bin_m4r2_trial_12.5cm_02,6,False,10,空振り後 元,32.841,515.25
+eval_m4r2bin_m4r2_trial_12.5cm_02,6,False,10,空振り後<-1回目の左,32.841,488.16
+eval_m4r2bin_m4r2_trial_12.5cm_02,6,False,10,空振り後<-1回目の左 関節だけ,32.841,497.76
+eval_m4r2bin_m4r2_trial_12.5cm_02,6,False,10,対照: 3ステップ前の左,32.841,514.19
+eval_m4r2bin_m4r2_trial_12.5cm_02,6,False,10,1回目 元,32.841,475.64
+eval_m4r2bin_m4r2_trial_12.5cm_02,6,False,10,1回目<-空振り後の左,32.841,487.14
+eval_m4r2bin_m4r2_trial_12.5cm_03,2,False,6,空振り後 元,29.072,468.08
+eval_m4r2bin_m4r2_trial_12.5cm_03,2,False,6,空振り後<-1回目の左,29.072,458.3
+eval_m4r2bin_m4r2_trial_12.5cm_03,2,False,6,空振り後<-1回目の左 関節だけ,29.072,464.09
+eval_m4r2bin_m4r2_trial_12.5cm_03,2,False,6,対照: 3ステップ前の左,29.072,471.6
+eval_m4r2bin_m4r2_trial_12.5cm_03,2,False,6,1回目 元,29.072,477.52
+eval_m4r2bin_m4r2_trial_12.5cm_03,2,False,6,1回目<-空振り後の左,29.072,486.75
+eval_m4r2bin_m4r2_trial_12.5cm_03,2,False,10,空振り後 元,31.884,482.56
+eval_m4r2bin_m4r2_trial_12.5cm_03,2,False,10,空振り後<-1回目の左,31.884,474.3
+eval_m4r2bin_m4r2_trial_12.5cm_03,2,False,10,空振り後<-1回目の左 関節だけ,31.884,478.75
+eval_m4r2bin_m4r2_trial_12.5cm_03,2,False,10,対照: 3ステップ前の左,31.884,482.4
+eval_m4r2bin_m4r2_trial_12.5cm_03,2,False,10,1回目 元,31.884,483.72
+eval_m4r2bin_m4r2_trial_12.5cm_03,2,False,10,1回目<-空振り後の左,31.884,492.29
+eval_m4r2bin_m4r2_trial_12.5cm_03,3,False,6,空振り後 元,32.737,500.88
+eval_m4r2bin_m4r2_trial_12.5cm_03,3,False,6,空振り後<-1回目の左,32.737,485.51
+eval_m4r2bin_m4r2_trial_12.5cm_03,3,False,6,空振り後<-1回目の左 関節だけ,32.737,494.32
+eval_m4r2bin_m4r2_trial_12.5cm_03,3,False,6,対照: 3ステップ前の左,32.737,501.69
+eval_m4r2bin_m4r2_trial_12.5cm_03,3,False,6,1回目 元,32.737,477.52
+eval_m4r2bin_m4r2_trial_12.5cm_03,3,False,6,1回目<-空振り後の左,32.737,488
+eval_m4r2bin_m4r2_trial_12.5cm_03,3,False,10,空振り後 元,35.396,505.52
+eval_m4r2bin_m4r2_trial_12.5cm_03,3,False,10,空振り後<-1回目の左,35.396,487.92
+eval_m4r2bin_m4r2_trial_12.5cm_03,3,False,10,空振り後<-1回目の左 関節だけ,35.396,497.09
+eval_m4r2bin_m4r2_trial_12.5cm_03,3,False,10,対照: 3ステップ前の左,35.396,506.16
+eval_m4r2bin_m4r2_trial_12.5cm_03,3,False,10,1回目 元,35.396,483.72
+eval_m4r2bin_m4r2_trial_12.5cm_03,3,False,10,1回目<-空振り後の左,35.396,492.97
+eval_m4r2bin_m4r2_trial_12.5cm_03,4,False,6,空振り後 元,24.511,493.7
+eval_m4r2bin_m4r2_trial_12.5cm_03,4,False,6,空振り後<-1回目の左,24.511,482.21
+eval_m4r2bin_m4r2_trial_12.5cm_03,4,False,6,空振り後<-1回目の左 関節だけ,24.511,489.33
+eval_m4r2bin_m4r2_trial_12.5cm_03,4,False,6,対照: 3ステップ前の左,24.511,495.04
+eval_m4r2bin_m4r2_trial_12.5cm_03,4,False,6,1回目 元,24.511,477.52
+eval_m4r2bin_m4r2_trial_12.5cm_03,4,False,6,1回目<-空振り後の左,24.511,485.96
+eval_m4r2bin_m4r2_trial_12.5cm_03,4,False,10,空振り後 元,29.386,487.13
+eval_m4r2bin_m4r2_trial_12.5cm_03,4,False,10,空振り後<-1回目の左,29.386,475.42
+eval_m4r2bin_m4r2_trial_12.5cm_03,4,False,10,空振り後<-1回目の左 関節だけ,29.386,482.72
+eval_m4r2bin_m4r2_trial_12.5cm_03,4,False,10,対照: 3ステップ前の左,29.386,487.72
+eval_m4r2bin_m4r2_trial_12.5cm_03,4,False,10,1回目 元,29.386,483.72
+eval_m4r2bin_m4r2_trial_12.5cm_03,4,False,10,1回目<-空振り後の左,29.386,489.88
+eval_m4r2bin_m4r2_trial_12.5cm_03,6,False,6,空振り後 元,26.252,498.69
+eval_m4r2bin_m4r2_trial_12.5cm_03,6,False,6,空振り後<-1回目の左,26.252,487.02
+eval_m4r2bin_m4r2_trial_12.5cm_03,6,False,6,空振り後<-1回目の左 関節だけ,26.252,494.12
+eval_m4r2bin_m4r2_trial_12.5cm_03,6,False,6,対照: 3ステップ前の左,26.252,498.95
+eval_m4r2bin_m4r2_trial_12.5cm_03,6,False,6,1回目 元,26.252,477.52
+eval_m4r2bin_m4r2_trial_12.5cm_03,6,False,6,1回目<-空振り後の左,26.252,486.11
+eval_m4r2bin_m4r2_trial_12.5cm_03,6,False,10,空振り後 元,26.367,501.97
+eval_m4r2bin_m4r2_trial_12.5cm_03,6,False,10,空振り後<-1回目の左,26.367,483.37
+eval_m4r2bin_m4r2_trial_12.5cm_03,6,False,10,空振り後<-1回目の左 関節だけ,26.367,490.25
+eval_m4r2bin_m4r2_trial_12.5cm_03,6,False,10,対照: 3ステップ前の左,26.367,501.44
+eval_m4r2bin_m4r2_trial_12.5cm_03,6,False,10,1回目 元,26.367,483.72
+eval_m4r2bin_m4r2_trial_12.5cm_03,6,False,10,1回目<-空振り後の左,26.367,484.22
+eval_m4r2bin_m4r2_trial_12.5cm_03,7,False,6,空振り後 元,21.751,507.12
+eval_m4r2bin_m4r2_trial_12.5cm_03,7,False,6,空振り後<-1回目の左,21.751,488.08
+eval_m4r2bin_m4r2_trial_12.5cm_03,7,False,6,空振り後<-1回目の左 関節だけ,21.751,499.7
+eval_m4r2bin_m4r2_trial_12.5cm_03,7,False,6,対照: 3ステップ前の左,21.751,505.49
+eval_m4r2bin_m4r2_trial_12.5cm_03,7,False,6,1回目 元,21.751,477.52
+eval_m4r2bin_m4r2_trial_12.5cm_03,7,False,6,1回目<-空振り後の左,21.751,487.37
+eval_m4r2bin_m4r2_trial_12.5cm_03,7,False,10,空振り後 元,25.632,500.62
+eval_m4r2bin_m4r2_trial_12.5cm_03,7,False,10,空振り後<-1回目の左,25.632,487.3
+eval_m4r2bin_m4r2_trial_12.5cm_03,7,False,10,空振り後<-1回目の左 関節だけ,25.632,496.47
+eval_m4r2bin_m4r2_trial_12.5cm_03,7,False,10,対照: 3ステップ前の左,25.632,500.82
+eval_m4r2bin_m4r2_trial_12.5cm_03,7,False,10,1回目 元,25.632,483.72
+eval_m4r2bin_m4r2_trial_12.5cm_03,7,False,10,1回目<-空振り後の左,25.632,485.82
+eval_m4r2bin_m4r2_trial_12.5cm_03,9,True,6,空振り後 元,-14.48,480.53
+eval_m4r2bin_m4r2_trial_12.5cm_03,9,True,6,空振り後<-1回目の左,-14.48,489.99
+eval_m4r2bin_m4r2_trial_12.5cm_03,9,True,6,空振り後<-1回目の左 関節だけ,-14.48,485.76
+eval_m4r2bin_m4r2_trial_12.5cm_03,9,True,6,対照: 3ステップ前の左,-14.48,480.51
+eval_m4r2bin_m4r2_trial_12.5cm_03,9,True,6,1回目 元,-14.48,477.52
+eval_m4r2bin_m4r2_trial_12.5cm_03,9,True,6,1回目<-空振り後の左,-14.48,468.65
+eval_m4r2bin_m4r2_trial_12.5cm_03,9,True,10,空振り後 元,-15.48,473.63
+eval_m4r2bin_m4r2_trial_12.5cm_03,9,True,10,空振り後<-1回目の左,-15.48,482.79
+eval_m4r2bin_m4r2_trial_12.5cm_03,9,True,10,空振り後<-1回目の左 関節だけ,-15.48,478.53
+eval_m4r2bin_m4r2_trial_12.5cm_03,9,True,10,対照: 3ステップ前の左,-15.48,473.4
+eval_m4r2bin_m4r2_trial_12.5cm_03,9,True,10,1回目 元,-15.48,483.72
+eval_m4r2bin_m4r2_trial_12.5cm_03,9,True,10,1回目<-空振り後の左,-15.48,472.54
+eval_m4r2bin_m4r2_trial_12.5cm_04,2,False,6,空振り後 元,19.961,492.86
+eval_m4r2bin_m4r2_trial_12.5cm_04,2,False,6,空振り後<-1回目の左,19.961,484.66
+eval_m4r2bin_m4r2_trial_12.5cm_04,2,False,6,空振り後<-1回目の左 関節だけ,19.961,488.61
+eval_m4r2bin_m4r2_trial_12.5cm_04,2,False,6,対照: 3ステップ前の左,19.961,493.21
+eval_m4r2bin_m4r2_trial_12.5cm_04,2,False,6,1回目 元,19.961,466.81
+eval_m4r2bin_m4r2_trial_12.5cm_04,2,False,6,1回目<-空振り後の左,19.961,470.15
+eval_m4r2bin_m4r2_trial_12.5cm_04,2,False,10,空振り後 元,18.302,500.88
+eval_m4r2bin_m4r2_trial_12.5cm_04,2,False,10,空振り後<-1回目の左,18.302,495.22
+eval_m4r2bin_m4r2_trial_12.5cm_04,2,False,10,空振り後<-1回目の左 関節だけ,18.302,496.22
+eval_m4r2bin_m4r2_trial_12.5cm_04,2,False,10,対照: 3ステップ前の左,18.302,501.06
+eval_m4r2bin_m4r2_trial_12.5cm_04,2,False,10,1回目 元,18.302,467.05
+eval_m4r2bin_m4r2_trial_12.5cm_04,2,False,10,1回目<-空振り後の左,18.302,469.21
+eval_m4r2bin_m4r2_trial_12.5cm_04,3,False,6,空振り後 元,22.847,502.44
+eval_m4r2bin_m4r2_trial_12.5cm_04,3,False,6,空振り後<-1回目の左,22.847,495.17
+eval_m4r2bin_m4r2_trial_12.5cm_04,3,False,6,空振り後<-1回目の左 関節だけ,22.847,499.22
+eval_m4r2bin_m4r2_trial_12.5cm_04,3,False,6,対照: 3ステップ前の左,22.847,501.85
+eval_m4r2bin_m4r2_trial_12.5cm_04,3,False,6,1回目 元,22.847,466.81
+eval_m4r2bin_m4r2_trial_12.5cm_04,3,False,6,1回目<-空振り後の左,22.847,474.1
+eval_m4r2bin_m4r2_trial_12.5cm_04,3,False,10,空振り後 元,25.352,501.33
+eval_m4r2bin_m4r2_trial_12.5cm_04,3,False,10,空振り後<-1回目の左,25.352,495.1
+eval_m4r2bin_m4r2_trial_12.5cm_04,3,False,10,空振り後<-1回目の左 関節だけ,25.352,496.83
+eval_m4r2bin_m4r2_trial_12.5cm_04,3,False,10,対照: 3ステップ前の左,25.352,501.42
+eval_m4r2bin_m4r2_trial_12.5cm_04,3,False,10,1回目 元,25.352,467.05
+eval_m4r2bin_m4r2_trial_12.5cm_04,3,False,10,1回目<-空振り後の左,25.352,472.06
+eval_m4r2bin_m4r2_trial_12.5cm_04,5,False,6,空振り後 元,9.4405,482.37
+eval_m4r2bin_m4r2_trial_12.5cm_04,5,False,6,空振り後<-1回目の左,9.4405,481.2
+eval_m4r2bin_m4r2_trial_12.5cm_04,5,False,6,空振り後<-1回目の左 関節だけ,9.4405,489.04
+eval_m4r2bin_m4r2_trial_12.5cm_04,5,False,6,対照: 3ステップ前の左,9.4405,482.38
+eval_m4r2bin_m4r2_trial_12.5cm_04,5,False,6,1回目 元,9.4405,466.81
+eval_m4r2bin_m4r2_trial_12.5cm_04,5,False,6,1回目<-空振り後の左,9.4405,462.19
+eval_m4r2bin_m4r2_trial_12.5cm_04,5,False,10,空振り後 元,6.3124,487.9
+eval_m4r2bin_m4r2_trial_12.5cm_04,5,False,10,空振り後<-1回目の左,6.3124,483.78
+eval_m4r2bin_m4r2_trial_12.5cm_04,5,False,10,空振り後<-1回目の左 関節だけ,6.3124,491.43
+eval_m4r2bin_m4r2_trial_12.5cm_04,5,False,10,対照: 3ステップ前の左,6.3124,488.65
+eval_m4r2bin_m4r2_trial_12.5cm_04,5,False,10,1回目 元,6.3124,467.05
+eval_m4r2bin_m4r2_trial_12.5cm_04,5,False,10,1回目<-空振り後の左,6.3124,462.73
+eval_m4r2bin_m4r2_trial_12.5cm_04,6,False,6,空振り後 元,-2.938,451.92
+eval_m4r2bin_m4r2_trial_12.5cm_04,6,False,6,空振り後<-1回目の左,-2.938,462.6
+eval_m4r2bin_m4r2_trial_12.5cm_04,6,False,6,空振り後<-1回目の左 関節だけ,-2.938,459.74
+eval_m4r2bin_m4r2_trial_12.5cm_04,6,False,6,対照: 3ステップ前の左,-2.938,451.67
+eval_m4r2bin_m4r2_trial_12.5cm_04,6,False,6,1回目 元,-2.938,466.81
+eval_m4r2bin_m4r2_trial_12.5cm_04,6,False,6,1回目<-空振り後の左,-2.938,449.28
+eval_m4r2bin_m4r2_trial_12.5cm_04,6,False,10,空振り後 元,-3.5196,455.64
+eval_m4r2bin_m4r2_trial_12.5cm_04,6,False,10,空振り後<-1回目の左,-3.5196,468.3
+eval_m4r2bin_m4r2_trial_12.5cm_04,6,False,10,空振り後<-1回目の左 関節だけ,-3.5196,464.79
+eval_m4r2bin_m4r2_trial_12.5cm_04,6,False,10,対照: 3ステップ前の左,-3.5196,455.95
+eval_m4r2bin_m4r2_trial_12.5cm_04,6,False,10,1回目 元,-3.5196,467.05
+eval_m4r2bin_m4r2_trial_12.5cm_04,6,False,10,1回目<-空振り後の左,-3.5196,449.54
+eval_m4r2bin_m4r2_trial_12.5cm_04,8,False,6,空振り後 元,29.453,484.81
+eval_m4r2bin_m4r2_trial_12.5cm_04,8,False,6,空振り後<-1回目の左,29.453,474.38
+eval_m4r2bin_m4r2_trial_12.5cm_04,8,False,6,空振り後<-1回目の左 関節だけ,29.453,480.76
+eval_m4r2bin_m4r2_trial_12.5cm_04,8,False,6,対照: 3ステップ前の左,29.453,485.55
+eval_m4r2bin_m4r2_trial_12.5cm_04,8,False,6,1回目 元,29.453,466.81
+eval_m4r2bin_m4r2_trial_12.5cm_04,8,False,6,1回目<-空振り後の左,29.453,466.76
+eval_m4r2bin_m4r2_trial_12.5cm_04,8,False,10,空振り後 元,29.854,485.53
+eval_m4r2bin_m4r2_trial_12.5cm_04,8,False,10,空振り後<-1回目の左,29.854,479.74
+eval_m4r2bin_m4r2_trial_12.5cm_04,8,False,10,空振り後<-1回目の左 関節だけ,29.854,483.99
+eval_m4r2bin_m4r2_trial_12.5cm_04,8,False,10,対照: 3ステップ前の左,29.854,486.83
+eval_m4r2bin_m4r2_trial_12.5cm_04,8,False,10,1回目 元,29.854,467.05
+eval_m4r2bin_m4r2_trial_12.5cm_04,8,False,10,1回目<-空振り後の左,29.854,465.65
+eval_m4r2bin_m4r2_trial_12.5cm_04,10,True,6,空振り後 元,40.998,496.13
+eval_m4r2bin_m4r2_trial_12.5cm_04,10,True,6,空振り後<-1回目の左,40.998,487.07
+eval_m4r2bin_m4r2_trial_12.5cm_04,10,True,6,空振り後<-1回目の左 関節だけ,40.998,494.96
+eval_m4r2bin_m4r2_trial_12.5cm_04,10,True,6,対照: 3ステップ前の左,40.998,495.93
+eval_m4r2bin_m4r2_trial_12.5cm_04,10,True,6,1回目 元,40.998,466.81
+eval_m4r2bin_m4r2_trial_12.5cm_04,10,True,6,1回目<-空振り後の左,40.998,470.25
+eval_m4r2bin_m4r2_trial_12.5cm_04,10,True,10,空振り後 元,39.765,497.87
+eval_m4r2bin_m4r2_trial_12.5cm_04,10,True,10,空振り後<-1回目の左,39.765,488.24
+eval_m4r2bin_m4r2_trial_12.5cm_04,10,True,10,空振り後<-1回目の左 関節だけ,39.765,495.88
+eval_m4r2bin_m4r2_trial_12.5cm_04,10,True,10,対照: 3ステップ前の左,39.765,498.3
+eval_m4r2bin_m4r2_trial_12.5cm_04,10,True,10,1回目 元,39.765,467.05
+eval_m4r2bin_m4r2_trial_12.5cm_04,10,True,10,1回目<-空振り後の左,39.765,468.51
+eval_m4r2bin_m4r2_trial_12.5cm_05,2,True,6,空振り後 元,33.966,451.18
+eval_m4r2bin_m4r2_trial_12.5cm_05,2,True,6,空振り後<-1回目の左,33.966,426.52
+eval_m4r2bin_m4r2_trial_12.5cm_05,2,True,6,空振り後<-1回目の左 関節だけ,33.966,436.19
+eval_m4r2bin_m4r2_trial_12.5cm_05,2,True,6,対照: 3ステップ前の左,33.966,449.3
+eval_m4r2bin_m4r2_trial_12.5cm_05,2,True,6,1回目 元,33.966,446.61
+eval_m4r2bin_m4r2_trial_12.5cm_05,2,True,6,1回目<-空振り後の左,33.966,457.22
+eval_m4r2bin_m4r2_trial_12.5cm_05,2,True,10,空振り後 元,31.074,450.68
+eval_m4r2bin_m4r2_trial_12.5cm_05,2,True,10,空振り後<-1回目の左,31.074,435.96
+eval_m4r2bin_m4r2_trial_12.5cm_05,2,True,10,空振り後<-1回目の左 関節だけ,31.074,440.51
+eval_m4r2bin_m4r2_trial_12.5cm_05,2,True,10,対照: 3ステップ前の左,31.074,449.64
+eval_m4r2bin_m4r2_trial_12.5cm_05,2,True,10,1回目 元,31.074,464.36
+eval_m4r2bin_m4r2_trial_12.5cm_05,2,True,10,1回目<-空振り後の左,31.074,471.79
+eval_m4r2bin_m4r2_trial_12.5cm_06,2,False,6,空振り後 元,17.538,476.61
+eval_m4r2bin_m4r2_trial_12.5cm_06,2,False,6,空振り後<-1回目の左,17.538,472.29
+eval_m4r2bin_m4r2_trial_12.5cm_06,2,False,6,空振り後<-1回目の左 関節だけ,17.538,473.43
+eval_m4r2bin_m4r2_trial_12.5cm_06,2,False,6,対照: 3ステップ前の左,17.538,476.04
+eval_m4r2bin_m4r2_trial_12.5cm_06,2,False,6,1回目 元,17.538,461.22
+eval_m4r2bin_m4r2_trial_12.5cm_06,2,False,6,1回目<-空振り後の左,17.538,467.83
+eval_m4r2bin_m4r2_trial_12.5cm_06,2,False,10,空振り後 元,13.998,470.33
+eval_m4r2bin_m4r2_trial_12.5cm_06,2,False,10,空振り後<-1回目の左,13.998,466.76
+eval_m4r2bin_m4r2_trial_12.5cm_06,2,False,10,空振り後<-1回目の左 関節だけ,13.998,466.02
+eval_m4r2bin_m4r2_trial_12.5cm_06,2,False,10,対照: 3ステップ前の左,13.998,468.93
+eval_m4r2bin_m4r2_trial_12.5cm_06,2,False,10,1回目 元,13.998,464.65
+eval_m4r2bin_m4r2_trial_12.5cm_06,2,False,10,1回目<-空振り後の左,13.998,469.84
+eval_m4r2bin_m4r2_trial_12.5cm_06,3,True,6,空振り後 元,10.976,454.12
+eval_m4r2bin_m4r2_trial_12.5cm_06,3,True,6,空振り後<-1回目の左,10.976,452.78
+eval_m4r2bin_m4r2_trial_12.5cm_06,3,True,6,空振り後<-1回目の左 関節だけ,10.976,450.38
+eval_m4r2bin_m4r2_trial_12.5cm_06,3,True,6,対照: 3ステップ前の左,10.976,455.4
+eval_m4r2bin_m4r2_trial_12.5cm_06,3,True,6,1回目 元,10.976,461.22
+eval_m4r2bin_m4r2_trial_12.5cm_06,3,True,6,1回目<-空振り後の左,10.976,464.51
+eval_m4r2bin_m4r2_trial_12.5cm_06,3,True,10,空振り後 元,12.61,456.52
+eval_m4r2bin_m4r2_trial_12.5cm_06,3,True,10,空振り後<-1回目の左,12.61,453.45
+eval_m4r2bin_m4r2_trial_12.5cm_06,3,True,10,空振り後<-1回目の左 関節だけ,12.61,452.81
+eval_m4r2bin_m4r2_trial_12.5cm_06,3,True,10,対照: 3ステップ前の左,12.61,458.03
+eval_m4r2bin_m4r2_trial_12.5cm_06,3,True,10,1回目 元,12.61,464.65
+eval_m4r2bin_m4r2_trial_12.5cm_06,3,True,10,1回目<-空振り後の左,12.61,469.72
+eval_m4r2bin_m4r2_trial_12.5cm_07,2,True,6,空振り後 元,-13.683,459.07
+eval_m4r2bin_m4r2_trial_12.5cm_07,2,True,6,空振り後<-1回目の左,-13.683,467.68
+eval_m4r2bin_m4r2_trial_12.5cm_07,2,True,6,空振り後<-1回目の左 関節だけ,-13.683,461.19
+eval_m4r2bin_m4r2_trial_12.5cm_07,2,True,6,対照: 3ステップ前の左,-13.683,460.65
+eval_m4r2bin_m4r2_trial_12.5cm_07,2,True,6,1回目 元,-13.683,475.94
+eval_m4r2bin_m4r2_trial_12.5cm_07,2,True,6,1回目<-空振り後の左,-13.683,467.94
+eval_m4r2bin_m4r2_trial_12.5cm_07,2,True,10,空振り後 元,-11.844,462.32
+eval_m4r2bin_m4r2_trial_12.5cm_07,2,True,10,空振り後<-1回目の左,-11.844,466.51
+eval_m4r2bin_m4r2_trial_12.5cm_07,2,True,10,空振り後<-1回目の左 関節だけ,-11.844,464.45
+eval_m4r2bin_m4r2_trial_12.5cm_07,2,True,10,対照: 3ステップ前の左,-11.844,462.44
+eval_m4r2bin_m4r2_trial_12.5cm_07,2,True,10,1回目 元,-11.844,468.04
+eval_m4r2bin_m4r2_trial_12.5cm_07,2,True,10,1回目<-空振り後の左,-11.844,462.18
+eval_m4r2bin_m4r2_trial_12.5cm_08,2,False,6,空振り後 元,3.7771,474.54
+eval_m4r2bin_m4r2_trial_12.5cm_08,2,False,6,空振り後<-1回目の左,3.7771,477.38
+eval_m4r2bin_m4r2_trial_12.5cm_08,2,False,6,空振り後<-1回目の左 関節だけ,3.7771,479.22
+eval_m4r2bin_m4r2_trial_12.5cm_08,2,False,6,対照: 3ステップ前の左,3.7771,473.66
+eval_m4r2bin_m4r2_trial_12.5cm_08,2,False,6,1回目 元,3.7771,465.7
+eval_m4r2bin_m4r2_trial_12.5cm_08,2,False,6,1回目<-空振り後の左,3.7771,468.77
+eval_m4r2bin_m4r2_trial_12.5cm_08,2,False,10,空振り後 元,-0.17012,459.79
+eval_m4r2bin_m4r2_trial_12.5cm_08,2,False,10,空振り後<-1回目の左,-0.17012,472.14
+eval_m4r2bin_m4r2_trial_12.5cm_08,2,False,10,空振り後<-1回目の左 関節だけ,-0.17012,469.59
+eval_m4r2bin_m4r2_trial_12.5cm_08,2,False,10,対照: 3ステップ前の左,-0.17012,459.94
+eval_m4r2bin_m4r2_trial_12.5cm_08,2,False,10,1回目 元,-0.17012,464.49
+eval_m4r2bin_m4r2_trial_12.5cm_08,2,False,10,1回目<-空振り後の左,-0.17012,463.81
+eval_m4r2bin_m4r2_trial_12.5cm_08,3,False,6,空振り後 元,0.14991,458.58
+eval_m4r2bin_m4r2_trial_12.5cm_08,3,False,6,空振り後<-1回目の左,0.14991,473.8
+eval_m4r2bin_m4r2_trial_12.5cm_08,3,False,6,空振り後<-1回目の左 関節だけ,0.14991,469.38
+eval_m4r2bin_m4r2_trial_12.5cm_08,3,False,6,対照: 3ステップ前の左,0.14991,456.46
+eval_m4r2bin_m4r2_trial_12.5cm_08,3,False,6,1回目 元,0.14991,465.7
+eval_m4r2bin_m4r2_trial_12.5cm_08,3,False,6,1回目<-空振り後の左,0.14991,463.99
+eval_m4r2bin_m4r2_trial_12.5cm_08,3,False,10,空振り後 元,-2.7776,463.86
+eval_m4r2bin_m4r2_trial_12.5cm_08,3,False,10,空振り後<-1回目の左,-2.7776,476.2
+eval_m4r2bin_m4r2_trial_12.5cm_08,3,False,10,空振り後<-1回目の左 関節だけ,-2.7776,471.77
+eval_m4r2bin_m4r2_trial_12.5cm_08,3,False,10,対照: 3ステップ前の左,-2.7776,463.32
+eval_m4r2bin_m4r2_trial_12.5cm_08,3,False,10,1回目 元,-2.7776,464.49
+eval_m4r2bin_m4r2_trial_12.5cm_08,3,False,10,1回目<-空振り後の左,-2.7776,459.86
+eval_m4r2bin_m4r2_trial_12.5cm_08,5,False,6,空振り後 元,-15.735,453.75
+eval_m4r2bin_m4r2_trial_12.5cm_08,5,False,6,空振り後<-1回目の左,-15.735,471.98
+eval_m4r2bin_m4r2_trial_12.5cm_08,5,False,6,空振り後<-1回目の左 関節だけ,-15.735,468.17
+eval_m4r2bin_m4r2_trial_12.5cm_08,5,False,6,対照: 3ステップ前の左,-15.735,454.85
+eval_m4r2bin_m4r2_trial_12.5cm_08,5,False,6,1回目 元,-15.735,465.7
+eval_m4r2bin_m4r2_trial_12.5cm_08,5,False,6,1回目<-空振り後の左,-15.735,461.02
+eval_m4r2bin_m4r2_trial_12.5cm_08,5,False,10,空振り後 元,-16.379,457.41
+eval_m4r2bin_m4r2_trial_12.5cm_08,5,False,10,空振り後<-1回目の左,-16.379,477.29
+eval_m4r2bin_m4r2_trial_12.5cm_08,5,False,10,空振り後<-1回目の左 関節だけ,-16.379,471.04
+eval_m4r2bin_m4r2_trial_12.5cm_08,5,False,10,対照: 3ステップ前の左,-16.379,457.27
+eval_m4r2bin_m4r2_trial_12.5cm_08,5,False,10,1回目 元,-16.379,464.49
+eval_m4r2bin_m4r2_trial_12.5cm_08,5,False,10,1回目<-空振り後の左,-16.379,459.72
+eval_m4r2bin_m4r2_trial_12.5cm_08,6,False,6,空振り後 元,-10.76,454.14
+eval_m4r2bin_m4r2_trial_12.5cm_08,6,False,6,空振り後<-1回目の左,-10.76,475.89
+eval_m4r2bin_m4r2_trial_12.5cm_08,6,False,6,空振り後<-1回目の左 関節だけ,-10.76,465.36
+eval_m4r2bin_m4r2_trial_12.5cm_08,6,False,6,対照: 3ステップ前の左,-10.76,453.12
+eval_m4r2bin_m4r2_trial_12.5cm_08,6,False,6,1回目 元,-10.76,465.7
+eval_m4r2bin_m4r2_trial_12.5cm_08,6,False,6,1回目<-空振り後の左,-10.76,461.06
+eval_m4r2bin_m4r2_trial_12.5cm_08,6,False,10,空振り後 元,-8.9995,463.76
+eval_m4r2bin_m4r2_trial_12.5cm_08,6,False,10,空振り後<-1回目の左,-8.9995,487.66
+eval_m4r2bin_m4r2_trial_12.5cm_08,6,False,10,空振り後<-1回目の左 関節だけ,-8.9995,478.7
+eval_m4r2bin_m4r2_trial_12.5cm_08,6,False,10,対照: 3ステップ前の左,-8.9995,464.58
+eval_m4r2bin_m4r2_trial_12.5cm_08,6,False,10,1回目 元,-8.9995,464.49
+eval_m4r2bin_m4r2_trial_12.5cm_08,6,False,10,1回目<-空振り後の左,-8.9995,457.31
+eval_m4r2bin_m4r2_trial_12.5cm_08,8,False,6,空振り後 元,-11.546,449.81
+eval_m4r2bin_m4r2_trial_12.5cm_08,8,False,6,空振り後<-1回目の左,-11.546,473.11
+eval_m4r2bin_m4r2_trial_12.5cm_08,8,False,6,空振り後<-1回目の左 関節だけ,-11.546,462.87
+eval_m4r2bin_m4r2_trial_12.5cm_08,8,False,6,対照: 3ステップ前の左,-11.546,452.18
+eval_m4r2bin_m4r2_trial_12.5cm_08,8,False,6,1回目 元,-11.546,465.7
+eval_m4r2bin_m4r2_trial_12.5cm_08,8,False,6,1回目<-空振り後の左,-11.546,463.67
+eval_m4r2bin_m4r2_trial_12.5cm_08,8,False,10,空振り後 元,-9.2749,453.05
+eval_m4r2bin_m4r2_trial_12.5cm_08,8,False,10,空振り後<-1回目の左,-9.2749,484.11
+eval_m4r2bin_m4r2_trial_12.5cm_08,8,False,10,空振り後<-1回目の左 関節だけ,-9.2749,468.31
+eval_m4r2bin_m4r2_trial_12.5cm_08,8,False,10,対照: 3ステップ前の左,-9.2749,445.73
+eval_m4r2bin_m4r2_trial_12.5cm_08,8,False,10,1回目 元,-9.2749,464.49
+eval_m4r2bin_m4r2_trial_12.5cm_08,8,False,10,1回目<-空振り後の左,-9.2749,461.47
+eval_m4r2bin_m4r2_trial_12.5cm_08,10,False,6,空振り後 元,-0.80136,456.98
+eval_m4r2bin_m4r2_trial_12.5cm_08,10,False,6,空振り後<-1回目の左,-0.80136,477.31
+eval_m4r2bin_m4r2_trial_12.5cm_08,10,False,6,空振り後<-1回目の左 関節だけ,-0.80136,471
+eval_m4r2bin_m4r2_trial_12.5cm_08,10,False,6,対照: 3ステップ前の左,-0.80136,457.28
+eval_m4r2bin_m4r2_trial_12.5cm_08,10,False,6,1回目 元,-0.80136,465.7
+eval_m4r2bin_m4r2_trial_12.5cm_08,10,False,6,1回目<-空振り後の左,-0.80136,463.64
+eval_m4r2bin_m4r2_trial_12.5cm_08,10,False,10,空振り後 元,-4.1742,474.45
+eval_m4r2bin_m4r2_trial_12.5cm_08,10,False,10,空振り後<-1回目の左,-4.1742,492.92
+eval_m4r2bin_m4r2_trial_12.5cm_08,10,False,10,空振り後<-1回目の左 関節だけ,-4.1742,482.59
+eval_m4r2bin_m4r2_trial_12.5cm_08,10,False,10,対照: 3ステップ前の左,-4.1742,473.63
+eval_m4r2bin_m4r2_trial_12.5cm_08,10,False,10,1回目 元,-4.1742,464.49
+eval_m4r2bin_m4r2_trial_12.5cm_08,10,False,10,1回目<-空振り後の左,-4.1742,462.27
+eval_m4r2bin_m4r2_trial_12.5cm_09,2,False,6,空振り後 元,23.601,463.85
+eval_m4r2bin_m4r2_trial_12.5cm_09,2,False,6,空振り後<-1回目の左,23.601,458.21
+eval_m4r2bin_m4r2_trial_12.5cm_09,2,False,6,空振り後<-1回目の左 関節だけ,23.601,460.57
+eval_m4r2bin_m4r2_trial_12.5cm_09,2,False,6,対照: 3ステップ前の左,23.601,463.74
+eval_m4r2bin_m4r2_trial_12.5cm_09,2,False,6,1回目 元,23.601,459.79
+eval_m4r2bin_m4r2_trial_12.5cm_09,2,False,6,1回目<-空振り後の左,23.601,464.19
+eval_m4r2bin_m4r2_trial_12.5cm_09,2,False,10,空振り後 元,22.145,464.81
+eval_m4r2bin_m4r2_trial_12.5cm_09,2,False,10,空振り後<-1回目の左,22.145,459.17
+eval_m4r2bin_m4r2_trial_12.5cm_09,2,False,10,空振り後<-1回目の左 関節だけ,22.145,460.52
+eval_m4r2bin_m4r2_trial_12.5cm_09,2,False,10,対照: 3ステップ前の左,22.145,464.68
+eval_m4r2bin_m4r2_trial_12.5cm_09,2,False,10,1回目 元,22.145,460.19
+eval_m4r2bin_m4r2_trial_12.5cm_09,2,False,10,1回目<-空振り後の左,22.145,461.31
+eval_m4r2bin_m4r2_trial_12.5cm_09,5,False,6,空振り後 元,25.432,466.6
+eval_m4r2bin_m4r2_trial_12.5cm_09,5,False,6,空振り後<-1回目の左,25.432,458.36
+eval_m4r2bin_m4r2_trial_12.5cm_09,5,False,6,空振り後<-1回目の左 関節だけ,25.432,461.24
+eval_m4r2bin_m4r2_trial_12.5cm_09,5,False,6,対照: 3ステップ前の左,25.432,466.98
+eval_m4r2bin_m4r2_trial_12.5cm_09,5,False,6,1回目 元,25.432,459.79
+eval_m4r2bin_m4r2_trial_12.5cm_09,5,False,6,1回目<-空振り後の左,25.432,464.04
+eval_m4r2bin_m4r2_trial_12.5cm_09,5,False,10,空振り後 元,25.437,467.64
+eval_m4r2bin_m4r2_trial_12.5cm_09,5,False,10,空振り後<-1回目の左,25.437,460.14
+eval_m4r2bin_m4r2_trial_12.5cm_09,5,False,10,空振り後<-1回目の左 関節だけ,25.437,462.7
+eval_m4r2bin_m4r2_trial_12.5cm_09,5,False,10,対照: 3ステップ前の左,25.437,468.03
+eval_m4r2bin_m4r2_trial_12.5cm_09,5,False,10,1回目 元,25.437,460.19
+eval_m4r2bin_m4r2_trial_12.5cm_09,5,False,10,1回目<-空振り後の左,25.437,461.22
+eval_m4r2bin_m4r2_trial_12.5cm_09,8,False,6,空振り後 元,21.765,466.3
+eval_m4r2bin_m4r2_trial_12.5cm_09,8,False,6,空振り後<-1回目の左,21.765,459.43
+eval_m4r2bin_m4r2_trial_12.5cm_09,8,False,6,空振り後<-1回目の左 関節だけ,21.765,462.85
+eval_m4r2bin_m4r2_trial_12.5cm_09,8,False,6,対照: 3ステップ前の左,21.765,465.12
+eval_m4r2bin_m4r2_trial_12.5cm_09,8,False,6,1回目 元,21.765,459.79
+eval_m4r2bin_m4r2_trial_12.5cm_09,8,False,6,1回目<-空振り後の左,21.765,463.86
+eval_m4r2bin_m4r2_trial_12.5cm_09,8,False,10,空振り後 元,21.046,467.68
+eval_m4r2bin_m4r2_trial_12.5cm_09,8,False,10,空振り後<-1回目の左,21.046,460.05
+eval_m4r2bin_m4r2_trial_12.5cm_09,8,False,10,空振り後<-1回目の左 関節だけ,21.046,459.77
+eval_m4r2bin_m4r2_trial_12.5cm_09,8,False,10,対照: 3ステップ前の左,21.046,468.23
+eval_m4r2bin_m4r2_trial_12.5cm_09,8,False,10,1回目 元,21.046,460.19
+eval_m4r2bin_m4r2_trial_12.5cm_09,8,False,10,1回目<-空振り後の左,21.046,459.81
+eval_m4r2bin_m4r2_trial_12.5cm_09,11,False,6,空振り後 元,39.664,482.81
+eval_m4r2bin_m4r2_trial_12.5cm_09,11,False,6,空振り後<-1回目の左,39.664,472.93
+eval_m4r2bin_m4r2_trial_12.5cm_09,11,False,6,空振り後<-1回目の左 関節だけ,39.664,478.82
+eval_m4r2bin_m4r2_trial_12.5cm_09,11,False,6,対照: 3ステップ前の左,39.664,481.8
+eval_m4r2bin_m4r2_trial_12.5cm_09,11,False,6,1回目 元,39.664,459.79
+eval_m4r2bin_m4r2_trial_12.5cm_09,11,False,6,1回目<-空振り後の左,39.664,469.22
+eval_m4r2bin_m4r2_trial_12.5cm_09,11,False,10,空振り後 元,35.045,484.65
+eval_m4r2bin_m4r2_trial_12.5cm_09,11,False,10,空振り後<-1回目の左,35.045,474.97
+eval_m4r2bin_m4r2_trial_12.5cm_09,11,False,10,空振り後<-1回目の左 関節だけ,35.045,472.01
+eval_m4r2bin_m4r2_trial_12.5cm_09,11,False,10,対照: 3ステップ前の左,35.045,484.96
+eval_m4r2bin_m4r2_trial_12.5cm_09,11,False,10,1回目 元,35.045,460.19
+eval_m4r2bin_m4r2_trial_12.5cm_09,11,False,10,1回目<-空振り後の左,35.045,467.96
+eval_m4r2bin_m4r2_trial_12.5cm_09,14,False,6,空振り後 元,48.316,480.42
+eval_m4r2bin_m4r2_trial_12.5cm_09,14,False,6,空振り後<-1回目の左,48.316,466.84
+eval_m4r2bin_m4r2_trial_12.5cm_09,14,False,6,空振り後<-1回目の左 関節だけ,48.316,475.6
+eval_m4r2bin_m4r2_trial_12.5cm_09,14,False,6,対照: 3ステップ前の左,48.316,480.73
+eval_m4r2bin_m4r2_trial_12.5cm_09,14,False,6,1回目 元,48.316,459.79
+eval_m4r2bin_m4r2_trial_12.5cm_09,14,False,6,1回目<-空振り後の左,48.316,468.67
+eval_m4r2bin_m4r2_trial_12.5cm_09,14,False,10,空振り後 元,45.411,483.88
+eval_m4r2bin_m4r2_trial_12.5cm_09,14,False,10,空振り後<-1回目の左,45.411,467.26
+eval_m4r2bin_m4r2_trial_12.5cm_09,14,False,10,空振り後<-1回目の左 関節だけ,45.411,475.27
+eval_m4r2bin_m4r2_trial_12.5cm_09,14,False,10,対照: 3ステップ前の左,45.411,483.88
+eval_m4r2bin_m4r2_trial_12.5cm_09,14,False,10,1回目 元,45.411,460.19
+eval_m4r2bin_m4r2_trial_12.5cm_09,14,False,10,1回目<-空振り後の左,45.411,468.21
+eval_m4r2bin_m4r2_trial_12.5cm_09,18,True,6,空振り後 元,47.621,489.74
+eval_m4r2bin_m4r2_trial_12.5cm_09,18,True,6,空振り後<-1回目の左,47.621,469.92
+eval_m4r2bin_m4r2_trial_12.5cm_09,18,True,6,空振り後<-1回目の左 関節だけ,47.621,480.26
+eval_m4r2bin_m4r2_trial_12.5cm_09,18,True,6,対照: 3ステップ前の左,47.621,490.15
+eval_m4r2bin_m4r2_trial_12.5cm_09,18,True,6,1回目 元,47.621,459.79
+eval_m4r2bin_m4r2_trial_12.5cm_09,18,True,6,1回目<-空振り後の左,47.621,468.65
+eval_m4r2bin_m4r2_trial_12.5cm_09,18,True,10,空振り後 元,45.666,491.62
+eval_m4r2bin_m4r2_trial_12.5cm_09,18,True,10,空振り後<-1回目の左,45.666,474.71
+eval_m4r2bin_m4r2_trial_12.5cm_09,18,True,10,空振り後<-1回目の左 関節だけ,45.666,483.53
+eval_m4r2bin_m4r2_trial_12.5cm_09,18,True,10,対照: 3ステップ前の左,45.666,490.87
+eval_m4r2bin_m4r2_trial_12.5cm_09,18,True,10,1回目 元,45.666,460.19
+eval_m4r2bin_m4r2_trial_12.5cm_09,18,True,10,1回目<-空振り後の左,45.666,468.38
+eval_m4r2bin_m4r2_trial_12.5cm_10,2,False,6,空振り後 元,31.448,463.71
+eval_m4r2bin_m4r2_trial_12.5cm_10,2,False,6,空振り後<-1回目の左,31.448,454.17
+eval_m4r2bin_m4r2_trial_12.5cm_10,2,False,6,空振り後<-1回目の左 関節だけ,31.448,458.79
+eval_m4r2bin_m4r2_trial_12.5cm_10,2,False,6,対照: 3ステップ前の左,31.448,464.18
+eval_m4r2bin_m4r2_trial_12.5cm_10,2,False,6,1回目 元,31.448,454.65
+eval_m4r2bin_m4r2_trial_12.5cm_10,2,False,6,1回目<-空振り後の左,31.448,471.08
+eval_m4r2bin_m4r2_trial_12.5cm_10,2,False,10,空振り後 元,33.373,468.58
+eval_m4r2bin_m4r2_trial_12.5cm_10,2,False,10,空振り後<-1回目の左,33.373,457.54
+eval_m4r2bin_m4r2_trial_12.5cm_10,2,False,10,空振り後<-1回目の左 関節だけ,33.373,461.77
+eval_m4r2bin_m4r2_trial_12.5cm_10,2,False,10,対照: 3ステップ前の左,33.373,469.41
+eval_m4r2bin_m4r2_trial_12.5cm_10,2,False,10,1回目 元,33.373,461.01
+eval_m4r2bin_m4r2_trial_12.5cm_10,2,False,10,1回目<-空振り後の左,33.373,481.39
+eval_m4r2bin_m4r2_trial_12.5cm_10,4,False,6,空振り後 元,30.961,472.38
+eval_m4r2bin_m4r2_trial_12.5cm_10,4,False,6,空振り後<-1回目の左,30.961,463.19
+eval_m4r2bin_m4r2_trial_12.5cm_10,4,False,6,空振り後<-1回目の左 関節だけ,30.961,469.71
+eval_m4r2bin_m4r2_trial_12.5cm_10,4,False,6,対照: 3ステップ前の左,30.961,472.49
+eval_m4r2bin_m4r2_trial_12.5cm_10,4,False,6,1回目 元,30.961,454.65
+eval_m4r2bin_m4r2_trial_12.5cm_10,4,False,6,1回目<-空振り後の左,30.961,473.68
+eval_m4r2bin_m4r2_trial_12.5cm_10,4,False,10,空振り後 元,29.757,472.37
+eval_m4r2bin_m4r2_trial_12.5cm_10,4,False,10,空振り後<-1回目の左,29.757,458.94
+eval_m4r2bin_m4r2_trial_12.5cm_10,4,False,10,空振り後<-1回目の左 関節だけ,29.757,464.49
+eval_m4r2bin_m4r2_trial_12.5cm_10,4,False,10,対照: 3ステップ前の左,29.757,474.1
+eval_m4r2bin_m4r2_trial_12.5cm_10,4,False,10,1回目 元,29.757,461.01
+eval_m4r2bin_m4r2_trial_12.5cm_10,4,False,10,1回目<-空振り後の左,29.757,483.79
+eval_m4r2bin_m4r2_trial_12.5cm_10,6,False,6,空振り後 元,28.595,476.16
+eval_m4r2bin_m4r2_trial_12.5cm_10,6,False,6,空振り後<-1回目の左,28.595,464.05
+eval_m4r2bin_m4r2_trial_12.5cm_10,6,False,6,空振り後<-1回目の左 関節だけ,28.595,470.2
+eval_m4r2bin_m4r2_trial_12.5cm_10,6,False,6,対照: 3ステップ前の左,28.595,476.56
+eval_m4r2bin_m4r2_trial_12.5cm_10,6,False,6,1回目 元,28.595,454.65
+eval_m4r2bin_m4r2_trial_12.5cm_10,6,False,6,1回目<-空振り後の左,28.595,472.92
+eval_m4r2bin_m4r2_trial_12.5cm_10,6,False,10,空振り後 元,30.849,470.63
+eval_m4r2bin_m4r2_trial_12.5cm_10,6,False,10,空振り後<-1回目の左,30.849,461.82
+eval_m4r2bin_m4r2_trial_12.5cm_10,6,False,10,空振り後<-1回目の左 関節だけ,30.849,464.9
+eval_m4r2bin_m4r2_trial_12.5cm_10,6,False,10,対照: 3ステップ前の左,30.849,471.84
+eval_m4r2bin_m4r2_trial_12.5cm_10,6,False,10,1回目 元,30.849,461.01
+eval_m4r2bin_m4r2_trial_12.5cm_10,6,False,10,1回目<-空振り後の左,30.849,482.93
+eval_m4r2bin_m4r2_trial_12.5cm_10,8,False,6,空振り後 元,27.128,490.64
+eval_m4r2bin_m4r2_trial_12.5cm_10,8,False,6,空振り後<-1回目の左,27.128,480.91
+eval_m4r2bin_m4r2_trial_12.5cm_10,8,False,6,空振り後<-1回目の左 関節だけ,27.128,485.6
+eval_m4r2bin_m4r2_trial_12.5cm_10,8,False,6,対照: 3ステップ前の左,27.128,490.76
+eval_m4r2bin_m4r2_trial_12.5cm_10,8,False,6,1回目 元,27.128,454.65
+eval_m4r2bin_m4r2_trial_12.5cm_10,8,False,6,1回目<-空振り後の左,27.128,477.98
+eval_m4r2bin_m4r2_trial_12.5cm_10,8,False,10,空振り後 元,23.782,487.56
+eval_m4r2bin_m4r2_trial_12.5cm_10,8,False,10,空振り後<-1回目の左,23.782,472.23
+eval_m4r2bin_m4r2_trial_12.5cm_10,8,False,10,空振り後<-1回目の左 関節だけ,23.782,475.98
+eval_m4r2bin_m4r2_trial_12.5cm_10,8,False,10,対照: 3ステップ前の左,23.782,485.51
+eval_m4r2bin_m4r2_trial_12.5cm_10,8,False,10,1回目 元,23.782,461.01
+eval_m4r2bin_m4r2_trial_12.5cm_10,8,False,10,1回目<-空振り後の左,23.782,485.78
+eval_m4r2bin_m4r2_trial_12.5cm_10,10,False,6,空振り後 元,35.556,502.96
+eval_m4r2bin_m4r2_trial_12.5cm_10,10,False,6,空振り後<-1回目の左,35.556,479.41
+eval_m4r2bin_m4r2_trial_12.5cm_10,10,False,6,空振り後<-1回目の左 関節だけ,35.556,489.12
+eval_m4r2bin_m4r2_trial_12.5cm_10,10,False,6,対照: 3ステップ前の左,35.556,502.13
+eval_m4r2bin_m4r2_trial_12.5cm_10,10,False,6,1回目 元,35.556,454.65
+eval_m4r2bin_m4r2_trial_12.5cm_10,10,False,6,1回目<-空振り後の左,35.556,479.97
+eval_m4r2bin_m4r2_trial_12.5cm_10,10,False,10,空振り後 元,33.011,497.02
+eval_m4r2bin_m4r2_trial_12.5cm_10,10,False,10,空振り後<-1回目の左,33.011,469.97
+eval_m4r2bin_m4r2_trial_12.5cm_10,10,False,10,空振り後<-1回目の左 関節だけ,33.011,478.46
+eval_m4r2bin_m4r2_trial_12.5cm_10,10,False,10,対照: 3ステップ前の左,33.011,497.45
+eval_m4r2bin_m4r2_trial_12.5cm_10,10,False,10,1回目 元,33.011,461.01
+eval_m4r2bin_m4r2_trial_12.5cm_10,10,False,10,1回目<-空振り後の左,33.011,489.42
+eval_m4r2bin_m4r2_trial_12.5cm_10,16,False,6,空振り後 元,47.892,494.88
+eval_m4r2bin_m4r2_trial_12.5cm_10,16,False,6,空振り後<-1回目の左,47.892,475.39
+eval_m4r2bin_m4r2_trial_12.5cm_10,16,False,6,空振り後<-1回目の左 関節だけ,47.892,488.46
+eval_m4r2bin_m4r2_trial_12.5cm_10,16,False,6,対照: 3ステップ前の左,47.892,494.95
+eval_m4r2bin_m4r2_trial_12.5cm_10,16,False,6,1回目 元,47.892,454.65
+eval_m4r2bin_m4r2_trial_12.5cm_10,16,False,6,1回目<-空振り後の左,47.892,482.78
+eval_m4r2bin_m4r2_trial_12.5cm_10,16,False,10,空振り後 元,50.298,498.33
+eval_m4r2bin_m4r2_trial_12.5cm_10,16,False,10,空振り後<-1回目の左,50.298,471.88
+eval_m4r2bin_m4r2_trial_12.5cm_10,16,False,10,空振り後<-1回目の左 関節だけ,50.298,485.26
+eval_m4r2bin_m4r2_trial_12.5cm_10,16,False,10,対照: 3ステップ前の左,50.298,498.06
+eval_m4r2bin_m4r2_trial_12.5cm_10,16,False,10,1回目 元,50.298,461.01
+eval_m4r2bin_m4r2_trial_12.5cm_10,16,False,10,1回目<-空振り後の左,50.298,492.16
+eval_m4r2bin_m4r2_trial_15cm_08,4,False,6,空振り後 元,27.198,524.04
+eval_m4r2bin_m4r2_trial_15cm_08,4,False,6,空振り後<-1回目の左,27.198,504.52
+eval_m4r2bin_m4r2_trial_15cm_08,4,False,6,空振り後<-1回目の左 関節だけ,27.198,513.77
+eval_m4r2bin_m4r2_trial_15cm_08,4,False,6,対照: 3ステップ前の左,27.198,523.66
+eval_m4r2bin_m4r2_trial_15cm_08,4,False,6,1回目 元,27.198,505.31
+eval_m4r2bin_m4r2_trial_15cm_08,4,False,6,1回目<-空振り後の左,27.198,518.91
+eval_m4r2bin_m4r2_trial_15cm_08,4,False,10,空振り後 元,28.703,524.58
+eval_m4r2bin_m4r2_trial_15cm_08,4,False,10,空振り後<-1回目の左,28.703,507.47
+eval_m4r2bin_m4r2_trial_15cm_08,4,False,10,空振り後<-1回目の左 関節だけ,28.703,512.46
+eval_m4r2bin_m4r2_trial_15cm_08,4,False,10,対照: 3ステップ前の左,28.703,524.03
+eval_m4r2bin_m4r2_trial_15cm_08,4,False,10,1回目 元,28.703,508.61
+eval_m4r2bin_m4r2_trial_15cm_08,4,False,10,1回目<-空振り後の左,28.703,519.5
+eval_m4r2bin_m4r2_trial_15cm_08,7,False,6,空振り後 元,14.552,530.27
+eval_m4r2bin_m4r2_trial_15cm_08,7,False,6,空振り後<-1回目の左,14.552,509.23
+eval_m4r2bin_m4r2_trial_15cm_08,7,False,6,空振り後<-1回目の左 関節だけ,14.552,528.68
+eval_m4r2bin_m4r2_trial_15cm_08,7,False,6,対照: 3ステップ前の左,14.552,530.04
+eval_m4r2bin_m4r2_trial_15cm_08,7,False,6,1回目 元,14.552,505.31
+eval_m4r2bin_m4r2_trial_15cm_08,7,False,6,1回目<-空振り後の左,14.552,523.81
+eval_m4r2bin_m4r2_trial_15cm_08,7,False,10,空振り後 元,17.388,537.33
+eval_m4r2bin_m4r2_trial_15cm_08,7,False,10,空振り後<-1回目の左,17.388,510.6
+eval_m4r2bin_m4r2_trial_15cm_08,7,False,10,空振り後<-1回目の左 関節だけ,17.388,533.22
+eval_m4r2bin_m4r2_trial_15cm_08,7,False,10,対照: 3ステップ前の左,17.388,537.74
+eval_m4r2bin_m4r2_trial_15cm_08,7,False,10,1回目 元,17.388,508.61
+eval_m4r2bin_m4r2_trial_15cm_08,7,False,10,1回目<-空振り後の左,17.388,523.93
+eval_m4r2bin_m4r2_trial_15cm_08,10,False,6,空振り後 元,19.958,540.71
+eval_m4r2bin_m4r2_trial_15cm_08,10,False,6,空振り後<-1回目の左,19.958,511.23
+eval_m4r2bin_m4r2_trial_15cm_08,10,False,6,空振り後<-1回目の左 関節だけ,19.958,537.2
+eval_m4r2bin_m4r2_trial_15cm_08,10,False,6,対照: 3ステップ前の左,19.958,541.19
+eval_m4r2bin_m4r2_trial_15cm_08,10,False,6,1回目 元,19.958,505.31
+eval_m4r2bin_m4r2_trial_15cm_08,10,False,6,1回目<-空振り後の左,19.958,525.94
+eval_m4r2bin_m4r2_trial_15cm_08,10,False,10,空振り後 元,25.046,529.68
+eval_m4r2bin_m4r2_trial_15cm_08,10,False,10,空振り後<-1回目の左,25.046,504.44
+eval_m4r2bin_m4r2_trial_15cm_08,10,False,10,空振り後<-1回目の左 関節だけ,25.046,524.89
+eval_m4r2bin_m4r2_trial_15cm_08,10,False,10,対照: 3ステップ前の左,25.046,529.97
+eval_m4r2bin_m4r2_trial_15cm_08,10,False,10,1回目 元,25.046,508.61
+eval_m4r2bin_m4r2_trial_15cm_08,10,False,10,1回目<-空振り後の左,25.046,526.19
+eval_m4r2bin_m4r2_trial_15cm_08,13,False,6,空振り後 元,23.066,531.94
+eval_m4r2bin_m4r2_trial_15cm_08,13,False,6,空振り後<-1回目の左,23.066,501.42
+eval_m4r2bin_m4r2_trial_15cm_08,13,False,6,空振り後<-1回目の左 関節だけ,23.066,515.08
+eval_m4r2bin_m4r2_trial_15cm_08,13,False,6,対照: 3ステップ前の左,23.066,531.12
+eval_m4r2bin_m4r2_trial_15cm_08,13,False,6,1回目 元,23.066,505.31
+eval_m4r2bin_m4r2_trial_15cm_08,13,False,6,1回目<-空振り後の左,23.066,524.52
+eval_m4r2bin_m4r2_trial_15cm_08,13,False,10,空振り後 元,24.665,524.05
+eval_m4r2bin_m4r2_trial_15cm_08,13,False,10,空振り後<-1回目の左,24.665,504.63
+eval_m4r2bin_m4r2_trial_15cm_08,13,False,10,空振り後<-1回目の左 関節だけ,24.665,511.78
+eval_m4r2bin_m4r2_trial_15cm_08,13,False,10,対照: 3ステップ前の左,24.665,524.79
+eval_m4r2bin_m4r2_trial_15cm_08,13,False,10,1回目 元,24.665,508.61
+eval_m4r2bin_m4r2_trial_15cm_08,13,False,10,1回目<-空振り後の左,24.665,524.31
+eval_m4r2bin_m4r2_trial_15cm_08,16,False,6,空振り後 元,19.911,523.25
+eval_m4r2bin_m4r2_trial_15cm_08,16,False,6,空振り後<-1回目の左,19.911,510.55
+eval_m4r2bin_m4r2_trial_15cm_08,16,False,6,空振り後<-1回目の左 関節だけ,19.911,519.67
+eval_m4r2bin_m4r2_trial_15cm_08,16,False,6,対照: 3ステップ前の左,19.911,524.07
+eval_m4r2bin_m4r2_trial_15cm_08,16,False,6,1回目 元,19.911,505.31
+eval_m4r2bin_m4r2_trial_15cm_08,16,False,6,1回目<-空振り後の左,19.911,523.67
+eval_m4r2bin_m4r2_trial_15cm_08,16,False,10,空振り後 元,22.855,520.84
+eval_m4r2bin_m4r2_trial_15cm_08,16,False,10,空振り後<-1回目の左,22.855,507.11
+eval_m4r2bin_m4r2_trial_15cm_08,16,False,10,空振り後<-1回目の左 関節だけ,22.855,514.95
+eval_m4r2bin_m4r2_trial_15cm_08,16,False,10,対照: 3ステップ前の左,22.855,521.07
+eval_m4r2bin_m4r2_trial_15cm_08,16,False,10,1回目 元,22.855,508.61
+eval_m4r2bin_m4r2_trial_15cm_08,16,False,10,1回目<-空振り後の左,22.855,525.59
+eval_m4r2bin_m4r2_trial_15cm_08,19,False,6,空振り後 元,31.532,533.12
+eval_m4r2bin_m4r2_trial_15cm_08,19,False,6,空振り後<-1回目の左,31.532,512.91
+eval_m4r2bin_m4r2_trial_15cm_08,19,False,6,空振り後<-1回目の左 関節だけ,31.532,524.79
+eval_m4r2bin_m4r2_trial_15cm_08,19,False,6,対照: 3ステップ前の左,31.532,532.91
+eval_m4r2bin_m4r2_trial_15cm_08,19,False,6,1回目 元,31.532,505.31
+eval_m4r2bin_m4r2_trial_15cm_08,19,False,6,1回目<-空振り後の左,31.532,526.29
+eval_m4r2bin_m4r2_trial_15cm_08,19,False,10,空振り後 元,32.791,534.09
+eval_m4r2bin_m4r2_trial_15cm_08,19,False,10,空振り後<-1回目の左,32.791,510.5
+eval_m4r2bin_m4r2_trial_15cm_08,19,False,10,空振り後<-1回目の左 関節だけ,32.791,527.75
+eval_m4r2bin_m4r2_trial_15cm_08,19,False,10,対照: 3ステップ前の左,32.791,533.08
+eval_m4r2bin_m4r2_trial_15cm_08,19,False,10,1回目 元,32.791,508.61
+eval_m4r2bin_m4r2_trial_15cm_08,19,False,10,1回目<-空振り後の左,32.791,526.62
+eval_m4r2bin_m4r2_trial_15cm_09,2,False,6,空振り後 元,24.801,455.08
+eval_m4r2bin_m4r2_trial_15cm_09,2,False,6,空振り後<-1回目の左,24.801,448.36
+eval_m4r2bin_m4r2_trial_15cm_09,2,False,6,空振り後<-1回目の左 関節だけ,24.801,450.74
+eval_m4r2bin_m4r2_trial_15cm_09,2,False,6,対照: 3ステップ前の左,24.801,454.96
+eval_m4r2bin_m4r2_trial_15cm_09,2,False,6,1回目 元,24.801,443.73
+eval_m4r2bin_m4r2_trial_15cm_09,2,False,6,1回目<-空振り後の左,24.801,452.56
+eval_m4r2bin_m4r2_trial_15cm_09,2,False,10,空振り後 元,23.526,453.68
+eval_m4r2bin_m4r2_trial_15cm_09,2,False,10,空振り後<-1回目の左,23.526,446.8
+eval_m4r2bin_m4r2_trial_15cm_09,2,False,10,空振り後<-1回目の左 関節だけ,23.526,449.8
+eval_m4r2bin_m4r2_trial_15cm_09,2,False,10,対照: 3ステップ前の左,23.526,453.35
+eval_m4r2bin_m4r2_trial_15cm_09,2,False,10,1回目 元,23.526,442.55
+eval_m4r2bin_m4r2_trial_15cm_09,2,False,10,1回目<-空振り後の左,23.526,450.09
+eval_m4r2bin_m4r2_trial_15cm_09,6,False,6,空振り後 元,23.099,457.36
+eval_m4r2bin_m4r2_trial_15cm_09,6,False,6,空振り後<-1回目の左,23.099,445.76
+eval_m4r2bin_m4r2_trial_15cm_09,6,False,6,空振り後<-1回目の左 関節だけ,23.099,448.12
+eval_m4r2bin_m4r2_trial_15cm_09,6,False,6,対照: 3ステップ前の左,23.099,458.53
+eval_m4r2bin_m4r2_trial_15cm_09,6,False,6,1回目 元,23.099,443.73
+eval_m4r2bin_m4r2_trial_15cm_09,6,False,6,1回目<-空振り後の左,23.099,454.7
+eval_m4r2bin_m4r2_trial_15cm_09,6,False,10,空振り後 元,26.028,450.54
+eval_m4r2bin_m4r2_trial_15cm_09,6,False,10,空振り後<-1回目の左,26.028,439.6
+eval_m4r2bin_m4r2_trial_15cm_09,6,False,10,空振り後<-1回目の左 関節だけ,26.028,443.43
+eval_m4r2bin_m4r2_trial_15cm_09,6,False,10,対照: 3ステップ前の左,26.028,450.95
+eval_m4r2bin_m4r2_trial_15cm_09,6,False,10,1回目 元,26.028,442.55
+eval_m4r2bin_m4r2_trial_15cm_09,6,False,10,1回目<-空振り後の左,26.028,452.38
+eval_m4r2bin_m4r2_trial_15cm_09,10,False,6,空振り後 元,21.742,454
+eval_m4r2bin_m4r2_trial_15cm_09,10,False,6,空振り後<-1回目の左,21.742,446.1
+eval_m4r2bin_m4r2_trial_15cm_09,10,False,6,空振り後<-1回目の左 関節だけ,21.742,447.7
+eval_m4r2bin_m4r2_trial_15cm_09,10,False,6,対照: 3ステップ前の左,21.742,454.78
+eval_m4r2bin_m4r2_trial_15cm_09,10,False,6,1回目 元,21.742,443.73
+eval_m4r2bin_m4r2_trial_15cm_09,10,False,6,1回目<-空振り後の左,21.742,452.79
+eval_m4r2bin_m4r2_trial_15cm_09,10,False,10,空振り後 元,22.761,457.95
+eval_m4r2bin_m4r2_trial_15cm_09,10,False,10,空振り後<-1回目の左,22.761,450.08
+eval_m4r2bin_m4r2_trial_15cm_09,10,False,10,空振り後<-1回目の左 関節だけ,22.761,452.76
+eval_m4r2bin_m4r2_trial_15cm_09,10,False,10,対照: 3ステップ前の左,22.761,458.49
+eval_m4r2bin_m4r2_trial_15cm_09,10,False,10,1回目 元,22.761,442.55
+eval_m4r2bin_m4r2_trial_15cm_09,10,False,10,1回目<-空振り後の左,22.761,450.94
+eval_m4r2bin_m4r2_trial_15cm_09,15,False,6,空振り後 元,27.003,452.75
+eval_m4r2bin_m4r2_trial_15cm_09,15,False,6,空振り後<-1回目の左,27.003,441.5
+eval_m4r2bin_m4r2_trial_15cm_09,15,False,6,空振り後<-1回目の左 関節だけ,27.003,445.24
+eval_m4r2bin_m4r2_trial_15cm_09,15,False,6,対照: 3ステップ前の左,27.003,454.12
+eval_m4r2bin_m4r2_trial_15cm_09,15,False,6,1回目 元,27.003,443.73
+eval_m4r2bin_m4r2_trial_15cm_09,15,False,6,1回目<-空振り後の左,27.003,455.83
+eval_m4r2bin_m4r2_trial_15cm_09,15,False,10,空振り後 元,29.75,462.97
+eval_m4r2bin_m4r2_trial_15cm_09,15,False,10,空振り後<-1回目の左,29.75,452.41
+eval_m4r2bin_m4r2_trial_15cm_09,15,False,10,空振り後<-1回目の左 関節だけ,29.75,457.43
+eval_m4r2bin_m4r2_trial_15cm_09,15,False,10,対照: 3ステップ前の左,29.75,462.1
+eval_m4r2bin_m4r2_trial_15cm_09,15,False,10,1回目 元,29.75,442.55
+eval_m4r2bin_m4r2_trial_15cm_09,15,False,10,1回目<-空振り後の左,29.75,454.05
+eval_m4r2bin_m4r2_trial_15cm_09,19,False,6,空振り後 元,30.153,458.5
+eval_m4r2bin_m4r2_trial_15cm_09,19,False,6,空振り後<-1回目の左,30.153,445.83
+eval_m4r2bin_m4r2_trial_15cm_09,19,False,6,空振り後<-1回目の左 関節だけ,30.153,450.43
+eval_m4r2bin_m4r2_trial_15cm_09,19,False,6,対照: 3ステップ前の左,30.153,458.76
+eval_m4r2bin_m4r2_trial_15cm_09,19,False,6,1回目 元,30.153,443.73
+eval_m4r2bin_m4r2_trial_15cm_09,19,False,6,1回目<-空振り後の左,30.153,457.58
+eval_m4r2bin_m4r2_trial_15cm_09,19,False,10,空振り後 元,31.519,462.31
+eval_m4r2bin_m4r2_trial_15cm_09,19,False,10,空振り後<-1回目の左,31.519,451.25
+eval_m4r2bin_m4r2_trial_15cm_09,19,False,10,空振り後<-1回目の左 関節だけ,31.519,455.93
+eval_m4r2bin_m4r2_trial_15cm_09,19,False,10,対照: 3ステップ前の左,31.519,462.35
+eval_m4r2bin_m4r2_trial_15cm_09,19,False,10,1回目 元,31.519,442.55
+eval_m4r2bin_m4r2_trial_15cm_09,19,False,10,1回目<-空振り後の左,31.519,454.13
+eval_m4r2bin_m4r2_trial_15cm_09,24,False,6,空振り後 元,33.696,463.4
+eval_m4r2bin_m4r2_trial_15cm_09,24,False,6,空振り後<-1回目の左,33.696,446.13
+eval_m4r2bin_m4r2_trial_15cm_09,24,False,6,空振り後<-1回目の左 関節だけ,33.696,451.94
+eval_m4r2bin_m4r2_trial_15cm_09,24,False,6,対照: 3ステップ前の左,33.696,463.12
+eval_m4r2bin_m4r2_trial_15cm_09,24,False,6,1回目 元,33.696,443.73
+eval_m4r2bin_m4r2_trial_15cm_09,24,False,6,1回目<-空振り後の左,33.696,458.96
+eval_m4r2bin_m4r2_trial_15cm_09,24,False,10,空振り後 元,34.883,459.91
+eval_m4r2bin_m4r2_trial_15cm_09,24,False,10,空振り後<-1回目の左,34.883,446.88
+eval_m4r2bin_m4r2_trial_15cm_09,24,False,10,空振り後<-1回目の左 関節だけ,34.883,451.08
+eval_m4r2bin_m4r2_trial_15cm_09,24,False,10,対照: 3ステップ前の左,34.883,459.95
+eval_m4r2bin_m4r2_trial_15cm_09,24,False,10,1回目 元,34.883,442.55
+eval_m4r2bin_m4r2_trial_15cm_09,24,False,10,1回目<-空振り後の左,34.883,455.36
+eval_m4r2bin_m4r2_trial_5cm_04,2,True,6,空振り後 元,53.039,441.37
+eval_m4r2bin_m4r2_trial_5cm_04,2,True,6,空振り後<-1回目の左,53.039,430.64
+eval_m4r2bin_m4r2_trial_5cm_04,2,True,6,空振り後<-1回目の左 関節だけ,53.039,434.99
+eval_m4r2bin_m4r2_trial_5cm_04,2,True,6,対照: 3ステップ前の左,53.039,440.25
+eval_m4r2bin_m4r2_trial_5cm_04,2,True,6,1回目 元,53.039,405.01
+eval_m4r2bin_m4r2_trial_5cm_04,2,True,6,1回目<-空振り後の左,53.039,424.94
+eval_m4r2bin_m4r2_trial_5cm_04,2,True,10,空振り後 元,49.219,429.39
+eval_m4r2bin_m4r2_trial_5cm_04,2,True,10,空振り後<-1回目の左,49.219,417.34
+eval_m4r2bin_m4r2_trial_5cm_04,2,True,10,空振り後<-1回目の左 関節だけ,49.219,422.09
+eval_m4r2bin_m4r2_trial_5cm_04,2,True,10,対照: 3ステップ前の左,49.219,428.5
+eval_m4r2bin_m4r2_trial_5cm_04,2,True,10,1回目 元,49.219,401.83
+eval_m4r2bin_m4r2_trial_5cm_04,2,True,10,1回目<-空振り後の左,49.219,419.05
+eval_m4r2bin_m4r2_trial_5cm_07,3,False,6,空振り後 元,84.881,444.98
+eval_m4r2bin_m4r2_trial_5cm_07,3,False,6,空振り後<-1回目の左,84.881,414.63
+eval_m4r2bin_m4r2_trial_5cm_07,3,False,6,空振り後<-1回目の左 関節だけ,84.881,425.83
+eval_m4r2bin_m4r2_trial_5cm_07,3,False,6,対照: 3ステップ前の左,84.881,443.97
+eval_m4r2bin_m4r2_trial_5cm_07,3,False,6,1回目 元,84.881,426.5
+eval_m4r2bin_m4r2_trial_5cm_07,3,False,6,1回目<-空振り後の左,84.881,444.05
+eval_m4r2bin_m4r2_trial_5cm_07,3,False,10,空振り後 元,81.133,434.02
+eval_m4r2bin_m4r2_trial_5cm_07,3,False,10,空振り後<-1回目の左,81.133,401.58
+eval_m4r2bin_m4r2_trial_5cm_07,3,False,10,空振り後<-1回目の左 関節だけ,81.133,410.67
+eval_m4r2bin_m4r2_trial_5cm_07,3,False,10,対照: 3ステップ前の左,81.133,430.62
+eval_m4r2bin_m4r2_trial_5cm_07,3,False,10,1回目 元,81.133,405.34
+eval_m4r2bin_m4r2_trial_5cm_07,3,False,10,1回目<-空振り後の左,81.133,431.1
+eval_m4r2bin_m4r2_trial_5cm_07,11,False,6,空振り後 元,98.057,439.42
+eval_m4r2bin_m4r2_trial_5cm_07,11,False,6,空振り後<-1回目の左,98.057,396.69
+eval_m4r2bin_m4r2_trial_5cm_07,11,False,6,空振り後<-1回目の左 関節だけ,98.057,411.98
+eval_m4r2bin_m4r2_trial_5cm_07,11,False,6,対照: 3ステップ前の左,98.057,438.68
+eval_m4r2bin_m4r2_trial_5cm_07,11,False,6,1回目 元,98.057,426.5
+eval_m4r2bin_m4r2_trial_5cm_07,11,False,6,1回目<-空振り後の左,98.057,446.98
+eval_m4r2bin_m4r2_trial_5cm_07,11,False,10,空振り後 元,100.02,441.91
+eval_m4r2bin_m4r2_trial_5cm_07,11,False,10,空振り後<-1回目の左,100.02,409.49
+eval_m4r2bin_m4r2_trial_5cm_07,11,False,10,空振り後<-1回目の左 関節だけ,100.02,424.27
+eval_m4r2bin_m4r2_trial_5cm_07,11,False,10,対照: 3ステップ前の左,100.02,442.4
+eval_m4r2bin_m4r2_trial_5cm_07,11,False,10,1回目 元,100.02,405.34
+eval_m4r2bin_m4r2_trial_5cm_07,11,False,10,1回目<-空振り後の左,100.02,437.25
+eval_m4r2bin_m4r2_trial_5cm_07,15,False,6,空振り後 元,102.27,442.62
+eval_m4r2bin_m4r2_trial_5cm_07,15,False,6,空振り後<-1回目の左,102.27,403.09
+eval_m4r2bin_m4r2_trial_5cm_07,15,False,6,空振り後<-1回目の左 関節だけ,102.27,424.52
+eval_m4r2bin_m4r2_trial_5cm_07,15,False,6,対照: 3ステップ前の左,102.27,442.28
+eval_m4r2bin_m4r2_trial_5cm_07,15,False,6,1回目 元,102.27,426.5
+eval_m4r2bin_m4r2_trial_5cm_07,15,False,6,1回目<-空振り後の左,102.27,448.52
+eval_m4r2bin_m4r2_trial_5cm_07,15,False,10,空振り後 元,100.89,439.95
+eval_m4r2bin_m4r2_trial_5cm_07,15,False,10,空振り後<-1回目の左,100.89,399.79
+eval_m4r2bin_m4r2_trial_5cm_07,15,False,10,空振り後<-1回目の左 関節だけ,100.89,420.41
+eval_m4r2bin_m4r2_trial_5cm_07,15,False,10,対照: 3ステップ前の左,100.89,438.64
+eval_m4r2bin_m4r2_trial_5cm_07,15,False,10,1回目 元,100.89,405.34
+eval_m4r2bin_m4r2_trial_5cm_07,15,False,10,1回目<-空振り後の左,100.89,438.45
+eval_m4r2bin_m4r2_trial_5cm_07,20,False,6,空振り後 元,97.043,461.14
+eval_m4r2bin_m4r2_trial_5cm_07,20,False,6,空振り後<-1回目の左,97.043,434.07
+eval_m4r2bin_m4r2_trial_5cm_07,20,False,6,空振り後<-1回目の左 関節だけ,97.043,447.76
+eval_m4r2bin_m4r2_trial_5cm_07,20,False,6,対照: 3ステップ前の左,97.043,461.12
+eval_m4r2bin_m4r2_trial_5cm_07,20,False,6,1回目 元,97.043,426.5
+eval_m4r2bin_m4r2_trial_5cm_07,20,False,6,1回目<-空振り後の左,97.043,447.1
+eval_m4r2bin_m4r2_trial_5cm_07,20,False,10,空振り後 元,95.254,453.55
+eval_m4r2bin_m4r2_trial_5cm_07,20,False,10,空振り後<-1回目の左,95.254,410.52
+eval_m4r2bin_m4r2_trial_5cm_07,20,False,10,空振り後<-1回目の左 関節だけ,95.254,428.77
+eval_m4r2bin_m4r2_trial_5cm_07,20,False,10,対照: 3ステップ前の左,95.254,451.81
+eval_m4r2bin_m4r2_trial_5cm_07,20,False,10,1回目 元,95.254,405.34
+eval_m4r2bin_m4r2_trial_5cm_07,20,False,10,1回目<-空振り後の左,95.254,435.4
+eval_m4r2bin_m4r2_trial_5cm_07,25,False,6,空振り後 元,95.782,451.67
+eval_m4r2bin_m4r2_trial_5cm_07,25,False,6,空振り後<-1回目の左,95.782,396.54
+eval_m4r2bin_m4r2_trial_5cm_07,25,False,6,空振り後<-1回目の左 関節だけ,95.782,417.43
+eval_m4r2bin_m4r2_trial_5cm_07,25,False,6,対照: 3ステップ前の左,95.782,451.08
+eval_m4r2bin_m4r2_trial_5cm_07,25,False,6,1回目 元,95.782,426.5
+eval_m4r2bin_m4r2_trial_5cm_07,25,False,6,1回目<-空振り後の左,95.782,445.93
+eval_m4r2bin_m4r2_trial_5cm_07,25,False,10,空振り後 元,95.034,452.97
+eval_m4r2bin_m4r2_trial_5cm_07,25,False,10,空振り後<-1回目の左,95.034,396.54
+eval_m4r2bin_m4r2_trial_5cm_07,25,False,10,空振り後<-1回目の左 関節だけ,95.034,419.73
+eval_m4r2bin_m4r2_trial_5cm_07,25,False,10,対照: 3ステップ前の左,95.034,452.29
+eval_m4r2bin_m4r2_trial_5cm_07,25,False,10,1回目 元,95.034,405.34
+eval_m4r2bin_m4r2_trial_5cm_07,25,False,10,1回目<-空振り後の左,95.034,435.49
+eval_m4r2bin_m4r2_trial_7.5cm_3,2,False,6,空振り後 元,59.584,505.36
+eval_m4r2bin_m4r2_trial_7.5cm_3,2,False,6,空振り後<-1回目の左,59.584,484.6
+eval_m4r2bin_m4r2_trial_7.5cm_3,2,False,6,空振り後<-1回目の左 関節だけ,59.584,498.73
+eval_m4r2bin_m4r2_trial_7.5cm_3,2,False,6,対照: 3ステップ前の左,59.584,505.15
+eval_m4r2bin_m4r2_trial_7.5cm_3,2,False,6,1回目 元,59.584,450.01
+eval_m4r2bin_m4r2_trial_7.5cm_3,2,False,6,1回目<-空振り後の左,59.584,470.45
+eval_m4r2bin_m4r2_trial_7.5cm_3,2,False,10,空振り後 元,60.253,500.36
+eval_m4r2bin_m4r2_trial_7.5cm_3,2,False,10,空振り後<-1回目の左,60.253,475.77
+eval_m4r2bin_m4r2_trial_7.5cm_3,2,False,10,空振り後<-1回目の左 関節だけ,60.253,493.12
+eval_m4r2bin_m4r2_trial_7.5cm_3,2,False,10,対照: 3ステップ前の左,60.253,499.65
+eval_m4r2bin_m4r2_trial_7.5cm_3,2,False,10,1回目 元,60.253,454.32
+eval_m4r2bin_m4r2_trial_7.5cm_3,2,False,10,1回目<-空振り後の左,60.253,475.49
+eval_m4r2bin_m4r2_trial_7.5cm_3,3,False,6,空振り後 元,59.015,517.32
+eval_m4r2bin_m4r2_trial_7.5cm_3,3,False,6,空振り後<-1回目の左,59.015,495.26
+eval_m4r2bin_m4r2_trial_7.5cm_3,3,False,6,空振り後<-1回目の左 関節だけ,59.015,508.08
+eval_m4r2bin_m4r2_trial_7.5cm_3,3,False,6,対照: 3ステップ前の左,59.015,518.24
+eval_m4r2bin_m4r2_trial_7.5cm_3,3,False,6,1回目 元,59.015,450.01
+eval_m4r2bin_m4r2_trial_7.5cm_3,3,False,6,1回目<-空振り後の左,59.015,476.99
+eval_m4r2bin_m4r2_trial_7.5cm_3,3,False,10,空振り後 元,59.732,505.4
+eval_m4r2bin_m4r2_trial_7.5cm_3,3,False,10,空振り後<-1回目の左,59.732,486.92
+eval_m4r2bin_m4r2_trial_7.5cm_3,3,False,10,空振り後<-1回目の左 関節だけ,59.732,500.09
+eval_m4r2bin_m4r2_trial_7.5cm_3,3,False,10,対照: 3ステップ前の左,59.732,505.42
+eval_m4r2bin_m4r2_trial_7.5cm_3,3,False,10,1回目 元,59.732,454.32
+eval_m4r2bin_m4r2_trial_7.5cm_3,3,False,10,1回目<-空振り後の左,59.732,483.85
+eval_m4r2bin_normal_10cm_01,2,False,6,空振り後 元,25.259,473.09
+eval_m4r2bin_normal_10cm_01,2,False,6,空振り後<-1回目の左,25.259,470.76
+eval_m4r2bin_normal_10cm_01,2,False,6,空振り後<-1回目の左 関節だけ,25.259,470.82
+eval_m4r2bin_normal_10cm_01,2,False,6,対照: 3ステップ前の左,25.259,470.95
+eval_m4r2bin_normal_10cm_01,2,False,6,1回目 元,25.259,464.44
+eval_m4r2bin_normal_10cm_01,2,False,6,1回目<-空振り後の左,25.259,470.49
+eval_m4r2bin_normal_10cm_01,2,False,10,空振り後 元,19.347,473.09
+eval_m4r2bin_normal_10cm_01,2,False,10,空振り後<-1回目の左,19.347,476.95
+eval_m4r2bin_normal_10cm_01,2,False,10,空振り後<-1回目の左 関節だけ,19.347,471.9
+eval_m4r2bin_normal_10cm_01,2,False,10,対照: 3ステップ前の左,19.347,472.39
+eval_m4r2bin_normal_10cm_01,2,False,10,1回目 元,19.347,465.86
+eval_m4r2bin_normal_10cm_01,2,False,10,1回目<-空振り後の左,19.347,464.34
+eval_m4r2bin_normal_10cm_01,4,False,6,空振り後 元,55.702,494.23
+eval_m4r2bin_normal_10cm_01,4,False,6,空振り後<-1回目の左,55.702,480.61
+eval_m4r2bin_normal_10cm_01,4,False,6,空振り後<-1回目の左 関節だけ,55.702,486.87
+eval_m4r2bin_normal_10cm_01,4,False,6,対照: 3ステップ前の左,55.702,493.82
+eval_m4r2bin_normal_10cm_01,4,False,6,1回目 元,55.702,464.44
+eval_m4r2bin_normal_10cm_01,4,False,6,1回目<-空振り後の左,55.702,496.35
+eval_m4r2bin_normal_10cm_01,4,False,10,空振り後 元,56.175,492.67
+eval_m4r2bin_normal_10cm_01,4,False,10,空振り後<-1回目の左,56.175,480.65
+eval_m4r2bin_normal_10cm_01,4,False,10,空振り後<-1回目の左 関節だけ,56.175,486.09
+eval_m4r2bin_normal_10cm_01,4,False,10,対照: 3ステップ前の左,56.175,493.08
+eval_m4r2bin_normal_10cm_01,4,False,10,1回目 元,56.175,465.86
+eval_m4r2bin_normal_10cm_01,4,False,10,1回目<-空振り後の左,56.175,484.51
+eval_m4r2bin_normal_10cm_01,6,False,6,空振り後 元,59.255,499.9
+eval_m4r2bin_normal_10cm_01,6,False,6,空振り後<-1回目の左,59.255,482.03
+eval_m4r2bin_normal_10cm_01,6,False,6,空振り後<-1回目の左 関節だけ,59.255,488.45
+eval_m4r2bin_normal_10cm_01,6,False,6,対照: 3ステップ前の左,59.255,499.9
+eval_m4r2bin_normal_10cm_01,6,False,6,1回目 元,59.255,464.44
+eval_m4r2bin_normal_10cm_01,6,False,6,1回目<-空振り後の左,59.255,499.59
+eval_m4r2bin_normal_10cm_01,6,False,10,空振り後 元,59.749,497.83
+eval_m4r2bin_normal_10cm_01,6,False,10,空振り後<-1回目の左,59.749,480.97
+eval_m4r2bin_normal_10cm_01,6,False,10,空振り後<-1回目の左 関節だけ,59.749,487.27
+eval_m4r2bin_normal_10cm_01,6,False,10,対照: 3ステップ前の左,59.749,497.45
+eval_m4r2bin_normal_10cm_01,6,False,10,1回目 元,59.749,465.86
+eval_m4r2bin_normal_10cm_01,6,False,10,1回目<-空振り後の左,59.749,492.21
+eval_m4r2bin_normal_10cm_01,8,False,6,空振り後 元,57.476,496.62
+eval_m4r2bin_normal_10cm_01,8,False,6,空振り後<-1回目の左,57.476,480.2
+eval_m4r2bin_normal_10cm_01,8,False,6,空振り後<-1回目の左 関節だけ,57.476,485.69
+eval_m4r2bin_normal_10cm_01,8,False,6,対照: 3ステップ前の左,57.476,496.78
+eval_m4r2bin_normal_10cm_01,8,False,6,1回目 元,57.476,464.44
+eval_m4r2bin_normal_10cm_01,8,False,6,1回目<-空振り後の左,57.476,499.35
+eval_m4r2bin_normal_10cm_01,8,False,10,空振り後 元,57.113,496.84
+eval_m4r2bin_normal_10cm_01,8,False,10,空振り後<-1回目の左,57.113,480.06
+eval_m4r2bin_normal_10cm_01,8,False,10,空振り後<-1回目の左 関節だけ,57.113,485.67
+eval_m4r2bin_normal_10cm_01,8,False,10,対照: 3ステップ前の左,57.113,496.54
+eval_m4r2bin_normal_10cm_01,8,False,10,1回目 元,57.113,465.86
+eval_m4r2bin_normal_10cm_01,8,False,10,1回目<-空振り後の左,57.113,491.61
+eval_m4r2bin_normal_10cm_01,10,False,6,空振り後 元,53.905,501.04
+eval_m4r2bin_normal_10cm_01,10,False,6,空振り後<-1回目の左,53.905,485.87
+eval_m4r2bin_normal_10cm_01,10,False,6,空振り後<-1回目の左 関節だけ,53.905,491.97
+eval_m4r2bin_normal_10cm_01,10,False,6,対照: 3ステップ前の左,53.905,501.08
+eval_m4r2bin_normal_10cm_01,10,False,6,1回目 元,53.905,464.44
+eval_m4r2bin_normal_10cm_01,10,False,6,1回目<-空振り後の左,53.905,498.25
+eval_m4r2bin_normal_10cm_01,10,False,10,空振り後 元,53.23,496.72
+eval_m4r2bin_normal_10cm_01,10,False,10,空振り後<-1回目の左,53.23,482.74
+eval_m4r2bin_normal_10cm_01,10,False,10,空振り後<-1回目の左 関節だけ,53.23,486.88
+eval_m4r2bin_normal_10cm_01,10,False,10,対照: 3ステップ前の左,53.23,496.47
+eval_m4r2bin_normal_10cm_01,10,False,10,1回目 元,53.23,465.86
+eval_m4r2bin_normal_10cm_01,10,False,10,1回目<-空振り後の左,53.23,489.74
+eval_m4r2bin_normal_10cm_01,12,False,6,空振り後 元,57.242,500.33
+eval_m4r2bin_normal_10cm_01,12,False,6,空振り後<-1回目の左,57.242,482.23
+eval_m4r2bin_normal_10cm_01,12,False,6,空振り後<-1回目の左 関節だけ,57.242,489.28
+eval_m4r2bin_normal_10cm_01,12,False,6,対照: 3ステップ前の左,57.242,500.06
+eval_m4r2bin_normal_10cm_01,12,False,6,1回目 元,57.242,464.44
+eval_m4r2bin_normal_10cm_01,12,False,6,1回目<-空振り後の左,57.242,500.33
+eval_m4r2bin_normal_10cm_01,12,False,10,空振り後 元,56.091,499.47
+eval_m4r2bin_normal_10cm_01,12,False,10,空振り後<-1回目の左,56.091,481.69
+eval_m4r2bin_normal_10cm_01,12,False,10,空振り後<-1回目の左 関節だけ,56.091,488.73
+eval_m4r2bin_normal_10cm_01,12,False,10,対照: 3ステップ前の左,56.091,498.75
+eval_m4r2bin_normal_10cm_01,12,False,10,1回目 元,56.091,465.86
+eval_m4r2bin_normal_10cm_01,12,False,10,1回目<-空振り後の左,56.091,491.79
+eval_m4r2bin_normal_5cm_01,2,False,6,空振り後 元,60.452,455.38
+eval_m4r2bin_normal_5cm_01,2,False,6,空振り後<-1回目の左,60.452,431.67
+eval_m4r2bin_normal_5cm_01,2,False,6,空振り後<-1回目の左 関節だけ,60.452,443.6
+eval_m4r2bin_normal_5cm_01,2,False,6,対照: 3ステップ前の左,60.452,454.89
+eval_m4r2bin_normal_5cm_01,2,False,6,1回目 元,60.452,436.04
+eval_m4r2bin_normal_5cm_01,2,False,6,1回目<-空振り後の左,60.452,456.48
+eval_m4r2bin_normal_5cm_01,2,False,10,空振り後 元,58.252,456.59
+eval_m4r2bin_normal_5cm_01,2,False,10,空振り後<-1回目の左,58.252,432.26
+eval_m4r2bin_normal_5cm_01,2,False,10,空振り後<-1回目の左 関節だけ,58.252,438.72
+eval_m4r2bin_normal_5cm_01,2,False,10,対照: 3ステップ前の左,58.252,456.55
+eval_m4r2bin_normal_5cm_01,2,False,10,1回目 元,58.252,428.31
+eval_m4r2bin_normal_5cm_01,2,False,10,1回目<-空振り後の左,58.252,449.19
+eval_m4r2bin_normal_5cm_01,3,False,6,空振り後 元,72.935,462.3
+eval_m4r2bin_normal_5cm_01,3,False,6,空振り後<-1回目の左,72.935,443.03
+eval_m4r2bin_normal_5cm_01,3,False,6,空振り後<-1回目の左 関節だけ,72.935,451.12
+eval_m4r2bin_normal_5cm_01,3,False,6,対照: 3ステップ前の左,72.935,462.03
+eval_m4r2bin_normal_5cm_01,3,False,6,1回目 元,72.935,436.04
+eval_m4r2bin_normal_5cm_01,3,False,6,1回目<-空振り後の左,72.935,460.66
+eval_m4r2bin_normal_5cm_01,3,False,10,空振り後 元,72.498,463
+eval_m4r2bin_normal_5cm_01,3,False,10,空振り後<-1回目の左,72.498,438.27
+eval_m4r2bin_normal_5cm_01,3,False,10,空振り後<-1回目の左 関節だけ,72.498,451.27
+eval_m4r2bin_normal_5cm_01,3,False,10,対照: 3ステップ前の左,72.498,461.99
+eval_m4r2bin_normal_5cm_01,3,False,10,1回目 元,72.498,428.31
+eval_m4r2bin_normal_5cm_01,3,False,10,1回目<-空振り後の左,72.498,455.69
+eval_m4r2bin_normal_5cm_01,4,False,6,空振り後 元,73.498,462.15
+eval_m4r2bin_normal_5cm_01,4,False,6,空振り後<-1回目の左,73.498,440.24
+eval_m4r2bin_normal_5cm_01,4,False,6,空振り後<-1回目の左 関節だけ,73.498,450.01
+eval_m4r2bin_normal_5cm_01,4,False,6,対照: 3ステップ前の左,73.498,462.27
+eval_m4r2bin_normal_5cm_01,4,False,6,1回目 元,73.498,436.04
+eval_m4r2bin_normal_5cm_01,4,False,6,1回目<-空振り後の左,73.498,462.66
+eval_m4r2bin_normal_5cm_01,4,False,10,空振り後 元,76.381,461.3
+eval_m4r2bin_normal_5cm_01,4,False,10,空振り後<-1回目の左,76.381,437.9
+eval_m4r2bin_normal_5cm_01,4,False,10,空振り後<-1回目の左 関節だけ,76.381,447.03
+eval_m4r2bin_normal_5cm_01,4,False,10,対照: 3ステップ前の左,76.381,461.25
+eval_m4r2bin_normal_5cm_01,4,False,10,1回目 元,76.381,428.31
+eval_m4r2bin_normal_5cm_01,4,False,10,1回目<-空振り後の左,76.381,459.2
+eval_m4r2bin_normal_5cm_01,6,False,6,空振り後 元,77.979,452.3
+eval_m4r2bin_normal_5cm_01,6,False,6,空振り後<-1回目の左,77.979,425.58
+eval_m4r2bin_normal_5cm_01,6,False,6,空振り後<-1回目の左 関節だけ,77.979,436.07
+eval_m4r2bin_normal_5cm_01,6,False,6,対照: 3ステップ前の左,77.979,451.95
+eval_m4r2bin_normal_5cm_01,6,False,6,1回目 元,77.979,436.04
+eval_m4r2bin_normal_5cm_01,6,False,6,1回目<-空振り後の左,77.979,464.35
+eval_m4r2bin_normal_5cm_01,6,False,10,空振り後 元,80.614,455.81
+eval_m4r2bin_normal_5cm_01,6,False,10,空振り後<-1回目の左,80.614,434.19
+eval_m4r2bin_normal_5cm_01,6,False,10,空振り後<-1回目の左 関節だけ,80.614,443.08
+eval_m4r2bin_normal_5cm_01,6,False,10,対照: 3ステップ前の左,80.614,455.9
+eval_m4r2bin_normal_5cm_01,6,False,10,1回目 元,80.614,428.31
+eval_m4r2bin_normal_5cm_01,6,False,10,1回目<-空振り後の左,80.614,460.77
+eval_m4r2bin_normal_5cm_01,7,False,6,空振り後 元,80.042,470.39
+eval_m4r2bin_normal_5cm_01,7,False,6,空振り後<-1回目の左,80.042,444.82
+eval_m4r2bin_normal_5cm_01,7,False,6,空振り後<-1回目の左 関節だけ,80.042,457.44
+eval_m4r2bin_normal_5cm_01,7,False,6,対照: 3ステップ前の左,80.042,469.37
+eval_m4r2bin_normal_5cm_01,7,False,6,1回目 元,80.042,436.04
+eval_m4r2bin_normal_5cm_01,7,False,6,1回目<-空振り後の左,80.042,467.66
+eval_m4r2bin_normal_5cm_01,7,False,10,空振り後 元,82.047,458.6
+eval_m4r2bin_normal_5cm_01,7,False,10,空振り後<-1回目の左,82.047,429.9
+eval_m4r2bin_normal_5cm_01,7,False,10,空振り後<-1回目の左 関節だけ,82.047,442.05
+eval_m4r2bin_normal_5cm_01,7,False,10,対照: 3ステップ前の左,82.047,457.94
+eval_m4r2bin_normal_5cm_01,7,False,10,1回目 元,82.047,428.31
+eval_m4r2bin_normal_5cm_01,7,False,10,1回目<-空振り後の左,82.047,463.46
+eval_m4r2bin_normal_5cm_01,9,False,6,空振り後 元,78.319,449.38
+eval_m4r2bin_normal_5cm_01,9,False,6,空振り後<-1回目の左,78.319,421.92
+eval_m4r2bin_normal_5cm_01,9,False,6,空振り後<-1回目の左 関節だけ,78.319,433.94
+eval_m4r2bin_normal_5cm_01,9,False,6,対照: 3ステップ前の左,78.319,448.74
+eval_m4r2bin_normal_5cm_01,9,False,6,1回目 元,78.319,436.04
+eval_m4r2bin_normal_5cm_01,9,False,6,1回目<-空振り後の左,78.319,466.32
+eval_m4r2bin_normal_5cm_01,9,False,10,空振り後 元,82.095,451.42
+eval_m4r2bin_normal_5cm_01,9,False,10,空振り後<-1回目の左,82.095,418.98
+eval_m4r2bin_normal_5cm_01,9,False,10,空振り後<-1回目の左 関節だけ,82.095,432.75
+eval_m4r2bin_normal_5cm_01,9,False,10,対照: 3ステップ前の左,82.095,450.95
+eval_m4r2bin_normal_5cm_01,9,False,10,1回目 元,82.095,428.31
+eval_m4r2bin_normal_5cm_01,9,False,10,1回目<-空振り後の左,82.095,462.72
+eval_m4r2bin_normal_5cm_02,3,False,6,空振り後 元,123.56,482.87
+eval_m4r2bin_normal_5cm_02,3,False,6,空振り後<-1回目の左,123.56,417.1
+eval_m4r2bin_normal_5cm_02,3,False,6,空振り後<-1回目の左 関節だけ,123.56,460.26
+eval_m4r2bin_normal_5cm_02,3,False,6,対照: 3ステップ前の左,123.56,483.55
+eval_m4r2bin_normal_5cm_02,3,False,6,1回目 元,123.56,324.27
+eval_m4r2bin_normal_5cm_02,3,False,6,1回目<-空振り後の左,123.56,424.42
+eval_m4r2bin_normal_5cm_02,3,False,10,空振り後 元,119.47,477.22
+eval_m4r2bin_normal_5cm_02,3,False,10,空振り後<-1回目の左,119.47,414.49
+eval_m4r2bin_normal_5cm_02,3,False,10,空振り後<-1回目の左 関節だけ,119.47,456.64
+eval_m4r2bin_normal_5cm_02,3,False,10,対照: 3ステップ前の左,119.47,479.37
+eval_m4r2bin_normal_5cm_02,3,False,10,1回目 元,119.47,315.96
+eval_m4r2bin_normal_5cm_02,3,False,10,1回目<-空振り後の左,119.47,425.92

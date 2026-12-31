@@ -1,0 +1,14 @@
+k,r,pos,sL,sR,L0,D
+log/sock_v4/rgb_full_aug_d2_geom_w10_backbone_p03_camgeom_tacaug/20261213_1837_30/policy_last.ckpt,eval_taclast_normal_10cm_02,10,-5.7775,13.875,451.88,21.119
+log/sock_v4/rgb_full_aug_d2_geom_w10_backbone_p03_camgeom_tacaug/20261213_1837_30/policy_last.ckpt,eval_taclast_normal_10cm_03,10,-10.265,13.006,455.94,18.88
+log/sock_v4/rgb_full_aug_d2_geom_w10_backbone_p03_camgeom_tacaug/20261213_1837_30/policy_last.ckpt,eval_taclast_normal_10cm_04,10,-2.7758,15.481,455.01,17.066
+log/sock_v4/rgb_full_aug_d2_geom_w10_backbone_p03_camgeom_tacaug/20261213_1837_30/policy_last.ckpt,eval_taclast_normal_12.5cm_01,12.5,-4.3068,11.001,476.45,18.038
+log/sock_v4/rgb_full_aug_d2_geom_w10_backbone_p03_camgeom_tacaug/20261213_1837_30/policy_last.ckpt,eval_taclast_normal_12.5cm_03,12.5,-10.384,9.1444,466.38,18.677
+log/sock_v4/rgb_full_aug_d2_geom_w10_backbone_p03_camgeom_tacaug/20261213_1837_30/policy_last.ckpt,eval_taclast_normal_12.5cm_04,12.5,-5.843,16.823,470.15,14.993
+log/sock_v4/rgb_full_aug_d2_geom_w10_backbone_p03_camgeom_tacaug/20261213_1837_30/policy_last.ckpt,eval_taclast_normal_15cm_03,15,-1.8919,5.9269,467.96,20.772
+log/sock_v4/rgb_full_aug_d2_geom_w10_backbone_p03_camgeom_tacaug/20261213_1837_30/policy_last.ckpt,eval_taclast_normal_5cm_01,5,-3.9866,-2.3965,424.77,5.8569
+log/sock_v4/rgb_full_aug_d2_geom_w10_backbone_p03_camgeom_tacaug/20261213_1837_30/policy_last.ckpt,eval_taclast_normal_5cm_02,5,3.5941,2.4254,427.48,21.005
+log/sock_v4/rgb_full_aug_d2_geom_w10_backbone_p03_camgeom_tacaug/20261213_1837_30/policy_last.ckpt,eval_taclast_normal_5cm_03,5,-5.5013,1.2579,424.66,17.543
+log/sock_v4/rgb_full_aug_d2_geom_w10_backbone_p03_camgeom_tacaug/20261213_1837_30/policy_last.ckpt,eval_taclast_normal_7.5cm_01,7.5,2.8865,6.0394,431,20.268
+log/sock_v4/rgb_full_aug_d2_geom_w10_backbone_p03_camgeom_tacaug/20261213_1837_30/policy_last.ckpt,eval_taclast_normal_7.5cm_02,7.5,3.7042,20.695,438.25,13.849
+log/sock_v4/rgb_full_aug_d2_geom_w10_backbone_p03_camgeom_tacaug/20261213_1837_30/policy_last.ckpt,eval_taclast_normal_7.5cm_03,7.5,-2.0441,5.8009,431.04,6.651

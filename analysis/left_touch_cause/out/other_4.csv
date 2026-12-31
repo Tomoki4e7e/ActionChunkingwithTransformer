@@ -1,0 +1,12 @@
+k,r,pos,sL,sR,L0,D
+log/sock_v4/rgb_full_aug_d2_geom_w10_backbone_p03_camgeom_tacaug/20261213_1837_30/policy_epoch_12000_seed_0.ckpt,eval_tac12k_normal_10cm_01,10,-4.8316,13.419,452.39,32.079
+log/sock_v4/rgb_full_aug_d2_geom_w10_backbone_p03_camgeom_tacaug/20261213_1837_30/policy_epoch_12000_seed_0.ckpt,eval_tac12k_normal_10cm_02,10,-5.3545,9.2136,450.9,39.682
+log/sock_v4/rgb_full_aug_d2_geom_w10_backbone_p03_camgeom_tacaug/20261213_1837_30/policy_epoch_12000_seed_0.ckpt,eval_tac12k_normal_12.5cm_02,12.5,-4.3134,8.7875,457.87,22.474
+log/sock_v4/rgb_full_aug_d2_geom_w10_backbone_p03_camgeom_tacaug/20261213_1837_30/policy_epoch_12000_seed_0.ckpt,eval_tac12k_normal_12.5cm_03,12.5,-12.17,-1.4634,463.62,21.788
+log/sock_v4/rgb_full_aug_d2_geom_w10_backbone_p03_camgeom_tacaug/20261213_1837_30/policy_epoch_12000_seed_0.ckpt,eval_tac12k_normal_15cm_02,15,-13.138,-4.7106,457.52,25.574
+log/sock_v4/rgb_full_aug_d2_geom_w10_backbone_p03_camgeom_tacaug/20261213_1837_30/policy_epoch_12000_seed_0.ckpt,eval_tac12k_normal_5cm_02,5,-2.3448,5.432,431.82,6.4234
+log/sock_v4/rgb_full_aug_d2_geom_w10_backbone_p03_camgeom_tacaug/20261213_1837_30/policy_epoch_12000_seed_0.ckpt,eval_tac12k_normal_5cm_03,5,-9.7783,-3.1041,414.07,32.239
+log/sock_v4/rgb_full_aug_d2_geom_w10_backbone_p03_camgeom_tacaug/20261213_1837_30/policy_epoch_12000_seed_0.ckpt,eval_tac12k_normal_7.5cm_01,7.5,-0.69739,7.8383,432.91,19.119
+log/sock_v4/rgb_full_aug_d2_geom_w10_backbone_p03_camgeom_tacaug/20261213_1837_30/policy_epoch_12000_seed_0.ckpt,eval_tac12k_normal_7.5cm_02,7.5,0.079216,2.1374,436.08,14.481
+log/sock_v4/rgb_full_aug_d2_geom_w10_backbone_p03_camgeom_tacaug/20261213_1837_30/policy_epoch_12000_seed_0.ckpt,eval_tac12k_normal_7.5cm_03,7.5,-1.544,6.0034,433.02,21.546
+log/sock_v4/rgb_full_aug_d2_geom_w10_backbone_p03_camgeom_tacaug/20261213_1837_30/policy_epoch_12000_seed_0.ckpt,eval_taclast_normal_10cm_01,10,-11.238,-1.6327,415.17,21.928

@@ -1,0 +1,6 @@
+run,mode,K,key1,key0,left,right,height_mm +20/+50/+150,capped_steps,max_change_deg
+eval_m4hs_switch_12.5cm_01,switch,0.2,445,974.0,"closed, stays closed","closed, stays closed",+5 / -5 / -17,12,2.0
+eval_m4hs_switch_12.5cm_02,switch,0.2,184,,"closed, stays closed","closed, opens after 16, closes again after 109",-2 / +18 / +15,0,1.63
+eval_m4hs_switch_12.5cm_04,switch,0.2,178,550.0,"closed, stays closed","closed, opens after 9, closes again after 379",-12 / -7 / -5,3,2.0
+eval_m4hs_switch_12.5cm_04,switch,0.2,736,882.0,"closed, stays closed","closed, opens after 9, closes again after 152",-5 / -7 / -0,6,2.0
+eval_m4hs_switch_12.5cm_06,switch,0.2,214,621.0,"closed, opens after 415","closed, opens after 415",+19 / +89 / +161,9,2.0

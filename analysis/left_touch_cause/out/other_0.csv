@@ -1,0 +1,14 @@
+k,r,pos,sL,sR,L0,D
+log/sock_v4/off_nogeom_noattn/20261222_0027_24/policy_epoch_16000_seed_0.ckpt,eval_m4bin_normal_5cm_02,5,6.7981,-3.0883,422.57,-19.429
+log/sock_v4/off_nogeom_noattn/20261222_0027_24/policy_epoch_16000_seed_0.ckpt,eval_m4r2bin_m4r2_trial_5cm_06,5,31.24,26.187,482.56,0.5662
+log/sock_v4/off_nogeom_noattn/20261222_0027_24/policy_epoch_16000_seed_0.ckpt,eval_m4r2bin_newavg_12.5cm_01,12.5,6.8123,13.47,504.74,-5.0961
+log/sock_v4/off_nogeom_noattn/20261222_0027_24/policy_epoch_16000_seed_0.ckpt,eval_m4r2bin_newavg_12.5cm_03,12.5,-0.79975,-8.1177,485.03,13.917
+log/sock_v4/off_nogeom_noattn/20261222_0027_24/policy_epoch_16000_seed_0.ckpt,eval_m4r2bin_newavg_12.5cm_04,12.5,-24.008,-15.712,473.68,-1.4479
+log/sock_v4/off_nogeom_noattn/20261222_0027_24/policy_epoch_16000_seed_0.ckpt,eval_m4r2bin_newavg_7.5cm_01,7.5,2.5845,-3.3404,439.41,-15.877
+log/sock_v4/off_nogeom_noattn/20261222_0027_24/policy_epoch_16000_seed_0.ckpt,eval_m4r2bin_newavg_7.5cm_02,7.5,12.714,-3.5067,437.71,-3.2014
+log/sock_v4/off_nogeom_noattn/20261222_0027_24/policy_epoch_16000_seed_0.ckpt,eval_m4r2bin_oldavg_12.5cm_01,12.5,-21.025,-12.952,478.73,2.55
+log/sock_v4/off_nogeom_noattn/20261222_0027_24/policy_epoch_16000_seed_0.ckpt,eval_m4r2bin_oldavg_12.5cm_02,12.5,4.5194,0.48163,490.87,12.928
+log/sock_v4/off_nogeom_noattn/20261222_0027_24/policy_epoch_16000_seed_0.ckpt,eval_m4r2bin_oldavg_12.5cm_03,12.5,8.9663,12.882,486.07,6.3397
+log/sock_v4/off_nogeom_noattn/20261222_0027_24/policy_epoch_16000_seed_0.ckpt,eval_m4r2bin_oldavg_12.5cm_04,12.5,-11.98,-1.2018,477.59,-8.0813
+log/sock_v4/off_nogeom_noattn/20261222_0027_24/policy_epoch_16000_seed_0.ckpt,eval_m4r2bin_oldavg_7.5cm_01,7.5,26.023,-1.8204,439.87,13.799
+log/sock_v4/off_nogeom_noattn/20261222_0027_24/policy_epoch_16000_seed_0.ckpt,eval_m4r2bin_oldavg_7.5cm_02,7.5,16.379,0.63392,422.8,-10.021

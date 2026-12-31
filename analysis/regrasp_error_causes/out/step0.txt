@@ -1,0 +1,33 @@
+
+ eval_m4hs_switch_12.5cm_01 steps 1200 keys [(445, '1', 'R閉', 'L閉'), (974, '0', 'R閉', 'L閉')] all pressed [(445, '1'), (974, '0')]
+  on steps 529, mean plan age 4.5; |switched-average| R mm median 83.3 p90 101.1; capped steps 5, delay by cap mm max 3.1
+  R gripper planned width under switch while open: min nan mm | average width min nan
+  R close 165 grasp: switch on 0/6 steps, level 0.0, cap delay 0.0 mm if on; switched-average x +0.0; hand x 461, command x 455; hand moved in last 20 steps 40 mm
+
+ eval_m4hs_switch_12.5cm_02 steps 476 keys [(184, '1', 'R閉', 'L閉')] all pressed [(184, '1')]
+  on steps 292, mean plan age 4.5; |switched-average| R mm median 33.2 p90 44.7; capped steps 0, delay by cap mm max 0.0
+  R gripper planned width under switch while open: min 20.4 mm | average width min 2.2
+  R close 160 empty: switch on 0/6 steps, level 0.0, cap delay 0.0 mm if on; switched-average x +0.0; hand x 487, command x 483; hand moved in last 20 steps 31 mm
+  R close 293 empty: switch on 6/6 steps, level 1.0, cap delay 0.0 mm if on; switched-average x -23.3; hand x 505, command x 499; hand moved in last 20 steps 20 mm
+  R close 331 empty: switch on 6/6 steps, level 1.0, cap delay 0.0 mm if on; switched-average x -23.7; hand x 499, command x 493; hand moved in last 20 steps 17 mm
+
+ eval_m4hs_switch_12.5cm_03 steps 486 keys [] all pressed []
+  R close 167 grasp: switch on 0/6 steps, level 0.0, cap delay 0.0 mm if on; switched-average x +0.0; hand x 440, command x 425; hand moved in last 20 steps 49 mm
+
+ eval_m4hs_switch_12.5cm_04 steps 946 keys [(178, '1', 'R閉', 'L閉'), (550, '0', 'R開', 'L閉'), (736, '1', 'R閉', 'L閉'), (882, '0', 'R開', 'L閉')] all pressed [(178, '1'), (550, '0'), (736, '1'), (882, '0')]
+  on steps 518, mean plan age 4.5; |switched-average| R mm median 33.3 p90 42.5; capped steps 6, delay by cap mm max 0.0
+  R gripper planned width under switch while open: min 26.8 mm | average width min 4.7
+  R close 172 empty: switch on 0/6 steps, level 0.0, cap delay 0.0 mm if on; switched-average x +0.0; hand x 453, command x 450; hand moved in last 20 steps 34 mm
+  R close 557 empty: switch on 0/6 steps, level 0.0, cap delay 0.0 mm if on; switched-average x -2.6; hand x 467, command x 464; hand moved in last 20 steps 36 mm
+  R close 888 empty: switch on 0/6 steps, level 0.0, cap delay 0.0 mm if on; switched-average x -4.1; hand x 467, command x 461; hand moved in last 20 steps 22 mm
+
+ eval_m4hs_switch_12.5cm_05 steps 298 keys [] all pressed []
+  R close 167 grasp: switch on 0/6 steps, level 0.0, cap delay 0.0 mm if on; switched-average x +0.0; hand x 477, command x 466; hand moved in last 20 steps 38 mm
+
+ eval_m4hs_switch_12.5cm_06 steps 685 keys [(214, '1', 'R閉', 'L閉'), (621, '0', 'R閉', 'L閉')] all pressed [(214, '1'), (621, '0')]
+  on steps 407, mean plan age 4.5; |switched-average| R mm median 115.0 p90 131.5; capped steps 0, delay by cap mm max 0.0
+  R gripper planned width under switch while open: min nan mm | average width min nan
+  R close 161 grasp: switch on 0/6 steps, level 0.0, cap delay 0.0 mm if on; switched-average x +0.0; hand x 482, command x 477; hand moved in last 20 steps 41 mm
+
+ eval_m4hs_switch_12.5cm_07 steps 393 keys [] all pressed []
+  R close 160 grasp: switch on 0/6 steps, level 0.0, cap delay 0.0 mm if on; switched-average x +0.0; hand x 471, command x 465; hand moved in last 20 steps 45 mm

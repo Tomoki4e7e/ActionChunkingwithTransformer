@@ -1,0 +1,3 @@
+k,r,pos,sL,sR,L0,D
+log/sock_v4/rgb_full_aug_d2_geom_w10_backbone_p03_camgeom/20261212_0057_13/policy_last.ckpt,eval_camgeomlast_normal_5cm_01,5,5.1254,25.353,414.79,35.611
+log/sock_v4/rgb_full_aug_d2_geom_w10_backbone_p03_camgeom/20261212_0057_13/policy_last.ckpt,eval_camgeomlast_normal_5cm_02,5,13.332,38.597,417.54,37.456
