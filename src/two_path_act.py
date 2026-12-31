@@ -126,9 +126,29 @@ def load_two_path_policy(ckpt, device):
     return model.to(device).eval(), config, AF.ArmTouchFeatures(ckpt.with_name('residual_tactile'))
 
 
+def keep_rolling(save, holder):
+    """torch.save that also keeps weights + optimizer of the newest 1000-epoch mark (policy_rolling.pt), so a stopped run is not lost."""
+    import re
+
+    def rolling(obj, path, *a, **k):
+        mark = re.search(r'policy_epoch_(\d+)_seed', str(path))
+        if mark and int(mark.group(1)) % 1000 == 0 and holder.get('policy') is not None:
+            target = Path(path).with_name('policy_rolling.pt')
+            save(dict(epoch=int(mark.group(1)), model=obj, optimizer=holder['policy'].optimizer.state_dict()), target.with_suffix('.tmp'))
+            os.replace(target.with_suffix('.tmp'), target)
+        return save(obj, path, *a, **k)
+    return rolling
+
+
 if __name__ == '__main__':
-    AF.make_arm_touch_policy = make_two_path_policy
+    holder = {}
+
+    def make(config):
+        holder['policy'] = make_two_path_policy(config)
+        return holder['policy']
+    AF.make_arm_touch_policy = make
     module = AF.patch_training()
+    torch.save = keep_rolling(torch.save, holder)
     if '--wandb' in sys.argv:
         import wandb
         inner = wandb.init
